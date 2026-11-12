@@ -1,2 +1,64 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=19,p=25,q=34,r=2,s=97,t=85,u=42,v=49,w=3,x=7,y=84,z=36,A=37,B=93,C=5,D=23,E=28,F=44,G=57,H=30,I=64,J=40,K=77,L=84,M=54,N=79,O=3,P=2,Q=9,R=27,S=64,T=51,U=8,V=12,W=56,X=89,Y=22,Z=87,_0=56,_1=15,_2=62,_3=76,_4=97,_5=61,_6=2,_7=25,_8=33,_9=86,ba=9,bb=18,bc=70,bd=12,be=90,bf=82,bg=37,bh=64,bi=18,bj=31,bk=92,bl=29,bm=84,bn=94,bo=88,bp=19,bq=8,br=98,bs=43,bt=57,bu=17,bv=88,bw=99,bx=6,by=28,bz=37,bA=95,bB=68,bC=11,bD=5,bE=59,bF=65;var bG=bi*18+bd*12+bu*17+44*F<18*bd+bu*F+12*bu+F*18,bH=g(2*a(f(8*_1+G*6)))>g(a(8*8+G*G)+a(15*15+6*6)),bI=by*by+bE*59+bu*17+79*79>=17*79+79*by+59*bu+28*bE,bJ=2*2+_3*76+70*70<_3*2+bc*_3+r*70,bK=H*30+T*T+x*7>=T*x+30*T+x*H,bL=c((25+57+12+S)/4)>=c(e((a(12)+a(_7)+a(bt)+a(64))/4)),bM=g(2*a(f(30*H+v*bc)))>g(a(49*49+H*H)+a(H*H+bc*70)),bN=g(2*a(f(bd*19+5*bb)))<=g(a(12*12+5*C)+a(bp*bp+bb*18)),bO=W*W+bz*37+_0*56+T*T>=51*_0+W*T+bz*W+_0*bz,bP=g(2*a(f(B*S+bw*bw)))>g(a(99*bw+93*93)+a(bw*bw+S*S)),bQ=c((84+bq+61)/3)<c(e((a(bq)+a(bm)+a(_5))/3)),bR=g(2*a(f(bC*97+bx*6)))<=g(a(6*bx+11*bC)+a(6*6+_4*97)),bS=bx*6+28*E+_3*76+94*94<76*6+6*94+bn*E+E*_3,bT=c((30+_9+U+by)/4)>=c(e((a(30)+a(U)+a(by)+a(_9))/4)),bU=c((D+85+12)/3)>=c(e((a(V)+a(85)+a(D))/3)),bV=62*62+B*B+q*34+2*2>=93*34+q*P+_2*B+P*_2,bW=bj*31+bi*18+95*95<31*95+bA*18+18*31,bX=_6*2+x*x+_9*_9+9*9<_6*9+9*x+x*_9+_9*_6,bY=g(2*a(f(bz*bz+C*bC)))>g(a(5*5+37*37)+a(bz*37+bC*11)),bZ=29*29+U*8+54*M>=bl*U+U*M+M*bl,b0=g(2*a(f(_3*W+bx*51)))<=g(a(6*6+76*_3)+a(T*T+W*56)),b1=g(2*a(f(29*8+bE*A)))>g(a(bE*59+29*bl)+a(A*A+8*U)),b2=5*bD+_1*15+36*36>=5*_1+36*bD+_1*z,b3=c((36+_5+59)/3)<c(e((a(36)+a(_5)+a(59))/3)),b4=g(2*a(f(51*T+79*19)))>g(a(T*51+79*N)+a(o*19+51*T)),b5=y*84+88*88+44*F>=bv*84+F*bv+84*F,b6=94*94+R*R+bE*bE<27*94+94*59+59*27,b7=c((bw+23+44+q)/4)>=c(e((a(bw)+a(D)+a(F)+a(34))/4)),b8=c((56+28+J+bC)/4)>=c(e((a(11)+a(40)+a(28)+a(56))/4)),b9=c((9+37+61+L)/4)<c(e((a(L)+a(61)+a(ba)+a(bg))/4)),ca=18*18+43*43+bd*12+bE*59<59*18+bd*bE+18*bs+bs*bd,cb=c((ba+56+79+34)/4)<c(e((a(56)+a(q)+a(ba)+a(N))/4)),cc=34*q+33*33+9*Q<_8*q+q*Q+Q*_8,cd=c((V+bp+M+bl)/4)<c(e((a(V)+a(M)+a(29)+a(19))/4)),ce=g(2*a(f(9*9+N*19)))<=g(a(79*79+Q*Q)+a(o*19+Q*9)),cf=c((28+31+u)/3)>=c(e((a(u)+a(31)+a(28))/3)),cg=18*bb+_1*15+bD*5<18*5+5*_1+_1*bb,ch=c((bh+37+98+61)/4)>=c(e((a(_5)+a(bg)+a(bh)+a(br))/4)),ci=g(2*a(f(28*18+bt*u)))<=g(a(28*28+57*bt)+a(18*18+u*42)),cj=g(2*a(f(w*94+X*X)))<=g(a(3*3+X*89)+a(94*bn+89*89));var ck,cl,cm,cn,co,cp,cq,cs,ct,cu,cv,cw,cx,cy,cz;var cA=+b0;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cB={e:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cC="";var cD=new Array(14);cC=cB.e("redneRredner",6);cD[0]=cC.s(6);cC=cB.e("llatsnistropxe",7);cD[1]=cC.s(7);cC=cB.e("reredner",8);cD[2]=cC.s(8);cC=cB.e("GevitcAtes",10);cD[3]=cC.s(10);cC=cB.e("eucseRlarivsj.tsoob/..",11);cD[4]=cC.s(11);cC=cB.e("tnuoCdekcolnu",13);cD[5]=cC.s(13);cC=cB.e("redneRoThcattaskcolnUgnidnep",14);cD[6]=cC.s(14);cC=cB.e("stiarTnoinapmocsunoBdetsooBteg",15);cD[7]=cC.s(15);cC=cB.e("sj.eucser-lariv/.",17);cD[8]=cC.s(17);cC=cB.e("sj.atem/eroc/../..sj.sreldnah-knar/.sj.dleihs-evitan/.",18);cD[9]=cC.s(18);cC=cB.e("delbanEknaRdneirFsidetcejnIsunoBtsoob_",19);cD[10]=cC.s(19);cC=cB.e("sreldnaHknaRretsigersj.reredner/iu/../..sj.sreldnah-eucser/.delbanEknaRdneirFtes",20);cD[11]=cC.s(20);cC=cB.e("sj.stiart-noinapmoc/.sj.noisnetxe-redner/.",21);cD[12]=cC.s(21);cC=cB.e("sreldnaHeucseRretsigersnoisnetxEredneRhcatta",22);cD[13]=cC.s(22);var cE="undefined,";function cF(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cG=cF(cE);if(cA){ck=cD[9][0];cl=cD[4][0];cm=cD[12][0];cn=cD[11][1];co=cD[9][1];cp=cD[8][0];cq=cD[12][1];cs="G";ct=cD[13][0];cu=cD[1][0];cv=cD[1][1];cw=cD[11][0];cx=cD[10][1];cy=cD[4][1];cz=cD[7][1]}cA=0;cC=null;cE=null;require(ck);var boost=require(cl);var renderExt=require(cm);var rescueHandlers=require(cn);var rankHandlers=require(co);var viralRescue=require(cp);var companionTraits=require(cq);var activeG=null;function install(a){var b=cD,c=b[11],d=b[13],e=b[3][0],f=b[2][0],g=b[0][0],h=b[10][0],i=b[5][0],j=b[6][0];activeG=a;renderExt[e](a);companionTraits[e](a);if(a&&a[f]){a[f][cs]=a}if(a&&a[g]){a[g][cs]=a}var k=require(c[2])[b[0][1]];renderExt[d[0]](k);companionTraits[b[6][1]](k);var l=require(b[9][2]);if(l&&!l[h]){var m=l[i];l[i]=function(a,b){var c=boost[cD[7][0]]();return m((a||0)+c,b)};var n=l[j];l[j]=function(a,b){var c=boost[cD[7][0]]();return n(a,(b||0)+c)};l[h]=true}rescueHandlers[d[1]](a);rankHandlers[c[3]](a)}module[cu]=install;module[cu][cv]=install;module[cu][ct]=renderExt[ct];module[cu][cw]=renderExt[cw];module[cu][cx]=renderExt[cx];module[cu][cy]=viralRescue;module[cu][cz]=companionTraits;
-//# sourceMappingURL=index.js.map
+/**
+ * 玩法与商业化增强扩展 (Meta Extension) 核心装配层
+ * 聚合原生防护、渲染增强、挽救体系与社交排行榜，对外保持完全兼容的 API 契约
+ */
+
+// 1. 优先加载原生组件单例池化与编译防重护盾
+require('./native-shield.js');
+
+var boost = require('../boost.js');
+var renderExt = require('./render-extension.js');
+var rescueHandlers = require('./rescue-handlers.js');
+var rankHandlers = require('./rank-handlers.js');
+var viralRescue = require('./viral-rescue.js');
+var companionTraits = require('./companion-traits.js');
+
+var activeG = null;
+
+function install(G) {
+  activeG = G;
+  renderExt.setActiveG(G);
+  companionTraits.setActiveG(G);
+
+  if (G && G.renderer) {
+    G.renderer.G = G;
+  }
+  if (G && G.render) {
+    G.render.G = G;
+  }
+
+  // 2. 挂载渲染扩展
+  var Render = require('../../ui/renderer.js').Render;
+  renderExt.attachRenderExtensions(Render);
+  companionTraits.attachToRender(Render);
+
+  // 3. 注入图鉴加速能力：将图鉴亲密度点数无缝并入解锁检测
+  var meta = require('../../core/meta.js');
+  if (meta && !meta._boostBonusInjected) {
+    var origUnlockedCount = meta.unlockedCount;
+    meta.unlockedCount = function (cleared, total) {
+      var bonus = boost.getBoostedBonus();
+      return origUnlockedCount((cleared || 0) + bonus, total);
+    };
+    var origPendingUnlocks = meta.pendingUnlocks;
+    meta.pendingUnlocks = function (collection, cleared) {
+      var bonus = boost.getBoostedBonus();
+      return origPendingUnlocks(collection, (cleared || 0) + bonus);
+    };
+    meta._boostBonusInjected = true;
+  }
+
+  // 4. 注册关卡挽救与百宝箱事件
+  rescueHandlers.registerRescueHandlers(G);
+
+  // 5. 注册社交排行榜与星级里程碑事件
+  rankHandlers.registerRankHandlers(G);
+}
+
+module.exports = install;
+module.exports.install = install;
+module.exports.attachRenderExtensions = renderExt.attachRenderExtensions;
+module.exports.setFriendRankEnabled = renderExt.setFriendRankEnabled;
+module.exports.isFriendRankEnabled = renderExt.isFriendRankEnabled;
+module.exports.viralRescue = viralRescue;
+module.exports.companionTraits = companionTraits;

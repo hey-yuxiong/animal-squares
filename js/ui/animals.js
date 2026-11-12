@@ -1,2 +1,174 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=5,p=14,q=56,r=22,s=63,t=31,u=70,v=74,w=5,x=99,y=10,z=15,A=34,B=33,C=73,D=78,E=30,F=92,G=84,H=31,I=3,J=43,K=4,L=19,M=15,N=17,O=2,P=28,Q=50,R=85,S=43,T=13,U=14,V=82,W=27,X=86,Y=24,Z=53,_0=12,_1=82,_2=30,_3=31,_4=78,_5=82,_6=99,_7=74,_8=68,_9=29,ba=26,bb=83,bc=77,bd=17,be=3,bf=59,bg=72,bh=61,bi=17,bj=17,bk=24,bl=97,bm=93,bn=93,bo=96,bp=26,bq=42,br=67,bs=11,bt=49,bu=80,bv=5,bw=81,bx=4,by=53,bz=54,bA=6,bB=92,bC=78,bD=14,bE=77,bF=19;var bG=17*N+78*78+12*12+_4*78>=D*N+78*78+N*_0+12*_4,bH=g(2*a(f(A*V+bq*q)))>g(a(42*42+A*34)+a(56*56+V*V)),bI=g(2*a(f(92*L+78*Y)))<=g(a(F*92+D*78)+a(24*24+L*L)),bJ=g(2*a(f(_9*bx+bk*2)))>g(a(24*24+_9*_9)+a(O*2+4*bx)),bK=c((bE+ba+74)/3)<c(e((a(77)+a(74)+a(26))/3)),bL=g(2*a(f(43*84+L*19)))<=g(a(J*J+L*19)+a(G*84+19*19)),bM=g(2*a(f(2*26+34*A)))>g(a(34*34+2*O)+a(A*34+26*bp)),bN=g(2*a(f(49*bt+84*5)))<=g(a(G*84+49*bt)+a(bt*49+bv*bv)),bO=c((bB+bp+bz+_7)/4)>=c(e((a(_7)+a(bp)+a(54)+a(92))/4)),bP=g(2*a(f(17*17+L*_2)))>g(a(L*19+N*17)+a(N*N+_2*_2)),bQ=g(2*a(f(78*92+99*96)))>g(a(78*78+99*99)+a(96*bo+bB*bB)),bR=t*t+96*96+80*80+bd*17>=bu*bd+bd*31+bo*80+t*bo,bS=5*5+83*83+bi*bi>=83*5+bi*bb+o*17,bT=c((_5+26+w+bB)/4)>=c(e((a(5)+a(bp)+a(82)+a(bB))/4)),bU=49*bt+P*28+bs*bs+N*17<N*P+bt*17+11*49+28*bs,bV=c((99+30+X+W)/4)<c(e((a(E)+a(W)+a(86)+a(99))/4)),bW=bE*77+_6*99+93*bm>=77*93+93*_6+_6*bE,bX=c((J+78+by+92)/4)>=c(e((a(78)+a(bB)+a(by)+a(J))/4)),bY=g(2*a(f(82*_8+t*_9)))<=g(a(t*31+_1*_1)+a(_8*_8+_9*29)),bZ=c((14+o+H+61)/4)<c(e((a(5)+a(H)+a(14)+a(61))/4)),b0=g(2*a(f(R*99+bx*4)))<=g(a(bx*4+R*R)+a(99*99+bx*4)),b1=K*K+bs*11+bo*bo>=11*96+K*11+bo*4,b2=c((43+81+bF)/3)<c(e((a(bF)+a(43)+a(bw))/3)),b3=S*S+Q*Q+bp*26<43*50+bp*43+Q*bp,b4=bd*17+4*4+F*92<F*17+bd*4+4*92,b5=g(2*a(f(6*4+bi*93)))>g(a(6*bA+bi*17)+a(93*93+K*K)),b6=g(2*a(f(H*br+_9*12)))>g(a(29*_9+31*31)+a(_0*_0+br*br)),b7=c((72+74+bA+93)/4)>=c(e((a(72)+a(bA)+a(93)+a(74))/4)),b8=g(2*a(f(74*33+97*31)))>g(a(74*74+97*bl)+a(33*B+31*t)),b9=c((N+33+68)/3)>=c(e((a(_8)+a(17)+a(B))/3)),ca=c((bd+86+bl)/3)>=c(e((a(X)+a(bl)+a(17))/3)),cb=c((31+5+D+17)/4)>=c(e((a(31)+a(o)+a(bd)+a(78))/4)),cc=72*72+_3*_3+bk*24+Z*Z<24*31+_3*Z+53*bg+bg*24,cd=g(2*a(f(z*z+77*30)))>g(a(77*bE+z*z)+a(15*z+30*E)),ce=c((T+N+53+D)/4)<c(e((a(13)+a(53)+a(N)+a(78))/4)),cf=q*56+26*ba+bz*bz+4*bx>=bz*bx+ba*bz+bx*56+56*26,cg=17*17+br*67+93*93<17*bm+93*br+67*17,ch=g(2*a(f(bi*R+bx*4)))<=g(a(17*17+4*4)+a(bx*4+R*R)),ci=s*63+bw*81+O*2<63*O+2*bw+bw*63,cj=Y*Y+F*92+_4*78>=_4*F+Y*78+F*Y;var ck,cl,cm,cn,co,cp,cq,cs,ct,cu,cv;var cw,cx,cy,cz,cA,cB,cC,cD;var cE=+bT;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cF={h:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cG="";var cH=new Array(20);cG=cF.h("d2IP",2);cH[0]=cG.s(2);cG=cF.h("007wonnisxamxtcnimcra",3);cH[1]=cG.s(3);cG=cF.h("evastnofllif",4);cH[2]=cG.s(4);cG=cF.h("roolfynihsdnuorhtdiw",5);cH[3]=cG.s(5);cG=cF.h("SROLOCredneRegnarothgiehekortshtgnelelddimretnec",6);cH[4]=cG.s(6);cG=cF.h("AB9DFF#6DBEFF#dexiFotA72EFF#abgRxeherotserFFFFFF#",7);cH[5]=cG.s(7);cG=cF.h("noitcnufcepStnoftceRlliftxeTllif",8);cH[6]=cG.s(8);cG=cF.h("tceRraelcdenifednugmIynihs_egamIwardhtdiWenilngilAtxethtaPnigebepytotorpelytSllif",9);cH[7]=cG.s(9);cG=cF.h("txetnoCtegsgmIlaminasj.emeht/.",10);cH[8]=cG.s(10);cG=cF.h("htaPespilleahplAlabolgpota-ecruosxednIlaminarevo-ecruoselytSekortsehcaCynihs_",11);cH[9]=cG.s(11);cG=cF.h("elkrapSward_mrofsnarTtesSEMAN_LAMINAsavnaCetaercenilesaBtxetpotSroloCdda",12);cH[10]=cG.s(12);cG=cF.h("sj.reredner/.fires-snas xp",13);cH[11]=cG.s(13);cG=cF.h(",09,412,552(abgr",16);cH[12]=cG.s(16);cG=cF.h("tceRnIlaminAward_egdaByretsyMward_",17);cH[13]=cG.s(17);cG=cF.h(")0,09,412,552(abgrselkrapSynihSward_rekcitSlaminAward_",18);cH[14]=cG.s(18);cG=cF.h(")0,552,552,552(abgr",19);cH[15]=cG.s(19);cG=cF.h("tneidarGlaidaRetaerc)5.0,05,291,552(abgrtneidarGraeniLetaerc",20);cH[16]=cG.s(20);cG=cF.h("laminAnoitcelloCward_)65.0,03,561,552(abgr)6.0,031,232,552(abgr",21);cH[17]=cG.s(21);cG=cF.h(")29.0,552,552,552(abgr)58.0,552,552,552(abgr)83.0,552,552,552(abgr",22);cH[18]=cG.s(22);cG=cF.h("noitarepOetisopmoClabolg",24);cH[19]=cG.s(24);var cI="12,C$,Ew,K~,E,A";function cJ(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cK=cJ(cI);if(cE){ck=cH[11][1];cl=cH[4][6];cm=cH[8][0];cn=cH[10][3];co=cH[4][7];cp=cH[6][2];cq=cH[5][2];cs=cH[7][1];ct=cH[7][6];cu=cH[14][1];cv=cH[14][0];cw="🐾";cx=")";cy=cH[13][1];cz="w";cA="h";cB=cH[13][0];cC="?";cD=cH[17][2]}cE=0;cG=null;cI=null;var Render=require(ck)[cl];var ANIMAL_NAMES=require(cm)[cn];var COLORS=require(cm)[co];var fontSpec=require(cm)[cp];var hexRgba=require(cm)[cq];Render[cs][ct]=function(a){var b=cH,c=b[7],d=b[17],e=b[9],f=b[10],g=e[0],h=b[3][0],i=f[2],j=b[4][4],k=b[8][2],l=b[19][0],m=e[2],n=b[16][0],o=f[0],p=b[7][0],q=b[6][1],r=b[15][0],s=b[18][0];if(!this[g])this[g]={};if(this[g][a]!==undefined)return this[g][a];var t=this[b[8][1]][a];if(!t||!t[h])return null;var u=null;try{var v=typeof wx!==c[7]&&typeof wx[i]===b[6][3]?wx[i]():null;var w=Math[b[1][1]](cK[0],t[h]);if(v){v[h]=w;v[j]=w}var x=v&&v[k]?v[k](b[0][1]):null;if(x&&v[h]===w&&v[j]===w){try{x[b[10][4]](1,0,0,1,0,0)}catch(a){}x[l]=m;x[c[8]](0,0,w,w);x[c[5]](t,0,0,w,w);x[l]=b[9][4];var y=x[n](0,0,w,w);y[o](0,d[0]);y[o](.5,b[16][1]);y[o](1,d[1]);x[p]=y;x[q](0,0,w,w);var z=x[n](w*.15,0,w*.65,w);z[o](0,r);z[o](.45,s);z[o](.55,s);z[o](1,r);x[p]=z;x[q](0,0,w,w);x[l]=m;u=v}}catch(a){u=null}this[g][a]=u;return u};Render[cs][cu]=function(a,b,c,d){var e=cH,f=e[5];var g=[[-.42,-.36,.16,0],[.44,-.18,.12,1.7],[.3,.42,.1,3.1],[-.36,.34,.08,4.4]];for(var h=0;h<g[e[4][2]];h++){var i=g[h];var j=.5+.5*Math[e[1][4]](d*3.2+i[3]);this[e[10][5]](a+i[0]*c,b+i[1]*c,c*i[2]*(.55+.45*j),.35+.65*j,h%2?f[0]:f[3])}};Render[cs][cv]=function(a,b,c,d,e){var f=cH,g=cK,h=f[1],i=f[3],j=f[2],k=f[7],l=f[4],m=f[5],n=f[14],o=f[7][5],p=f[1][5],q=f[10][0];var r=this[h[2]];var s=this[f[8][1]][a];if(!s||!s[i[0]]){r[j[1]]=Math[i[1]](d*.6)+f[11][0];r[k[3]]=l[0];r[f[10][1]]=l[1];r[f[6][0]](cw,b+d/2,c+d/2);return}if(!e){r[o](s,b,c,d,d);return}var t=this[k[6]](a)||s;var u=b+d/2,v=c+d/2,w=.85+.15*Math[h[4]](Date[p]()/g[1]);var x=r[f[16][2]](u,v,d*.22,u,v,d*.62);x[q](0,f[12][0]+(.42*w)[m[4]](3)+cx);x[q](1,n[2]);r[j[2]]();r[k[0]]=x;r[k[2]]();r[h[0]](u,v,d*.62,0,Math[f[0][0]]*2);r[j[0]]();r[m[1]]();r[o](t,b,c,d,d);this[n[1]](b+d/2,c+d/2,d,Date[p]()/g[2])};Render[cs][cy]=function(a,b,c,d,e,f){var g=cH,h=cK,i=g[4],j=g[3],k=g[2],l=g[1],m=g[9][3],n=l[1],o=j[1],p=l[3],q=j[2];var r=ANIMAL_NAMES[(a[m]!=null?a[m]:0)%ANIMAL_NAMES[i[2]]];var s=this[g[8][1]][r];var t=Math[n](d,e);var u=Math[o](t*.62);u=Math[p](h[3],Math[n](u,Math[o](f*1.45),Math[j[3]](t*.82)));if(a[cz]===1&&a[cA]===1)u=Math[p](h[4],Math[n](Math[o](t*.62),f-10));var v=b+d/2-u/2;var w=c+e/2-u/2;var x=this[g[1][2]];x[k[2]]();if(a[cz]===1&&a[cA]===1&&!a[q])x[g[9][5]]=.82;if(s&&s[j[0]]){this[g[14][0]](r,v,w,u,!!a[q])}else{x[k[1]]=u*.7+g[11][0];x[g[7][3]]=i[0];x[g[10][1]]=i[1];x[g[6][0]](cw,b+d/2,c+e/2)}x[g[5][1]]()};Render[cs][cB]=function(a,b,c){var d=cH,e=d[1],f=d[2],g=d[5],h=d[18],i=d[4],j=d[7],k=d[10][0],l=j[0],m=j[2],n=e[0],o=d[0][0],p=d[2][0],q=j[4],r=e[3],s=d[9][1],t=i[3],u=i[5],v=d[5][0];var w=this[e[2]];var x=c*.46;w[f[2]]();var y=w[d[16][0]](a,b-x,a,b+x);y[k](0,g[5]);y[k](1,g[6]);w[l]=y;w[m]();w[n](a,b,x,0,Math[o]*2);w[p]();w[q]=Math[r](1.5,c*.03);w[s]=h[1];w[m]();w[n](a,b,x-w[q]*.5,0,Math[o]*2);w[t]();w[q]=1;w[s]=hexRgba(COLORS[u],.28);w[m]();w[n](a,b,x,0,Math[o]*2);w[t]();w[l]=h[2];var z=a,A=b+c*.07;this[d[9][6]](z,A,c*.15,c*.125);w[p]();var B=[[-.17,-.12,.062],[-.065,-.205,.068],[.065,-.205,.068],[.17,-.12,.062]];for(var C=0;C<B[i[2]];C++){w[m]();w[n](z+B[C][0]*c,A+B[C][1]*c,B[C][2]*c,0,Math[o]*2);w[p]()}var D=Math[r](8,c*.15);var E=a+x*.68,F=b+x*.68;w[l]=COLORS[u];w[m]();w[n](E,F,D,0,Math[o]*2);w[p]();w[q]=2;w[s]=v;w[t]();w[l]=v;w[f[1]]=fontSpec(Math[d[3][1]](D*1.3),e[6]);w[d[7][3]]=i[0];w[d[10][1]]=i[1];w[d[6][0]](cC,E,F+D*.06);w[g[1]]()};Render[cs][cD]=function(a,b,c,d,e,f){var g=cH,h=g[3],i=g[4];var j=this[g[1][2]];if(!e){this[g[13][0]](b,c,d);return}var k=this[g[8][1]][a];if(k&&k[h[0]]){this[g[14][0]](a,b-d/2,c-d/2,d,!!f);return}j[g[2][1]]=Math[h[1]](d*.6)+g[11][0];j[g[7][3]]=i[0];j[g[10][1]]=i[1];j[g[6][0]](cw,b,c)};
-//# sourceMappingURL=animals.js.map
+/**
+ * Animal sticker / shiny / mystery-badge drawing shared by board and 图鉴 (Render mixin).
+ * (Split out of the former js/render.js; code unchanged.)
+ */
+var Render = require('./renderer.js').Render;
+var ANIMAL_NAMES = require('./theme.js').ANIMAL_NAMES;
+var COLORS = require('./theme.js').COLORS;
+var fontSpec = require('./theme.js').fontSpec;
+var hexRgba = require('./theme.js').hexRgba;
+
+/* ================= 闪光版 (canvas only, no new assets) ================= */
+
+/** Gold-tinted copy of an animal sticker, cached per name (null if offscreen canvas unsupported). */
+Render.prototype._shinyImg = function (name) {
+  if (!this._shinyCache) this._shinyCache = {};
+  if (this._shinyCache[name] !== undefined) return this._shinyCache[name];
+  var img = this.animalImgs[name];
+  if (!img || !img.width) return null; // not loaded yet: retry next frame
+  var out = null;
+  try {
+    var off = (typeof wx !== 'undefined' && typeof wx.createCanvas === 'function') ? wx.createCanvas() : null;
+    var S = Math.min(256, img.width);
+    if (off) { off.width = S; off.height = S; } // size first, then grab the context
+    var c = off && off.getContext ? off.getContext('2d') : null;
+    if (c && off.width === S && off.height === S) {
+      try { c.setTransform(1, 0, 0, 1, 0, 0); } catch (e0) {}
+      c.globalCompositeOperation = 'source-over';
+      c.clearRect(0, 0, S, S);
+      c.drawImage(img, 0, 0, S, S);
+      c.globalCompositeOperation = 'source-atop';
+      var g = c.createLinearGradient(0, 0, S, S);
+      g.addColorStop(0, 'rgba(255,232,130,0.6)');
+      g.addColorStop(0.5, 'rgba(255,192,50,0.5)');
+      g.addColorStop(1, 'rgba(255,165,30,0.56)');
+      c.fillStyle = g;
+      c.fillRect(0, 0, S, S);
+      // soft diagonal sheen
+      var sh = c.createLinearGradient(S * 0.15, 0, S * 0.65, S);
+      sh.addColorStop(0, 'rgba(255,255,255,0)');
+      sh.addColorStop(0.45, 'rgba(255,255,255,0.38)');
+      sh.addColorStop(0.55, 'rgba(255,255,255,0.38)');
+      sh.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = sh;
+      c.fillRect(0, 0, S, S);
+      c.globalCompositeOperation = 'source-over';
+      out = off;
+    }
+  } catch (e) { out = null; }
+  this._shinyCache[name] = out;
+  return out;
+};
+
+/** Twinkling sparkles around a shiny animal (centre cx, cy; sticker size). */
+Render.prototype._drawShinySparkles = function (cx, cy, size, t) {
+  var spots = [[-0.42, -0.36, 0.16, 0], [0.44, -0.18, 0.12, 1.7], [0.30, 0.42, 0.10, 3.1], [-0.36, 0.34, 0.08, 4.4]];
+  for (var i = 0; i < spots.length; i++) {
+    var sp = spots[i];
+    var tw = 0.5 + 0.5 * Math.sin(t * 3.2 + sp[3]);
+    this._drawSparkle(cx + sp[0] * size, cy + sp[1] * size, size * sp[2] * (0.55 + 0.45 * tw), 0.35 + 0.65 * tw,
+      i % 2 ? '#FFFFFF' : '#FFE27A');
+  }
+};
+
+/** Draw an animal sticker at (x, y, size); shiny → gold tint + glow + twinkles. */
+Render.prototype._drawAnimalSticker = function (name, x, y, size, shiny) {
+  var ctx = this.ctx;
+  var img = this.animalImgs[name];
+  if (!img || !img.width) {
+    ctx.font = Math.round(size * 0.6) + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🐾', x + size / 2, y + size / 2);
+    return;
+  }
+  if (!shiny) { ctx.drawImage(img, x, y, size, size); return; }
+  var simg = this._shinyImg(name) || img;
+  // soft gold halo (radial gradient — cheaper and more portable than shadowBlur)
+  var hcx = x + size / 2, hcy = y + size / 2, pulse = 0.85 + 0.15 * Math.sin(Date.now() / 420);
+  var halo = ctx.createRadialGradient(hcx, hcy, size * 0.22, hcx, hcy, size * 0.62);
+  halo.addColorStop(0, 'rgba(255,214,90,' + (0.42 * pulse).toFixed(3) + ')');
+  halo.addColorStop(1, 'rgba(255,214,90,0)');
+  ctx.save();
+  ctx.fillStyle = halo;
+  ctx.beginPath(); ctx.arc(hcx, hcy, size * 0.62, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  ctx.drawImage(simg, x, y, size, size);
+  this._drawShinySparkles(x + size / 2, y + size / 2, size, Date.now() / 1000);
+};
+
+Render.prototype._drawAnimalInRect = function (rect, rx, ry, rw, rh, cs) {
+  var name = ANIMAL_NAMES[(rect.animalIndex != null ? rect.animalIndex : 0) % ANIMAL_NAMES.length];
+  var img = this.animalImgs[name];
+  var minSide = Math.min(rw, rh);
+  var size = Math.round(minSide * 0.62);
+  size = Math.max(16, Math.min(size, Math.round(cs * 1.45), Math.floor(minSide * 0.82)));
+  if (rect.w === 1 && rect.h === 1) size = Math.max(12, Math.min(Math.round(minSide * 0.62), cs - 10));
+  var ax = rx + rw / 2 - size / 2;
+  var ay = ry + rh / 2 - size / 2;
+  var ctx = this.ctx;
+  ctx.save();
+  if (rect.w === 1 && rect.h === 1 && !rect.shiny) ctx.globalAlpha = 0.82;
+  if (img && img.width) {
+    this._drawAnimalSticker(name, ax, ay, size, !!rect.shiny);
+  } else {
+    ctx.font = size * 0.7 + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🐾', rx + rw / 2, ry + rh / 2);
+  }
+  ctx.restore();
+};
+
+/* ================= 动物图鉴 ================= */
+
+/**
+ * Locked 图鉴 slot: one uniform "mystery friend" badge, identical for every animal
+ * so nothing about the shape is given away. Warm tinted disc + soft paw print + a
+ * small "?" tag. Pure vector, no offscreen canvas.
+ */
+Render.prototype._drawMysteryBadge = function (cx, cy, size) {
+  var ctx = this.ctx;
+  var r = size * 0.46;
+  ctx.save();
+  // disc
+  var g = ctx.createLinearGradient(cx, cy - r, cx, cy + r);
+  g.addColorStop(0, '#FFEBD6');
+  g.addColorStop(1, '#FFD9BA');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  ctx.lineWidth = Math.max(1.5, size * 0.03);
+  ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+  ctx.beginPath(); ctx.arc(cx, cy, r - ctx.lineWidth * 0.5, 0, Math.PI * 2); ctx.stroke();
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = hexRgba(COLORS.orange, 0.28);
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+  // paw print
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  var pcx = cx, pcy = cy + size * 0.07;
+  this.ellipsePath(pcx, pcy, size * 0.15, size * 0.125);
+  ctx.fill();
+  var toes = [[-0.17, -0.12, 0.062], [-0.065, -0.205, 0.068], [0.065, -0.205, 0.068], [0.17, -0.12, 0.062]];
+  for (var i = 0; i < toes.length; i++) {
+    ctx.beginPath();
+    ctx.arc(pcx + toes[i][0] * size, pcy + toes[i][1] * size, toes[i][2] * size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // "?" tag at the lower right
+  var tr = Math.max(8, size * 0.15);
+  var tx = cx + r * 0.68, ty = cy + r * 0.68;
+  ctx.fillStyle = COLORS.orange;
+  ctx.beginPath(); ctx.arc(tx, ty, tr, 0, Math.PI * 2); ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.stroke();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = fontSpec(Math.round(tr * 1.3), '700');
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('?', tx, ty + tr * 0.06);
+  ctx.restore();
+};
+
+/** Draw one unlocked animal, or the shared mystery badge when locked. */
+Render.prototype._drawCollectionAnimal = function (name, cx, cy, size, unlocked, shiny) {
+  var ctx = this.ctx;
+  if (!unlocked) { this._drawMysteryBadge(cx, cy, size); return; }
+  var img = this.animalImgs[name];
+  if (img && img.width) { this._drawAnimalSticker(name, cx - size / 2, cy - size / 2, size, !!shiny); return; }
+  ctx.font = Math.round(size * 0.6) + 'px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('🐾', cx, cy);
+};
+

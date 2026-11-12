@@ -1,2 +1,29 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=90,p=53,q=87,r=21,s=89,t=63,u=28,v=54,w=30,x=54,y=88,z=17,A=33,B=74,C=73,D=1,E=98,F=87,G=36,H=84,I=75,J=78,K=29,L=75,M=32,N=47,O=33,P=95,Q=92,R=29,S=78,T=12,U=41,V=55,W=46,X=94,Y=54,Z=55,_0=67,_1=64,_2=98,_3=45,_4=89,_5=29,_6=20,_7=65,_8=10,_9=39,ba=44,bb=14,bc=73,bd=29,be=68,bf=12,bg=62,bh=50,bi=97,bj=64,bk=81,bl=71,bm=93,bn=1,bo=20,bp=79,bq=29,br=83,bs=82,bt=91,bu=66,bv=36,bw=55,bx=11,by=89,bz=62,bA=77,bB=30,bC=86,bD=35,bE=6,bF=93;var bG=91*91+47*N+84*H>=H*91+47*84+91*N,bH=c((bv+by+29)/3)<c(e((a(by)+a(29)+a(bv))/3)),bI=g(2*a(f(55*82+q*62)))<=g(a(q*87+55*55)+a(62*62+bs*bs)),bJ=c((bv+bg+55+47)/4)>=c(e((a(55)+a(36)+a(47)+a(62))/4)),bK=c((62+29+bm)/3)>=c(e((a(29)+a(93)+a(bg))/3)),bL=6*6+W*W+81*bk+B*74>=B*6+bE*bk+bk*W+W*B,bM=41*41+R*29+N*47+87*87>=29*U+87*R+U*47+47*F,bN=g(2*a(f(_4*89+86*32)))>g(a(89*_4+bC*bC)+a(89*89+M*M)),bO=g(2*a(f(_7*98+36*29)))>g(a(65*_7+36*36)+a(E*98+bd*29)),bP=54*54+bA*bA+68*be>=68*77+77*x+54*68,bQ=17*17+U*U+12*12+bE*bE>=41*T+bE*z+T*6+z*U,bR=g(2*a(f(_0*71+20*20)))<=g(a(20*20+67*_0)+a(bl*bl+_6*20)),bS=A*33+U*U+78*S<U*33+33*78+S*U,bT=g(2*a(f(29*1+_2*98)))<=g(a(K*K+_2*_2)+a(1*D+_2*98)),bU=u*28+P*95+v*v+F*87>=28*54+95*28+54*87+F*95,bV=g(2*a(f(bB*bB+bp*87)))>g(a(30*30+bp*79)+a(30*bB+87*87)),bW=55*V+20*_6+o*o>=_6*V+V*90+90*_6,bX=c((36+35+bE)/3)>=c(e((a(36)+a(bE)+a(bD))/3)),bY=c((Z+bo+44+bA)/4)>=c(e((a(44)+a(77)+a(Z)+a(20))/4)),bZ=c((bh+bD+v+73)/4)<c(e((a(C)+a(bD)+a(bh)+a(54))/4)),b0=21*21+D*1+33*33<O*1+D*21+21*O,b1=y*y+81*81+bc*73<73*bk+bk*y+88*73,b2=c((66+bo+bw+50)/4)<c(e((a(bo)+a(55)+a(50)+a(bu))/4)),b3=89*_4+29*R+P*95+94*94>=X*R+_4*95+R*_4+P*X,b4=c((br+bi+r+_5)/4)<c(e((a(97)+a(br)+a(21)+a(_5))/4)),b5=c((o+bw+bu)/3)<c(e((a(66)+a(bw)+a(o))/3)),b6=g(2*a(f(73*30+63*78)))<=g(a(C*C+63*t)+a(78*78+w*30)),b7=g(2*a(f(U*62+bl*bd)))>g(a(41*41+71*bl)+a(29*29+bz*62)),b8=g(2*a(f(S*88+z*17)))>g(a(S*78+z*z)+a(88*88+17*z)),b9=g(2*a(f(D*47+79*_2)))>g(a(D*1+bp*79)+a(47*N+98*98)),ca=g(2*a(f(A*44+bm*67)))>g(a(93*93+33*A)+a(67*67+ba*44)),cb=c((bE+ba+89)/3)<c(e((a(6)+a(89)+a(44))/3)),cc=c((62+be+89)/3)<c(e((a(be)+a(62)+a(89))/3)),cd=21*21+94*X+bF*93+87*87>=93*F+X*21+F*X+21*93,ce=1*1+11*11+78*78>=78*11+D*78+11*D,cf=g(2*a(f(87*bf+bz*p)))>g(a(bz*bz+87*F)+a(12*bf+53*p)),cg=c((bh+O+bC)/3)<c(e((a(50)+a(33)+a(bC))/3)),ch=g(2*a(f(29*F+bn*_9)))>g(a(bn*1+bd*bd)+a(F*F+_9*_9)),ci=g(2*a(f(r*z+D*29)))<=g(a(1*1+21*r)+a(17*17+29*29)),cj=c((D+Z+bv)/3)>=c(e((a(1)+a(36)+a(Z))/3));var ck,cl;var cm=+bJ;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cn={e:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var co="";var cp=new Array(12);co=cn.e("no",2);cp[0]=co.s(2);co=cn.e("xfsmgb",3);cp[1]=co.s(3);co=cn.e("atem",4);cp[2]=co.s(4);co=cn.e("stropxeetarbiv",7);cp[3]=co.s(7);co=cn.e("ladoMesolcgnitteStes",10);cp[4]=co.s(10);co=cn.e("sreldnaHtihsgnitteSteg",11);cp[5]=co.s(11);co=cn.e("xfs_sgnittesmgb_sgnittes",12);cp[6]=co.s(12);co=cn.e("eerga_ycavirpmuideMetarbiv",13);cp[7]=co.s(13);co=cn.e("esolc_sgnittesycavirPevloser",14);cp[8]=co.s(14);co=cn.e("tcartnoc_ycavirpeergasid_ycavirpetarbiv_sgnittes",16);cp[9]=co.s(16);co=cn.e("tcartnoCycavirPnepo",19);cp[10]=co.s(19);co=cn.e("sj.oidua/mroftalp/..",20);cp[11]=co.s(20);var cq="undefined,";function cs(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var ct=cs(cq);if(cm){ck=cp[11][0];cl=cp[3][1]}cm=0;co=null;cq=null;var audio=require(ck);module[cl]=function a(a){var b=cp,c=b[6],d=b[9];var e=a[b[5][1]];e[b[8][1]]=function(){a[cp[4][1]]()};e[c[0]]=function(a){var b=cp,c=b[2][0],d=b[0][0],e=b[1][0];var f=a&&a[c]&&a[c][d]!=null?a[c][d]:audio[b[5][0]]()[e];audio[b[4][0]](e,!f)};e[c[1]]=function(a){var b=cp,c=b[2][0],d=b[0][0],e=b[1][1];var f=a&&a[c]&&a[c][d]!=null?a[c][d]:audio[b[5][0]]()[e];audio[b[4][0]](e,!f)};e[d[0]]=function(a){var b=cp,c=b[2][0],d=b[0][0],e=b[3][0];var f=a&&a[c]&&a[c][d]!=null?a[c][d]:audio[b[5][0]]()[e];var g=!f;audio[b[4][0]](e,g);if(g)audio[b[7][0]]()};e[b[7][1]]=function(){a[cp[8][0]](true)};e[d[1]]=function(){a[cp[8][0]](false)};e[d[2]]=function(){a[cp[10][0]]()}};
-//# sourceMappingURL=settings.js.map
+/**
+ * Settings + privacy sheet scene: tap handlers (the views are in settings-view.js).
+ */
+var audio = require('../platform/audio.js');
+
+module.exports = function install(G) {
+  /* ---- taps: settings ---- */
+  var on = G.hitHandlers;
+  on.settings_close = function () { G.closeModal(); };
+  on.settings_bgm = function (hz) {
+    var cur = (hz && hz.meta && hz.meta.on != null) ? hz.meta.on : audio.getSettings().bgm;
+    audio.setSetting('bgm', !cur);
+  };
+  on.settings_sfx = function (hz) {
+    var cur = (hz && hz.meta && hz.meta.on != null) ? hz.meta.on : audio.getSettings().sfx;
+    audio.setSetting('sfx', !cur);
+  };
+  on.settings_vibrate = function (hz) {
+    var cur = (hz && hz.meta && hz.meta.on != null) ? hz.meta.on : audio.getSettings().vibrate;
+    var nextV = !cur;
+    audio.setSetting('vibrate', nextV);
+    if (nextV) audio.vibrateMedium();
+  };
+
+  /* ---- taps: privacy sheet ---- */
+  on.privacy_agree = function () { G.resolvePrivacy(true); };
+  on.privacy_disagree = function () { G.resolvePrivacy(false); };
+  on.privacy_contract = function () { G.openPrivacyContract(); };
+};

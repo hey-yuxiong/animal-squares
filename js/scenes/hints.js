@@ -1,2 +1,237 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=78,p=61,q=10,r=78,s=51,t=69,u=53,v=79,w=42,x=91,y=88,z=64,A=61,B=8,C=99,D=22,E=87,F=42,G=23,H=20,I=2,J=47,K=87,L=81,M=5,N=81,O=94,P=23,Q=76,R=25,S=46,T=59,U=76,V=81,W=3,X=51,Y=58,Z=32,_0=11,_1=83,_2=31,_3=54,_4=87,_5=21,_6=14,_7=39,_8=2,_9=38,ba=74,bb=71,bc=15,bd=46,be=47,bf=93,bg=83,bh=25,bi=22,bj=24,bk=24,bl=15,bm=49,bn=82,bo=34,bp=98,bq=86,br=73,bs=19,bt=10,bu=65,bv=86,bw=90,bx=96,by=36,bz=11,bA=71,bB=60,bC=50,bD=52,bE=95,bF=6;var bG=_2*31+bv*86+bA*71<31*bv+bv*71+71*_2,bH=X*51+z*z+bx*96<64*51+bx*z+51*bx,bI=78*78+bf*bf+24*bk+S*S<78*24+24*46+bf*r+46*bf,bJ=c((bq+46+19+J)/4)>=c(e((a(19)+a(bd)+a(J)+a(bq))/4)),bK=c((O+_9+31)/3)<c(e((a(_2)+a(38)+a(94))/3)),bL=g(2*a(f(bk*bk+46*42)))>g(a(24*bk+S*46)+a(bk*bk+w*42)),bM=19*19+bD*52+t*69+96*96>=bD*t+19*52+96*bs+69*bx,bN=g(2*a(f(bq*53+bA*24)))>g(a(71*bA+bq*86)+a(bk*bk+53*u)),bO=c((K+L+bw)/3)<c(e((a(87)+a(L)+a(bw))/3)),bP=10*q+br*73+81*81+46*bd<bd*L+81*br+10*46+73*10,bQ=47*be+bm*49+22*22>=be*bm+49*bi+bi*47,bR=c((bC+bF+bD+L)/4)>=c(e((a(bF)+a(L)+a(52)+a(50))/4)),bS=24*24+bb*71+H*H<71*bk+24*H+H*71,bT=c((38+23+bC+65)/4)>=c(e((a(_9)+a(23)+a(bu)+a(50))/4)),bU=z*z+39*_7+_5*_5>=64*_7+_5*64+39*_5,bV=g(2*a(f(14*2+_2*88)))>g(a(_6*14+_2*31)+a(y*y+_8*2)),bW=c((83+_4+71)/3)>=c(e((a(87)+a(bb)+a(_1))/3)),bX=c((D+31+87+79)/4)<c(e((a(D)+a(_2)+a(_4)+a(79))/4)),bY=c((24+V+99+46)/4)>=c(e((a(V)+a(46)+a(bk)+a(C))/4)),bZ=g(2*a(f(v*82+38*_9)))<=g(a(v*79+38*_9)+a(82*bn+38*38)),b0=71*bA+99*99+22*bi+79*79>=bA*v+99*bA+79*22+bi*C,b1=g(2*a(f(s*v+bz*bz)))>g(a(s*s+11*bz)+a(v*79+11*11)),b2=c((O+_0+54)/3)<c(e((a(11)+a(54)+a(O))/3)),b3=o*78+bz*bz+93*93<bf*11+78*93+bz*78,b4=g(2*a(f(31*D+59*59)))<=g(a(T*59+_2*31)+a(T*T+22*D)),b5=c((51+bE+65)/3)<c(e((a(65)+a(s)+a(95))/3)),b6=bz*bz+76*U+_9*_9+87*87>=38*11+76*87+87*38+11*76,b7=c((bn+_4+R+31)/4)>=c(e((a(_4)+a(31)+a(R)+a(bn))/4)),ca=_2*31+U*76+P*P+51*X>=31*P+X*76+U*31+P*X,cb=g(2*a(f(2*_8+V*42)))<=g(a(81*81+_8*2)+a(_8*_8+42*42)),cc=c((31+46+Q)/3)>=c(e((a(76)+a(46)+a(_2))/3)),cd=g(2*a(f(br*E+_5*_5)))<=g(a(21*_5+73*73)+a(87*E+21*_5)),ce=br*br+u*53+bc*15+46*46>=u*73+bd*u+73*15+bc*46,cf=g(2*a(f(8*B+31*L)))>g(a(_2*31+B*B)+a(L*L+8*8)),cg=g(2*a(f(64*R+10*10)))<=g(a(bt*bt+z*64)+a(R*R+10*bt)),ch=81*V+61*A+93*bf<61*93+81*61+93*81,ci=c((86+14+2+83)/4)>=c(e((a(14)+a(bv)+a(83)+a(I))/4)),cj=34*34+L*L+C*99<L*34+bo*99+99*81,ck=s*s+11*11+15*bc+78*o<_0*15+o*11+15*s+51*o,cl=bz*11+bb*71+X*X<51*bb+11*X+71*bz;var cm,cn,cq,cs,ct,cu,cv,cw,cx,cy,cz,cA,cB,cC,cD,cE,cF,cG,cH,cI,cJ,cK,cL,cM,cN;var b8,b9,co,cp;var cO=+cg;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cP={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cQ="";var cR=new Array(19);cQ=cP.f("ko次 di",2);cR[0]=cQ.s(2);cQ=cP.f(" 得获yad",3);cR[1]=cQ.s(3);cQ=cP.f("edomofni 取领已yalphsupgardylopelurtnihcnysllufeerfnoci示提次 etondnik",4);cR[2]=cQ.s(4);cQ=cP.f("ladometatsyliad 领频视看吧来再天明oedivhserftsaotecils 满已示提levelytpmelebalylppastnih",5);cR[3]=cQ.s(5);cQ=cP.f("tellawredner取领费免日今dItxenretlif 的励奖卡打tnuomasutatsliaFnodevlosnosaerysuBsineddihhtgneldecalp",6);cR[4]=cQ.s(6);cQ=cP.f("gnilooc 领费免可天每SLETSAP账到已示提次 stropxefOsllecdemialcdelbane",7);cR[5]=cQ.s(7);cQ=cP.f("iUdraweryeKyadot得获可即频视完看啦完看频视的天今域区误错销撤先请niWkcehctceRtnihnoitulosyadoTsdadraweRnoPAC_TNIH",8);cR[6]=cQ.s(8);cQ=cP.f("tceRecalpladoMnepodniKpupoteerf_tnih域区确正个一置放已pac_yliadtsaoTwohs",9);cR[7]=cQ.s(9);cQ=cP.f("tniHesUyrtpihc_stnihreffOpupotretal_tnihtnih_egdunpupoTmialcteSegarots试再后稍，中备准频视tAtceRdnif来回收块的上盘棋点先stniHyliaddelbanEsdahctaw_tnihxednIroloc来再天明，取领已日今teGegarotsdednEtoNnoladoMesolctellaWevas",10);cR[8]=cQ.s(10);cQ=cP.f("sreldnaHtihyrotsiHhsupdetroppusnutceRnIseulcxednIlaminagnicalPtnihtnarGroFyad",11);cR[9]=cQ.s(11);cQ=cP.f("yaDmialCkramdedraweRwohs取领再后间时准校网联要需",12);cR[10]=cQ.s(12);cQ=cP.f("stnih_emoclewteehStniHnepodedraweRhctawofnIstniHneponooSknaBhsulfssimsid_egdunedoMteehStnih试再后稍，好备准没时暂频视knaBtniHhsulfydaeRtniHylop",13);cR[11]=cQ.s(13);cQ=cP.f("sutatSdedrawerpupoTeerFmialc吧来再天明，啦完看频视的天今YEK_PUPOT_TNIHpupoTezilamron",14);cR[12]=cQ.s(14);cQ=cP.f("xednIlaminAkcippupoToediVtnargtniHyloPweiverp",15);cR[13]=cQ.s(15);cQ=cP.f("sj.syek/erots/..sj.pupot/eroc/..sj.xedni/eroc/..",16);cR[14]=cQ.s(16);cQ=cP.f("ssergorPdraoBevassj.xedni/erots/..",17);cR[15]=cQ.s(17);cQ=cP.f("esUtniHecniSsraelcelzzuPsihTtniHdesuderugifnoCdedrawerTNUOMA_OEDIV_PUPOTYAD_REP_EERF_PUPOTroFxednIlaminAkcipsj.sda/mroftalp/..",18);cR[16]=cQ.s(18);cQ=cP.f("sseccuSecalPkcabdeefsj.oidua/mroftalp/..",20);cR[17]=cQ.s(20);cQ=cP.f("sj.emit-revres/mroftalp/..",26);cR[18]=cQ.s(26);var cS="11,A,B,C,J,N,M,L,H,F,K,D,E,G,O,I";function cT(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cU=cT(cS);if(cO){cm=cU[0];cn=cU[1];cq=cU[2];cs=cU[3];ct=cU[4];cu=cU[5];cv=cU[6];cw=cU[7];cx=cU[8];cy=cU[9];cz=cU[10];cA=cU[11];cB=cU[12];cC=cU[13];cD=cU[14];cE=cR[3][6];cF=cR[14][0];cG=cR[15][0];cH=cR[17][0];cI=cR[16][0];cJ=cR[14][1];cK=cR[14][2];cL=cR[12][1];cM=cR[18][0];cN=cR[5][3];b8="r";b9="c";co="h";cp="w"}cO=0;cQ=null;cS=null;function cV(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var cW=[7];var cX=[10];var cY=[7,8,3,4,6,5,0,9,2,1];var cZ=[1,4,3,7,9,0,6,2,5,8];var c0=[2,4,1,3,0];var c1=[7,cm,cn,3,10,9,cq,6,2,cs,ct,cu,cv,cw,4,5,cx,0,8,cy,cz,cA,1,cB,cC,cD];if(cb)cW=[1,5,cn,0,10,cq,3,8,cm,6,7,2,4,9];if(bY)cX=[cz,cA,1,cn,3,9,8,cq,0,2,5,10,4,6,7,cm];if(cd)cV(cY,3,5);if(c((bq+bk+bD)/3)<c(e((a(bD)+a(bk)+a(bq))/3)))cV(cY,5,9);if(bB*bB+Z*Z+z*z+bk*bk>=Z*bk+z*bB+bB*Z+bk*z)cV(cY,1,7);if(bR)cV(cZ,6,2);if(b2)cV(cZ,7,9);if(c((_6+by+bD)/3)>=c(e((a(_6)+a(by)+a(bD))/3)))cV(cZ,1,9);if(bG)cV(c0,3,2);if(c((z+H+X+bh)/4)>=c(e((a(H)+a(z)+a(X)+a(bh))/4)))cV(c0,0,2);if(B*B+_0*_0+s*s>=_0*s+s*B+B*_0)cV(c0,1,4);if(bZ)cV(c1,cq,cA);if(bQ)cV(c1,cv,ct);if(cl)cV(c1,2,cv);var c2=cW[cE](0);var c3=cX[cE](0);var HINT_TOPUP_KEY,logic,audio,ads,serverTime,store,topup;logic=require(cF);store=require(cG);audio=require(cH);ads=require(cI);topup=require(cJ);HINT_TOPUP_KEY=require(cK)[cL];serverTime=require(cM);module[cN]=function a(a){var b=cR,c=cU,d=b[7],e=b[9],f=b[4],g=b[11],h=b[8],i=c[0],j=c[1],k=c[2];var l;let m,n,o,p,q,r,s,t,u,v,w,x,y,z;w0_b:for(let b of c2){switch(b){case 0:u=function(){var b=cR,c=b[2],d=b[3],e=d[4],f=b[11][0],g=d[0],h=d[3],i=b[13][0];if(F[b[4][5]])return;if(F[e]&&F[e][c[8]]===c[9]){if(a[f]&&!a[f]()){E[b[7][0]](b[8][9],true);return}if(G[g]<=0){x(h);return}if(!m()){x(h);return}if(a[i])a[i]();return}if(G[g]<=0){x(h);return}if(!m()){x(h);return}z()};break;case 1:y=function(){var a=cR;var b;b=logic[a[11][1]](G);if(b>0){store[a[8][0]](G);E[a[7][0]](a[4][9]+b+a[5][4],true)}return b};break;case 2:v=function(){var a=cR;if(ads[a[4][3]]())return;F[a[2][10]]=null;ads[a[10][1]](function(){var a=cR,f2=a[6][1],f3=a[8][2],f4=a[4][6];let b;b={[f2]:0,[f3]:0,[f4]:0};b[f2]=function(){var a=cR,b=a[6][2],c=a[7][0];var d;G[b]=(G[b]||0)+1;d=topup[a[13][1]](G);store[a[8][0]](G);if(d>0)E[c](a[1][1]+d+a[2][2],true);else E[c](a[3][5]+logic[a[6][0]]+a[0][1],true)};b[f3]=function(){};b[f4]=function(a){var b=cR,c=b[7][0];if(a===b[7][1])E[c](b[12][2],true);else E[c](b[11][2],true)};return b}[a[3][1]]())};break;case 3:n=function(){var a=cR;var b;b=q();if(!H||H[a[1][0]]!==b){H=topup[a[12][0]](store[a[8][3]](HINT_TOPUP_KEY),b)}return H};break;case 4:r=function(){var a=cR,b=a[2],c=a[3],d=a[0],e=a[2][0],f=a[7][0];var g;if(ads[a[4][3]]())return;g=o();if(g[e]===b[5]){E[f](c[5]+logic[a[6][0]]+d[1],true);return}if(g[e]===b[4]){var h;h=serverTime[a[9][0]]();if(!h[d[2]]){E[f](h[c[7]]||a[10][0],true);serverTime[b[6]]();return}t();return}if(g[e]===a[5][1]){E[f](a[8][4],true);return}v()};break;case 5:z=function(){var b=cR,c=cU,d=b[3],e=b[6],f=b[4],g=b[7],h=f[0],i=b[9][1],j=g[0],k=g[2],l=b[6][3],m=f[1];var n,o;o=F[d[4]];n=logic[e[4]](o,F[h]);if(n){a[i]=true;try{C(n)}finally{a[i]=false}E[j](k,true);return true}w0_a:for(var p=0;p<o[l][m];p++){var q,r,s,t,u;for(let g of c3){if(-1==g){}else if(0==g){for(var v=0;v<t[m];v++)s[t[v]]=true;continue}else if(1==g){if(!u[m])continue w0_a;continue}else if(2==g){F[h]=F[h][f[10]](function(a){var b=cR;var c;c=logic[b[5][2]](a);for(var d=0;d<c[b[4][1]];d++)if(s[c[d]])return false;return true});continue}else if(3==g){if(logic[b[8][10]](F[h],r[b8],r[b9])>=0)continue w0_a;continue}else if(4==g){a[e[5]]();continue}else if(5==g){F[h][b[2][11]](function(){var b=cR,c=b[4],gv=b[9][2],gw=b[3][8],gx=b[8][5],d=b[4][1],gz=b[0][0];let e;w0_e:for(let f of cY){switch(f){case 0:e[gv]=a[b[16][1]](q);break;case 1:return e;break;case 2:e[gw]=true;break;case 3:e[b9]=q[b9];break;case 4:e[gx]=F[c[0]][d]%logic[b[5][5]][d];break;case 5:e[co]=q[co];break;case 6:e[cp]=q[cp];break;case 7:e={[b8]:0,[b9]:0,[co]:0,[cp]:0,[gx]:0,[gv]:0,[gz]:0,[gw]:0};break;case 8:e[gz]=F[c[11]]++;break;case 9:e[b8]=q[b8];break;default:break}}}[d[1]]());continue}if(6==g){if(!F[f[5]])a[b[15][1]]();continue}else if(7==g){E[j](k,true);continue}else if(8==g){s={};continue}else if(9==g){D();continue}else if(10==g){audio[b[17][1]]();continue}else if(c[0]==g){return true;continue}else if(c[1]==g){r=u[0];continue}else if(c[2]==g){t=logic[b[5][2]](q);continue}else if(c[10]==g){q=o[l][p];continue}else if(c[11]==g){u=logic[b[9][3]](o,q);continue}}}E[j](e[6]);return false};break;case 6:s=function(){var a=cR,b=a[2],c=a[3],d=a[6],e=a[5],f=a[8],g=a[2][0],h=a[3][1],i=a[4][4];var j,k,l;k=o();l=function(a,b){return function(){var c=cR,d=c[2],gC=c[4][2],gD=c[5][0],gE=c[3][2],gF=d[1],gG=d[0];let e;e={[gC]:0,[gD]:0,[gE]:0,[gF]:0,[gG]:0};e[gC]=false;e[gD]=false;e[gE]=a;e[gF]=b||"";e[gG]=k[gG];return e}[cR[3][1]]()};if(k[g]===b[5])return l(c[5]+logic[d[0]]+a[0][1]);if(k[g]===b[4]){return function(){var a=cR,b=a[2],gS=a[4][2],gT=a[5][0],gU=a[0][0],gV=b[3],gW=b[0],gX=a[3][2],gY=b[1];let c;c={[gS]:0,[gT]:0,[gU]:0,[gV]:0,[gW]:0,[gX]:0,[gY]:0};c[gS]=false;c[gT]=true;c[gU]=a[7][3];c[gV]=null;c[gW]=b[4];c[gX]=a[4][12];c[gY]=a[5][6]+topup[a[16][2]]+b[2];return c}[h]()}if(k[g]===e[1])return l(f[4]);j=k[a[4][7]];if(j[i]===a[7][1])return l(d[7],c[10]);if(j[i]===e[7])return l(f[11]);return function(){var a=cR,b=a[2],c=a[3],g2=a[4][2],g3=a[5][0],g4=a[0][0],g5=b[3],g6=b[0],g7=a[3][2],g8=b[1];let d;d={[g2]:0,[g3]:0,[g4]:0,[g5]:0,[g6]:0,[g7]:0,[g8]:0};d[g2]=false;d[g3]=!ads[a[4][3]]();d[g4]=a[8][6];d[g5]=b[12];d[g6]=c[9];d[g7]=c[11]+topup[a[16][3]]+b[2];d[g8]=a[6][8];return d}[h]()};break;case 7:t=function(){var a=cR,b=a[10],c=a[8],d=a[2],e=a[12],f=a[1][0],g=a[7][0];var h,i;w0_g:for(let j of cZ){switch(j){case 0:p();break;case 1:i=serverTime[a[9][0]]();break;case 2:serverTime[b[2]](i[f]);break;case 3:store[c[0]](G);break;case 4:return true;break;case 5:E[g](d[13]+h+d[2],true);break;case 6:if(!H||H[f]!==i[f]){H=topup[e[0]](store[c[3]](HINT_TOPUP_KEY),i[f])};break;case 7:h=topup[e[3]](H,G);break;case 8:if(!i[a[0][2]]){E[g](i[a[3][7]]||b[0],true);serverTime[d[6]]();return false};break;case 9:if(h<=0)return false;break;default:break}}};break;case 8:p=function(){store[cR[8][12]](HINT_TOPUP_KEY,H)};break;case 9:w=function(){x(cR[2][14])};break;case 10:x=function(a){var b=cR;F[b[11][3]]=a||b[3][3];A(b[2][7])};break;case i:o=function(){var a=cR,b=a[4],c=a[3][1];var d;d=topup[a[7][4]](n(),function(){var a=cR,hl=a[3][0],hm=a[8][7];let b;b={[hl]:0,[hm]:0};b[hl]=G[hl];b[hm]=ads[a[16][4]]();return b}[c]());if(d[a[2][0]]===a[3][9]){var e;e=ads[a[12][4]]();if(e[b[4]]===a[9][4])return function(){var a=cR,ho=a[2][0],hp=a[4][8];let b;b={[ho]:0,[hp]:0};b[ho]=a[5][1];b[hp]=0;return b}[c]();d[b[7]]=e}return d};break;case j:m=function(){var a=cR,b=a[16],c=a[3][0],d=a[8][8];if(G[c]<=0)return false;G[c]-=1;F[b[5]]=true;if(F[a[2][15]]===a[3][12])F[d]=(F[d]||0)+1;else G[b[6]]=0;store[a[8][0]](G);y();return true};break;case k:q=function(){var a=cR;var b;b=serverTime[a[9][0]]();return b[a[1][0]]||serverTime[a[6][9]]()};break;default:break}}var A=a[d[5]],B=a[b[13][2]],C=a[d[6]],D=a[e[5]],E=a[f[13]],F=a[b[3][13]],G=a[f[14]];for(let a of c0){if(-1==a){}else if(0==a){continue}else if(1==a){continue}else if(2==a){continue}else if(3==a){continue}else if(4==a){continue}}var H=null;for(let f of c1){if(-1==f){}else if(0==f){l[g[4]]=function(){a[cR[8][1]]()};continue}else if(1==f){a[h[13]]=r;continue}else if(2==f){continue}if(3==f){continue}else if(4==f){l[h[6]]=function(){a[cR[8][1]]();r()};continue}else if(5==f){l[d[3]]=function(){a[cR[8][1]]();r()};continue}else if(6==f){continue}else if(7==f){continue}else if(8==f){a[g[5]]=y;continue}if(9==f){continue}else if(10==f){continue}else if(i==f){continue}else if(j==f){continue}else if(k==f){continue}else if(c[10]==f){a[g[6]]=w;continue}else if(c[11]==f){a[b[6][10]]=s;continue}else if(c[8]==f){l[h[14]]=function(){F[cR[3][14]]=null;u()};continue}else if(c[12]==f){a[g[7]]=r;continue}else if(c[7]==f){l[h[15]]=function(){a[cR[8][1]]()};continue}else if(c[14]==f){a[h[16]]=o;continue}else if(c[3]==f){l=a[e[6]];continue}else if(c[9]==f){a[g[8]]=x;continue}else if(c[6]==f){l[b[2][7]]=function(){u()};continue}else if(c[5]==f){l[g[9]]=w;continue}else if(c[4]==f){l[h[17]]=w;continue}else if(c[13]==f){a[h[18]]=u;continue}}};
-//# sourceMappingURL=hints.js.map
+/**
+ * Hints: banked streak hints, hint placement, hint sheet, two-phase hint top-up (free daily → rewarded video).
+ * (Split out of the former js/main.js createGame closure; code unchanged.)
+ */
+var logic = require('../core/index.js');
+var store = require('../store/index.js');
+var audio = require('../platform/audio.js');
+var ads = require('../platform/ads.js');
+var topup = require('../core/topup.js');
+var HINT_TOPUP_KEY = require('../store/keys.js').HINT_TOPUP_KEY;
+var serverTime = require('../platform/server-time.js');
+
+module.exports = function install(G) {
+  var openModal = G.openModal, pickAnimalIndex = G.pickAnimalIndex, placeRect = G.placeRect,
+      pushHistory = G.pushHistory, render = G.render, state = G.state, wallet = G.wallet;
+
+  /** Move banked streak hints in when there is room (never exceeds HINT_CAP). */
+  function flushBankSoon() {
+    var moved = logic.flushHintBank(wallet);
+    if (moved > 0) {
+      store.saveWallet(wallet);
+      render.showToast('打卡奖励的 ' + moved + ' 次提示已到账', true);
+    }
+    return moved;
+  }
+
+  function applyHintPlacement() {
+    var level = state.level;
+    var h = logic.hintRect(level, state.placed);
+    if (h) {
+      G.hintPlacing = true;
+      try { placeRect(h); } finally { G.hintPlacing = false; }
+      render.showToast('已放置一个正确区域', true);
+      return true;
+    }
+    for (var i = 0; i < level.solution.length; i++) {
+      var s = level.solution[i];
+      var clueCells = logic.cluesInRect(level, s);
+      if (!clueCells.length) continue;
+      var cell = clueCells[0];
+      if (logic.findRectAt(state.placed, cell.r, cell.c) >= 0) continue;
+      pushHistory();
+      var keys = {};
+      var cells = logic.cellsOf(s);
+      for (var j = 0; j < cells.length; j++) keys[cells[j]] = true;
+      state.placed = state.placed.filter(function (p) {
+        var pc = logic.cellsOf(p);
+        for (var k = 0; k < pc.length; k++) if (keys[pc[k]]) return false;
+        return true;
+      });
+      state.placed.push({
+        r: s.r, c: s.c, h: s.h, w: s.w,
+        colorIndex: state.placed.length % logic.PASTELS.length,
+        animalIndex: G.pickAnimalIndexFor(s),
+        id: state.nextId++,
+        fresh: true
+      });
+      audio.feedbackPlaceSuccess();
+      G.checkWin();
+      if (!state.solved) G.saveBoardProgress();
+      render.showToast('已放置一个正确区域', true);
+      return true;
+    }
+    render.showToast('请先撤销错误区域');
+    return false;
+  }
+
+  function spendHint() {
+    if (wallet.hints <= 0) return false;
+    wallet.hints -= 1;
+    state.usedHintThisPuzzle = true;
+    if (state.mode === 'daily') state.dailyHints = (state.dailyHints || 0) + 1;
+    else wallet.clearsSinceHintUse = 0;
+    store.saveWallet(wallet);
+    flushBankSoon();
+    return true;
+  }
+
+  function tryUseHint() {
+    if (state.solved) return;
+    if (state.level && state.level.rule === 'poly') {
+      if (G.polyHintReady && !G.polyHintReady()) {
+        render.showToast('先点棋盘上的块收回来', true);
+        return;
+      }
+      if (wallet.hints <= 0) { openHintSheet('empty'); return; }
+      if (!spendHint()) { openHintSheet('empty'); return; }
+      if (G.previewPolyHint) G.previewPolyHint();
+      return;
+    }
+    if (wallet.hints <= 0) {
+      openHintSheet('empty');
+      return;
+    }
+    if (!spendHint()) {
+      openHintSheet('empty');
+      return;
+    }
+    applyHintPlacement();
+  }
+
+  function openHintSheet(mode) {
+    state.hintSheetMode = mode || 'empty';
+    openModal('hint');
+  }
+
+  /* ---- 提示补给（两阶段，见 js/core/topup.js；阶段开关 = ads.js CONFIG.REWARDED_AD_UNIT_ID）----
+   * 「今天」走 server-time（HTTPS Date 校准），避免改手机日期重复领取。 */
+  var topupRec = null;
+  function topupDayKey() {
+    var g = serverTime.dayForGrant();
+    return g.day || serverTime.todayKey();
+  }
+  function topupToday() {
+    var today = topupDayKey();
+    if (!topupRec || topupRec.day !== today) {
+      topupRec = topup.normalizeTopup(store.storageGet(HINT_TOPUP_KEY), today); // 跨天自动重置
+    }
+    return topupRec;
+  }
+  function saveTopup() { store.storageSet(HINT_TOPUP_KEY, topupRec); }
+
+  /** Current offer: 'full' | 'free' | 'claimed' | 'video' (+ rewarded status for video). */
+  function topupOffer() {
+    var k = topup.topupKind(topupToday(), { hints: wallet.hints, adsEnabled: ads.rewardedConfigured() });
+    if (k.kind === 'video') {
+      var st = ads.rewardedStatus();
+      // 配置了广告位但本机不支持（旧版微信）→ 按阶段一的「今日已领取」处理，不展示坏掉的按钮
+      if (st.reason === 'unsupported') return { kind: 'claimed', amount: 0 };
+      k.status = st;
+    }
+    return k;
+  }
+
+  /** 补给按钮的展示状态（UI 文案 / 置灰）。 */
+  function rewardUi() {
+    var o = topupOffer();
+    var off = function (label, note) { return { hidden: false, enabled: false, label: label, note: note || '', kind: o.kind }; };
+    if (o.kind === 'full') return off('提示已满 ' + logic.HINT_CAP + ' 次');
+    if (o.kind === 'free') {
+      return { hidden: false, enabled: true, id: 'hint_free', icon: null, kind: 'free',
+        label: '今日免费领取', note: '每天可免费领 ' + topup.TOPUP_FREE_PER_DAY + ' 次提示' };
+    }
+    if (o.kind === 'claimed') return off('今日已领取，明天再来');
+    var st = o.status;
+    if (st.reason === 'daily_cap') return off('今天的视频看完啦', '明天再来吧');
+    if (st.reason === 'cooling') return off('视频准备中，稍后再试');
+    return { hidden: false, enabled: !ads.isBusy(), id: 'hint_watch', icon: 'play', kind: 'video',
+      label: '看视频领 ' + topup.TOPUP_VIDEO_AMOUNT + ' 次提示', note: '看完视频即可获得' };
+  }
+
+  function claimFree() {
+    var g = serverTime.dayForGrant();
+    if (!g.ok) {
+      render.showToast(g.toast || '需要联网校准时间后再领取', true);
+      serverTime.sync();
+      return false;
+    }
+    // Ensure record is keyed to the grant day (handles clock-back floor).
+    if (!topupRec || topupRec.day !== g.day) {
+      topupRec = topup.normalizeTopup(store.storageGet(HINT_TOPUP_KEY), g.day);
+    }
+    var gained = topup.claimFreeTopup(topupRec, wallet);
+    if (gained <= 0) return false;
+    saveTopup();
+    store.saveWallet(wallet);
+    serverTime.markClaimDay(g.day);
+    render.showToast('已领取 ' + gained + ' 次提示', true);
+    return true;
+  }
+
+  /** 仅由玩家主动点击触发的激励视频（阶段二）。失败只给一行轻提示；中途关闭不发、不追问。 */
+  function watchVideo() {
+    if (ads.isBusy()) return;
+    state.drag = null;
+    ads.showRewarded({
+      onReward: function () {
+        wallet.adsToday = (wallet.adsToday || 0) + 1;
+        var gained = topup.grantVideoTopup(wallet);
+        store.saveWallet(wallet);
+        if (gained > 0) render.showToast('获得 ' + gained + ' 次提示', true);
+        else render.showToast('提示已满 ' + logic.HINT_CAP + ' 次', true);
+      },
+      onNotEnded: function () { /* 玩家提前关闭：不发奖励，也不打扰 */ },
+      onFail: function (reason) {
+        if (reason === 'daily_cap') render.showToast('今天的视频看完啦，明天再来吧', true);
+        else render.showToast('视频暂时没准备好，稍后再试', true);
+      }
+    });
+  }
+
+  /** 补给按钮点击：按当前阶段/状态分发。 */
+  function claimTopup() {
+    if (ads.isBusy()) return;
+    var o = topupOffer();
+    if (o.kind === 'full') { render.showToast('提示已满 ' + logic.HINT_CAP + ' 次', true); return; }
+    if (o.kind === 'free') {
+      var g = serverTime.dayForGrant();
+      if (!g.ok) {
+        render.showToast(g.toast || '需要联网校准时间后再领取', true);
+        serverTime.sync();
+        return;
+      }
+      claimFree();
+      return;
+    }
+    if (o.kind === 'claimed') { render.showToast('今日已领取，明天再来', true); return; }
+    watchVideo();
+  }
+
+  /* ---- taps: hints / nudge ----
+   * Top-right 提示 chip on every page (welcome_hints / hints_chip): same info sheet as home.
+   * In-level toolbar「提示」(hint) still consumes via tryUseHint. */
+  function openHintsInfo() {
+    openHintSheet('info');
+  }
+
+  var on = G.hitHandlers;
+  on.hints_chip = openHintsInfo;
+  on.welcome_hints = openHintsInfo; // also wired here; home.js reuses G.openHintsInfo
+  on.hint = function () { tryUseHint(); };
+  on.hint_free = function () { G.closeModal(); claimTopup(); };
+  on.hint_watch = function () { G.closeModal(); claimTopup(); };
+  on.hint_later = function () { G.closeModal(); };
+  on.nudge_hint = function () { state.modal = null; tryUseHint(); };
+  on.nudge_dismiss = function () { G.closeModal(); };
+
+
+  G.flushBankSoon = flushBankSoon;
+  G.openHintSheet = openHintSheet;
+  G.openHintsInfo = openHintsInfo;
+  G.rewardUi = rewardUi;
+  G.tryUseHint = tryUseHint;
+  G.watchRewarded = claimTopup; // welcome_watch 等旧入口统一走补给分发
+  G.claimTopup = claimTopup;
+  G.topupOffer = topupOffer;
+};

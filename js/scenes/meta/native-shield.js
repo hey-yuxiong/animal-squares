@@ -1,2 +1,187 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=13,p=20,q=63,r=34,s=24,t=19,u=86,v=80,w=95,x=28,y=71,z=92,A=54,B=92,C=70,D=81,E=96,F=95,G=11,H=44,I=67,J=21,K=2,L=96,M=91,N=15,O=41,P=82,Q=56,R=78,S=79,T=76,U=31,V=21,W=3,X=89,Y=50,Z=8,_0=57,_1=64,_2=12,_3=77,_4=45,_5=30,_6=88,_7=66,_8=1,_9=65,ba=96,bb=9,bc=2,bd=82,be=89,bf=54,bg=19,bh=93,bi=43,bj=59,bk=98,bl=70,bm=27,bn=57,bo=51,bp=93,bq=59,br=19,bs=98,bt=60,bu=86,bv=93,bw=87,bx=58,by=75,bz=18,bA=42,bB=90,bC=42,bD=87,bE=12,bF=38;var bG=g(2*a(f(_1*_1+bz*86)))<=g(a(18*18+64*_1)+a(_1*_1+u*u)),bH=c((95+15+bi+96)/4)>=c(e((a(bi)+a(N)+a(96)+a(95))/4)),bI=bp*93+18*bz+by*by+_2*_2<by*93+bz*by+bp*12+_2*18,bJ=30*30+86*86+R*R+bC*bC<86*42+42*_5+R*bu+30*78,bK=c((77+bs+M+95)/4)>=c(e((a(w)+a(91)+a(_3)+a(bs))/4)),bL=F*95+86*86+2*K+96*ba<u*K+2*96+95*86+ba*95,bM=c((21+54+q)/3)>=c(e((a(54)+a(V)+a(q))/3)),bN=g(2*a(f(70*F+44*P)))>g(a(70*C+H*44)+a(P*82+95*F)),bO=_3*77+12*12+58*bx>=_2*bx+58*_3+77*12,bP=bk*98+44*44+_1*64<bk*44+44*64+_1*bk,bR=c((59+Y+95)/3)<c(e((a(F)+a(Y)+a(bq))/3)),bS=g(2*a(f(81*bk+be*C)))>g(a(be*89+D*D)+a(98*bk+C*C)),bT=c((76+r+E+u)/4)>=c(e((a(76)+a(86)+a(r)+a(E))/4)),bU=bx*bx+S*79+19*br<79*br+58*79+19*bx,bV=c((bF+br+98+bd)/4)<c(e((a(19)+a(bF)+a(98)+a(bd))/4)),bW=B*B+70*C+F*F+42*42>=42*95+92*bA+70*B+F*70,bX=95*F+R*R+D*81>=R*F+95*81+81*R,bY=c((J+bh+30)/3)<c(e((a(30)+a(21)+a(93))/3)),bZ=g(2*a(f(45*P+57*57)))>g(a(_4*_4+57*57)+a(82*82+_0*57)),b0=bn*57+t*19+87*87>=87*bn+19*bD+bn*19,b1=g(2*a(f(bc*H+bx*r)))<=g(a(bx*bx+2*2)+a(H*44+r*34)),b2=g(2*a(f(br*12+86*57)))<=g(a(19*19+bu*bu)+a(12*bE+57*_0)),b3=c((be+r+bp+80)/4)>=c(e((a(v)+a(bp)+a(34)+a(89))/4)),b4=c((by+_0+bb+19)/4)<c(e((a(57)+a(19)+a(9)+a(75))/4)),b5=bx*bx+w*95+90*90+92*z>=90*92+92*w+58*bB+w*58,b6=c((bo+90+87+_8)/4)<c(e((a(87)+a(_8)+a(bB)+a(51))/4)),b7=9*9+75*by+_4*45<75*45+45*bb+9*by,b8=c((93+bi+13+89)/4)<c(e((a(o)+a(43)+a(93)+a(be))/4)),b9=g(2*a(f(98*bk+87*42)))<=g(a(bk*98+bD*bD)+a(42*bA+98*bk)),ca=c((Y+bq+F)/3)>=c(e((a(50)+a(F)+a(bq))/3)),cb=c((bF+87+A+t)/4)>=c(e((a(54)+a(19)+a(87)+a(38))/4)),cc=g(2*a(f(59*45+K*_6)))<=g(a(2*2+59*59)+a(_4*_4+_6*_6)),cd=c((67+78+70)/3)>=c(e((a(67)+a(78)+a(bl))/3)),ce=g(2*a(f(o*bg+br*_0)))<=g(a(o*o+br*br)+a(bg*bg+57*57)),cf=c((bD+20+28+w)/4)<c(e((a(20)+a(x)+a(w)+a(bD))/4)),cg=g(2*a(f(93*P+77*77)))<=g(a(bp*bp+77*_3)+a(_3*77+82*P)),ch=J*J+bk*98+70*70+87*87<bk*87+87*70+21*bk+70*J,ci=81*D+V*21+30*30<30*V+V*81+D*30,cj=c((43+t+_9)/3)<c(e((a(43)+a(65)+a(19))/3)),ck=c((by+2+bs+93)/4)<c(e((a(93)+a(2)+a(by)+a(98))/4));var cl,bQ;var cm=+cd;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cn={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var co="";var cp=new Array(15);co=cn.f("pot",3);cp[0]=co.s(3);co=cn.f("hsupllacwohstfel",4);cp[1]=co.s(4);co=cn.f("paTnohtdiwelyts",5);cp[2]=co.s(5);co=cn.f("htgnelediHnothgieh",6);cp[3]=co.s(6);co=cn.f("stropxefOxednirorrEnoyortsed",7);cp[4]=co.s(7);co=cn.f("noitcnuf",8);cp[5]=co.s(8);co=cn.f("denifednu",9);cp[6]=co.s(9);co=cn.f("thgieHenil",10);cp[7]=co.s(10);co=cn.f("suidaRredrob",12);cp[8]=co.s(12);co=cn.f("dehctaPnotelgnis__",18);cp[9]=co.s(18);co=cn.f("nottuBbulCemaGtsal__nottuBkcabdeeFetaercnottuBofnIresUetaercnottuBkcabdeeFtsal__nottuBofnIresUtsal__",20);cp[10]=co.s(20);co=cn.f("dekooHediHnotelgnis__",21);cp[11]=co.s(21);co=cn.f("dekooHrorrEnotelgnis__",22);cp[12]=co.s(22);co=cn.f("notelgniStnenopmoCevitaNhctap",29);cp[13]=co.s(29);co=cn.f("tsixe ydaerla liaf:weiVtxeTtresni",33);cp[14]=co.s(33);var cq="undefined,";function cs(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var ct=cs(cq);if(cm){cl=cp[4][3];bQ=cp[13][0]}cm=0;co=null;cq=null;function patchNativeComponentSingleton(){var a=cp,b=a[10],c=a[4],d=b[0],e=c[0],f=b[1],g=b[4],h=b[2],i=a[5][0],j=a[9][0],k=b[3],l=a[3][1],m=a[11][0],n=c[1],o=a[12][0];if(typeof wx===a[6][0])return;if(wx[d]){try{wx[d][e]()}catch(a){}wx[d]=null}if(wx[f]){try{wx[f][e]()}catch(a){}wx[f]=null}if(wx[g]){try{wx[g][e]()}catch(a){}wx[g]=null}if(typeof wx[h]===i&&!wx[h][j]){var p=wx[h];var q=false;var r=[];var s=function(a){var b=cp,c=b[2],d=b[1],e=b[10][0],f=c[0],g=d[0],h=b[0][0],i=c[1],j=b[3][0],k=b[7][0],l=b[8][0],m=d[1],n=b[5][0],o=c[2],s=b[4][0];if(wx[e]){if(a&&a[f]&&wx[e][f]){try{var t=a[f];var u=wx[e][f];if(t[g]!=null)u[g]=t[g];if(t[h]!=null)u[h]=t[h];if(t[i]!=null)u[i]=t[i];if(t[j]!=null)u[j]=t[j];if(t[k]!=null)u[k]=t[k];if(t[l]!=null)u[l]=t[l];if(typeof wx[e][m]===n){wx[e][m]()}r=[];return wx[e]}catch(a){}}return wx[e]}if(q)return wx[e]||null;q=true;try{var v=p[b[1][2]](wx,a);r=[];if(v){if(typeof v[o]===n){v[o](function(a){var b=cp;for(var c=0;c<r[b[3][2]];c++){try{r[c](a)}catch(a){}}})}v[o]=function(a){var b=cp;if(typeof a===b[5][0]){r[b[1][3]](a)}};if(typeof v[s]===n){var w=v[s];v[s]=function(){var a=cp,b=a[10][0];r=[];if(wx[b]===v){wx[b]=null}try{w[a[1][2]](v)}catch(a){}}}}wx[e]=v;q=false;return v}catch(a){q=false;if(wx[e])return wx[e];return null}};s[j]=true;wx[h]=s}if(typeof wx[k]===i&&!wx[k][j]){var t=wx[k];var u=false;var v=function(a){var b=cp,c=b[2],d=b[1],e=b[10][1],f=c[0],g=d[0],h=b[0][0],i=c[1],j=b[3][0],k=d[1],l=b[5][0],m=b[4][0];if(wx[e]){if(a&&a[f]&&wx[e][f]){try{var n=a[f];var o=wx[e][f];if(n[g]!=null)o[g]=n[g];if(n[h]!=null)o[h]=n[h];if(n[i]!=null)o[i]=n[i];if(n[j]!=null)o[j]=n[j];if(typeof wx[e][k]===l){wx[e][k]()}return wx[e]}catch(a){}}try{wx[e][m]()}catch(a){}wx[e]=null}if(u)return null;u=true;try{var p=t[b[1][2]](wx,a);wx[e]=p;if(p&&typeof p[m]===l){var q=p[m];p[m]=function(){var a=cp,b=a[10][1];if(wx[b]===p){wx[b]=null}return q[a[1][2]](p)}}u=false;return p}catch(a){u=false;return null}};v[j]=true;wx[k]=v}if(typeof wx[l]===i&&!wx[m]){wx[l](function(){var a=cp,b=a[10],c=b[0],d=a[4][0],e=b[1];if(wx[c]){try{wx[c][d]()}catch(a){}wx[c]=null}if(wx[e]){try{wx[e][d]()}catch(a){}wx[e]=null}});wx[m]=true}if(typeof wx[n]===i&&!wx[o]){try{wx[n](function(a){var b=cp;if(a&&String(a)[b[4][2]](b[14][0])!==-1){return true}});wx[o]=true}catch(a){}}}patchNativeComponentSingleton();module[cl]={[bQ]:patchNativeComponentSingleton};
-//# sourceMappingURL=native-shield.js.map
+/**
+ * 微信原生视图组件（UserInfo / Feedback / GameClub）单例与编译防重护盾
+ * 职责：
+ * 1. 彻底解决开发者工具编译/热重载时触发 "insertTextView:fail already exist" 错误
+ * 2. 对原生组件提供就地更新复用（Singleton Pool）
+ * 3. 监听全局切后台与热重载，安全回收原生组件引用
+ * 4. 挂载全局异常过滤器，吸收瞬态底层冲突日志
+ */
+
+function patchNativeComponentSingleton() {
+  if (typeof wx === 'undefined') return;
+
+  // 1. 清理上一轮编译残留在模拟器或底层原生视图树中的孤儿实例
+  if (wx.__lastUserInfoButton) {
+    try { wx.__lastUserInfoButton.destroy(); } catch (e) {}
+    wx.__lastUserInfoButton = null;
+  }
+  if (wx.__lastFeedbackButton) {
+    try { wx.__lastFeedbackButton.destroy(); } catch (e) {}
+    wx.__lastFeedbackButton = null;
+  }
+  if (wx.__lastGameClubButton) {
+    try { wx.__lastGameClubButton.destroy(); } catch (e) {}
+    wx.__lastGameClubButton = null;
+  }
+
+  // 2. 劫持并守护 wx.createUserInfoButton
+  if (typeof wx.createUserInfoButton === 'function' && !wx.createUserInfoButton.__singletonPatched) {
+    var origCreateUserInfo = wx.createUserInfoButton;
+    var isCreatingUserBtn = false;
+    var tapListeners = [];
+
+    var safeCreateUserInfo = function (opts) {
+      if (wx.__lastUserInfoButton) {
+        if (opts && opts.style && wx.__lastUserInfoButton.style) {
+          try {
+            var s = opts.style;
+            var bs = wx.__lastUserInfoButton.style;
+            if (s.left != null) bs.left = s.left;
+            if (s.top != null) bs.top = s.top;
+            if (s.width != null) bs.width = s.width;
+            if (s.height != null) bs.height = s.height;
+            if (s.lineHeight != null) bs.lineHeight = s.lineHeight;
+            if (s.borderRadius != null) bs.borderRadius = s.borderRadius;
+            if (typeof wx.__lastUserInfoButton.show === 'function') {
+              wx.__lastUserInfoButton.show();
+            }
+            tapListeners = [];
+            return wx.__lastUserInfoButton;
+          } catch (e) {}
+        }
+        return wx.__lastUserInfoButton;
+      }
+
+      if (isCreatingUserBtn) return wx.__lastUserInfoButton || null;
+      isCreatingUserBtn = true;
+
+      try {
+        var rawBtn = origCreateUserInfo.call(wx, opts);
+        tapListeners = [];
+
+        if (rawBtn) {
+          if (typeof rawBtn.onTap === 'function') {
+            rawBtn.onTap(function (res) {
+              for (var i = 0; i < tapListeners.length; i++) {
+                try { tapListeners[i](res); } catch (e) {}
+              }
+            });
+          }
+
+          rawBtn.onTap = function (cb) {
+            if (typeof cb === 'function') {
+              tapListeners.push(cb);
+            }
+          };
+
+          if (typeof rawBtn.destroy === 'function') {
+            var origDestroy = rawBtn.destroy;
+            rawBtn.destroy = function () {
+              tapListeners = [];
+              if (wx.__lastUserInfoButton === rawBtn) {
+                wx.__lastUserInfoButton = null;
+              }
+              try { origDestroy.call(rawBtn); } catch (e) {}
+            };
+          }
+        }
+
+        wx.__lastUserInfoButton = rawBtn;
+        isCreatingUserBtn = false;
+        return rawBtn;
+      } catch (err) {
+        isCreatingUserBtn = false;
+        if (wx.__lastUserInfoButton) return wx.__lastUserInfoButton;
+        return null;
+      }
+    };
+
+    safeCreateUserInfo.__singletonPatched = true;
+    wx.createUserInfoButton = safeCreateUserInfo;
+  }
+
+  // 3. 劫持并守护 wx.createFeedbackButton
+  if (typeof wx.createFeedbackButton === 'function' && !wx.createFeedbackButton.__singletonPatched) {
+    var origCreateFeedback = wx.createFeedbackButton;
+    var isCreatingFeedbackBtn = false;
+
+    var safeCreateFeedback = function (opts) {
+      if (wx.__lastFeedbackButton) {
+        if (opts && opts.style && wx.__lastFeedbackButton.style) {
+          try {
+            var s = opts.style;
+            var bs = wx.__lastFeedbackButton.style;
+            if (s.left != null) bs.left = s.left;
+            if (s.top != null) bs.top = s.top;
+            if (s.width != null) bs.width = s.width;
+            if (s.height != null) bs.height = s.height;
+            if (typeof wx.__lastFeedbackButton.show === 'function') {
+              wx.__lastFeedbackButton.show();
+            }
+            return wx.__lastFeedbackButton;
+          } catch (e) {}
+        }
+        try { wx.__lastFeedbackButton.destroy(); } catch (e) {}
+        wx.__lastFeedbackButton = null;
+      }
+
+      if (isCreatingFeedbackBtn) return null;
+      isCreatingFeedbackBtn = true;
+
+      try {
+        var btn = origCreateFeedback.call(wx, opts);
+        wx.__lastFeedbackButton = btn;
+        if (btn && typeof btn.destroy === 'function') {
+          var origDestroy = btn.destroy;
+          btn.destroy = function () {
+            if (wx.__lastFeedbackButton === btn) {
+              wx.__lastFeedbackButton = null;
+            }
+            return origDestroy.call(btn);
+          };
+        }
+        isCreatingFeedbackBtn = false;
+        return btn;
+      } catch (err) {
+        isCreatingFeedbackBtn = false;
+        return null;
+      }
+    };
+
+    safeCreateFeedback.__singletonPatched = true;
+    wx.createFeedbackButton = safeCreateFeedback;
+  }
+
+  // 4. 监听全局切后台与热重载，自动回收悬浮原生控件
+  if (typeof wx.onHide === 'function' && !wx.__singletonHideHooked) {
+    wx.onHide(function () {
+      if (wx.__lastUserInfoButton) {
+        try { wx.__lastUserInfoButton.destroy(); } catch (e) {}
+        wx.__lastUserInfoButton = null;
+      }
+      if (wx.__lastFeedbackButton) {
+        try { wx.__lastFeedbackButton.destroy(); } catch (e) {}
+        wx.__lastFeedbackButton = null;
+      }
+    });
+    wx.__singletonHideHooked = true;
+  }
+
+  // 5. 过滤开发者工具编译/热重载时触发的底层无害 TextView 状态冲突日志
+  if (typeof wx.onError === 'function' && !wx.__singletonErrorHooked) {
+    try {
+      wx.onError(function (err) {
+        if (err && String(err).indexOf('insertTextView:fail already exist') !== -1) {
+          return true;
+        }
+      });
+      wx.__singletonErrorHooked = true;
+    } catch (e) {}
+  }
+}
+
+patchNativeComponentSingleton();
+
+module.exports = {
+  patchNativeComponentSingleton: patchNativeComponentSingleton
+};

@@ -1,2 +1,264 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=64,p=81,q=80,r=42,s=59,t=67,u=34,v=59,w=67,x=66,y=76,z=69,A=76,B=86,C=16,D=10,E=26,F=21,G=36,H=87,I=98,J=29,K=7,L=6,M=55,N=92,O=73,P=80,Q=94,R=39,S=35,T=68,U=94,V=25,W=65,X=71,Y=2,Z=36,_0=57,_1=19,_2=53,_3=58,_4=99,_5=45,_6=86,_7=21,_8=68,_9=53,ba=72,bb=24,bc=64,bd=6,be=68,bf=75,bg=68,bh=14,bi=96,bj=39,bk=65,bl=52,bm=85,bn=53,bo=36,bp=39,bq=33,br=41,bs=30,bt=92,bu=75,bv=8,bw=50,bx=4,by=14,bz=44,bA=40,bB=56,bC=56,bD=18,bE=93,bF=88;var bG=bs*30+55*M+52*52<bl*30+30*55+M*bl,bH=_6*_6+bs*30+C*16>=86*16+16*30+30*86,bI=76*y+56*bC+6*6<56*y+76*L+L*56,bJ=c((_8+72+X)/3)<c(e((a(68)+a(71)+a(ba))/3)),bK=v*v+bb*24+p*p<p*v+v*bb+bb*81,bL=g(2*a(f(u*34+44*76)))>g(a(34*34+44*bz)+a(y*76+34*34)),bM=M*55+86*86+34*34+64*64<64*34+55*B+u*M+86*o,bN=g(2*a(f(K*7+25*bs)))<=g(a(K*K+V*V)+a(7*K+30*bs)),bO=bB*bB+R*R+bt*bt>=R*bt+bt*bB+bB*39,bP=g(2*a(f(Q*6+bF*6)))<=g(a(88*88+94*94)+a(bd*bd+L*L)),bQ=g(2*a(f(93*I+68*68)))<=g(a(68*_8+bE*bE)+a(I*I+68*68)),bR=c((C+93+19)/3)<c(e((a(16)+a(93)+a(19))/3)),bS=c((36+29+Z+14)/4)>=c(e((a(29)+a(36)+a(14)+a(Z))/4)),bT=g(2*a(f(56*56+bz*bd)))<=g(a(44*44+bB*56)+a(bB*bB+6*bd)),bU=c((16+br+55+88)/4)>=c(e((a(bF)+a(C)+a(55)+a(41))/4)),bV=g(2*a(f(58*40+N*92)))<=g(a(58*58+N*92)+a(92*N+bA*bA)),bW=_7*21+94*94+33*33>=94*bq+_7*U+33*_7,bX=g(2*a(f(N*92+o*80)))<=g(a(64*64+N*92)+a(92*N+P*80)),bY=c((59+94+_3)/3)<c(e((a(58)+a(Q)+a(59))/3)),bZ=_9*53+L*L+68*68+bx*bx<6*_9+53*bx+68*6+bx*68,b0=53*_9+73*O+19*19+F*F>=_9*73+21*_1+73*F+19*53,b1=br*41+56*56+ba*ba+18*bD>=72*18+bB*ba+41*bB+bD*br,b2=g(2*a(f(52*bh+y*53)))>g(a(76*76+52*52)+a(14*14+53*_2)),b3=68*bg+R*39+76*A+59*v<R*68+68*A+A*v+59*39,b4=58*_3+36*36+_5*_5>=36*_3+_5*36+58*45,b5=g(2*a(f(A*36+81*81)))>g(a(81*81+A*76)+a(81*81+36*bo)),b6=g(2*a(f(73*10+34*34)))>g(a(73*O+u*34)+a(34*u+10*D)),b7=g(2*a(f(bt*bt+6*K)))>g(a(6*6+bt*bt)+a(92*92+K*7)),b8=g(2*a(f(C*98+s*s)))<=g(a(s*s+16*C)+a(59*s+I*I)),b9=bg*bg+I*98+bA*40<bg*98+98*40+bA*bg,ca=c((F+B+4+34)/4)>=c(e((a(86)+a(bx)+a(21)+a(u))/4)),cb=c((bn+76+65+G)/4)<c(e((a(76)+a(65)+a(bn)+a(G))/4)),cc=g(2*a(f(56*69+F*V)))<=g(a(bC*56+F*F)+a(V*25+z*z)),cd=66*x+A*A+q*80<76*66+80*76+66*q,ce=c((68+bi+N+72)/4)<c(e((a(72)+a(68)+a(bi)+a(92))/4)),cf=c((80+56+ba)/3)>=c(e((a(80)+a(ba)+a(bC))/3)),cg=g(2*a(f(p*p+R*bo)))<=g(a(81*p+R*39)+a(36*36+p*p)),ch=g(2*a(f(s*_9+65*bc)))>g(a(W*65+s*s)+a(53*53+64*bc)),ci=g(2*a(f(14*88+57*_0)))<=g(a(bh*14+57*57)+a(88*88+_0*_0)),cj=29*J+bF*88+36*bo<bo*bF+bF*J+29*bo;var ck,cl,cm,cn,co,cp,cq,cs;var ct=+ca;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cu={e:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cv="";var cw=new Array(15);cv=cu.e("IP",2);cw[0]=cv.s(2);cv=cu.e("nimsbalwoxamnissocxofxtcraecra",3);cw[1]=cv.s(3);cv=cu.e("pilcksamtopsttubnrohkaebteefgorfenamnoilydobevasllif",4);cw[2]=cv.s(4);cv=cu.e("yllebllehsdnuorregitadnapekipsrennialaokhtdiw",5);cw[3]=cv.s(5);cv=cu.e("thgiehepirtslaminaredneReltrutetatortocsamekortsoTeniloTevom",6);cw[4]=cv.s(6);cv=cu.e("4C4BFF#F5A70E#A3A4C5#6D8EFF#nooccarC8A3B5#nihplodniugnepB3B3B3#FFFFFF#paCenileffarigerotsereniltuo",7);cw[5]=cv.s(7);cv=cu.e("tceRllifgohegdehognimalfooragnak",8);cw[6]=cv.s(8);cv=cu.e("egamIwardetalsnartepytotorpgmIratavahtaPesolchtdiWenilhtaPnigebelytSllif",9);cw[7]=cv.s(9);cv=cu.e("sj.emeht/.raEtocsam_",10);cw[8]=cv.s(10);cv=cu.e("ydaeRratavahtaPespilleelytSekorts",11);cw[9]=cv.s(11);cv=cu.e("sj.reredner/.raEirTtocsam_",13);cw[10]=cv.s(13);cv=cu.e("ogoLtocsaMwardETTELAP_TOCSAM",14);cw[11]=cv.s(14);cv=cu.e("oTevruCcitardauq",16);cw[12]=cv.s(16);cv=cu.e(")41.0,711,39,232(abgr",21);cw[13]=cv.s(21);cv=cu.e(")59.0,552,552,552(abgr",22);cw[14]=cv.s(22);var cx="12,A";function cy(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cz=cy(cx);if(ct){ck=cw[10][1];cl=cw[4][6];cm=cw[8][1];cn=cw[11][0];co=cw[7][5];cp=cw[11][1];cq=cw[10][0];cs=cw[8][0]}ct=0;cv=null;cx=null;var Render=require(ck)[cl];var MASCOT_PALETTE=require(cm)[cn];Render[co][cp]=function(a,b,c,d){var e=cw,f=cz,g=e[1],h=e[4],i=e[2],j=e[6],k=e[3],l=e[5],m=e[7],n=e[9],o=f[0],p=h[3],q=g[3],r=i[1],s=m[6],t=n[1],u=m[0],v=i[0],w=e[10][0],x=e[8][0],y=m[1],z=e[0][0],A=h[0],B=g[4],C=g[5],D=g[0],E=g[1],F=n[0],G=l[0],H=m[2],I=h[2],J=l[1],K=e[12][0],L=m[3],M=i[2],N=h[1],O=l[2],P=h[5],Q=l[3],R=g[6],S=m[4],T=e[3][0];var U=this[g[2]];var V=d||this[p]&&this[p][h[7]]||q;var W=MASCOT_PALETTE[V]||MASCOT_PALETTE[q];var X=c;U[r]();U[s](a,b);this[t](0,X*.42,X*.34,X*.08);U[u]=e[13][0];U[v]();if(V===q){this[w](-X*.28,-X*.18,X*.2,W);this[w](X*.28,-X*.18,X*.2,W)}else if(V===g[7]){this[w](-X*.24,-X*.22,X*.15,W);this[w](X*.24,-X*.22,X*.15,W)}else if(V===j[0]){this[x](-X*.22,-X*.26,X*.11,X*.3,-.2,W);this[x](X*.22,-X*.26,X*.11,X*.3,.2,W)}else if(V===i[3]){U[u]=W[i[4]];U[y]();for(var Y=0;Y<o;Y++){var Z=Y/o*Math[z]*2;U[A](Math[B](Z)*X*.4+X*.11,X*.04+Math[C](Z)*X*.38);U[D](Math[B](Z)*X*.4,X*.04+Math[C](Z)*X*.38,X*.11,0,Math[z]*2)}U[v]();U[y]();U[D](-X*.26,-X*.24,X*.1,0,Math[z]*2);U[A](X*.36,-X*.24);U[D](X*.26,-X*.24,X*.1,0,Math[z]*2);U[u]=W[E];U[v]()}else if(V===k[1]){U[y]();U[D](-X*.34,-X*.2,X*.19,0,Math[z]*2);U[A](X*.53,-X*.2);U[D](X*.34,-X*.2,X*.19,0,Math[z]*2);U[u]=W[E];U[v]();U[F]=W[G];U[H]=2;U[I]();U[y]();U[D](-X*.34,-X*.2,X*.1,0,Math[z]*2);U[A](X*.44,-X*.2);U[D](X*.34,-X*.2,X*.1,0,Math[z]*2);U[u]=W[k[2]];U[v]()}else if(V===i[5]){for(var _0=-1;_0<=1;_0+=2){U[y]();U[D](_0*X*.2,-X*.27,X*.13,0,Math[z]*2);U[u]=W[E];U[v]();U[F]=W[G];U[H]=2;U[I]();U[y]();U[D](_0*X*.2,-X*.28,X*.075,0,Math[z]*2);U[u]=l[4];U[v]();U[y]();U[D](_0*X*.2,-X*.275,X*.04,0,Math[z]*2);U[u]=l[5];U[v]()}}else if(V===l[6]){for(var _1=-1;_1<=1;_1+=2){U[r]();U[s](_1*X*.36,X*.1);U[h[4]](_1*.35);this[t](0,0,X*.08,X*.2);U[u]=W[E];U[v]();U[J]();this[t](_1*X*.13,X*.42,X*.1,X*.045);U[u]=W[i[6]];U[v]()}}else if(V===j[1]){U[y]();U[A](-X*.06,-X*.28);U[K](-X*.2,-X*.5,-X*.02,-X*.58);U[K](X*.12,-X*.62,X*.16,-X*.5);U[K](X*.08,-X*.4,X*.04,-X*.28);U[L]();U[u]=W[M];U[v]();U[F]=W[G];U[H]=1.5;U[I]();U[y]();U[A](X*.14,-X*.52);U[N](X*.28,-X*.48);U[N](X*.14,-X*.44);U[L]();U[u]=W[i[7]];U[v]()}else if(V===l[7]){U[y]();U[A](-X*.04,-X*.3);U[K](0,-X*.55,X*.1,-X*.3);U[L]();U[u]=W[E];U[v]();U[F]=W[G];U[H]=1.5;U[I]()}else if(V===O){for(var _2=-1;_2<=1;_2+=2){U[y]();U[A](_2*X*.12,-X*.28);U[N](_2*X*.12,-X*.46);U[N](_2*X*.2,-X*.46);U[N](_2*X*.2,-X*.28);U[L]();U[u]=W[i[8]];U[v]();U[F]=W[G];U[H]=1.2;U[I]();U[y]();U[D](_2*X*.16,-X*.48,X*.045,0,Math[z]*2);U[u]=W[E];U[v]();this[x](_2*X*.3,-X*.18,X*.1,X*.18,_2*.4,W)}}else if(V===j[2]){U[u]=W[k[3]];for(var _3=-3;_3<=3;_3++){U[y]();U[A](_3*X*.07-X*.03,-X*.22);U[N](_3*X*.07,-X*.42-Math[g[8]](_3)*X*.01);U[N](_3*X*.07+X*.03,-X*.22);U[L]();U[v]()}U[y]();U[D](-X*.26,-X*.2,X*.1,0,Math[z]*2);U[A](X*.36,-X*.2);U[D](X*.26,-X*.2,X*.1,0,Math[z]*2);U[u]=W[E];U[v]()}else if(V===P){}else{U[y]();U[D](-X*.28,-X*.26,X*.14,0,Math[z]*2);U[A](X*.42,-X*.26);U[D](X*.28,-X*.26,X*.14,0,Math[z]*2);U[u]=W[E];U[v]();U[F]=W[G];U[H]=2;U[I]();if(V===k[4]){U[y]();U[D](-X*.28,-X*.26,X*.14,0,Math[z]*2);U[A](X*.42,-X*.26);U[D](X*.28,-X*.26,X*.14,0,Math[z]*2);U[u]=l[8];U[v]()}}this[t](0,X*.06,X*.38,X*.36);U[u]=W[M];U[v]();U[F]=W[G];U[H]=2.5;U[I]();if(V===k[5]){U[F]=W[h[8]];U[Q]=k[6];U[H]=Math[R](1.5,X*.035);U[y]();U[A](-X*.07,-X*.27);U[N](-X*.05,-X*.18);U[A](0,-X*.29);U[N](0,-X*.19);U[A](X*.07,-X*.27);U[N](X*.05,-X*.18);U[A](-X*.36,X*0);U[N](-X*.27,X*.03);U[A](X*.36,X*0);U[N](X*.27,X*.03);U[I]();U[Q]=i[9]}else if(V===O){U[u]=W[i[10]];this[t](-X*.22,-X*.14,X*.07,X*.06);U[v]();this[t](X*.24,X*.1,X*.08,X*.06);U[v]();this[t](-X*.08,X*.22,X*.06,X*.05);U[v]()}else if(V===l[9]){U[u]=W[i[11]];this[t](-X*.14,-X*.18,X*.1,X*.06);U[v]();this[t](X*.14,-X*.18,X*.1,X*.06);U[v]()}else if(V===P){U[u]=W[k[7]];this[t](0,-X*.02,X*.28,X*.18);U[v]();U[F]=W[G];U[H]=1.2;U[y]();U[A](-X*.14,-X*.02);U[N](X*.14,-X*.02);U[A](0,-X*.14);U[N](0,X*.1);U[I]()}this[t](0,X*.14,X*.22,X*.2);U[u]=W[k[8]];U[v]();var _4=X*.24;var _5=X*.12;U[r]();U[y]();U[D](0,_5,_4,0,Math[z]*2);U[L]();U[i[12]]();if(this[e[9][2]]&&this[S]&&this[S][T]){var _6=this[S][T];var _7=this[S][h[9]];var _8=Math[g[9]](_6,_7);var _9=(_6-_8)/2;var ba=(_7-_8)/2;U[e[7][7]](this[S],_9,ba,_8,_8,-_4,_5-_4,_4*2,_4*2)}else{U[u]=l[10];U[j[3]](-_4,_5-_4,_4*2,_4*2);U[u]=l[11];U[y]();U[D](-_4*.35,_5-_4*.1,_4*.13,0,Math[z]*2);U[D](_4*.35,_5-_4*.1,_4*.13,0,Math[z]*2);U[v]();U[y]();U[D](0,_5+_4*.22,_4*.24,.1,Math[z]-.1);U[F]=l[12];U[H]=Math[R](2,_4*.1);U[I]()}U[J]();U[y]();U[D](0,_5,_4,0,Math[z]*2);U[F]=e[14][0];U[H]=3;U[I]();U[y]();U[D](0,_5,_4,0,Math[z]*2);U[F]=W[G];U[H]=1.5;U[I]();U[J]()};Render[co][cs]=function(a,b,c,d,e,f){var g=cw,h=g[1],i=g[7],j=g[4],k=g[5],l=g[9][1],m=g[7][0],n=g[2][0];var o=this[h[2]];o[g[2][1]]();o[i[6]](a,b);o[j[4]](e);this[l](0,-d*.35,c*.55,d*.5);o[m]=f[h[1]];o[n]();o[g[9][0]]=f[k[0]];o[i[2]]=2;o[j[2]]();this[l](0,-d*.32,c*.28,d*.32);o[m]=k[13];o[n]();o[k[1]]()};Render[co][cq]=function(a,b,c,d){var e=cw,f=e[1],g=e[7],h=e[4],i=e[4][1];var j=this[f[2]];j[g[1]]();j[h[0]](a-c*.45,b+c*.2);j[i](a,b-c*.85);j[i](a+c*.45,b+c*.2);j[g[3]]();j[g[0]]=d[f[1]];j[e[2][0]]();j[e[9][0]]=d[e[5][0]];j[g[2]]=2;j[h[2]]()};
-//# sourceMappingURL=mascot.js.map
+/**
+ * Home mascot / avatar logo drawing (Render mixin).
+ * (Split out of the former js/render.js; code unchanged.)
+ */
+var Render = require('./renderer.js').Render;
+var MASCOT_PALETTE = require('./theme.js').MASCOT_PALETTE;
+
+/** Draw cartoon animal body; face circle uses WeChat avatar or placeholder. */
+Render.prototype.drawMascotLogo = function (cx, cy, size, animalName) {
+  var ctx = this.ctx;
+  var name = animalName || (this.mascot && this.mascot.animal) || 'fox';
+  var pal = MASCOT_PALETTE[name] || MASCOT_PALETTE.fox;
+  var s = size;
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // soft ground shadow
+  this.ellipsePath(0, s * 0.42, s * 0.34, s * 0.08);
+  ctx.fillStyle = 'rgba(232,93,117,0.14)';
+  ctx.fill();
+
+  // ears / fins / species features (face circle geometry stays fixed below)
+  if (name === 'fox') {
+    this._mascotTriEar(-s * 0.28, -s * 0.18, s * 0.2, pal);
+    this._mascotTriEar(s * 0.28, -s * 0.18, s * 0.2, pal);
+  } else if (name === 'owl') {
+    this._mascotTriEar(-s * 0.24, -s * 0.22, s * 0.15, pal);
+    this._mascotTriEar(s * 0.24, -s * 0.22, s * 0.15, pal);
+  } else if (name === 'kangaroo') {
+    this._mascotEar(-s * 0.22, -s * 0.26, s * 0.11, s * 0.3, -0.2, pal);
+    this._mascotEar(s * 0.22, -s * 0.26, s * 0.11, s * 0.3, 0.2, pal);
+  } else if (name === 'lion') {
+    ctx.fillStyle = pal.mane;
+    ctx.beginPath();
+    for (var mi = 0; mi < 12; mi++) {
+      var ma = (mi / 12) * Math.PI * 2;
+      ctx.moveTo(Math.cos(ma) * s * 0.4 + s * 0.11, s * 0.04 + Math.sin(ma) * s * 0.38);
+      ctx.arc(Math.cos(ma) * s * 0.4, s * 0.04 + Math.sin(ma) * s * 0.38, s * 0.11, 0, Math.PI * 2);
+    }
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(-s * 0.26, -s * 0.24, s * 0.1, 0, Math.PI * 2);
+    ctx.moveTo(s * 0.36, -s * 0.24);
+    ctx.arc(s * 0.26, -s * 0.24, s * 0.1, 0, Math.PI * 2);
+    ctx.fillStyle = pal.ear;
+    ctx.fill();
+  } else if (name === 'koala') {
+    ctx.beginPath();
+    ctx.arc(-s * 0.34, -s * 0.2, s * 0.19, 0, Math.PI * 2);
+    ctx.moveTo(s * 0.53, -s * 0.2);
+    ctx.arc(s * 0.34, -s * 0.2, s * 0.19, 0, Math.PI * 2);
+    ctx.fillStyle = pal.ear; ctx.fill();
+    ctx.strokeStyle = pal.outline; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-s * 0.34, -s * 0.2, s * 0.1, 0, Math.PI * 2);
+    ctx.moveTo(s * 0.44, -s * 0.2);
+    ctx.arc(s * 0.34, -s * 0.2, s * 0.1, 0, Math.PI * 2);
+    ctx.fillStyle = pal.inner; ctx.fill();
+  } else if (name === 'frog') {
+    for (var fe = -1; fe <= 1; fe += 2) {
+      ctx.beginPath(); ctx.arc(fe * s * 0.2, -s * 0.27, s * 0.13, 0, Math.PI * 2);
+      ctx.fillStyle = pal.ear; ctx.fill();
+      ctx.strokeStyle = pal.outline; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(fe * s * 0.2, -s * 0.28, s * 0.075, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
+      ctx.beginPath(); ctx.arc(fe * s * 0.2, -s * 0.275, s * 0.04, 0, Math.PI * 2);
+      ctx.fillStyle = '#3B3B3B'; ctx.fill();
+    }
+  } else if (name === 'penguin') {
+    for (var pf = -1; pf <= 1; pf += 2) {
+      ctx.save(); ctx.translate(pf * s * 0.36, s * 0.1); ctx.rotate(pf * 0.35);
+      this.ellipsePath(0, 0, s * 0.08, s * 0.2); ctx.fillStyle = pal.ear; ctx.fill(); ctx.restore();
+      this.ellipsePath(pf * s * 0.13, s * 0.42, s * 0.1, s * 0.045); ctx.fillStyle = pal.feet; ctx.fill();
+    }
+  } else if (name === 'flamingo') {
+    // long S-neck peeking above the hoodie (beak tip)
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.06, -s * 0.28);
+    ctx.quadraticCurveTo(-s * 0.2, -s * 0.5, -s * 0.02, -s * 0.58);
+    ctx.quadraticCurveTo(s * 0.12, -s * 0.62, s * 0.16, -s * 0.5);
+    ctx.quadraticCurveTo(s * 0.08, -s * 0.4, s * 0.04, -s * 0.28);
+    ctx.closePath();
+    ctx.fillStyle = pal.body; ctx.fill();
+    ctx.strokeStyle = pal.outline; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(s * 0.14, -s * 0.52); ctx.lineTo(s * 0.28, -s * 0.48); ctx.lineTo(s * 0.14, -s * 0.44);
+    ctx.closePath(); ctx.fillStyle = pal.beak; ctx.fill();
+  } else if (name === 'dolphin') {
+    // dorsal fin
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.04, -s * 0.3); ctx.quadraticCurveTo(0, -s * 0.55, s * 0.1, -s * 0.3);
+    ctx.closePath(); ctx.fillStyle = pal.ear; ctx.fill();
+    ctx.strokeStyle = pal.outline; ctx.lineWidth = 1.5; ctx.stroke();
+  } else if (name === 'giraffe') {
+    for (var gf = -1; gf <= 1; gf += 2) {
+      ctx.beginPath();
+      ctx.moveTo(gf * s * 0.12, -s * 0.28);
+      ctx.lineTo(gf * s * 0.12, -s * 0.46);
+      ctx.lineTo(gf * s * 0.2, -s * 0.46);
+      ctx.lineTo(gf * s * 0.2, -s * 0.28);
+      ctx.closePath(); ctx.fillStyle = pal.horn; ctx.fill();
+      ctx.strokeStyle = pal.outline; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(gf * s * 0.16, -s * 0.48, s * 0.045, 0, Math.PI * 2);
+      ctx.fillStyle = pal.ear; ctx.fill();
+      this._mascotEar(gf * s * 0.3, -s * 0.18, s * 0.1, s * 0.18, gf * 0.4, pal);
+    }
+  } else if (name === 'hedgehog') {
+    // spiky back peeking above
+    ctx.fillStyle = pal.spike;
+    for (var hi = -3; hi <= 3; hi++) {
+      ctx.beginPath();
+      ctx.moveTo(hi * s * 0.07 - s * 0.03, -s * 0.22);
+      ctx.lineTo(hi * s * 0.07, -s * 0.42 - Math.abs(hi) * s * 0.01);
+      ctx.lineTo(hi * s * 0.07 + s * 0.03, -s * 0.22);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(-s * 0.26, -s * 0.2, s * 0.1, 0, Math.PI * 2);
+    ctx.moveTo(s * 0.36, -s * 0.2);
+    ctx.arc(s * 0.26, -s * 0.2, s * 0.1, 0, Math.PI * 2);
+    ctx.fillStyle = pal.ear; ctx.fill();
+  } else if (name === 'turtle') {
+    // no ears — shell ridge drawn with body markings
+  } else {
+    // panda / otter / raccoon / tiger round ears
+    ctx.beginPath();
+    ctx.arc(-s * 0.28, -s * 0.26, s * 0.14, 0, Math.PI * 2);
+    ctx.moveTo(s * 0.42, -s * 0.26);
+    ctx.arc(s * 0.28, -s * 0.26, s * 0.14, 0, Math.PI * 2);
+    ctx.fillStyle = pal.ear; ctx.fill();
+    ctx.strokeStyle = pal.outline; ctx.lineWidth = 2; ctx.stroke();
+    if (name === 'panda') {
+      ctx.beginPath();
+      ctx.arc(-s * 0.28, -s * 0.26, s * 0.14, 0, Math.PI * 2);
+      ctx.moveTo(s * 0.42, -s * 0.26);
+      ctx.arc(s * 0.28, -s * 0.26, s * 0.14, 0, Math.PI * 2);
+      ctx.fillStyle = '#5B3A8C'; ctx.fill();
+    }
+  }
+
+  // body
+  this.ellipsePath(0, s * 0.06, s * 0.38, s * 0.36);
+  ctx.fillStyle = pal.body;
+  ctx.fill();
+  ctx.strokeStyle = pal.outline;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // body markings (under belly / face so the avatar circle is untouched)
+  if (name === 'tiger') {
+    ctx.strokeStyle = pal.stripe; ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(1.5, s * 0.035);
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.07, -s * 0.27); ctx.lineTo(-s * 0.05, -s * 0.18);
+    ctx.moveTo(0, -s * 0.29); ctx.lineTo(0, -s * 0.19);
+    ctx.moveTo(s * 0.07, -s * 0.27); ctx.lineTo(s * 0.05, -s * 0.18);
+    ctx.moveTo(-s * 0.36, s * 0.0); ctx.lineTo(-s * 0.27, s * 0.03);
+    ctx.moveTo(s * 0.36, s * 0.0); ctx.lineTo(s * 0.27, s * 0.03);
+    ctx.stroke(); ctx.lineCap = 'butt';
+  } else if (name === 'giraffe') {
+    ctx.fillStyle = pal.spot;
+    this.ellipsePath(-s * 0.22, -s * 0.14, s * 0.07, s * 0.06); ctx.fill();
+    this.ellipsePath(s * 0.24, s * 0.1, s * 0.08, s * 0.06); ctx.fill();
+    this.ellipsePath(-s * 0.08, s * 0.22, s * 0.06, s * 0.05); ctx.fill();
+  } else if (name === 'raccoon') {
+    ctx.fillStyle = pal.mask;
+    this.ellipsePath(-s * 0.14, -s * 0.18, s * 0.1, s * 0.06); ctx.fill();
+    this.ellipsePath(s * 0.14, -s * 0.18, s * 0.1, s * 0.06); ctx.fill();
+  } else if (name === 'turtle') {
+    ctx.fillStyle = pal.shell;
+    this.ellipsePath(0, -s * 0.02, s * 0.28, s * 0.18); ctx.fill();
+    ctx.strokeStyle = pal.outline; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.14, -s * 0.02); ctx.lineTo(s * 0.14, -s * 0.02);
+    ctx.moveTo(0, -s * 0.14); ctx.lineTo(0, s * 0.1);
+    ctx.stroke();
+  }
+
+  // belly patch
+  this.ellipsePath(0, s * 0.14, s * 0.22, s * 0.2);
+  ctx.fillStyle = pal.belly;
+  ctx.fill();
+
+  // face circle region — slightly below geometric center so WeChat avatar
+  // sits in the body's upper pocket instead of floating too high
+  var fr = s * 0.24;
+  var fy = s * 0.12;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(0, fy, fr, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.clip();
+  if (this.avatarReady && this.avatarImg && this.avatarImg.width) {
+    var iw = this.avatarImg.width;
+    var ih = this.avatarImg.height;
+    var side = Math.min(iw, ih);
+    var sx = (iw - side) / 2;
+    var sy = (ih - side) / 2;
+    ctx.drawImage(this.avatarImg, sx, sy, side, side, -fr, fy - fr, fr * 2, fr * 2);
+  } else {
+    // placeholder cute face
+    ctx.fillStyle = '#FFE8D6';
+    ctx.fillRect(-fr, fy - fr, fr * 2, fr * 2);
+    ctx.fillStyle = '#5C4A3A';
+    ctx.beginPath();
+    ctx.arc(-fr * 0.35, fy - fr * 0.1, fr * 0.13, 0, Math.PI * 2);
+    ctx.arc(fr * 0.35, fy - fr * 0.1, fr * 0.13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, fy + fr * 0.22, fr * 0.24, 0.1, Math.PI - 0.1);
+    ctx.strokeStyle = '#E07A5F';
+    ctx.lineWidth = Math.max(2, fr * 0.1);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // face ring
+  ctx.beginPath();
+  ctx.arc(0, fy, fr, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, fy, fr, 0, Math.PI * 2);
+  ctx.strokeStyle = pal.outline;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // fish eye sparkle / chick beak accents outside face for non-avatar readability when tiny — skip
+
+  ctx.restore();
+};
+
+Render.prototype._mascotEar = function (x, y, w, h, rot, pal) {
+  var ctx = this.ctx;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  this.ellipsePath(0, -h * 0.35, w * 0.55, h * 0.5);
+  ctx.fillStyle = pal.ear;
+  ctx.fill();
+  ctx.strokeStyle = pal.outline;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  this.ellipsePath(0, -h * 0.32, w * 0.28, h * 0.32);
+  ctx.fillStyle = '#FFB4C4';
+  ctx.fill();
+  ctx.restore();
+};
+
+Render.prototype._mascotTriEar = function (x, y, size, pal) {
+  var ctx = this.ctx;
+  ctx.beginPath();
+  ctx.moveTo(x - size * 0.45, y + size * 0.2);
+  ctx.lineTo(x, y - size * 0.85);
+  ctx.lineTo(x + size * 0.45, y + size * 0.2);
+  ctx.closePath();
+  ctx.fillStyle = pal.ear;
+  ctx.fill();
+  ctx.strokeStyle = pal.outline;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+};
+

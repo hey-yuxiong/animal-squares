@@ -1,2 +1,33 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,l=Math.LOG10E,m=Math.PI,n=Math.SQRT1_2,o=Math.SQRT2;var p=26,q=64,r=9,s=30,t=21,u=64,v=7,w=6,x=85,y=1,z=40,A=3,B=40,C=64,D=72,F=82,H=37,J=85,K=66,L=49,M=40,N=31,O=77,P=44,Q=84,R=72,S=48,T=48,U=23,V=91,W=1,X=43,Y=95,Z=90,_0=52,_1=82,_2=78,_3=33,_4=13,_5=94,_6=24,_7=12,_8=80,_9=86,ba=32,bb=26,bc=77,bd=72,be=71,bf=70,bg=3,bh=40,bi=93,bj=14,bk=31,bl=91,bm=15,bn=53,bo=94,bp=9,bq=45,br=81,bs=29,bt=45,bu=48,bv=84,bw=14,bx=72,by=81,bz=61,bA=41,bB=15,bC=58,bD=99,bE=3,bF=88,bG=22,bH=49,bI=27,bJ=73;var bK=w*w+bv*bv+48*48+90*90>=48*bv+6*S+84*90+90*6,bL=c((64+58+40)/3)>=c(e((a(bC)+a(40)+a(64))/3)),bM=c((13+be+72+7)/4)>=c(e((a(_4)+a(v)+a(72)+a(71))/4)),bN=g(2*a(f(bg*bg+64*bq)))>g(a(3*3+C*C)+a(bq*45+bg*3)),bO=g(2*a(f(bC*bg+D*94)))<=g(a(58*58+72*72)+a(94*_5+bg*bg)),bP=70*70+N*31+x*x>=70*31+x*70+31*85,bQ=24*24+bd*bd+T*48+84*bv>=48*bv+bv*bd+72*24+24*48,bR=g(2*a(f(3*A+81*_1)))<=g(a(br*br+A*3)+a(_1*82+3*A)),bS=c((77+bp+B)/3)<c(e((a(O)+a(9)+a(B))/3)),bT=g(2*a(f(85*26+44*94)))>g(a(P*P+J*85)+a(94*_5+26*26)),bU=c((bI+O+W)/3)<c(e((a(O)+a(W)+a(27))/3)),bV=L*49+V*91+22*22<22*V+L*22+V*49,bW=g(2*a(f(12*bd+bx*66)))<=g(a(bx*72+_7*12)+a(66*K+72*bd)),bX=37*H+12*12+bB*bB<H*12+bB*H+_7*bB,bY=c((bi+bI+9)/3)<c(e((a(r)+a(93)+a(27))/3)),bZ=g(2*a(f(15*z+26*9)))<=g(a(26*bb+15*15)+a(40*40+r*r)),b0=40*40+K*K+bw*14<14*40+40*K+K*14,b1=c((L+40+82+by)/4)>=c(e((a(by)+a(49)+a(F)+a(z))/4)),b2=Z*Z+72*R+V*91+B*40<V*Z+40*72+72*V+Z*B,b3=g(2*a(f(26*94+24*bA)))<=g(a(_6*24+26*p)+a(_5*94+bA*bA)),b4=p*26+64*64+M*M<p*q+64*40+40*p,b5=c((93+_7+V+bn)/4)<c(e((a(53)+a(91)+a(93)+a(_7))/4)),b6=bI*27+88*88+6*6<bF*w+w*bI+bI*bF,b7=c((q+13+40)/3)>=c(e((a(_4)+a(40)+a(q))/3)),b8=bg*bg+D*72+y*y+9*r<1*r+9*bg+D*y+3*D,b9=40*40+91*91+S*S+45*45<bq*48+40*bq+91*40+S*91,ca=95*Y+72*R+81*br+70*bf>=72*br+95*bf+br*95+bf*72,cb=61*bz+_6*24+82*82>=bz*_1+82*_6+24*bz,cc=c((78+bw+bb)/3)>=c(e((a(26)+a(_2)+a(bw))/3)),cd=s*30+be*be+z*40>=be*40+z*s+30*71,ce=c((52+91+_4)/3)>=c(e((a(52)+a(_4)+a(bl))/3)),cf=c((ba+bv+40+26)/4)<c(e((a(M)+a(84)+a(32)+a(bb))/4)),cg=g(2*a(f(3*bs+72*N)))>g(a(bE*3+R*R)+a(N*31+bs*29)),ch=bE*3+61*bz+B*40+70*bf>=bz*40+3*61+B*70+bf*3,ci=48*T+84*bv+3*3+91*bl<48*bl+84*48+A*84+bl*3,cj=88*88+Y*Y+86*_9<88*_9+86*Y+Y*88,ck=c((by+64+bw)/3)<c(e((a(64)+a(by)+a(14))/3)),cl=bC*bC+30*30+29*29+F*F>=29*30+82*bC+30*F+58*29,cm=_2*_2+48*bu+p*26+bn*53<bn*_2+bu*bn+78*p+26*bu,cn=53*bn+40*B+99*bD+72*72>=bn*bD+R*40+40*53+bD*R;var co,cp,k,cq,cs,ct,cu,cv,cw,cx,cy,cz,cA,cB,cC,cD,cE,cF,cG,cH,cI,E,G,I;var cJ=+ch;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cK={e:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cL="";var cM=new Array(13);cL=cK.e("SROLOCredneR",6);cM[0]=cL.s(6);cL=cK.e("stropxe",7);cM[1]=cL.s(7);cL=cK.e("sj.srats/.sj.pupop/.sj.snoci/.sj.emeht/.",10);cM[2]=cL.s(10);cL=cK.e("sj.tocsam/.",11);cM[3]=cL.s(11);cL=cK.e("sj.slamina/.sj.stceffe/.sj.snottub/.SEMAN_LAMINA",12);cM[4]=cL.s(12);cL=cK.e("sj.reredner/.",13);cM[5]=cL.s(13);cL=cK.e("sj.dnuorgkcab/.SLAMINA_CISSALC",15);cM[6]=cL.s(15);cL=cK.e("sj.weiv-niw/senecs/..sj.weiv-van/senecs/..",21);cM[7]=cL.s(21);cL=cK.e("sj.weiv-ylop/senecs/..sj.weiv-emoh/senecs/..",22);cM[8]=cL.s(22);cL=cK.e("sj.weiv-yliad/senecs/..sj.weiv-level/senecs/..",23);cM[9]=cL.s(23);cL=cK.e("sj.weiv-sgnittes/senecs/..",26);cM[10]=cL.s(26);cL=cK.e("sj.weiv-noitcelloc/senecs/..",28);cM[11]=cL.s(28);cL=cK.e("sj.weiv-tceles-level/senecs/..",30);cM[12]=cL.s(30);var cN="undefined,";function cO(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cP=cO(cN);if(cJ){co=cM[2][0];cp=cM[5][0];k=cM[0][0];cq=cM[3][0];cs=cM[6][1];ct=cM[2][1];cu=cM[4][1];cv=cM[2][2];cw=cM[2][3];cx=cM[4][2];cy=cM[4][3];cz=cM[7][0];cA=cM[8][0];cB=cM[9][0];cC=cM[8][1];cD=cM[7][1];cE=cM[9][1];cF=cM[12][0];cG=cM[11][0];cH=cM[10][0];cI=cM[1][0];E=cM[0][1];G=cM[4][0];I=cM[6][0]}cJ=0;cL=null;cN=null;var theme=require(co);var Render=require(cp)[k];require(cq);require(cs);require(ct);require(cu);require(cv);require(cw);require(cx);require(cy);require(cz);require(cA);require(cB);require(cC);require(cD);require(cE);require(cF);require(cG);require(cH);module[cI]={[k]:Render,[E]:theme[E],[G]:theme[G],[I]:theme[I]};
-//# sourceMappingURL=index.js.map
+/**
+ * Render assembly: the Render class (js/ui/renderer.js) plus every drawing mixin.
+ * Same exports as the former js/render.js: { Render, COLORS, ANIMAL_NAMES, CLASSIC_ANIMALS }.
+ */
+var theme = require('./theme.js');
+var Render = require('./renderer.js').Render;
+
+// Shared widgets
+require('./mascot.js');
+require('./background.js');
+require('./icons.js');
+require('./buttons.js');
+require('./popup.js');
+require('./stars.js');
+require('./effects.js');
+require('./animals.js');
+// Scene views
+require('../scenes/nav-view.js');
+require('../scenes/home-view.js');
+require('../scenes/level-view.js');
+require('../scenes/poly-view.js');
+require('../scenes/win-view.js');
+require('../scenes/daily-view.js');
+require('../scenes/level-select-view.js');
+require('../scenes/collection-view.js');
+require('../scenes/settings-view.js');
+
+module.exports = {
+  Render: Render,
+  COLORS: theme.COLORS,
+  ANIMAL_NAMES: theme.ANIMAL_NAMES,
+  CLASSIC_ANIMALS: theme.CLASSIC_ANIMALS
+};

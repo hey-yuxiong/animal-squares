@@ -1,2 +1,424 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=36,p=90,q=62,r=13,s=42,t=44,u=36,v=99,w=91,x=5,y=68,z=16,A=46,B=89,C=88,D=4,E=90,F=51,G=51,H=79,I=6,J=47,K=4,L=18,M=48,N=13,O=13,P=90,Q=43,R=31,S=1,T=27,U=27,V=98,W=69,X=79,Y=31,Z=17,_0=61,_1=35,_2=32,_3=28,_4=21,_5=66,_8=29,ba=30,bb=59,bc=13,bd=73,bf=56,bg=27,bh=44,bi=37,bj=10,bk=48,bm=33,bn=30,bo=75,bp=87,bq=74,br=55,bs=50,bt=72,bu=38,bv=12,bx=56,by=84,bz=97,bA=75,bB=88,bC=36,bD=99,bE=76,bF=13,bG=83,bH=98,bI=25,bJ=8,bK=80,bL=94;var bM=4*4+ba*30+bG*83+bq*74>=bq*D+D*83+30*74+83*ba,bN=c((13+79+bD+_1)/4)>=c(e((a(79)+a(O)+a(99)+a(35))/4)),bO=g(2*a(f(99*bh+62*62)))<=g(a(62*62+bD*99)+a(62*q+44*44)),bP=c((H+_0+16)/3)<c(e((a(H)+a(_0)+a(z))/3)),bS=g(2*a(f(_2*32+51*bt)))>g(a(51*G+_2*32)+a(bt*72+_2*32)),bT=g(2*a(f(88*B+8*q)))<=g(a(C*C+bJ*8)+a(B*89+q*62)),bU=bm*bm+I*I+94*bL<6*94+94*bm+33*I,bV=g(2*a(f(46*46+N*48)))>g(a(46*A+13*N)+a(M*48+46*A)),bW=g(2*a(f(61*M+56*91)))<=g(a(61*61+56*bx)+a(w*91+48*48)),bX=g(2*a(f(R*L+74*u)))<=g(a(R*31+74*74)+a(u*36+L*L)),bY=g(2*a(f(29*P+91*z)))<=g(a(w*w+29*_8)+a(16*z+90*P)),bZ=g(2*a(f(28*R+Y*ba)))>g(a(_3*28+Y*Y)+a(ba*ba+31*R)),b0=g(2*a(f(bv*bI+v*99)))<=g(a(v*v+12*bv)+a(99*99+bI*bI)),b1=c((1+t+48+ba)/4)>=c(e((a(S)+a(44)+a(bk)+a(30))/4)),b2=c((bc+36+4)/3)<c(e((a(4)+a(o)+a(bc))/3)),b3=bf*bf+G*G+79*X<bf*51+79*56+51*79,b4=g(2*a(f(51*p+90*79)))<=g(a(P*P+G*51)+a(H*79+90*90)),b5=Y*Y+13*13+66*66>=Y*13+O*_5+_5*Y,b6=c((36+bH+x+bJ)/4)<c(e((a(5)+a(36)+a(8)+a(bH))/4)),b7=g(2*a(f(bs*50+68*bD)))>g(a(68*y+bs*bs)+a(bD*99+bs*bs)),b8=c((21+27+73+bc)/4)<c(e((a(bg)+a(_4)+a(bc)+a(bd))/4)),b9=w*w+4*D+62*62+98*98<q*4+w*q+4*98+98*w,ca=g(2*a(f(Q*y+42*42)))>g(a(s*s+Q*Q)+a(68*y+s*s)),cb=g(2*a(f(72*72+27*bL)))<=g(a(72*bt+27*27)+a(bt*bt+94*94)),cc=g(2*a(f(29*29+V*bc)))<=g(a(_8*_8+V*V)+a(29*_8+13*bc)),cd=c((27+31+87)/3)>=c(e((a(bp)+a(R)+a(U))/3)),ce=g(2*a(f(99*99+R*13)))>g(a(R*31+v*v)+a(v*v+13*bF)),cf=c((z+32+55)/3)<c(e((a(32)+a(16)+a(55))/3)),cg=48*48+_4*21+I*6+X*X>=M*I+_4*79+X*48+6*_4,ch=bs*50+73*73+L*L<50*18+73*bs+L*bd,ci=c((50+90+t)/3)<c(e((a(90)+a(bs)+a(44))/3)),cj=g(2*a(f(62*32+F*bG)))>g(a(62*q+51*51)+a(bG*bG+32*_2)),ck=88*88+F*51+bj*bj+bs*50<bB*51+bs*88+F*10+bj*50,cl=g(2*a(f(1*56+73*bd)))<=g(a(73*73+1*1)+a(bf*56+73*bd)),cm=g(2*a(f(99*bD+bu*C)))>g(a(99*bD+bu*38)+a(99*bD+88*C)),cn=79*79+_5*_5+73*bd>=X*73+bd*66+_5*79,co=c((27+13+C+o)/4)>=c(e((a(27)+a(o)+a(88)+a(13))/4)),cp=91*91+27*T+4*4+27*27>=27*4+91*27+27*bg+4*91,cq=g(2*a(f(4*K+H*bh)))<=g(a(H*H+K*K)+a(bh*44+K*4)),cs=c((4+90+13+bp)/4)<c(e((a(90)+a(N)+a(4)+a(87))/4));var ct,cu,cv,cw,cx,cy,cz,cA,cB,cC,cD,cE,cF,cG,_6,_7,be,_9,cH,bl,bw,bQ,bR;var cI,cJ,cK,cL,cM,cN,cO,cP,cQ,cR,cS,cT,cU,cV,cW;var cX,cY,cZ,c0,c1,c2,c3,c4,c5;var c6=+bN;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var c7={l:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var c8="";var c9=new Array(23);c8=c7.l("s:bcactadi",2);c9[0]=c8.s(2);c8=c7.l("}n{xamnimpam",3);c9[1]=c8.s(3);c8=c7.l("riapemanswordeeseziselorslocksatsloshsupemastxetreit",4);c9[2]=c8.s(4);c8=c7.l("semanenolaerocspirtsecilsseulctraparoolfstcerobmocylppaselorsmota",5);c9[3]=c8.s(5);c8=c7.l("tArahcretliftegrattcirtserauqssnekotelgnishtgnel",6);c9[4]=c8.s(6);c8=c7.l("stropxeroFelurecalpersnoigerscirtemtsegralpaCelorhcaErof",7);c9[5]=c8.s(7);c8=c7.l("emas_owtetelpmoctxeTksatmotAlavesj.gnr/.llacllornoitulos",8);c9[6]=c8.s(8);c8=c7.l("sriap_owtpirts_owtenola_owtezis_riaphtiw_pmocezis_pmocNC_LAMINAyfignirtsemaNtrohsSETALPMETsj.atem/.",9);c9[7]=c8.s(9);c8=c7.l("的大最是块的在所伴伙块一同在}A{和伴伙trapa_hcae条长是块的在所}A{块一同在都}A{有所emas_eerhtgnirtShsah23yrreblumsnoititrap",10);c9[8]=c8.s(10);c8=c7.l("erauqs_riap块的同不在各}A{只每块一同在}B{和}A{形方正是块的在所}A{sj.revlos/.fOsnoitulos",11);c9[9]=c8.s(11);c8=c7.l("pirts_erauqserauqs_trapa条长是且，块同}A{只两tsegral_pmoc块一同在不}B{和}A{YREVE_KCOLNUsemaNevloserksaTetaulave",12);c9[10]=c8.s(12);c8=c7.l("ton_htiw_pmoc物动的别有没且，大最块伴伙块一同在框}A{只 2 把TNUOC_RETRATSweiVnoititrapSNOITULOS_XAMleveLetarocedsj.stnairav/.",13);c9[11]=c8.s(13);c8=c7.l("格 }n{ 好正块的在所伴伙ytreporPnwOsah",14);c9[12]=c8.s(14);c8=c7.l("trapa_ezis_pmoc块一独单}B{，块同}A{只两形方正是且，块同}B{和}A{格 }n{ 好正块的在所}A{xednIrehtaerBsixednIroFtnairavxednIroFpaCelorxednIllaclloRsisj.ytluciffid/.",15);c9[13]=c8.s(15);c8=c7.l("块这在不}B{，块同}A{和伴伙条长是块}B{，形方正是块}A{",16);c9[14]=c8.s(16);c8=c7.l("SLEVEL_GNIDRAOBNO",17);c9[15]=c8.s(17);c8=c7.l("enola_tsegral_pmoc块同也}C{只两，块同}B{和}A{形方正是块}A{，开分}B{和}A{snoituloSetaremune",18);c9[16]=c8.s(18);c8=c7.l("块这在不}A{，格 }n{ 好正块伴伙格 }n{ 好正且，块同}B{和}A{",19);c9[17]=c8.s(19);c8=c7.l("LEVEL_TSRIF_LLACLLORLEVEL_OBMOC_LLACLLOR",20);c9[18]=c8.s(20);c8=c7.l("xednIroFleveLllacllor",21);c9[19]=c8.s(21);c8=c7.l(":1v-llacllor-serauqs-lamina",27);c9[20]=c8.s(27);c8=c7.l(":1v-reit-llacllor-serauqs-lamina",32);c9[21]=c8.s(32);c8=c7.l(":1v-seman-llacllor-serauqs-lamina:1v-draob-llacllor-serauqs-lamina",33);c9[22]=c8.s(33);var da='11,A,H,J,F,C,K,B,G,I,M,E,D,L,N,Y,x,C*,O,PV&+",J@';function db(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var dc=db(da);if(c6){ct=dc[0];cu=dc[1];cv=dc[2];cw=dc[3];cx=dc[4];cy=dc[5];cz=dc[6];cA=dc[7];cB=dc[8];cC=dc[9];cD=dc[10];cE=dc[11];cF=dc[12];cG=c9[3][8];_6="r";_7="c";be="h";_9="w";cH=c9[3][2];bl="v";bw="n";bQ="i";bR="j";cI="小";cJ=":";cK="L";cL=c9[5][0];cM="P";cN=c9[6][2];cO=c9[8][1];cP=c9[8][2];cQ=c9[9][1];cR=c9[16][0];cS=c9[11][0];cT=c9[5][6];cU=c9[13][3];cV=c9[13][0];cW=c9[13][4];cX=c9[15][0];cY=c9[7][0];cZ=c9[7][4];c0=c9[11][4];c1=c9[10][2];c2="A";c3="B";c4="C";c5=c9[5][7]}c6=0;c8=null;da=null;function dd(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var de=[ct,2,cu,4,cv,0,8,9,cw,10,3,cx,cy,cz,5,cA,cB,1,6,cC,cD,cE,cF,7];var df=7;var dg=[6,0,5,7,cz,9,1,4,ct,3,10,8,2];var dh=[2,7,3,4,9,ct,1,10,8,6,5,0];var di=1;var dj=0;var dk=[3];if(g(2*a(f(V*X+bq*bq)))<=g(a(bq*bq+V*V)+a(X*X+bq*bq)))dd(de,cz,ct);if(ch)dd(de,5,cA);if(bX)dd(de,cB,5);if(bu*bu+w*w+C*C>=C*w+bu*C+w*bu)df=9;if(M*M+br*br+A*A+p*p>=p*br+A*p+br*M+M*A)dd(dg,6,7);if(b7)dd(dg,3,9);if(b0)dd(dg,8,1);if(bT)dd(dh,9,7);if(b8)dd(dh,10,6);if(cp)dd(dh,3,10);if(b1)di+=1;if(g(2*a(f(bq*U+N*J)))>g(a(N*N+bq*bq)+a(U*U+J*J)))di+=0;if(cl)dj+=cz;if(c((z+bq+bo+u)/4)<c(e((a(bq)+a(bo)+a(z)+a(u))/4)))dj+=1;if(co)dk=[cE,8,4,10,2,0,cz,5,ct,1,6,cw,cx,cD,9,7,3];var dl=df;var dm=dk[cG](0);let tierForIndex,blockOf,swapOps,cloneLevelShallow,evaluateTask,clueIn,distinctRoles,fitTemplate,twoCuts,shuffleWith,isRollcallIndex,shortName,cloneClues,decorateLevel,partitionView,evalAtom,taskText,resolveNames,solutionsOf,ambiguate,rollcallLevelForIndex,cellsToRect,inRect,roleCapForIndex;w0_o:for(let a of de){if(b6)df=3;switch(a){case 0:decorateLevel=function(a,b){var c=c9,d=c[2],e=c[4],f=c[6],g=c[3],h=e[1],i=g[3],j=e[0],k=g[7],l=c[2][4],m=c[5][3];var n,o,p,q,r;b=b||{};q=mulberry32(hashString(c[20][0]+(b[d[9]]||0)));n=b[d[0]]||h;o=b[c[5][1]]||1;p=function(a){return shuffleWith(TEMPLATES[c9[4][6]](function(b){return b[c9[2][0]]===a&&distinctRoles(b)<=o}),q)};r=b[e[4]]?[n]:n===i?[i,h]:[h];for(var s=0;s<r[j];s++){var t,u;u=p(r[s]);t=r[s]===i?[2,1,1]:[1,1];for(var v=0;v<t[j];v++){var w;w=ambiguate(a,q,t[v]);if(!w)continue;for(var x=0;x<u[j];x++){var y,z;y=fitTemplate(u[x],a,w[k],w[l],q);if(!y)continue;z=cloneLevelShallow(a);z[k]=w[k];z[f[0]]=w[l][y[e[5]]][c[1][0]](function(a){return function(){let b;b={[_6]:0,[_7]:0,[be]:0,[_9]:0};b[_6]=a[_6];b[_7]=a[_7];b[be]=a[be];b[_9]=a[_9];return b}[c9[3][2]]()});z[f[1]]=function(){var a=c9,od=a[2][5],oe=a[4][2],og=a[8][0];let b;b={[bl]:0,[od]:0,[oe]:0,[og]:0};b[bl]=1;b[od]=function(){var a=c9,b=a[0][0],c=a[2][0];let d;d=function(){var a=c9,oj=a[0][0],ol=a[2][0];let b;b={[oj]:0,[ol]:0,[bw]:0};b[oj]=0;b[ol]=0;b[bw]=0;return b}[a[3][2]]();d[b]=u[x][b];d[c]=u[x][c];d[bw]=y[bw];return d}[a[3][2]]();b[oe]=y[oe];b[og]=w[a[2][4]][a[4][0]];return b}[c[3][2]]();if(z[m])z[m]=null;return z}}}return a};break;case 1:ambiguate=function(a,b,c){var d=c9,e=dc,f=d[3],g=d[0],h=e[6],i=e[0],j=e[4],k=d[6][0],l=d[4][0],m=g[2],n=d[3][5],o=g[3];var p,q,r,s,t,u;q=shuffleWith(swapOps(a[k]),b);r=cloneClues(a[f[7]]),s={},u=0,p=null,t=0;for(var v=0;v<q[l]&&u<c&&t<e[13];v++){var w,x,y,z,A;A=q[v];if(s[A[bQ]]||s[A[bR]])continue;t++;z=a[k][A[bQ]],y=a[k][A[bR]];x=clueIn(r,z),w=clueIn(r,y);if(!x||!w)continue;w0_c:for(var B=0;B<4;B++){var C,D,E,F,G,H;let c=0,d=dl;w0_q:while(c<e[11]){++c;switch(d){case h:break w0_c;d=9;break;case 6:E[D[0]][D[1]]=G;d=2;break;case 7:if(!F||F[l]<u+2)continue w0_c;d=5;break;case 1:E[H[0]][H[1]]=C;d=6;break;case 9:H=A[m][Math[n](b()*A[m][l])],D=A[o][Math[n](b()*A[o][l])];d=10;break;case 10:E=cloneClues(r);d=i;break;case 2:F=solutionsOf(a,E);d=7;break;case j:p=F;d=0;break;case i:C=E[x[0]][x[1]],G=E[w[0]][w[1]];d=3;break;case 3:E[x[0]][x[1]]=null;d=8;break;case 4:u++;d=h;break;case 0:s[A[bQ]]=s[A[bR]]=1;d=4;break;case 8:E[w[0]][w[1]]=null;d=1;break;case 5:r=E;d=j;break;default:break}}}}return u?function(){var a=c9,oA=a[3][7],oB=a[2][4],oC=a[5][4];let b;b={[oA]:0,[oB]:0,[oC]:0};b[oA]=r;b[oB]=p;b[oC]=u;return b}[f[2]]():null};break;case 2:tierForIndex=function(a,b){var c=c9,d=dc,e=c[4][1];var f,g;g=(a|0)+1;if(g<ROLLCALL_COMBO_LEVEL)return e;f=g<d[14]?.5:g<d[15]?.6:.7;return b()<f?c[3][3]:e};break;case 3:shuffleWith=function(a,b){var c=c9;for(var d=a[c[4][0]]-1;d>0;d--){var e,f;e=Math[c[3][5]](b()*(d+1));f=a[d];a[d]=a[e];a[e]=f}return a};break;case 4:shortName=function(a){var b=c9,c=b[4];var d;d=ANIMAL_CN[a]||a||"";return d[c[0]]>=3&&d[c[7]](0)===cI?d[b[3][8]](1):d};break;case 5:twoCuts=function(a){var b=c9,c=b[2][3],d=b[3][2];var e,f;f=[];for(e=1;e<a[be];e++)f[c]([function(){let b;b={[_6]:0,[_7]:0,[be]:0,[_9]:0};b[_6]=a[_6];b[_7]=a[_7];b[be]=e;b[_9]=a[_9];return b}[d](),function(){let b;b={[_6]:0,[_7]:0,[be]:0,[_9]:0};b[_6]=a[_6]+e;b[_7]=a[_7];b[be]=a[be]-e;b[_9]=a[_9];return b}[d]()]);for(e=1;e<a[_9];e++)f[c]([function(){let b;b={[_6]:0,[_7]:0,[be]:0,[_9]:0};b[_6]=a[_6];b[_7]=a[_7];b[be]=a[be];b[_9]=e;return b}[d](),function(){let b;b={[_6]:0,[_7]:0,[be]:0,[_9]:0};b[_6]=a[_6];b[_7]=a[_7]+e;b[be]=a[be];b[_9]=a[_9]-e;return b}[d]()]);return f};break;case 6:fitTemplate=function(a,b,c,d,e){var f=c9,g=dc,h=f[2],i=f[3],j=g[17],k=i[5],l=f[0][1],m=f[2][3],n=i[4],o=f[4][0],p=i[1],q=i[2],r=i[0],s=i[10];var t,u,v,w,x,y,z,A;t=b[h[10]],w=b[h[6]];y=d[f[1][0]](function(a){return partitionView(t,w,a)});u=[],v=[];for(x=0;x<t*w;x++){var B,C,D;B=Math[k](x/w),D=x%w;if(c[B][D]!=null||y[0][l][x]<0)continue;u[m](x);C=y[0][n][y[0][l][x]];for(z=1;z<y[o];z++){var E;E=y[z][n][y[z][l][x]];if(E[_6]!==C[_6]||E[_7]!==C[_7]||E[be]!==C[be]||E[_9]!==C[_9]){v[m](x);break}}}if(u[o]<a[p][o]||!v[o])return null;A=null;for(var F=0;F<g[16];F++){var G,H;H={},G=[];for(z=0;z<a[p][o];z++){var I,J;J=e()<.7||z===0?v:u,I=-1;for(var K=0;K<8;K++){var L;L=J[Math[k](e()*J[o])];if(!H[L]){I=L;break}}if(I<0)break;H[I]=1;G[m](function(){var b=c9,c=b[3],oZ=b[2][7];let d;d={[_6]:0,[_7]:0,[oZ]:0};d[_6]=Math[c[5]](I/w);d[_7]=I%w;d[oZ]=a[c[1]][z];return d}[q]())}if(G[o]!==a[p][o])continue;w0_i:for(var M=0;M<y[o];M++){var N,O,P,Q,R,S,T;w0_s:for(let b of dg){switch(b){case 0:for(var U=0;U<y[o];U++){var V;if(U===M)continue;V=true;for(z=0;z<a[r][o]&&V;z++)V=evalAtom(a[r][z],y[U],G,T);if(!V)Q++};break;case 1:Q=0,O=0;break;case 2:if(!A||P>A[s])A=function(){var a=c9,b=a[4],o2=b[2],o3=b[5],o4=a[3][10];let c;c={[o2]:0,[o3]:0,[bw]:0,[o4]:0};c[o2]=G;c[o3]=M;c[bw]=T;c[o4]=P;return c}[q]();break;case 3:if(!Q)continue w0_i;break;case 4:if(!R)continue w0_i;break;case 5:S=N[l][G[0][_6]*w+G[0][_7]];break;case 6:N=y[M];break;case 7:if(S>=0)T=N[n][S][be]*N[n][S][_9];break;case 8:P=Q*10+(Q===y[o]-1?j:0)+O*6+e();break;case 9:for(z=0;z<a[r][o]&&R;z++)R=evalAtom(a[r][z],N,G,T);break;case 10:for(z=0;z<a[r][o];z++){for(U=0;U<y[o];U++)if(U!==M&&!evalAtom(a[r][z],y[U],G,T)){O++;break}};break;case g[0]:T=0;break;case g[6]:R=true;break;default:break}}}if(A&&A[s]>=j+10*(y[o]-1)+6*a[r][o])break}return A};break;case 7:taskText=function(a){var b=c9,c=b[2][5],d=b[5][5];var e,f;e=TEMPLATE_BY_ID[a[c][b[0][0]]];if(!e)return"";f=a[b[3][12]]||{};return e[b[2][1]][d](/\{([ABC])\}/g,function(a,b){return shortName(f[b])})[d](b[1][3],String(a[c][bw]))};break;case 8:cellsToRect=function(a,b){var c=c9,d=dc,e=c[3],f=d[18];var g,h,i,j;g=f,h=f,j=-1,i=-1;for(var k=0;k<a[c[4][0]];k++){var l,m;l=Math[e[5]](a[k]/b),m=a[k]%b;if(l<g)g=l;if(m<h)h=m;if(l>j)j=l;if(m>i)i=m}return function(){let a;a={[_6]:0,[_7]:0,[be]:0,[_9]:0};a[_6]=g;a[_7]=h;a[be]=j-g+1;a[_9]=i-h+1;return a}[e[2]]()};break;case 9:blockOf=function(a,b){var c=c9;return a[c[0][1]][b[_6]*a[c[2][6]]+b[_7]]};break;case 10:evaluateTask=function(a,b){var c=c9,d=c[2],e=c[4],f=c[2][5],g=c[3][0];var h,i,j;j=a&&a[c[6][1]];if(!j||!j[f])return null;i=TEMPLATE_BY_ID[j[f][c[0][0]]];if(!i)return null;h=partitionView(a[d[10]],a[d[6]],b||[]);for(var k=0;k<i[g][e[0]];k++)if(!evalAtom(i[g][k],h,j[e[2]],j[f][bw]))return false;return true};break;case ct:isRollcallIndex=function(a){var b;b=(a|0)+1;if(b<ROLLCALL_FIRST_LEVEL||a<ONBOARDING_LEVELS)return false;if(isBreatherIndex(a)||variantForIndex(a))return false;return b%ROLLCALL_SKIP_EVERY!==0};break;case cz:clueIn=function(a,b){for(var c=b[_6];c<b[_6]+b[be];c++)for(var d=b[_7];d<b[_7]+b[_9];d++)if(a[c][d]!=null)return[c,d];return null};break;case cx:inRect=function(a,b,c){return b>=a[_6]&&b<a[_6]+a[be]&&c>=a[_7]&&c<a[_7]+a[_9]};break;case cE:rollcallLevelForIndex=function(a,b){var c=c9,d=c[6],e=c[3][3],f=c[4][1];var g,h,i,j,k;if(!isRollcallIndex(a))return null;k=mulberry32(hashString(c[21][0]+a));h=tierForIndex(a,k),j=null;g=[];i=h===e?[e,f]:[f];for(var l=0;l<i[c[4][0]];l++){for(var m=0;m<ROLLCALL_BOARD_TRIES;m++){var n,o;if(!(m in g))g[m]=b(mulberry32(hashString(c[22][0]+a+(m?cJ+m:""))));o=g[m];if(!o||!o[d[0]])continue;if(!j)j=o;n=decorateLevel(o,function(){var b=c9,c=b[2],po=c[0],pp=b[4][4],pq=b[5][1],pr=c[9];let d;d={[po]:0,[pp]:0,[pq]:0,[pr]:0};d[po]=i[l];d[pp]=true;d[pq]=roleCapForIndex(a);d[pr]=cK+a+cJ+m+(l?b[0][4]:"");return d}[c[3][2]]());if(n[d[1]])return n}}return j};break;case cD:cloneLevelShallow=function(a){var b=c9;var c;c={};for(var d in a)if(a[b[12][0]](d))c[d]=a[d];return c};break;case cw:evalAtom=function(a,b,c,d){var e=c9,f=e[3],g=e[2],h=e[3][4],i=e[4][0];var j,k,l,m,n;k=a[0],l=blockOf(b,c[a[1]]);if(l<0)return false;n=b[h][l],j=n[be]*n[_9];switch(k){case g[2]:for(m=2;m<a[i];m++)if(blockOf(b,c[a[m]])!==l)return false;return true;case f[6]:var o={};for(m=1;m<a[i];m++){var p;p=blockOf(b,c[a[m]]);if(p<0||o[p])return false;o[p]=1}return true;case g[8]:return j===d;case e[4][3]:return n[be]===n[_9]&&j>=4;case f[9]:return Math[e[1][1]](n[be],n[_9])===1&&j>=3;case f[11]:for(m=0;m<c[i];m++)if(m!==a[1]&&blockOf(b,c[m])===l)return false;return true;case e[5][2]:for(m=0;m<b[h][i];m++)if(m!==l&&b[h][m][be]*b[h][m][_9]>=j)return false;return true}return false};break;case cA:swapOps=function(a){var b=c9,c=b[4][0],d=b[3][2];var e,f,g;e=[];for(f=0;f<a[c];f++)for(g=f+1;g<a[c];g++){var h,i,j,k,l;k=a[f],j=a[g],l=null;if(k[_6]===j[_6]&&k[be]===j[be]&&(k[_7]+k[_9]===j[_7]||j[_7]+j[_9]===k[_7]))l=function(){let a;a={[_6]:0,[_7]:0,[be]:0,[_9]:0};a[_6]=k[_6];a[_7]=Math[c9[1][1]](k[_7],j[_7]);a[be]=k[be];a[_9]=k[_9]+j[_9];return a}[d]();else if(k[_7]===j[_7]&&k[_9]===j[_9]&&(k[_6]+k[be]===j[_6]||j[_6]+j[be]===k[_6]))l=function(){let a;a={[_6]:0,[_7]:0,[be]:0,[_9]:0};a[_6]=Math[c9[1][1]](k[_6],j[_6]);a[_7]=k[_7];a[be]=k[be]+j[be];a[_9]=k[_9];return a}[d]();if(!l)continue;h=k[be]*k[_9],i=j[be]*j[_9];twoCuts(l)[b[5][0]](function(a){var b=c9,c=b[2][3],d=b[4][0];var l,m,n,o,p,q,r,s;s=a[0],m=a[1];if(s[_6]===k[_6]&&s[_7]===k[_7]&&s[be]===k[be]&&s[_9]===k[_9]||s[_6]===j[_6]&&s[_7]===j[_7]&&s[be]===j[be]&&s[_9]===j[_9])return;n=null,r=null;if(s[be]*s[_9]===h&&m[be]*m[_9]===i){n=s;r=m}else if(s[be]*s[_9]===i&&m[be]*m[_9]===h){n=m;r=s}if(!n)return;p=[],o=[];for(l=k[_6];l<k[_6]+k[be];l++)for(q=k[_7];q<k[_7]+k[_9];q++)if(inRect(n,l,q))p[c]([l,q]);for(l=j[_6];l<j[_6]+j[be];l++)for(q=j[_7];q<j[_7]+j[_9];q++)if(inRect(r,l,q))o[c]([l,q]);if(p[d]&&o[d])e[c](function(){var a=c9,b=a[0],pG=b[2],pH=b[3];let c;c={[bQ]:0,[bR]:0,[pG]:0,[pH]:0};c[bQ]=f;c[bR]=g;c[pG]=p;c[pH]=o;return c}[b[3][2]]())})}return e};break;case cu:roleCapForIndex=function(a){var b=c9,c=b[1][2];return Math[c](1,STARTER_COUNT+Math[b[3][5]](Math[c](0,a|0)/UNLOCK_EVERY)-1)};break;case cB:solutionsOf=function(a,b){var c=c9,d=c[2],e=c[2][4];var f;f=enumerateSolutions(a[d[10]],a[d[6]],b,ruleFor(a),MAX_SOLUTIONS+1,dc[19]);if(!f[c[6][5]]||f[e][c[4][0]]>MAX_SOLUTIONS)return null;return f[e][c[1][0]](function(b){return b[c9[1][0]](function(b){return cellsToRect(b,a[c9[2][6]])})})};break;case cv:distinctRoles=function(a){var b=c9;var c,d;c={},d=0;a[b[3][1]][b[5][0]](function(a){if(a!==cM&&!c[a]){c[a]=1;d++}});return d};break;case cy:cloneClues=function(a){return a[c9[1][0]](function(a){return a[c9[3][8]]()})};break;case cF:resolveNames=function(a,b,c){var d=c9,e=dc,f=d[4],g=f[2],h=d[5][0],i=f[0],j=d[3][8];var k,l,m,n,o,p,q;w0_u:for(let f of dh){switch(f){case 0:return m;break;case 1:m[g][h](function(a){var b=c9,c=b[2][7];if(a[c]!==cM&&!k[a[c]]){k[a[c]]=q[o%q[b[4][0]]];o++}});break;case 2:m=a&&a[d[6][1]];break;case 3:n=(b||[])[d[4][6]](function(a){return a!==c});break;case 4:m[d[2][1]]=taskText(m);break;case 5:if(!n[i])n=(b||[])[j]();break;case 6:p=c||q[o%q[i]];break;case 7:if(!m)return null;break;case 8:m[g][h](function(a){var b=c9,c=b[2][7];a[b[2][11]]=a[c]===cM?p:k[a[c]]});break;case 9:l=mulberry32(hashString(d[22][1]+JSON[d[7][3]](m[g][d[1][0]](function(a){return[a[_6],a[_7]]}))));break;case 10:m[d[3][12]]=k;break;case e[0]:q=shuffleWith(n[j](),l),k={},o=0;break;default:break}}};break;case cC:partitionView=function(a,b,c){var d=c9;var e,f,g,h;f=[];for(h=0;h<a*b;h++)f[h]=-1;for(h=0;h<c[d[4][0]];h++){var i;i=c[h];for(g=i[_6];g<i[_6]+i[be];g++)for(e=i[_7];e<i[_7]+i[_9];e++)f[g*b+e]=h}return function(){var a=c9,p0=a[3][4],p1=a[0][1],p2=a[2][6];let d;d={[p0]:0,[p1]:0,[p2]:0};d[p0]=c;d[p1]=f;d[p2]=b;return d}[d[3][2]]()};break;default:break}}var mulberry32=require(cN)[cO];var hashString=require(cN)[cP];var enumerateSolutions=require(cQ)[cR];var ruleFor=require(cS)[cT];var variantForIndex=require(cS)[cU];var isBreatherIndex=require(cV)[cW];var ONBOARDING_LEVELS=require(cV)[cX];var ANIMAL_CN=require(cY)[cZ];var STARTER_COUNT=require(cY)[c0];var UNLOCK_EVERY=require(cY)[c1];var ROLLCALL_FIRST_LEVEL=7;var ROLLCALL_COMBO_LEVEL=cv;var ROLLCALL_SKIP_EVERY=3;var MAX_SOLUTIONS=8;var ROLLCALL_BOARD_TRIES=4;let dn=0,dp=di;w0_w:while(dn<4){++dn;switch(dp){case 3:;dp=1;break;case 2:;dp=0;break;case 1:;dp=2;break;case 0:;dp=3;break;default:break}}var TEMPLATES=[function(){var a=c9,b=a[2],c=a[3],p6=a[0][0],p7=b[0],p8=c[1],p9=c[0],qa=b[1];let d={[p6]:0,[p7]:0,[p8]:0,[p9]:0,[qa]:0};d[p6]=a[6][6];d[p7]=a[4][1];d[p8]=[c2,c2];d[p9]=[[a[2][2],0,1]];d[qa]=a[11][5];return d}[cH](),function(){var a=c9,b=a[8],c=a[2],d=a[3],qf=a[0][0],qg=c[0],qh=d[1],qi=d[0],qj=c[1];let e={[qf]:0,[qg]:0,[qh]:0,[qi]:0,[qj]:0};e[qf]=b[3];e[qg]=a[4][1];e[qh]=[c2,c2,c2];e[qi]=[[a[2][2],0,1,2]];e[qj]=b[4];return e}[cH](),function(){var a=c9,b=a[2],c=a[3],qn=a[0][0],qo=b[0],qp=c[1],qq=c[0],qr=b[1],d=b[8];let e={[qn]:0,[qo]:0,[qp]:0,[qq]:0,[qr]:0};e[qn]=d;e[qo]=a[4][1];e[qp]=[c2];e[qq]=[[d,0]];e[qr]=a[13][5];return e}[cH](),function(){var a=c9,b=a[2],c=a[3],qw=a[0][0],qx=b[0],qy=c[1],qz=c[0],qA=b[1],d=a[4][3];let e={[qw]:0,[qx]:0,[qy]:0,[qz]:0,[qA]:0};e[qw]=d;e[qx]=a[4][1];e[qy]=[c2];e[qz]=[[d,0]];e[qA]=a[9][2];return e}[cH](),function(){var a=c9,b=a[2],c=a[3],qF=a[0][0],qG=b[0],qH=c[1],qI=c[0],qJ=b[1],d=c[9];let e={[qF]:0,[qG]:0,[qH]:0,[qI]:0,[qJ]:0};e[qF]=d;e[qG]=a[4][1];e[qH]=[c2];e[qI]=[[d,0]];e[qJ]=a[8][5];return e}[cH](),function(){var a=c9,b=a[2],c=a[3],qO=a[0][0],qP=b[0],qQ=c[1],qR=c[0],qS=b[1];let d={[qO]:0,[qP]:0,[qQ]:0,[qR]:0,[qS]:0};d[qO]=b[12];d[qP]=a[4][1];d[qQ]=[c2,c3];d[qR]=[[b[2],0,1]];d[qS]=a[9][3];return d}[cH](),function(){var a=c9,b=a[2],c=a[3],qW=a[0][0],qX=b[0],qY=c[1],qZ=c[0],q0=b[1],d=c[6];let e={[qW]:0,[qX]:0,[qY]:0,[qZ]:0,[q0]:0};e[qW]=d;e[qX]=a[4][1];e[qY]=[c2,c3];e[qZ]=[[d,0,1]];e[q0]=a[10][3];return e}[cH](),function(){var a=c9,b=a[2],c=a[3],q5=a[0][0],q6=b[0],q7=c[1],q8=c[0],q9=b[1];let d={[q5]:0,[q6]:0,[q7]:0,[q8]:0,[q9]:0};d[q5]=a[8][6];d[q6]=a[4][1];d[q7]=[c2,c2,c2];d[q8]=[[a[3][6],0,1,2]];d[q9]=a[9][4];return d}[cH](),function(){var a=c9,b=a[2],c=a[3],re=a[0][0],rf=b[0],rg=c[1],rh=c[0],rj=b[1];let d={[re]:0,[rf]:0,[rg]:0,[rh]:0,[rj]:0};d[re]=a[7][5];d[rf]=a[4][1];d[rg]=[cM];d[rh]=[[a[2][8],0]];d[rj]=a[12][1];return d}[cH](),function(){var a=c9,b=a[2],c=a[3],rn=a[0][0],ro=b[0],rp=c[1],rq=c[0],rr=b[1];let d={[rn]:0,[ro]:0,[rp]:0,[rq]:0,[rr]:0};d[rn]=a[7][6];d[ro]=a[4][1];d[rp]=[cM,c2];d[rq]=[[a[2][2],0,1]];d[rr]=a[8][7];return d}[cH](),function(){var a=c9,b=a[2],c=a[3],rv=a[0][0],rw=b[0],rx=c[1],ry=c[0],rz=b[1];let d={[rv]:0,[rw]:0,[rx]:0,[ry]:0,[rz]:0};d[rv]=a[10][4];d[rw]=a[4][1];d[rx]=[cM];d[ry]=[[a[5][2],0]];d[rz]=a[8][8];return d}[cH](),function(){var a=c9,b=a[2],c=a[3],rD=a[0][0],rE=b[0],rF=c[1],rG=c[0],rH=b[1];let d={[rD]:0,[rE]:0,[rF]:0,[rG]:0,[rH]:0};d[rD]=a[9][5];d[rE]=a[3][3];d[rF]=[c2,c3];d[rG]=[[a[2][2],0,1],[a[4][3],0]];d[rH]=a[13][6];return d}[cH](),function(){var a=c9,b=a[2],c=a[3],rL=a[0][0],rM=b[0],rN=c[1],rO=c[0],rP=b[1];let d={[rL]:0,[rM]:0,[rN]:0,[rO]:0,[rP]:0};d[rL]=a[7][7];d[rM]=a[3][3];d[rN]=[c2,c3];d[rO]=[[b[2],0,1],[b[8],0]];d[rP]=a[17][0];return d}[cH](),function(){var a=c9,b=a[3],c=a[2],rT=a[0][0],rU=c[0],rV=b[1],rW=b[0],rX=c[1];let d={[rT]:0,[rU]:0,[rV]:0,[rW]:0,[rX]:0};d[rT]=a[7][8];d[rU]=b[3];d[rV]=[c2,c2,c3];d[rW]=[[a[2][2],0,1],[b[11],2]];d[rX]=a[13][7];return d}[cH](),function(){var a=c9,b=a[3],c=a[2],r3=a[0][0],r4=c[0],r5=b[1],r6=b[0],r7=c[1];let d={[r3]:0,[r4]:0,[r5]:0,[r6]:0,[r7]:0};d[r3]=a[7][9];d[r4]=b[3];d[r5]=[c2,c2];d[r6]=[[a[2][2],0,1],[b[9],0]];d[r7]=a[10][5];return d}[cH](),function(){var a=c9,b=a[3],c=a[2],sb=a[0][0],sc=c[0],sd=b[1],se=b[0],sf=c[1];let d={[sb]:0,[sc]:0,[sd]:0,[se]:0,[sf]:0};d[sb]=a[10][6];d[sc]=b[3];d[sd]=[c2,c3];d[se]=[[b[6],0,1],[a[4][3],0]];d[sf]=a[16][1];return d}[cH](),function(){var a=c9,b=a[3],c=a[2],sj=a[0][0],sk=c[0],sl=b[1],sm=b[0],sn=c[1];let d={[sj]:0,[sk]:0,[sl]:0,[sm]:0,[sn]:0};d[sj]=a[10][7];d[sk]=b[3];d[sl]=[c2,c3];d[sm]=[[a[4][3],0],[b[9],1]];d[sn]=a[14][0];return d}[cH](),function(){var a=c9,b=a[2],c=a[3],sr=a[0][0],ss=b[0],st=c[1],su=c[0],sv=b[1],d=b[2];let e={[sr]:0,[ss]:0,[st]:0,[su]:0,[sv]:0};e[sr]=a[7][10];e[ss]=a[3][3];e[st]=[c2,c3,c4,c4];e[su]=[[d,0,1],[d,2,3]];e[sv]=a[16][2];return e}[cH](),function(){var a=c9,b=a[3],c=a[2],sA=a[0][0],sB=c[0],sC=b[1],sD=b[0],sE=c[1];let d={[sA]:0,[sB]:0,[sC]:0,[sD]:0,[sE]:0};d[sA]=a[16][3];d[sB]=b[3];d[sC]=[cM,c2];d[sD]=[[a[5][2],0],[b[11],0]];d[sE]=a[11][6];return d}[cH](),function(){var a=c9,b=a[3],c=a[2],sI=a[0][0],sJ=c[0],sK=b[1],sL=b[0],sM=c[1];let d={[sI]:0,[sJ]:0,[sK]:0,[sL]:0,[sM]:0};d[sI]=a[11][7];d[sJ]=b[3];d[sK]=[cM,c2,c3];d[sL]=[[a[2][2],0,1],[b[6],0,2]];d[sM]=a[14][1];return d}[cH](),function(){var a=c9,b=a[3],c=a[2],sQ=a[0][0],sR=c[0],sS=b[1],sT=b[0],sU=c[1];let d={[sQ]:0,[sR]:0,[sS]:0,[sT]:0,[sU]:0};d[sQ]=a[13][8];d[sR]=b[3];d[sS]=[cM,c2];d[sT]=[[a[2][8],0],[b[6],0,1]];d[sU]=a[17][1];return d}[cH]()];var TEMPLATE_BY_ID={};let dq=0,dr=dj;w0_y:while(dq<cF){++dq;switch(dr){case 1:;dr=cA;break;case cy:;dr=0;break;case cw:;dr=7;break;case cD:;dr=8;break;case 10:;dr=6;break;case ct:;dr=cw;break;case cA:;dr=cB;break;case 8:;dr=2;break;case cv:;dr=cD;break;case cx:;dr=ct;break;case cz:TEMPLATES[cL](function(a){TEMPLATE_BY_ID[a[c9[0][0]]]=a});dr=9;break;case cu:module[c5]=function(){var a=c9,b=dc,c=a[13],d=a[10],e=a[7],f=a[18],g=a[11],h=a[6],s2=c[1],s3=d[0],s4=e[1],s5=f[0],s6=g[1],s7=d[1],s8=a[9][0],s9=f[1],ta=h[3],tb=g[2],tc=a[19][0],td=c[2],te=e[2],tf=h[4],tg=g[3];let i;for(let a of dm){if(-1==a){}if(0==a){i[s2]=isRollcallIndex;continue}else if(1==a){i[s3]=evaluateTask;continue}else if(2==a){i[s4]=TEMPLATES;continue}else if(3==a){return i;continue}else if(4==a){i[s5]=ROLLCALL_COMBO_LEVEL;continue}else if(5==a){i[s6]=decorateLevel;continue}else if(6==a){i[s7]=resolveNames;continue}else if(7==a){i[s8]=solutionsOf;continue}else if(8==a){i[s9]=ROLLCALL_FIRST_LEVEL;continue}else if(9==a){i[ta]=evalAtom;continue}else if(10==a){i[tb]=MAX_SOLUTIONS;continue}else if(b[0]==a){i[tc]=rollcallLevelForIndex;continue}else if(b[6]==a){i[td]=roleCapForIndex;continue}else if(b[4]==a){i[te]=shortName;continue}else if(b[11]==a){i={[s9]:0,[s5]:0,[tb]:0,[s4]:0,[s2]:0,[td]:0,[s6]:0,[tc]:0,[s3]:0,[s7]:0,[tf]:0,[te]:0,[tg]:0,[ta]:0,[s8]:0};continue}else if(b[10]==a){i[tg]=partitionView;continue}else if(b[3]==a){i[tf]=taskText;continue}}}[cH]();dr=cz;break;case 5:;dr=cv;break;case 2:;dr=3;break;case 6:;dr=5;break;case 0:;dr=cE;break;case 3:;dr=cu;break;case 9:;dr=4;break;case cB:;dr=cy;break;case 7:;dr=1;break;case cE:;dr=10;break;case 4:;dr=cx;break;default:break}}
-//# sourceMappingURL=rollcall.js.map
+/**
+ * 点名任务 (roll-call objectives) — pure rules, no wx / canvas.
+ *
+ * A roll-call level shows a few animal tokens sitting in board cells plus ONE extra objective
+ * (「熊猫和水獭在同一块」…). Clearing the board still passes; the objective is needed for the
+ * 3rd star (see scoring.starsFor `task`).
+ *
+ * Why the board is re-shaped: normal boards have exactly one partition, so any objective would be
+ * fulfilled automatically. For a task level we move the clues of one or two neighbouring blocks so
+ * the board gets a SMALL number (2–8) of full partitions, then place tokens so the objective holds in
+ * one partition (the "target", stored as level.solution so hints lead there) and fails in the others.
+ * Every assignment is checked by enumerating all partitions (solver.enumerateSolutions); when nothing
+ * works the untouched unique board is used with no task.
+ *
+ * Deterministic: board + template + token cells depend only on the level index (seeded); the animal
+ * NAMES are resolved from the player's 图鉴 order, so they stay the same for that player.
+ */
+var mulberry32 = require('./rng.js').mulberry32;
+var hashString = require('./rng.js').hashString;
+var enumerateSolutions = require('./solver.js').enumerateSolutions;
+var ruleFor = require('./variants.js').ruleFor;
+var variantForIndex = require('./variants.js').variantForIndex;
+var isBreatherIndex = require('./difficulty.js').isBreatherIndex;
+var ONBOARDING_LEVELS = require('./difficulty.js').ONBOARDING_LEVELS;
+var ANIMAL_CN = require('./meta.js').ANIMAL_CN;
+var STARTER_COUNT = require('./meta.js').STARTER_COUNT;
+var UNLOCK_EVERY = require('./meta.js').UNLOCK_EVERY;
+
+var ROLLCALL_FIRST_LEVEL = 7;     // 1-based: first level that can carry a task
+var ROLLCALL_COMBO_LEVEL = 20;    // combos may appear from here
+var ROLLCALL_SKIP_EVERY = 3;      // every 3rd eligible level stays a pure puzzle (L % 3 === 0)
+var MAX_SOLUTIONS = 8;
+var ROLLCALL_BOARD_TRIES = 4;  // seeded boards tried before giving up on a task
+
+/* ---------------- schedule ---------------- */
+
+/** Does main-line level `index` (0-based) carry a 点名任务? */
+function isRollcallIndex(index) {
+  var L = (index | 0) + 1;
+  if (L < ROLLCALL_FIRST_LEVEL || index < ONBOARDING_LEVELS) return false;
+  if (isBreatherIndex(index) || variantForIndex(index)) return false;
+  return L % ROLLCALL_SKIP_EVERY !== 0;
+}
+
+/** 'single' | 'combo' for a task level. Gradual: singles only before 20, then a growing combo share. */
+function tierForIndex(index, rng) {
+  var L = (index | 0) + 1;
+  if (L < ROLLCALL_COMBO_LEVEL) return 'single';
+  var share = L < 35 ? 0.5 : (L < 60 ? 0.6 : 0.7);
+  return rng() < share ? 'combo' : 'single';
+}
+
+/** Distinct non-伙伴 animals the player is guaranteed to have met when reaching `index`. */
+function roleCapForIndex(index) {
+  return Math.max(1, STARTER_COUNT + Math.floor(Math.max(0, index | 0) / UNLOCK_EVERY) - 1);
+}
+
+/** Short display name for task text: 「小水獭」→「水獭」, keeps two-char names (小狮 / 熊猫). */
+function shortName(name) {
+  var cn = ANIMAL_CN[name] || name || '';
+  return (cn.length >= 3 && cn.charAt(0) === '小') ? cn.slice(1) : cn;
+}
+
+/* ---------------- atoms + templates ----------------
+ * Token roles: 'A' 'B' 'C' = distinct animals, 'P' = 伙伴 (the player's current buddy).
+ * Atoms test one partition: same / apart / size / square / strip / alone / largest.
+ */
+var TEMPLATES = [
+  // ---- 单项 ----
+  { id: 'two_same',    tier: 'single', roles: ['A', 'A'],      atoms: [['same', 0, 1]],               text: '把 2 只{A}框在同一块' },
+  { id: 'three_same',  tier: 'single', roles: ['A', 'A', 'A'], atoms: [['same', 0, 1, 2]],            text: '所有{A}都在同一块' },
+  { id: 'size',        tier: 'single', roles: ['A'],           atoms: [['size', 0]],                  text: '{A}所在的块正好 {n} 格' },
+  { id: 'square',      tier: 'single', roles: ['A'],           atoms: [['square', 0]],                text: '{A}所在的块是正方形' },
+  { id: 'strip',       tier: 'single', roles: ['A'],           atoms: [['strip', 0]],                 text: '{A}所在的块是长条' },
+  { id: 'pair',        tier: 'single', roles: ['A', 'B'],      atoms: [['same', 0, 1]],               text: '{A}和{B}在同一块' },
+  { id: 'apart',       tier: 'single', roles: ['A', 'B'],      atoms: [['apart', 0, 1]],              text: '{A}和{B}不在同一块' },
+  { id: 'each_apart',  tier: 'single', roles: ['A', 'A', 'A'], atoms: [['apart', 0, 1, 2]],           text: '每只{A}各在不同的块' },
+  { id: 'comp_size',   tier: 'single', roles: ['P'],           atoms: [['size', 0]],                  text: '伙伴所在的块正好 {n} 格' },
+  { id: 'comp_with',   tier: 'single', roles: ['P', 'A'],      atoms: [['same', 0, 1]],               text: '伙伴和{A}在同一块' },
+  { id: 'comp_largest', tier: 'single', roles: ['P'],          atoms: [['largest', 0]],               text: '伙伴所在的块是最大的' },
+  // ---- 组合（两个条件都要满足）----
+  { id: 'pair_square',  tier: 'combo', roles: ['A', 'B'],      atoms: [['same', 0, 1], ['square', 0]], text: '{A}和{B}同块，且是正方形' },
+  { id: 'pair_size',    tier: 'combo', roles: ['A', 'B'],      atoms: [['same', 0, 1], ['size', 0]],   text: '{A}和{B}同块，且正好 {n} 格' },
+  { id: 'two_alone',    tier: 'combo', roles: ['A', 'A', 'B'], atoms: [['same', 0, 1], ['alone', 2]],  text: '两只{A}同块，{B}单独一块' },
+  { id: 'two_strip',    tier: 'combo', roles: ['A', 'A'],      atoms: [['same', 0, 1], ['strip', 0]],  text: '两只{A}同块，且是长条' },
+  { id: 'apart_square', tier: 'combo', roles: ['A', 'B'],      atoms: [['apart', 0, 1], ['square', 0]], text: '{A}和{B}分开，{A}块是正方形' },
+  { id: 'square_strip', tier: 'combo', roles: ['A', 'B'],      atoms: [['square', 0], ['strip', 1]],   text: '{A}块是正方形，{B}块是长条' },
+  { id: 'two_pairs',    tier: 'combo', roles: ['A', 'B', 'C', 'C'], atoms: [['same', 0, 1], ['same', 2, 3]], text: '{A}和{B}同块，两只{C}也同块' },
+  { id: 'comp_largest_alone', tier: 'combo', roles: ['P', 'A'], atoms: [['largest', 0], ['alone', 0]], text: '伙伴块最大，且没有别的动物' },
+  { id: 'comp_with_not', tier: 'combo', roles: ['P', 'A', 'B'], atoms: [['same', 0, 1], ['apart', 0, 2]], text: '伙伴和{A}同块，{B}不在这块' },
+  { id: 'comp_size_apart', tier: 'combo', roles: ['P', 'A'],   atoms: [['size', 0], ['apart', 0, 1]],  text: '伙伴块正好 {n} 格，{A}不在这块' }
+];
+var TEMPLATE_BY_ID = {};
+TEMPLATES.forEach(function (t) { TEMPLATE_BY_ID[t.id] = t; });
+
+function distinctRoles(t) {
+  var seen = {}, n = 0;
+  t.roles.forEach(function (r) { if (r !== 'P' && !seen[r]) { seen[r] = 1; n++; } });
+  return n;
+}
+
+/* ---------------- partition helpers ---------------- */
+
+/** Partition view: rects + cell → block index (−1 = stone / uncovered). */
+function partitionView(rows, cols, rects) {
+  var at = [], i, r, c;
+  for (i = 0; i < rows * cols; i++) at[i] = -1;
+  for (i = 0; i < rects.length; i++) {
+    var q = rects[i];
+    for (r = q.r; r < q.r + q.h; r++) for (c = q.c; c < q.c + q.w; c++) at[r * cols + c] = i;
+  }
+  return { rects: rects, at: at, cols: cols };
+}
+
+function cellsToRect(cells, cols) {
+  var r0 = 1e9, c0 = 1e9, r1 = -1, c1 = -1;
+  for (var k = 0; k < cells.length; k++) {
+    var r = Math.floor(cells[k] / cols), c = cells[k] % cols;
+    if (r < r0) r0 = r; if (c < c0) c0 = c; if (r > r1) r1 = r; if (c > c1) c1 = c;
+  }
+  return { r: r0, c: c0, h: r1 - r0 + 1, w: c1 - c0 + 1 };
+}
+
+function blockOf(view, tok) { return view.at[tok.r * view.cols + tok.c]; }
+
+/** Evaluate one atom; `n` is the template's number parameter (size atoms). */
+function evalAtom(atom, view, tokens, n) {
+  var kind = atom[0], i, b0 = blockOf(view, tokens[atom[1]]);
+  if (b0 < 0) return false;
+  var rect = view.rects[b0], area = rect.h * rect.w;
+  switch (kind) {
+    case 'same':
+      for (i = 2; i < atom.length; i++) if (blockOf(view, tokens[atom[i]]) !== b0) return false;
+      return true;
+    case 'apart':
+      var seen = {};
+      for (i = 1; i < atom.length; i++) { var b = blockOf(view, tokens[atom[i]]); if (b < 0 || seen[b]) return false; seen[b] = 1; }
+      return true;
+    case 'size': return area === n;
+    case 'square': return rect.h === rect.w && area >= 4;
+    case 'strip': return Math.min(rect.h, rect.w) === 1 && area >= 3;
+    case 'alone':
+      for (i = 0; i < tokens.length; i++) if (i !== atom[1] && blockOf(view, tokens[i]) === b0) return false;
+      return true;
+    case 'largest':
+      for (i = 0; i < view.rects.length; i++) if (i !== b0 && view.rects[i].h * view.rects[i].w >= area) return false;
+      return true;
+  }
+  return false;
+}
+
+/**
+ * Does the placed partition fulfil the task? `placed` = list of {r,c,h,w}; tokens / task from
+ * level.rollcall. Returns true / false (null when the level has no task).
+ */
+function evaluateTask(level, placed) {
+  var rc = level && level.rollcall;
+  if (!rc || !rc.task) return null;
+  var t = TEMPLATE_BY_ID[rc.task.id];
+  if (!t) return null;
+  var view = partitionView(level.rows, level.cols, placed || []);
+  for (var i = 0; i < t.atoms.length; i++) if (!evalAtom(t.atoms[i], view, rc.tokens, rc.task.n)) return false;
+  return true;
+}
+
+/* ---------------- ambiguity (a few valid partitions) ---------------- */
+
+function shuffleWith(arr, rng) {
+  for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+  return arr;
+}
+
+function cloneClues(clues) { return clues.map(function (row) { return row.slice(); }); }
+
+function inRect(q, r, c) { return r >= q.r && r < q.r + q.h && c >= q.c && c < q.c + q.w; }
+
+function clueIn(clues, q) {
+  for (var r = q.r; r < q.r + q.h; r++) for (var c = q.c; c < q.c + q.w; c++) if (clues[r][c] != null) return [r, c];
+  return null;
+}
+
+/** Ways to cut rect U into two rects (straight cuts). */
+function twoCuts(U) {
+  var out = [], k;
+  for (k = 1; k < U.h; k++) out.push([{ r: U.r, c: U.c, h: k, w: U.w }, { r: U.r + k, c: U.c, h: U.h - k, w: U.w }]);
+  for (k = 1; k < U.w; k++) out.push([{ r: U.r, c: U.c, h: U.h, w: k }, { r: U.r, c: U.c + k, h: U.h, w: U.w - k }]);
+  return out;
+}
+
+/**
+ * Local swap ops: neighbouring blocks A, B whose union U is a rectangle and that can be re-cut
+ * differently. Each op lists clue cells (inside A and inside B) that make BOTH cuts valid.
+ */
+function swapOps(rects) {
+  var ops = [], i, j;
+  for (i = 0; i < rects.length; i++) for (j = i + 1; j < rects.length; j++) {
+    var a = rects[i], b = rects[j], U = null;
+    if (a.r === b.r && a.h === b.h && (a.c + a.w === b.c || b.c + b.w === a.c)) U = { r: a.r, c: Math.min(a.c, b.c), h: a.h, w: a.w + b.w };
+    else if (a.c === b.c && a.w === b.w && (a.r + a.h === b.r || b.r + b.h === a.r)) U = { r: Math.min(a.r, b.r), c: a.c, h: a.h + b.h, w: a.w };
+    if (!U) continue;
+    var A = a.h * a.w, B = b.h * b.w;
+    twoCuts(U).forEach(function (cut) {
+      var p = cut[0], q = cut[1];
+      if ((p.r === a.r && p.c === a.c && p.h === a.h && p.w === a.w) || (p.r === b.r && p.c === b.c && p.h === b.h && p.w === b.w)) return;
+      var pa = null, pb = null;
+      if (p.h * p.w === A && q.h * q.w === B) { pa = p; pb = q; } else if (p.h * p.w === B && q.h * q.w === A) { pa = q; pb = p; }
+      if (!pa) return;
+      var ca = [], cb = [], r, c;
+      for (r = a.r; r < a.r + a.h; r++) for (c = a.c; c < a.c + a.w; c++) if (inRect(pa, r, c)) ca.push([r, c]);
+      for (r = b.r; r < b.r + b.h; r++) for (c = b.c; c < b.c + b.w; c++) if (inRect(pb, r, c)) cb.push([r, c]);
+      if (ca.length && cb.length) ops.push({ i: i, j: j, ca: ca, cb: cb });
+    });
+  }
+  return ops;
+}
+
+function solutionsOf(level, clues) {
+  var en = enumerateSolutions(level.rows, level.cols, clues, ruleFor(level), MAX_SOLUTIONS + 1, 900);
+  if (!en.complete || en.sols.length > MAX_SOLUTIONS) return null;
+  return en.sols.map(function (sol) { return sol.map(function (cells) { return cellsToRect(cells, level.cols); }); });
+}
+
+/** Move the clues of `regions` neighbour pairs so the board has 2..MAX_SOLUTIONS partitions. */
+function ambiguate(level, rng, regions) {
+  var ops = shuffleWith(swapOps(level.solution), rng);
+  var clues = cloneClues(level.clues), used = {}, done = 0, sols = null, tries = 0;
+  for (var k = 0; k < ops.length && done < regions && tries < 24; k++) {
+    var op = ops[k];
+    if (used[op.i] || used[op.j]) continue;
+    tries++;
+    var a = level.solution[op.i], b = level.solution[op.j];
+    var oa = clueIn(clues, a), ob = clueIn(clues, b);
+    if (!oa || !ob) continue;
+    for (var g = 0; g < 4; g++) {
+      var na = op.ca[Math.floor(rng() * op.ca.length)], nb = op.cb[Math.floor(rng() * op.cb.length)];
+      var trial = cloneClues(clues);
+      var va = trial[oa[0]][oa[1]], vb = trial[ob[0]][ob[1]];
+      trial[oa[0]][oa[1]] = null; trial[ob[0]][ob[1]] = null;
+      trial[na[0]][na[1]] = va; trial[nb[0]][nb[1]] = vb;
+      var s = solutionsOf(level, trial);
+      if (!s || s.length < done + 2) continue;
+      clues = trial; sols = s; used[op.i] = used[op.j] = 1; done++;
+      break;
+    }
+  }
+  return done ? { clues: clues, sols: sols, regions: done } : null;
+}
+
+/* ---------------- token placement ---------------- */
+
+/**
+ * Try to place tokens for template `t` so the task holds in one partition and fails in others.
+ * Returns { tokens, target, n, score } or null.
+ */
+function fitTemplate(t, level, clues, sols, rng) {
+  var rows = level.rows, cols = level.cols;
+  var views = sols.map(function (s) { return partitionView(rows, cols, s); });
+  var free = [], hot = [], i, k;
+  for (i = 0; i < rows * cols; i++) {
+    var r = Math.floor(i / cols), c = i % cols;
+    if (clues[r][c] != null || views[0].at[i] < 0) continue;
+    free.push(i);
+    var b0 = views[0].rects[views[0].at[i]];
+    for (k = 1; k < views.length; k++) {
+      var bk = views[k].rects[views[k].at[i]];
+      if (bk.r !== b0.r || bk.c !== b0.c || bk.h !== b0.h || bk.w !== b0.w) { hot.push(i); break; }
+    }
+  }
+  if (free.length < t.roles.length || !hot.length) return null;
+  var best = null;
+  for (var attempt = 0; attempt < 260; attempt++) {
+    var taken = {}, toks = [];
+    for (k = 0; k < t.roles.length; k++) {
+      var pool = (rng() < 0.7 || k === 0) ? hot : free, cell = -1;
+      for (var g = 0; g < 8; g++) { var cand = pool[Math.floor(rng() * pool.length)]; if (!taken[cand]) { cell = cand; break; } }
+      if (cell < 0) break;
+      taken[cell] = 1;
+      toks.push({ r: Math.floor(cell / cols), c: cell % cols, role: t.roles[k] });
+    }
+    if (toks.length !== t.roles.length) continue;
+    for (var ti = 0; ti < views.length; ti++) {
+      var tv = views[ti];
+      var n = 0;
+      var b = tv.at[toks[0].r * cols + toks[0].c];
+      if (b >= 0) n = tv.rects[b].h * tv.rects[b].w;
+      var ok = true;
+      for (k = 0; k < t.atoms.length && ok; k++) ok = evalAtom(t.atoms[k], tv, toks, n);
+      if (!ok) continue;
+      var fails = 0, informative = 0;
+      for (var oi = 0; oi < views.length; oi++) {
+        if (oi === ti) continue;
+        var all = true;
+        for (k = 0; k < t.atoms.length && all; k++) all = evalAtom(t.atoms[k], views[oi], toks, n);
+        if (!all) fails++;
+      }
+      if (!fails) continue;
+      for (k = 0; k < t.atoms.length; k++) {
+        for (oi = 0; oi < views.length; oi++) if (oi !== ti && !evalAtom(t.atoms[k], views[oi], toks, n)) { informative++; break; }
+      }
+      var score = fails * 10 + (fails === views.length - 1 ? 25 : 0) + informative * 6 + rng();
+      if (!best || score > best.score) best = { tokens: toks, target: ti, n: n, score: score };
+    }
+    if (best && best.score >= 25 + 10 * (views.length - 1) + 6 * t.atoms.length) break;
+  }
+  return best;
+}
+
+/* ---------------- level decoration ---------------- */
+
+/**
+ * Turn a unique board into a roll-call level (or return it untouched with no task).
+ * opts.tier: 'single' | 'combo' (opts.strict: no single fallback) · opts.roleCap: max distinct non-伙伴 animals · opts.seed
+ */
+function decorateLevel(level, opts) {
+  opts = opts || {};
+  var rng = mulberry32(hashString('animal-squares-rollcall-v1:' + (opts.seed || 0)));
+  var tier = opts.tier || 'single';
+  var roleCap = opts.roleCap || 1;
+  var order = function (tr) {
+    return shuffleWith(TEMPLATES.filter(function (t) { return t.tier === tr && distinctRoles(t) <= roleCap; }), rng);
+  };
+  var tiers = opts.strict ? [tier] : (tier === 'combo' ? ['combo', 'single'] : ['single']);
+  for (var ti = 0; ti < tiers.length; ti++) {
+    var list = order(tiers[ti]);
+    var regionsList = tiers[ti] === 'combo' ? [2, 1, 1] : [1, 1];
+    for (var ri = 0; ri < regionsList.length; ri++) {
+      var amb = ambiguate(level, rng, regionsList[ri]);
+      if (!amb) continue;
+      for (var k = 0; k < list.length; k++) {
+        var fit = fitTemplate(list[k], level, amb.clues, amb.sols, rng);
+        if (!fit) continue;
+        var out = cloneLevelShallow(level);
+        out.clues = amb.clues;
+        out.solution = amb.sols[fit.target].map(function (q) { return { r: q.r, c: q.c, h: q.h, w: q.w }; });
+        out.rollcall = {
+          v: 1,
+          task: { id: list[k].id, tier: list[k].tier, n: fit.n },
+          tokens: fit.tokens,
+          partitions: amb.sols.length
+        };
+        if (out.metrics) out.metrics = null;
+        return out;
+      }
+    }
+  }
+  return level;
+}
+
+function cloneLevelShallow(level) {
+  var out = {};
+  for (var k in level) if (level.hasOwnProperty(k)) out[k] = level[k];
+  return out;
+}
+
+/** Wrap makePuzzleForIndex-style generation for main-line level `index` (seeded board). */
+function rollcallLevelForIndex(index, generate) {
+  if (!isRollcallIndex(index)) return null;
+  var rng = mulberry32(hashString('animal-squares-rollcall-tier-v1:' + index));
+  var tier = tierForIndex(index, rng), first = null;
+  // A few seeded boards: the first one that can carry a verified task wins (still deterministic).
+  // Pass 1 keeps the scheduled tier on every board; pass 2 (combo only) lets a single task in.
+  var boards = [];
+  var passes = tier === 'combo' ? ['combo', 'single'] : ['single'];
+  for (var p = 0; p < passes.length; p++) {
+    for (var b = 0; b < ROLLCALL_BOARD_TRIES; b++) {
+      if (!(b in boards)) boards[b] = generate(mulberry32(hashString('animal-squares-rollcall-board-v1:' + index + (b ? ':' + b : ''))));
+      var base = boards[b];
+      if (!base || !base.solution) continue;
+      if (!first) first = base;
+      var out = decorateLevel(base, { tier: passes[p], strict: true, roleCap: roleCapForIndex(index), seed: 'L' + index + ':' + b + (p ? ':s' : '') });
+      if (out.rollcall) return out;
+    }
+  }
+  return first;
+}
+
+/* ---------------- names / text ---------------- */
+
+/**
+ * Resolve token roles to animal names. `pool` = names the player has met (图鉴 order), `buddy`
+ * = the player's current 伙伴 (passed in by the scene layer; board + task never depend on it).
+ * Role animals never use the buddy. Deterministic for a given pool.
+ */
+function resolveNames(level, pool, buddy) {
+  var rc = level && level.rollcall;
+  if (!rc) return null;
+  var cands = (pool || []).filter(function (n) { return n !== buddy; });
+  if (!cands.length) cands = (pool || []).slice();
+  var rng = mulberry32(hashString('animal-squares-rollcall-names-v1:' + JSON.stringify(rc.tokens.map(function (t) { return [t.r, t.c]; }))));
+  var picks = shuffleWith(cands.slice(), rng), map = {}, used = 0;
+  rc.tokens.forEach(function (t) {
+    if (t.role !== 'P' && !map[t.role]) { map[t.role] = picks[used % picks.length]; used++; }
+  });
+  var pName = buddy || picks[used % picks.length];
+  rc.tokens.forEach(function (t) { t.name = t.role === 'P' ? pName : map[t.role]; });
+  rc.names = map;
+  rc.text = taskText(rc);
+  return rc;
+}
+
+function taskText(rc) {
+  var t = TEMPLATE_BY_ID[rc.task.id];
+  if (!t) return '';
+  var names = rc.names || {};
+  return t.text.replace(/\{([ABC])\}/g, function (m, k) { return shortName(names[k]); }).replace('{n}', String(rc.task.n));
+}
+
+module.exports = {
+  ROLLCALL_FIRST_LEVEL: ROLLCALL_FIRST_LEVEL,
+  ROLLCALL_COMBO_LEVEL: ROLLCALL_COMBO_LEVEL,
+  MAX_SOLUTIONS: MAX_SOLUTIONS,
+  TEMPLATES: TEMPLATES,
+  isRollcallIndex: isRollcallIndex,
+  roleCapForIndex: roleCapForIndex,
+  decorateLevel: decorateLevel,
+  rollcallLevelForIndex: rollcallLevelForIndex,
+  evaluateTask: evaluateTask,
+  resolveNames: resolveNames,
+  taskText: taskText,
+  shortName: shortName,
+  partitionView: partitionView,
+  evalAtom: evalAtom,
+  solutionsOf: solutionsOf
+};

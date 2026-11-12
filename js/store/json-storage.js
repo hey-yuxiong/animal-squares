@@ -1,2 +1,40 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=32,p=38,q=29,r=93,s=5,t=8,u=94,v=37,w=50,x=64,y=40,z=13,A=95,B=49,C=47,D=33,E=10,F=75,G=62,H=89,I=32,J=17,K=11,L=17,M=29,N=46,O=17,P=24,Q=22,R=27,S=10,T=34,U=80,V=68,W=68,X=92,Y=69,Z=11,_0=62,_1=92,_2=73,_3=38,_4=85,_5=55,_6=41,_7=30,_8=45,_9=74,ba=26,bb=42,bc=89,bd=43,be=55,bf=62,bg=90,bh=58,bi=26,bj=3,bk=9,bl=11,bm=55,bn=42,bo=66,bp=34,bq=16,br=2,bs=33,bt=95,bu=15,bv=47,bw=48,bx=6,by=95,bz=50,bA=12,bB=46,bC=52,bD=8,bE=18,bF=60;var bG=g(2*a(f(W*o+D*33)))>g(a(W*W+D*D)+a(33*D+o*32)),bH=bE*18+50*bz+8*8<bE*8+50*bE+8*bz,bI=g(2*a(f(55*48+E*J)))<=g(a(55*bm+E*E)+a(bw*48+J*J)),bJ=g(2*a(f(68*z+37*33)))<=g(a(v*v+W*68)+a(13*z+D*D)),bK=c((bf+46+60)/3)>=c(e((a(60)+a(bf)+a(46))/3)),bL=g(2*a(f(73*_2+66*_7)))<=g(a(66*66+_2*73)+a(_2*_2+30*30)),bM=c((8+62+X+11)/4)<c(e((a(92)+a(62)+a(bl)+a(bD))/4)),bN=_8*45+p*38+75*75>=75*p+38*45+_8*75,bO=24*24+t*8+29*M<29*8+P*M+8*P,bP=T*T+13*13+bi*bi<bi*T+34*13+13*26,bQ=g(2*a(f(bb*_8+F*Q)))>g(a(75*F+bb*bb)+a(_8*_8+Q*Q)),bR=g(2*a(f(49*_0+47*R)))>g(a(C*C+49*49)+a(R*27+_0*62)),bS=c((bi+8+34+I)/4)<c(e((a(8)+a(bp)+a(I)+a(26))/4)),bT=c((64+38+26+15)/4)>=c(e((a(x)+a(bu)+a(26)+a(38))/4)),bU=H*H+bD*bD+37*37+15*15<bD*v+v*bu+15*H+H*bD,bV=c((32+_7+9+w)/4)<c(e((a(9)+a(32)+a(w)+a(30))/4)),bW=g(2*a(f(33*33+16*v)))>g(a(16*16+D*D)+a(37*v+33*D)),bX=g(2*a(f(bo*13+bB*46)))>g(a(bo*66+bB*bB)+a(46*bB+z*z)),bY=30*_7+P*24+o*o>=30*P+P*32+o*_7,bZ=58*bh+17*J+11*11>=17*58+11*J+bh*11,b0=g(2*a(f(37*38+9*9)))<=g(a(v*37+9*9)+a(_3*_3+9*9)),b1=g(2*a(f(30*_0+bx*bx)))>g(a(_7*30+bx*6)+a(bx*bx+_0*_0)),b2=c((85+bu+38+32)/4)>=c(e((a(_3)+a(_4)+a(32)+a(15))/4)),b3=33*bs+bf*62+38*_3>=33*_3+_3*bf+bf*33,b4=_6*_6+bg*90+47*47<41*47+bg*41+47*bg,b5=c((bC+17+bf)/3)<c(e((a(62)+a(O)+a(52))/3)),b6=_7*_7+x*64+47*47+_2*_2<64*30+47*x+_7*73+73*bv,b7=c((J+s+95)/3)<c(e((a(s)+a(A)+a(17))/3)),b8=bm*55+64*64+47*47>=bm*C+x*55+C*x,b9=90*bg+24*P+68*W+bl*bl>=W*90+P*68+bl*P+90*11,ca=bx*6+95*95+95*bt<bx*by+bt*bx+95*95,cb=c((bn+bb+46)/3)<c(e((a(bn)+a(bb)+a(N))/3)),cc=g(2*a(f(55*_7+5*9)))<=g(a(5*s+bm*55)+a(30*30+9*9)),cd=c((74+_7+bc+p)/4)>=c(e((a(_7)+a(p)+a(_9)+a(89))/4)),ce=89*89+30*30+26*26+bp*34<26*89+bp*ba+H*30+30*bp,cf=g(2*a(f(8*bD+17*o)))<=g(a(bD*bD+L*L)+a(32*o+8*bD)),cg=c((r+bw+_2)/3)>=c(e((a(bw)+a(73)+a(r))/3)),ch=c((bA+15+s+I)/4)>=c(e((a(s)+a(12)+a(15)+a(32))/4)),ci=c((10+bF+_1)/3)>=c(e((a(_1)+a(E)+a(60))/3)),cj=bj*bj+br*2+y*y>=y*bj+2*y+bj*2;var ck,cl;var cm=+cf;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cn={g:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var co="";var cp=new Array(6);co=cn.g("ylppaesrap",5);cp[0]=co.s(5);co=cn.g("gnirts",6);cp[1]=co.s(6);co=cn.g("stropxemetItesmetIteg",7);cp[2]=co.s(7);co=cn.g("yfignirtsdenifednu",9);cp[3]=co.s(9);co=cn.g("NOSJteSegarotscnySegarotStescnySegarotSteg",14);cp[4]=co.s(14);co=cn.g("tcirtSteGegarots",16);cp[5]=co.s(16);var cq="undefined,";function cs(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var ct=cs(cq);if(cm){ck=cp[2][2];cl=cp[0][1]}cm=0;co=null;cq=null;function cu(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}let storageGetStrict,storageSetJSON;storageGetStrict=function(a){var b=cp,c=b[3][0],d=b[4][0],e=b[0][0];try{if(typeof wx!==c&&wx[d]){var f;f=wx[d](a);if(f===""||f==null)return null;if(typeof f===b[1][0])return JSON[e](f);return f}}catch(a){}try{if(typeof localStorage!==c){var g;g=localStorage[b[2][0]](a);return g?JSON[e](g):null}}catch(a){}return null};storageSetJSON=function(a,b){var c=cp,d=c[3][0],e=c[4][1];try{if(typeof wx!==d&&wx[e]){wx[e](a,b);return}}catch(a){}try{if(typeof localStorage!==d){localStorage[c[2][1]](a,JSON[c[3][1]](b))}}catch(a){}};module[ck]=function(){var a=cp,S=a[5][0],T=a[4][2];let b;b={[S]:0,[T]:0};b[S]=storageGetStrict;b[T]=storageSetJSON;return b}[cl]();
-//# sourceMappingURL=json-storage.js.map
+/**
+ * Strict JSON storage used by the hint wallet + stars (verbatim from the former js/logic.js:
+ * an unparsable string reads as null). wx storage first, localStorage fallback.
+ */
+function storageGetStrict(key) {
+  try {
+    if (typeof wx !== 'undefined' && wx.getStorageSync) {
+      var v = wx.getStorageSync(key);
+      if (v === '' || v == null) return null;
+      if (typeof v === 'string') return JSON.parse(v);
+      return v;
+    }
+  } catch (e) {}
+  try {
+    if (typeof localStorage !== 'undefined') {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    }
+  } catch (e2) {}
+  return null;
+}
+
+function storageSetJSON(key, value) {
+  try {
+    if (typeof wx !== 'undefined' && wx.setStorageSync) {
+      wx.setStorageSync(key, value);
+      return;
+    }
+  } catch (e) {}
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+  } catch (e2) {}
+}
+
+module.exports = {
+  storageGetStrict: storageGetStrict,
+  storageSetJSON: storageSetJSON
+};

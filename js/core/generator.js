@@ -1,2 +1,202 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=84,p=66,q=68,r=70,s=12,t=66,u=88,v=17,w=79,x=89,y=35,z=88,A=12,B=77,C=36,D=22,E=61,F=94,G=13,H=86,I=95,J=13,K=35,L=99,O=95,P=47,Q=30,R=80,S=44,T=36,U=75,V=56,W=98,X=55,Y=14,Z=60,_0=57,_1=15,_2=23,_3=74,_4=68,_5=32,_6=40,_7=61,_8=87,_9=96,ba=22,bb=14,bc=75,bd=24,be=62,bf=24,bg=9,bh=37,bi=35,bj=71,bk=65,bl=57,bm=40,bn=35,bo=13,bp=3,bq=21,br=54,bt=71,bu=37,bw=28,bx=31,by=56,bz=43,bA=86,bB=42,bC=57,bD=15,bE=46,bF=6,bG=15,bH=92,bI=57,bK=15;var bL=c((z+60+94)/3)<c(e((a(F)+a(z)+a(60))/3)),bM=c((bC+_2+71)/3)<c(e((a(23)+a(71)+a(bC))/3)),bN=g(2*a(f(55*_7+32*bk)))>g(a(55*X+_5*32)+a(65*bk+61*61)),bO=g(2*a(f(bl*87+86*89)))>g(a(57*57+86*H)+a(87*87+x*x)),bP=g(2*a(f(H*I+43*43)))>g(a(H*86+bz*bz)+a(95*95+bz*43)),bQ=c((_2+bf+80+71)/4)>=c(e((a(bj)+a(bf)+a(23)+a(R))/4)),bR=g(2*a(f(56*W+12*12)))>g(a(V*56+12*A)+a(A*A+98*98)),bS=6*6+P*P+_8*87<P*87+6*47+87*bF,bT=bH*92+57*57+U*U+W*W>=57*98+75*bI+98*92+92*U,bU=J*13+Q*Q+bb*14+65*bk>=30*bb+65*13+bb*65+13*30,bV=c((bC+13+bt)/3)>=c(e((a(13)+a(57)+a(71))/3)),bW=c((bu+88+89)/3)<c(e((a(bu)+a(89)+a(88))/3)),bX=g(2*a(f(_1*G+E*bc)))>g(a(E*E+15*_1)+a(13*G+bc*75)),bY=S*S+bc*bc+bC*57<44*57+bC*bc+bc*44,bZ=c((bC+bh+bf)/3)<c(e((a(bh)+a(bf)+a(bC))/3)),b0=g(2*a(f(95*C+37*ba)))<=g(a(I*95+bu*bu)+a(22*22+C*C)),b1=c((94+57+bF+84)/4)>=c(e((a(94)+a(6)+a(o)+a(57))/4)),b2=g(2*a(f(_7*bb+14*Y)))<=g(a(61*_7+14*14)+a(bb*bb+Y*14)),b3=g(2*a(f(14*_7+66*q)))<=g(a(t*t+14*Y)+a(68*68+_7*61)),b5=g(2*a(f(79*w+bA*bc)))>g(a(w*w+86*86)+a(79*w+bc*bc)),b6=ba*22+P*P+be*be<62*22+P*be+ba*47,b7=c((bc+bb+55+W)/4)<c(e((a(55)+a(bb)+a(bc)+a(98))/4)),b8=g(2*a(f(C*47+75*bc)))<=g(a(75*bc+36*36)+a(P*P+bc*75)),b9=g(2*a(f(6*86+ba*K)))>g(a(22*ba+6*bF)+a(K*K+bA*bA)),ca=12*s+21*21+74*_3>=bq*_3+12*bq+74*s,cb=c((bK+bt+bu+y)/4)>=c(e((a(15)+a(bu)+a(71)+a(y))/4)),cc=c((74+bK+99)/3)<c(e((a(bK)+a(99)+a(74))/3)),cd=c((87+bk+bE+6)/4)>=c(e((a(65)+a(6)+a(87)+a(bE))/4)),ce=g(2*a(f(35*K+J*24)))<=g(a(35*35+J*J)+a(K*35+bd*24)),cf=37*37+60*Z+o*o>=84*bu+bu*60+60*o,cg=c((Y+_6+u)/3)>=c(e((a(u)+a(_6)+a(14))/3)),ch=c((E+P+_6)/3)<c(e((a(E)+a(40)+a(47))/3)),ci=c((bz+K+bu+P)/4)>=c(e((a(35)+a(37)+a(43)+a(47))/4)),cj=g(2*a(f(br*35+88*14)))>g(a(54*54+88*88)+a(35*y+14*14)),cl=c((71+J+S)/3)>=c(e((a(71)+a(13)+a(S))/3)),cm=g(2*a(f(57*87+W*_9)))<=g(a(57*bl+98*W)+a(96*96+87*87)),cn=98*W+w*w+68*_4+35*35<35*_4+w*35+_4*W+98*w,co=c((_7+84+K)/3)>=c(e((a(61)+a(o)+a(35))/3)),cp=c((be+55+bz+G)/4)>=c(e((a(62)+a(G)+a(43)+a(X))/4)),cq=g(2*a(f(H*K+86*9)))>g(a(bA*86+86*86)+a(35*K+9*bg));var cs,ct,cu,cv,cw,cx,cy,cz,cA,cB,cC,M,N,cD,bs,bv,bJ,cE;var b4,ck,dn,dp,cF,cG,cH,cI,cJ,cK,cL,cM,cN,cO,cP,cQ,cR;var cS=+ci;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cT={o:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cU="";var cV=new Array(16);cU=cT.o("机随松轻",2);cV[0]=cU.s(2);cU=cT.o("dnrgfcgnrpamsbaxamnim",3);cV[1]=cU.s(3);cU=cT.o("stposlocsworliecemantrosffidwekshsup",4);cV[2]=cU.s(4);cU=cT.o("seulccigoldnuorstopsecilsroolfstcerylppa",5);cV[3]=cU.s(5);cU=cT.o("gnRtesgnRtegsdnuordecrofeuqinutacnochtgnel",6);cV[4]=cU.s(6);cU=cT.o("stropxeelffuhstnIdnarscirtemaerAxamaerAnim",7);cV[5]=cU.s(7);cU=cT.o("rehtaerbnoitcnufsdnaCgvahtpeDxamsj.gnr/.",8);cV[6]=cU.s(8);cU=cT.o("erahSpeek",9);cV[7]=cU.s(9);cU=cT.o("leveLdliubsj.draob/.ecnahCpotsseulCecalp",10);cV[8]=cU.s(10);cU=cT.o("sj.revlos/.",11);cV[9]=cU.s(11);cU=cT.o("seulCezylana",12);cV[10]=cU.s(12);cU=cT.o("leveLetareneg",13);cV[11]=cU.s(13);cU=cT.o("ytreporPnwOsahnoititraPerocsnoitcudeDerocs",14);cV[12]=cU.s(14);cU=cT.o("sj.ytluciffid/.noigeRnoititrap",15);cV[13]=cU.s(15);cU=cT.o("seceiPllamSegrem",16);cV[14]=cU.s(16);cU=cT.o("xednIroFytluciffidrennIleveLetareneg",18);cV[15]=cU.s(18);var cW='11,C,G,E,F,D,B,I,J,H,A,T,d,PV&+",*,CJ';function cX(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cY=cX(cW);if(cS){cs=cY[0];ct=cY[1];cu=cY[2];cv=cY[3];cw=cY[4];cx=cY[5];cy=cY[6];cz=cY[7];cA=cY[8];cB=cY[9];cC=cV[3][3];M="h";N="w";cD="d";bs="r";bv="c";bJ="m";cE=cV[3][0];b4="s";ck="k";dn="j";dp="u";cF=cV[8][2];cG=cV[8][3];cH=cV[13][1];cI=cV[15][1];cJ=cV[6][0];cK=cV[4][5];cL=cV[5][3];cM=cV[1][6];cN=cV[4][6];cO=cV[5][4];cP=cV[9][0];cQ=cV[10][0];cR=cV[5][5]}cS=0;cU=null;cW=null;function cZ(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var c0=[7,2,0,4,6,3,1,5];var c1=[cs,10,ct,cu,4,7,cv,3,cw,cx,6,cy,cz,cA,1,9,cB,0,2,8,5];var c2=[6];var c3=[3,7,5,9,6,1,0,2,4,8];var c4=[4,3,0,2,1];var c5=0;var c6=[1];var c7=[4,0,3,8,1,5,2,7,6];if(ci)cZ(c0,5,6);if(ci)cZ(c0,1,4);if(b9)cZ(c0,5,7);if(cq)cZ(c1,9,1);if(bV)cZ(c1,6,10);if(ci)cZ(c1,cs,cu);if(cd)c2=[2,5,3,6,4,0,7,8,1,9];if(_3*_3+bz*bz+bo*bo>=bz*_3+_3*bo+bo*bz)cZ(c3,8,6);if(c((_7+_4+by)/3)>=c(e((a(_4)+a(_7)+a(by))/3)))cZ(c3,4,1);if(bP)cZ(c3,8,9);if(cg)cZ(c4,4,0);if(bM)cZ(c4,4,0);if(cg)cZ(c4,3,1);if(cg)c5=0;if(cp)c6=[2,3,0,1];if(bZ)cZ(c7,2,8);if(cd)cZ(c7,3,4);if(bn*bn+H*H+bz*bz>=H*bn+bn*bz+bz*H)cZ(c7,1,2);var c8=c2[cC](0);var c9=c5;var da=c6[cC](0);let partitionRegion,scorePartition,placeClues,generateLevel,placeCluesAwayFromCorners,scoreDeduction,mergeSmallPieces,generateLevelInner;for(let a of c0){if(-1==a){}else if(0==a){scorePartition=function(a,b,c,d){var e=cV,f=cY,g=e[1],h=e[1][1],i=e[5][1];var j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,A;for(let C of c1){if(-1==C){}else if(0==C){j-=Math[g[2]](t-s)*.8;continue}else if(1==C){j-=Math[h](0,n/t-.3)*f[10];continue}else if(2==C){j+=m/t*10*l;continue}else if(3==C){k=b*c;continue}else if(4==C){for(x=0;x<t;x++){p=a[x];w=p[M]*p[N];if(!o[w]){o[w]=0;z++}o[w]++;if(w===1)y++;if(w===2)r++;if(w>d[i])v++;if(w>=6)m++;if((p[M]===1||p[N]===1)&&w>=4)A++}continue}else if(5==C){return j;continue}else if(6==C){for(var B in o)if(o[e[12][2]](B)&&o[B]>n)n=o[B];continue}else if(7==C){n=0;continue}else if(8==C){j+=Math[g[0]](A,1+Math[e[3][5]](3*l))*2.5*l;continue}else if(9==C){j-=Math[h](0,q-(.15-.07*l))*f[11];continue}else if(10==C){if(!t)return-f[12];continue}else if(f[9]==C){j-=v*6;continue}else if(f[5]==C){s=k/u;continue}else if(f[0]==C){t=a[e[4][0]];continue}else if(f[4]==C){u=3.2+(d[i]-3)*(.42+.22*l);continue}else if(f[2]==C){o={},z=0,y=0,r=0,v=0,m=0,A=0;continue}else if(f[3]==C){q=r/t;continue}else if(f[1]==C){l=d[cD]||0;continue}if(f[8]==C){j-=y*8;continue}else if(f[6]==C){j=0;continue}if(f[7]==C){j+=z*3;continue}}};continue}else if(1==a){scoreDeduction=function(a,b){var c=cV,d=cY,e=c[4],f=c[1],g=d[10],h=f[2],i=f[0];var j,k,l;k=0;k+=a[e[2]]?g:-g;j=.34-.28*b;k-=Math[h](a[e[3]]-j)*d[11];l=2+6*b;k-=Math[h](Math[i](a[e[4]],d[5])-l)*1.5;if(!a[c[3][6]])k+=b>=.7?2:-8;k+=Math[i](a[c[6][2]],6)*1.2*b;return k};continue}else if(2==a){placeCluesAwayFromCorners=function(a){return placeClues(a,.4)};continue}else if(3==a){generateLevel=function(a,b){var c=cV,d=c[1][4];var e;b=b||{};e=getRng();if(typeof b[d]===c[6][3])setRng(b[d]);try{return generateLevelInner(b[c[1][5]]||difficultyForIndex(a))}finally{setRng(e)}};continue}else if(4==a){placeClues=function(a,b){var c=cV;return a[c[1][3]](function(a){var c=cV,d=c[2],e=c[1],f=c[4][0],g=c[2][0],h=c[3][3];var i,j,k,l,m,n;let o;for(let q of c8){if(-1==q){}else if(0==q){for(var p=0;p<k[f];p++)k[p][g](p);continue}else if(1==q){m=l[h](0,Math[e[1]](1,Math[d[5]](l[f]*i)));continue}else if(2==q){o=function(b){return(b[0]===a[bs]||b[0]===a[bs]+a[M]-1?1:0)+(b[1]===a[bv]||b[1]===a[bv]+a[N]-1?1:0)};continue}else if(3==q){for(j=a[bs];j<a[bs]+a[M];j++)for(n=a[bv];n<a[bv]+a[N];n++)k[g]([j,n]);continue}else if(4==q){continue}else if(5==q){k=[];continue}else if(6==q){if(k[f]===1)return k[0];continue}else if(7==q){l=k[h]()[d[3]](function(a,b){return o(a)-o(b)||a[2]-b[2]})[e[3]](function(a){return[a[0],a[1]]});continue}else if(8==q){i=.75-.35*b;continue}else if(9==q){return m[Math[c[3][2]](rnd()*m[f])];continue}}})};continue}else if(5==a){generateLevelInner=function(a){var b=cV,c=cY,d=b[3],e=b[2],f=d[1],g=d[0];var h,i,j,k,l,m,n,o,p,q,r;w0_k:for(let y of c3){switch(y){case 0:n[b[5][2]]=h[bJ];break;case 1:i=Math[b[1][0]](r[b[4][0]],c[5]);break;case 2:n=buildLevel(m,j,h[f],h[d[4]],function(){var b=cV,c=b[0],d=b[2],e6=d[2],e7=d[4];let e;e={[e6]:0,[e7]:0};e[e6]=a[e6];e[e7]=a[b[6][4]]?c[0]:c[1];return e}[g]());break;case 3:m=a[e[6]],j=a[e[7]],l=a[e[8]],q=a[cD];break;case 4:for(k=0;k<i;k++){for(var s=0;s<3;s++){var t,u,v,w;u=placeClues(r[k][f],q);t=buildLevel(m,j,r[k][f],u,null);w=analyzeClues(m,j,t[d[7]]);v=r[k][b4]+scoreDeduction(w,q);if(v>o){o=v;h=function(){var a=cV,b=a[3],fa=b[1],fb=b[4];let c;c={[fa]:0,[fb]:0,[bJ]:0};c[fa]=r[k][fa];c[fb]=u;c[bJ]=w;return c}[g]()}}};break;case 5:for(p=0;p<c[13];p++){var x;x=mergeSmallPieces(partitionRegion(0,0,m,j,l,0),l,l[b[7][0]]);r[e[0]](function(){var a=cV,fd=a[3][1];let b;b={[fd]:0,[b4]:0,[ck]:0};b[fd]=x;b[b4]=scorePartition(x,m,j,l);b[ck]=p;return b}[g]())};break;case 6:r=[];break;case 7:h=null,o=-c[12];break;case 8:return n;break;case 9:r[e[3]](function(a,b){return b[b4]-a[b4]||a[ck]-b[ck]});break;default:break}}};continue}else if(6==a){mergeSmallPieces=function(a,b,c){var d=cV,e=cY,f=d[3],g=d[4][0],h=d[2][0],i=f[2],j=f[0];var k,l;l=a[d[1][3]](function(a){return function(){let b;b={[bs]:0,[bv]:0,[M]:0,[N]:0};b[bs]=a[bs];b[bv]=a[bv];b[M]=a[M];b[N]=a[N];return b}[cV[3][0]]()});k=0;while(k++<e[14]){var m,n,o,p;o=[];for(p=0;p<l[g];p++)if(l[p][M]*l[p][N]<=2)o[h](p);if(o[g]<=Math[i](l[g]*c))break;shuffle(o);m=false;for(var q=0;q<o[g]&&!m;q++){var r,s;s=l[o[q]];r=[];for(n=0;n<l[g];n++){var t,u;if(n===o[q])continue;u=l[n],t=null;if(s[bs]===u[bs]&&s[M]===u[M]&&(s[bv]+s[N]===u[bv]||u[bv]+u[N]===s[bv]))t=function(){let a;a={[bs]:0,[bv]:0,[M]:0,[N]:0};a[bs]=s[bs];a[bv]=Math[cV[1][0]](s[bv],u[bv]);a[M]=s[M];a[N]=s[N]+u[N];return a}[j]();else if(s[bv]===u[bv]&&s[N]===u[N]&&(s[bs]+s[M]===u[bs]||u[bs]+u[M]===s[bs]))t=function(){let a;a={[bs]:0,[bv]:0,[M]:0,[N]:0};a[bs]=Math[cV[1][0]](s[bs],u[bs]);a[bv]=s[bv];a[M]=s[M]+u[M];a[N]=s[N];return a}[j]();if(t&&t[M]*t[N]<=b[d[5][1]])r[h](function(){let a;a={[dn]:0,[dp]:0};a[dn]=n;a[dp]=t;return a}[j]())}if(r[g]){var v,w;v=r[Math[i](rnd()*r[g])];w=[];for(n=0;n<l[g];n++)if(n!==o[q]&&n!==v[dn])w[h](l[n]);w[h](v[dp]);l=w;m=true}}if(!m)break}return l};continue}else if(7==a){partitionRegion=function(a,b,c,d,e,f){var g=cV,h=g[5][0],i=g[6][1],j=g[1][1],k=g[3][2],l=g[4][1],m=g[2][1];var n,o,p,q;for(let j of c4){if(-1==j){}else if(0==j){q=n<=e[h]||f>=e[i];continue}else if(1==j){n=c*d;continue}else if(2==j){o=f<e[i]&&n>=e[h]*2&&(c>=2||d>=2);continue}else if(3==j){p=n<=e[g[5][1]]&&(!o||rnd()<e[g[8][1]]);continue}else if(4==j){if(q||p)return[function(){let e;e={[bs]:0,[bv]:0,[M]:0,[N]:0};e[bs]=a;e[bv]=b;e[M]=c;e[N]=d;return e}[g[3][0]]()];continue}}var r;let s=0,t=c9;w0_e:while(s<1){++s;switch(t){case 0:if(c<2)r=false;else if(d<2)r=true;else if(c>d*1.35)r=true;else if(d>c*1.35)r=false;else r=rnd()<.5;t=0;break;default:break}}var u;w0_g:for(let g of da){switch(g){case 0:if(u*c<e[h]||(d-u)*c<e[h])u=Math[j](1,Math[k](d/2));break;case 1:return partitionRegion(a,b,c,u,e,f+1)[l](partitionRegion(a,b+u,c,d-u,e,f+1));break;case 2:if(r){if(e[m]>0&&rnd()<e[m]){u=rnd()<.5?1:c-1;if(c>=4&&rnd()<.5)u=rnd()<.5?2:c-2}else u=c>=4?randInt(2,c-2):randInt(1,c-1);if(u*d<e[h]||(c-u)*d<e[h])u=Math[j](1,Math[k](c/2));return partitionRegion(a,b,u,d,e,f+1)[l](partitionRegion(a+u,b,c-u,d,e,f+1))};break;case 3:if(e[m]>0&&rnd()<e[m]){u=rnd()<.5?1:d-1;if(d>=4&&rnd()<.5)u=rnd()<.5?2:d-2}else u=d>=4?randInt(2,d-2):randInt(1,d-1);break;default:break}}};continue}}var buildLevel=require(cF)[cG];var difficultyForIndex=require(cH)[cI];var getRng=require(cJ)[cK];var randInt=require(cJ)[cL];var rnd=require(cJ)[cM];var setRng=require(cJ)[cN];var shuffle=require(cJ)[cO];var analyzeClues=require(cP)[cQ];for(let a of c7){if(-1==a){}else if(0==a){continue}else if(1==a){continue}if(2==a){continue}else if(3==a){continue}else if(4==a){continue}else if(5==a){continue}else if(6==a){module[cR]=function(){var a=cV,b=a[12],fu=a[11][0],fv=a[15][0],fw=a[14][0],fx=a[13][0],fy=a[8][0],fz=b[0],fA=b[1];let c;c={[fu]:0,[fv]:0,[fw]:0,[fx]:0,[fy]:0,[fz]:0,[fA]:0};c[fu]=generateLevel;c[fv]=generateLevelInner;c[fw]=mergeSmallPieces;c[fx]=partitionRegion;c[fy]=placeClues;c[fz]=scoreDeduction;c[fA]=scorePartition;return c}[cE]();continue}else if(7==a){continue}else if(8==a){continue}}
-//# sourceMappingURL=generator.js.map
+/**
+ * Board generator: partition → merge → clue placement → uniqueness/deduction scoring.
+ * (Split out of the former js/logic.js — pure, no wx / canvas unless noted.)
+ */
+var buildLevel = require('./board.js').buildLevel;
+var difficultyForIndex = require('./difficulty.js').difficultyForIndex;
+var getRng = require('./rng.js').getRng;
+var randInt = require('./rng.js').randInt;
+var rnd = require('./rng.js').rnd;
+var setRng = require('./rng.js').setRng;
+var shuffle = require('./rng.js').shuffle;
+var analyzeClues = require('./solver.js').analyzeClues;
+
+function partitionRegion(r, c, h, w, opts, depth) {
+  var area = h * w;
+  var canSplit = depth < opts.maxDepth && area >= opts.minArea * 2 && (h >= 2 || w >= 2);
+  var forceStop = area <= opts.minArea || depth >= opts.maxDepth;
+  var preferStop = area <= opts.maxArea && (!canSplit || rnd() < opts.stopChance);
+  if (forceStop || preferStop) return [{ r: r, c: c, h: h, w: w }];
+
+  var splitH;
+  if (h < 2) splitH = false;
+  else if (w < 2) splitH = true;
+  else if (h > w * 1.35) splitH = true;
+  else if (w > h * 1.35) splitH = false;
+  else splitH = rnd() < 0.5;
+
+  var cut;
+  if (splitH) {
+    if (opts.skew > 0 && rnd() < opts.skew) {
+      cut = rnd() < 0.5 ? 1 : h - 1;
+      if (h >= 4 && rnd() < 0.5) cut = rnd() < 0.5 ? 2 : h - 2;
+    } else cut = h >= 4 ? randInt(2, h - 2) : randInt(1, h - 1);
+    if (cut * w < opts.minArea || (h - cut) * w < opts.minArea) cut = Math.max(1, Math.floor(h / 2));
+    return partitionRegion(r, c, cut, w, opts, depth + 1)
+      .concat(partitionRegion(r + cut, c, h - cut, w, opts, depth + 1));
+  }
+  if (opts.skew > 0 && rnd() < opts.skew) {
+    cut = rnd() < 0.5 ? 1 : w - 1;
+    if (w >= 4 && rnd() < 0.5) cut = rnd() < 0.5 ? 2 : w - 2;
+  } else cut = w >= 4 ? randInt(2, w - 2) : randInt(1, w - 1);
+  if (cut * h < opts.minArea || (w - cut) * h < opts.minArea) cut = Math.max(1, Math.floor(w / 2));
+  return partitionRegion(r, c, h, cut, opts, depth + 1)
+    .concat(partitionRegion(r, c + cut, h, w - cut, opts, depth + 1));
+}
+
+/** Merge tiny pieces (area <= 2) into an edge-sharing neighbour when the union stays a rectangle. */
+function mergeSmallPieces(rects, opts, keepShare) {
+  var out = rects.map(function (r) { return { r: r.r, c: r.c, h: r.h, w: r.w }; });
+  var guard = 0;
+  while (guard++ < 200) {
+    var small = [], i, j;
+    for (i = 0; i < out.length; i++) if (out[i].h * out[i].w <= 2) small.push(i);
+    if (small.length <= Math.floor(out.length * keepShare)) break;
+    shuffle(small);
+    var merged = false;
+    for (var s = 0; s < small.length && !merged; s++) {
+      var a = out[small[s]];
+      var cands = [];
+      for (j = 0; j < out.length; j++) {
+        if (j === small[s]) continue;
+        var b = out[j], u = null;
+        if (a.r === b.r && a.h === b.h && (a.c + a.w === b.c || b.c + b.w === a.c))
+          u = { r: a.r, c: Math.min(a.c, b.c), h: a.h, w: a.w + b.w };
+        else if (a.c === b.c && a.w === b.w && (a.r + a.h === b.r || b.r + b.h === a.r))
+          u = { r: Math.min(a.r, b.r), c: a.c, h: a.h + b.h, w: a.w };
+        if (u && u.h * u.w <= opts.maxArea) cands.push({ j: j, u: u });
+      }
+      if (cands.length) {
+        var pick = cands[Math.floor(rnd() * cands.length)];
+        var keep = [];
+        for (j = 0; j < out.length; j++) if (j !== small[s] && j !== pick.j) keep.push(out[j]);
+        keep.push(pick.u);
+        out = keep;
+        merged = true;
+      }
+    }
+    if (!merged) break;
+  }
+  return out;
+}
+
+/** Structural score, higher is better: varied clues, few tiny, d-weighted big pieces / strips. */
+function scorePartition(rects, rows, cols, opts) {
+  var n = rects.length;
+  if (!n) return -1e9;
+  var d = opts.d || 0;
+  var counts = {}, distinct = 0, ones = 0, twos = 0, over = 0, big = 0, strips = 0, i, a, rc;
+  for (i = 0; i < n; i++) {
+    rc = rects[i];
+    a = rc.h * rc.w;
+    if (!counts[a]) { counts[a] = 0; distinct++; }
+    counts[a]++;
+    if (a === 1) ones++;
+    if (a === 2) twos++;
+    if (a > opts.maxArea) over++;
+    if (a >= 6) big++;
+    if ((rc.h === 1 || rc.w === 1) && a >= 4) strips++;
+  }
+  var maxSame = 0;
+  for (var k in counts) if (counts.hasOwnProperty(k) && counts[k] > maxSame) maxSame = counts[k];
+  var total = rows * cols;
+  var avgTarget = 3.2 + (opts.maxArea - 3) * (0.42 + 0.22 * d);
+  var idealPieces = total / avgTarget;
+  var twoShare = twos / n;
+  var score = 0;
+  score += distinct * 3;
+  score -= Math.max(0, twoShare - (0.15 - 0.07 * d)) * 40;
+  score -= Math.max(0, maxSame / n - 0.3) * 30;
+  score -= ones * 8;
+  score -= over * 6;
+  score -= Math.abs(n - idealPieces) * 0.8;
+  score += (big / n) * 10 * d;
+  score += Math.min(strips, 1 + Math.round(3 * d)) * 2.5 * d;
+  return score;
+}
+
+/** Clue spots: low d keeps clues near edges (easy reads), high d pulls them inward (more overlap). */
+function placeClues(rects, d) {
+  return rects.map(function (rect) {
+    var cells = [], rr, cc;
+    for (rr = rect.r; rr < rect.r + rect.h; rr++)
+      for (cc = rect.c; cc < rect.c + rect.w; cc++) cells.push([rr, cc]);
+    if (cells.length === 1) return cells[0];
+    function score(p) {
+      return ((p[0] === rect.r || p[0] === rect.r + rect.h - 1) ? 1 : 0) +
+        ((p[1] === rect.c || p[1] === rect.c + rect.w - 1) ? 1 : 0);
+    }
+    for (var ci = 0; ci < cells.length; ci++) cells[ci].push(ci);   // [r, c, idx]
+    var ranked = cells.slice().sort(function (a, b) {
+      return (score(a) - score(b)) || (a[2] - b[2]);                // explicit tie-break: stable everywhere
+    }).map(function (p) { return [p[0], p[1]]; });
+    var share = 0.75 - 0.35 * d;
+    var pool = ranked.slice(0, Math.max(1, Math.ceil(ranked.length * share)));
+    return pool[Math.floor(rnd() * pool.length)];
+  });
+}
+
+function placeCluesAwayFromCorners(rects) { return placeClues(rects, 0.4); }
+
+/** Full score using solver metrics; d steers how much deduction is wanted. */
+function scoreDeduction(m, d) {
+  var s = 0;
+  s += m.unique ? 30 : -30;                      // unique answers keep hints honest
+  var forcedTarget = 0.34 - 0.28 * d;            // ~34% trivial starts → ~6%
+  s -= Math.abs(m.forced - forcedTarget) * 40;
+  var roundsTarget = 2 + 6 * d;
+  s -= Math.abs(Math.min(m.rounds, 12) - roundsTarget) * 1.5;
+  if (!m.logic) s += d >= 0.7 ? 2 : -8;          // needs trial & error: only for top levels
+  s += Math.min(m.avgCands, 6) * 1.2 * d;
+  return s;
+}
+
+/**
+ * generateLevel(index[, gen])
+ *   gen.rng — optional seeded PRNG (function → [0,1)); default Math.random
+ *   gen.cfg — optional difficulty config (same shape as difficultyForIndex) to override the index curve
+ */
+function generateLevel(puzzleIndex, gen) {
+  gen = gen || {};
+  var prevRng = getRng();
+  if (typeof gen.rng === 'function') setRng(gen.rng);
+  try {
+    return generateLevelInner(gen.cfg || difficultyForIndex(puzzleIndex));
+  } finally {
+    setRng(prevRng);
+  }
+}
+
+function generateLevelInner(cfg) {
+  var rows = cfg.rows, cols = cfg.cols, opts = cfg.opts, d = cfg.d;
+  var pool = [], attempt, i;
+  for (attempt = 0; attempt < 80; attempt++) {
+    var candidate = mergeSmallPieces(partitionRegion(0, 0, rows, cols, opts, 0), opts, opts.keepShare);
+    pool.push({ rects: candidate, s: scorePartition(candidate, rows, cols, opts), k: attempt });
+  }
+  pool.sort(function (a, b) { return (b.s - a.s) || (a.k - b.k); });
+  var best = null, bestScore = -1e9;
+  var topK = Math.min(pool.length, 12);
+  for (i = 0; i < topK; i++) {
+    for (var v = 0; v < 3; v++) {
+      var spots = placeClues(pool[i].rects, d);
+      var lvl = buildLevel(rows, cols, pool[i].rects, spots, null);
+      var m = analyzeClues(rows, cols, lvl.clues);
+      var total = pool[i].s + scoreDeduction(m, d);
+      if (total > bestScore) { bestScore = total; best = { rects: pool[i].rects, spots: spots, m: m }; }
+    }
+  }
+  var level = buildLevel(rows, cols, best.rects, best.spots, { diff: cfg.diff, name: cfg.breather ? '轻松' : '随机' });
+  level.metrics = best.m;
+  return level;
+}
+
+module.exports = {
+  generateLevel: generateLevel,
+  generateLevelInner: generateLevelInner,
+  mergeSmallPieces: mergeSmallPieces,
+  partitionRegion: partitionRegion,
+  placeClues: placeClues,
+  scoreDeduction: scoreDeduction,
+  scorePartition: scorePartition
+};

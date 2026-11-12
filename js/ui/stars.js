@@ -1,2 +1,65 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=95,p=93,q=73,r=71,s=83,t=37,u=12,v=60,w=56,x=63,y=31,z=3,A=50,B=12,C=53,D=37,E=49,F=23,G=3,H=25,I=72,J=69,K=1,L=27,M=31,N=55,O=28,P=40,Q=58,R=72,S=14,T=62,U=72,V=26,W=33,X=38,Y=13,Z=16,_0=40,_1=84,_2=34,_3=40,_4=87,_5=86,_6=46,_7=53,_8=78,_9=10,ba=80,bb=7,bc=46,bd=3,be=77,bf=13,bg=49,bh=94,bi=88,bj=84,bk=66,bl=76,bm=82,bn=98,bo=22,bp=8,bq=88,br=95,bs=38,bt=62,bu=1,bv=84,bw=80,bx=49,by=80,bz=61,bA=25,bB=39,bC=22,bD=89,bE=69,bF=37;var bG=c((80+o+95+bw)/4)<c(e((a(80)+a(95)+a(95)+a(80))/4)),bH=_3*40+83*s+40*40<40*83+40*40+83*40,bI=g(2*a(f(G*3+37*_5)))<=g(a(t*t+3*G)+a(G*3+_5*_5)),bJ=g(2*a(f(71*be+I*78)))>g(a(71*r+72*I)+a(78*78+be*be)),bK=77*be+bw*80+3*G+I*72>=G*be+be*bw+I*3+bw*I,bL=g(2*a(f(C*H+13*71)))>g(a(bf*13+53*C)+a(r*71+H*H)),bM=g(2*a(f(80*bw+37*A)))>g(a(D*D+80*80)+a(50*A+bw*80)),bN=g(2*a(f(p*W+37*37)))>g(a(37*bF+93*p)+a(bF*37+33*33)),bO=g(2*a(f(49*49+_4*8)))>g(a(_4*87+49*49)+a(bp*bp+bg*bg)),bP=g(2*a(f(C*10+y*71)))<=g(a(y*31+C*C)+a(_9*10+71*71)),bQ=22*bo+78*78+o*o+37*37<95*bo+t*95+22*_8+78*37,bR=c((D+bC+80)/3)<c(e((a(80)+a(22)+a(37))/3)),bS=g(2*a(f(40*26+93*br)))<=g(a(93*p+_0*_0)+a(br*br+26*V)),bT=P*P+86*_5+88*bq>=bq*_5+_5*P+40*bq,bU=c((31+55+25)/3)<c(e((a(55)+a(25)+a(31))/3)),bV=72*U+R*R+bm*bm>=bm*U+72*R+72*82,bW=g(2*a(f(22*be+C*93)))>g(a(C*C+22*22)+a(p*p+77*77)),bX=c((28+1+_6+s)/4)>=c(e((a(s)+a(O)+a(K)+a(46))/4)),bY=_9*_9+O*28+14*14>=28*_9+S*O+10*S,bZ=g(2*a(f(38*87+88*_7)))<=g(a(bi*bi+X*38)+a(53*_7+_4*87)),b0=g(2*a(f(G*G+62*v)))>g(a(bt*bt+G*G)+a(v*60+G*3)),b1=bj*bj+bk*66+O*O+40*40>=84*28+66*40+P*bj+O*bk,b2=8*bp+bD*bD+C*C+3*3>=C*bp+8*bD+89*G+3*53,b3=g(2*a(f(40*C+40*40)))>g(a(P*P+_3*_3)+a(53*C+_3*_3)),b4=g(2*a(f(88*_1+bt*_3)))<=g(a(62*bt+88*88)+a(40*_3+_1*84)),b5=16*Z+bx*49+38*X>=16*38+49*Z+38*bx,b6=o*95+W*33+98*98>=bn*W+33*95+o*bn,b7=49*49+bB*bB+_6*_6+1*1>=1*39+bB*bx+49*_6+_6*bu,b8=g(2*a(f(bh*bh+bz*53)))>g(a(94*bh+bz*bz)+a(bh*bh+53*53)),b9=bA*bA+56*56+bB*bB<39*w+w*bA+bA*39,ca=_7*_7+P*40+bk*bk<P*66+bk*_7+_7*P,cb=g(2*a(f(27*3+C*bq)))>g(a(27*L+53*C)+a(bd*3+88*bq)),cc=c((1+55+V+bD)/4)<c(e((a(55)+a(1)+a(V)+a(89))/4)),cd=R*72+_3*_3+u*u+26*V>=40*V+R*12+26*72+u*_3,ce=I*72+O*28+88*88<I*bq+bq*O+28*I,cf=12*12+62*62+bF*bF<T*12+12*bF+37*T,cg=g(2*a(f(46*84+w*w)))<=g(a(w*56+_6*_6)+a(w*w+bj*84)),ch=c((71+o+50)/3)>=c(e((a(50)+a(r)+a(95))/3)),ci=c((v+t+13)/3)>=c(e((a(37)+a(13)+a(v))/3)),cj=g(2*a(f(22*Z+bw*28)))<=g(a(80*80+22*22)+a(O*28+16*Z));var ck,cl,cm,cn,co,cp,cq,cs;var ct=+bP;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cu={e:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cv="";var cw=new Array(14);cv=cu.e("IP",2);cw[0]=cv.s(2);cv=cu.e("nimwoncranissocxtcxam",3);cw[1]=cv.s(3);cv=cu.e("evasllif",4);cw[2]=cv.s(4);cv=cu.e("ynnusdnuor",5);cw[3]=cv.s(5);cv=cu.e("egnarooTeniloTevomSROLOCredneRekorts",6);cw[4]=cv.s(6);cv=cu.e("A72EFF#FFFFFF#erotser020A0F#A70EFF#abgRxeh",7);cw[5]=cv.s(7);cv=cu.e("nioJenilratSward",8);cw[6]=cv.s(8);cv=cu.e("htaPesolchtdiWenilhtaPnigebepytotorpelytSllif",9);cw[7]=cv.s(9);cv=cu.e("sj.emeht/.",10);cw[8]=cv.s(10);cv=cu.e("woRratSwardelytSekorts",11);cw[9]=cv.s(11);cv=cu.e("elkrapSward_potSroloCdda",12);cw[10]=cv.s(12);cv=cu.e("sj.reredner/.",13);cw[11]=cv.s(13);cv=cu.e("tneidarGraeniLetaerc",20);cw[12]=cv.s(20);cv=cu.e(")9.0,412,232,552(abgr)7.0,552,552,552(abgr",21);cw[13]=cv.s(21);var cx="99,KB,A";function cy(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cz=cy(cx);if(ct){ck=cw[11][0];cl=cw[4][1];cm=cw[8][0];cn=cw[4][2];co=cw[5][0];cp=cw[7][1];cq=cw[6][0];cs=cw[9][1]}ct=0;cv=null;cx=null;var Render=require(ck)[cl];var COLORS=require(cm)[cn];var hexRgba=require(cm)[co];Render[cp][cq]=function(a,b,c,d,e,f){var g=cw,h=g[1],i=g[4],j=g[3],k=g[5],l=g[13],m=g[7],n=m[2],o=g[0][0],p=g[10][0],q=m[0],r=g[2][0],s=m[3],t=g[1][0],u=g[9][0],v=g[4][0];var w=this[h[1]];if(c<=.5)return;w[g[2][1]]();w[n]();for(var x=0;x<10;x++){var y=-Math[o]/2+x*Math[o]/5;var z=x%2===0?c:c*.48;var A=a+Math[h[2]](y)*z,B=b+Math[h[3]](y)*z;if(x===0)w[i[3]](A,B);else w[i[4]](A,B)}w[g[7][4]]();w[g[6][1]]=j[0];if(d){var C=w[g[12][0]](a,b-c,a,b+c);C[p](0,k[1]);C[p](1,e||COLORS[j[1]]);w[q]=C;w[r]();w[s]=Math[t](1.5,c*.14);w[u]=f||k[2];w[v]();w[q]=l[0];w[n]();w[h[4]](a-c*.2,b-c*.22,c*.13,0,Math[o]*2);w[r]()}else{w[q]=l[1];w[r]();w[s]=Math[t](1.25,c*.1);w[u]=hexRgba(COLORS[i[5]],.32);w[v]()}w[k[3]]()};Render[cp][cs]=function(a,b,c,d,e){var f=cw,g=cz,h=f[1],i=f[5],j=f[6][0],k=f[10][1];var l=e?(Date[h[5]]()-e)/g[0]:g[1];var m=[-d*2.3,0,d*2.3],n=[d*.25,-d*.2,d*.25],o=[d*.88,d*1.1,d*.88];for(var p=0;p<3;p++){this[j](a+m[p],b+n[p],o[p],false);if(p>=c)continue;var q=(l-.22-p*.2)/.32;if(q<=0)continue;var r=q>=1?1:q<.6?q/.6*1.25:1.25-.25*((q-.6)/.4);this[j](a+m[p],b+n[p],o[p]*r,true);if(q<1.6){var s=1-Math[h[6]](1,q/1.6);this[k](a+m[p]+o[p]*.95,b+n[p]-o[p]*.8,o[p]*.42*(.6+q*.4),s,i[4]);this[k](a+m[p]-o[p]*.9,b+n[p]+o[p]*.5,o[p]*.3,s,i[5])}}};
-//# sourceMappingURL=stars.js.map
+/**
+ * Star shape + star row (Render mixin).
+ * (Split out of the former js/render.js; code unchanged.)
+ */
+var Render = require('./renderer.js').Render;
+var COLORS = require('./theme.js').COLORS;
+var hexRgba = require('./theme.js').hexRgba;
+
+/* ================= 星星 / 连击 / 特别关 ================= */
+
+/** Rounded 5-point star. filled=false → soft empty slot. */
+Render.prototype.drawStar = function (cx, cy, r, filled, fill, stroke) {
+  var ctx = this.ctx;
+  if (r <= 0.5) return;
+  ctx.save();
+  ctx.beginPath();
+  for (var i = 0; i < 10; i++) {
+    var ang = -Math.PI / 2 + i * Math.PI / 5;
+    var rad = i % 2 === 0 ? r : r * 0.48;
+    var px = cx + Math.cos(ang) * rad, py = cy + Math.sin(ang) * rad;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.lineJoin = 'round';
+  if (filled) {
+    var g = ctx.createLinearGradient(cx, cy - r, cx, cy + r);
+    g.addColorStop(0, '#FFE07A');
+    g.addColorStop(1, fill || COLORS.sunny);
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.5, r * 0.14);
+    ctx.strokeStyle = stroke || '#F0A020';
+    ctx.stroke();
+    // tiny gloss
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.beginPath(); ctx.arc(cx - r * 0.2, cy - r * 0.22, r * 0.13, 0, Math.PI * 2); ctx.fill();
+  } else {
+    ctx.fillStyle = 'rgba(255,232,214,0.9)';
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.25, r * 0.1);
+    ctx.strokeStyle = hexRgba(COLORS.orange, 0.32);
+    ctx.stroke();
+  }
+  ctx.restore();
+};
+
+/** Three stars (middle one larger and raised). bornAt>0 → pop in one after another. */
+Render.prototype.drawStarRow = function (cx, cy, n, r, bornAt) {
+  var age = bornAt ? (Date.now() - bornAt) / 1000 : 99;
+  var xs = [-r * 2.3, 0, r * 2.3], dy = [r * 0.25, -r * 0.2, r * 0.25], rs = [r * 0.88, r * 1.1, r * 0.88];
+  for (var i = 0; i < 3; i++) {
+    this.drawStar(cx + xs[i], cy + dy[i], rs[i], false);
+    if (i >= n) continue;
+    var t = (age - 0.22 - i * 0.2) / 0.32;
+    if (t <= 0) continue;
+    var sc = t >= 1 ? 1 : (t < 0.6 ? (t / 0.6) * 1.25 : 1.25 - 0.25 * ((t - 0.6) / 0.4));
+    this.drawStar(cx + xs[i], cy + dy[i], rs[i] * sc, true);
+    if (t < 1.6) {
+      var sa = 1 - Math.min(1, t / 1.6);
+      this._drawSparkle(cx + xs[i] + rs[i] * 0.95, cy + dy[i] - rs[i] * 0.8, rs[i] * 0.42 * (0.6 + t * 0.4), sa, '#FFFFFF');
+      this._drawSparkle(cx + xs[i] - rs[i] * 0.9, cy + dy[i] + rs[i] * 0.5, rs[i] * 0.3, sa, '#FFE27A');
+    }
+  }
+};
+

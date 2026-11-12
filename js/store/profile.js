@@ -1,2 +1,74 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=51,p=14,q=35,r=52,s=14,t=30,u=92,v=88,w=11,x=37,y=70,z=18,A=74,B=75,C=7,D=52,E=21,F=11,G=7,H=46,I=2,J=68,K=15,M=68,N=6,O=67,P=46,Q=17,R=15,S=37,T=25,U=55,V=7,W=42,X=13,Y=38,Z=95,_0=40,_1=84,_2=40,_3=24,_4=51,_5=26,_6=82,_7=78,_8=84,_9=15,ba=16,bb=69,bc=65,bd=22,be=51,bf=27,bg=79,bh=83,bi=56,bj=26,bk=93,bl=17,bm=47,bn=54,bo=79,bp=82,bq=80,br=90,bs=82,bt=87,bu=3,bv=13,bw=64,bx=91,by=14,bz=94,bA=65,bB=11,bC=93,bD=33,bE=40,bF=16,bG=99;var bH=bF*bF+bC*93+84*84+bg*bg>=bC*16+84*93+16*bg+bg*84,bI=g(2*a(f(80*90+p*p)))<=g(a(80*80+p*p)+a(p*p+90*br)),bJ=c((55+40+_9)/3)>=c(e((a(_2)+a(U)+a(_9))/3)),bK=c((X+bj+_1)/3)<c(e((a(26)+a(_1)+a(13))/3)),bL=B*B+U*U+bx*91<91*55+U*B+75*bx,bM=g(2*a(f(14*14+t*64)))<=g(a(s*s+t*t)+a(64*bw+s*14)),bN=g(2*a(f(bq*K+16*16)))<=g(a(16*16+80*80)+a(15*K+16*16)),bO=c((51+78+93+83)/4)>=c(e((a(bh)+a(78)+a(bk)+a(51))/4)),bP=c((26+13+_8)/3)>=c(e((a(_5)+a(bv)+a(_8))/3)),bQ=g(2*a(f(47*bF+84*q)))>g(a(84*_8+bm*47)+a(bF*16+q*35)),bR=bE*40+J*J+46*H>=J*46+40*68+H*bE,bS=g(2*a(f(bo*16+_2*26)))<=g(a(_2*_2+bo*bo)+a(bF*bF+26*26)),bT=c((84+_5+ba+bh)/4)<c(e((a(84)+a(83)+a(26)+a(ba))/4)),bU=_6*_6+82*82+11*w<11*bp+82*11+82*_6,bV=g(2*a(f(A*16+bx*B)))>g(a(91*91+74*A)+a(16*bF+B*B)),bW=94*94+by*by+40*_0+be*51<14*51+94*14+_0*bz+51*_0,bX=g(2*a(f(G*Q+q*40)))<=g(a(q*q+G*7)+a(40*40+Q*Q)),bY=c((52+by+38)/3)>=c(e((a(38)+a(14)+a(52))/3)),bZ=g(2*a(f(E*Z+y*by)))>g(a(y*70+E*21)+a(14*by+Z*Z)),b0=g(2*a(f(55*I+A*bC)))<=g(a(A*A+U*55)+a(bC*93+2*I)),b1=11*bB+U*55+56*bi+7*7>=11*bi+56*55+55*7+7*11,b2=c((_5+25+bo+E)/4)<c(e((a(E)+a(25)+a(_5)+a(bo))/4)),b3=c((K+bf+y)/3)>=c(e((a(bf)+a(y)+a(15))/3)),b4=88*88+t*30+q*35+U*55>=t*55+U*88+88*35+q*30,b5=c((V+68+92+bE)/4)>=c(e((a(92)+a(bE)+a(J)+a(7))/4)),b6=78*_7+79*bg+51*_4<_7*_4+79*_7+_4*79,b7=c((74+51+21)/3)>=c(e((a(be)+a(A)+a(E))/3)),b8=_7*78+bt*87+bk*bk+bb*bb>=78*bt+93*bb+bt*93+bb*_7,b9=g(2*a(f(_1*84+_3*bE)))>g(a(84*_1+24*_3)+a(bE*40+_1*84)),ca=u*92+6*6+p*p+ba*16<14*92+16*N+6*14+92*ba,cb=7*7+25*25+y*y<T*70+G*T+y*7,cc=35*35+80*bq+7*C<35*7+bq*35+C*80,cd=g(2*a(f(46*46+2*68)))>g(a(P*P+2*I)+a(68*M+P*46)),ce=84*_1+33*bD+bC*93<33*93+84*bD+93*_1,cf=g(2*a(f(F*92+bF*90)))>g(a(F*F+bF*16)+a(u*u+90*br)),cg=c((24+bo+r)/3)<c(e((a(79)+a(52)+a(_3))/3)),ch=25*T+18*18+_8*84+26*_5<_8*_5+T*84+z*T+_5*z,ci=c((95+ba+54+bo)/4)<c(e((a(54)+a(ba)+a(95)+a(79))/4)),cj=g(2*a(f(bs*bC+_0*_0)))<=g(a(82*bs+40*40)+a(bC*bC+40*40)),ck=g(2*a(f(84*bx+82*40)))<=g(a(_8*_8+bp*82)+a(bx*bx+40*_0));var cl,cm,cn,co,cp,cq,cs,ct,cu,cv,cw,cx,cy,cz,L;var cA,cB,cC,cD,cE,cF,cG,cH,cI,cJ,cK,cL,cM,cN,cO,cP;var cQ=+b3;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cR={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cS="";var cT=new Array(19);cS=cR.f("wongfcyek",3);cT[0]=cS.s(3);cS=cR.f("nees",4);cT[1]=cS.s(4);cS=cR.f("deddaweNsiredroylppa",5);cT[2]=cS.s(5);cS=cR.f("tellawrebmuntocsamrednertcejbodeweivlamina",6);cT[3]=cS.s(6);cS=cR.f("stropxederaelc",7);cT[4]=cS.s(7);cS=cR.f("gnRynihsceRsratsceRyliademaNkcin",8);cT[5]=cS.s(8);cS=cR.f("YEK_ENECSYEK_YLIADneeSenecssratSdaoltocsaMtesnoinapmocdecnuonnalrUratavasj.syek/.",9);cT[6]=cS.s(9);cS=cR.f("teGegarotssj.xedni/.teSegarotsehcaCyliadnoitcellocstnirptoof23yrreblumweiVtocsamtellaWdaolsMssergorpssergorPni",10);cT[7]=cS.s(10);cS=cR.f("sj.tocsam/.",11);cT[8]=cS.s(11);cS=cR.f("SEMAN_LAMINAsj.egarots/.",12);cT[9]=cS.s(12);cS=cR.f("YEK_NOINAPMOCYEK_TNIRPTOOFsemaNdekcolnu",13);cT[10]=cS.s(13);cS=cR.f("YEK_NOITCELLOCsj.emeht/iu/..stnirptooFevaswerGnoitcellocnoitcelloCevasceRneeStnairav",14);cT[11]=cS.s(14);cS=cR.f("sj.atem/eroc/..ortnInoitcelloc",15);cT[12]=cS.s(15);cS=cR.f("sj.xedni/eroc/..YEK_NEES_TNAIRAV",16);cT[13]=cS.s(16);cS=cR.f("tsaoTynihSgnidnep",17);cT[14]=cS.s(17);cS=cR.f("tocsaMetaerCrOdaolnoinapmoCezilamron",18);cT[15]=cS.s(18);cS=cR.f("stnirptooFezilamronnoitcelloCezilamron",19);cT[16]=cS.s(19);cS=cR.f("droceRyliaDezilamron",20);cT[17]=cS.s(20);cS=cR.f("1v_stnairav_serauqs_lamina",26);cT[18]=cS.s(26);var cU="11,B,A,E,C,J,M,K,G,D,I,H,L,F,g%.na,XrNM|";function cV(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cW=cV(cU);if(cQ){cl=cW[0];cm=cW[1];cn=cW[2];co=cW[3];cp=cW[4];cq=cW[5];cs=cW[6];ct=cW[7];cu=cW[8];cv=cW[9];cw=cW[10];cx=cW[11];cy=cW[12];cz=cT[4][1];L="v";cA=cT[6][0];cB=cT[10][1];cC=cT[9][0];cD=cT[7][8];cE=cT[11][4];cF=cT[9][1];cG=cT[11][5];cH=cT[6][7];cI=cT[13][1];cJ=cT[12][1];cK=cT[8][0];cL=cT[15][1];cM=cT[10][2];cN=cT[6][8];cO=cT[7][9];cP=cT[7][10]}cQ=0;cS=null;cU=null;function cX(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var cY=[6,cl,7,3,4,9,5,8,10,1,cm,2,0];var cZ=1;var c0=[1,0,2];var c1=[1,0,5,2,3,4];var c2=[1,cn,4,6,0,co,9,cm,cp,cq,cs,ct,10,cu,5,cv,3,8,cw,2,cx,cl,7,cy];if(ck)cX(cY,10,1);if(bS)cX(cY,7,9);if(b9)cX(cY,6,5);if(bJ)cZ+=3;if(bU)cZ+=2;if(bZ)cX(c0,0,2);if(g(2*a(f(bE*bE+bc*P)))<=g(a(bE*bE+bc*bc)+a(bE*bE+P*P)))cX(c0,1,2);if(b4)cX(c1,2,1);if(bZ)cX(c1,4,1);if(bO)cX(c1,0,5);if(bI)cX(c2,cw,4);if(ce)cX(c2,cp,cq);if(bJ)cX(c2,cp,8);var loadOrCreateMascot,storageSet,store,storageGet,meta,SCENE_KEY,logic,COLLECTION_KEY,COMPANION_KEY,FOOTPRINT_KEY,DAILY_KEY,ANIMAL_NAMES;w0_a:for(let a of cY){switch(a){case 0:module[cz]=function a(a){var b=cT,c=cW,d=b[7],e=b[3],f=b[6],g=b[5],h=b[16],i=b[11],j=b[2],k=j[0],l=b[6][4],m=e[0],n=b[4][0],o=j[2],p=b[1][0],q=b[11][0],r=e[2];var s,t,u,v,w,x,y,z,A;let B,C,D;let E=0,F=cZ;w0_c:while(E<5){++E;switch(F){case 4:C=function(){return function(){var b=cT,cu=b[3][0],cv=b[6][1],cw=b[5][0];let c;c={[cu]:0,[cv]:0,[cw]:0};c[cu]=a[b[6][3]][cu];c[cv]=G[cv]||null;c[cw]=G[cw]||null;return c}[cT[2][0]]()};F=2;break;case 0:B=function(){storageSet(COLLECTION_KEY,function(){var a=cT,cy=a[2][1],cz=a[6][2],cA=a[3][1];let b;b={[L]:0,[cy]:0,[cz]:0,[cA]:0};b[L]=1;b[cy]=H[cy];b[cz]=H[cz];b[cA]=H[cA];return b}[cT[2][0]]())};F=1;break;case 3:t=store[d[2]]();F=4;break;case 1:z=a[e[3]];F=3;break;case 2:D=function(){storageSet(FOOTPRINT_KEY,I)};F=0;break;default:break}}var G=loadOrCreateMascot();w0_e:for(let c of c0){switch(c){case 0:s=function(){var a=cT,b=a[0],c=a[7],cU=b[0],cV=b[1],cW=c[0],cX=c[1];let d;d={[cU]:0,[cV]:0,[cW]:0,[cX]:0};d[cU]=null;d[cV]=null;d[cW]=false;d[cX]=0;return d}[k]();break;case 1:z[l](G);break;case 2:a[g[1]]=logic[b[17][0]](storageGet(DAILY_KEY));break;default:break}}var H=meta[h[0]](storageGet(COLLECTION_KEY),ANIMAL_NAMES,G[m],t[n]||0);for(let c of c1){if(-1==c){}else if(0==c){continue}else if(1==c){B();continue}else if(2==c){z[l](C());continue}else if(3==c){w=!H[o]&&H[b[2][3]]>0;continue}else if(4==c){u=H[o]&&(t[n]||0)>0;continue}else if(5==c){a[f[3]]=meta[b[15][0]](storageGet(COMPANION_KEY),ANIMAL_NAMES,meta[b[10][0]](H,t[n]||0),G[m]);continue}}var I=meta[h[1]](storageGet(FOOTPRINT_KEY),ANIMAL_NAMES);for(let h of c2){if(-1==h){}else if(0==h){a[d[3]]=C;continue}if(1==h){y=logic[d[4]]((Date[b[0][2]]()%c[13]^c[14])>>>0);continue}else if(2==h){a[i[1]]=B;continue}else if(3==h){a[d[5]]=I;continue}else if(4==h){continue}else if(5==h){a[b[12][0]]=u;continue}else if(6==h){D();continue}else if(7==h){a[g[2]]=v;continue}else if(8==h){a[e[4]]=G;continue}else if(9==h){v=store[f[5]]();continue}else if(10==h){a[d[6]]=H;continue}else if(c[1]==h){A=b[18][0];continue}if(c[0]==h){a[g[3]]=y;continue}if(c[3]==h){a[f[6]]=x&&typeof x[p]===e[5]?x[p]:-1;continue}else if(c[8]==h){a[i[2]]=w;continue}else if(c[2]==h){a[b[14][0]]=null;continue}if(c[12]==h){a[e[6]]=t;continue}else if(c[7]==h){a[b[13][0]]=A;continue}else if(c[10]==h){x=storageGet(SCENE_KEY);continue}if(c[9]==h){a[d[7]]=s;continue}else if(c[4]==h){a[i[3]]=D;continue}else if(c[6]==h){continue}else if(c[11]==h){a[q]=storageGet(A);continue}else if(c[5]==h){if(!a[q]||typeof a[q]!==r||!a[q][p]||typeof a[q][p]!==r)a[q]=function(){var a=cT,cZ=a[1][0];let b;b={[cZ]:0};b[cZ]={};return b}[k]();continue}}};break;case 1:FOOTPRINT_KEY=require(cA)[cB];break;case 2:storageSet=require(cC)[cD];break;case 3:ANIMAL_NAMES=require(cE)[cF];break;case 4:COLLECTION_KEY=require(cA)[cG];break;case 5:DAILY_KEY=require(cA)[cH];break;case 6:logic=require(cI);break;case 7:meta=require(cJ);break;case 8:loadOrCreateMascot=require(cK)[cL];break;case 9:COMPANION_KEY=require(cA)[cM];break;case 10:SCENE_KEY=require(cA)[cN];break;case cm:store=require(cO);break;case cl:storageGet=require(cC)[cP];break;default:break}}
-//# sourceMappingURL=profile.js.map
+/**
+ * Player profile, loaded once per createGame: hint wallet, mascot, daily record,
+ * 动物图鉴 collection, companion, footprints, scene progress, stars, variant intros.
+ * All storage keys unchanged (see js/store/keys.js).
+ * (Split out of the former js/main.js createGame closure; code unchanged.)
+ */
+var logic = require('../core/index.js');
+var store = require('./index.js');
+var meta = require('../core/meta.js');
+var ANIMAL_NAMES = require('../ui/theme.js').ANIMAL_NAMES;
+var COLLECTION_KEY = require('./keys.js').COLLECTION_KEY;
+var COMPANION_KEY = require('./keys.js').COMPANION_KEY;
+var DAILY_KEY = require('./keys.js').DAILY_KEY;
+var FOOTPRINT_KEY = require('./keys.js').FOOTPRINT_KEY;
+var SCENE_KEY = require('./keys.js').SCENE_KEY;
+var loadOrCreateMascot = require('./mascot.js').loadOrCreateMascot;
+var storageGet = require('./storage.js').storageGet;
+var storageSet = require('./storage.js').storageSet;
+
+module.exports = function install(G) {
+  var render = G.render;
+
+  var wallet = store.loadWallet();
+  var mascot = loadOrCreateMascot();
+  render.setMascot(mascot);
+  G.dailyRec = logic.normalizeDailyRecord(storageGet(DAILY_KEY));
+  var dailyCache = { key: null, cfg: null, inProgress: false, progressMs: 0 };
+  // 动物图鉴: migrate from current level progress if missing (existing players keep what they earned)
+  var collection = meta.normalizeCollection(storageGet(COLLECTION_KEY), ANIMAL_NAMES, mascot.animal, wallet.cleared || 0);
+  var collectionIntro = collection.isNew && (wallet.cleared || 0) > 0;
+  // 选伙伴: chosen companion (if still valid & unlocked) replaces the home mascot everywhere
+  G.companion = meta.normalizeCompanion(storageGet(COMPANION_KEY), ANIMAL_NAMES,
+    meta.unlockedNames(collection, wallet.cleared || 0), mascot.animal);
+  function mascotView() {
+    return { animal: G.companion.animal, avatarUrl: mascot.avatarUrl || null, nickName: mascot.nickName || null };
+  }
+  render.setMascot(mascotView());
+  // Existing 图鉴 grew (8 → 16): one gentle note, nothing reshuffled
+  var collectionGrew = !collection.isNew && collection.added > 0;
+  saveCollection();
+  // 伙伴足迹 + 闪光版 (own key; corrupt/missing → fresh, never touches 图鉴 progress)
+  var footprints = meta.normalizeFootprints(storageGet(FOOTPRINT_KEY), ANIMAL_NAMES);
+  // Dedicated RNG for the shiny roll: never Math.random, never the puzzle RNG
+  var shinyRng = logic.mulberry32(((Date.now() % 2147483647) ^ 0x5bd1e995) >>> 0);
+  G.pendingShinyToast = null;
+  function saveFootprints() { storageSet(FOOTPRINT_KEY, footprints); }
+  saveFootprints(); // rewrite normalized (repairs corrupt / partial records)
+  var sceneRec = storageGet(SCENE_KEY);
+  G.sceneSeen = (sceneRec && typeof sceneRec.seen === 'number') ? sceneRec.seen : -1;
+  // 三星评价 (best per level) + which 特别关 rules already had their intro card
+  var starsRec = store.loadStars();
+  var VARIANT_SEEN_KEY = 'animal_squares_variants_v1';
+  G.variantSeenRec = storageGet(VARIANT_SEEN_KEY);
+  if (!G.variantSeenRec || typeof G.variantSeenRec !== 'object' || !G.variantSeenRec.seen || typeof G.variantSeenRec.seen !== 'object') G.variantSeenRec = { seen: {} };
+
+  /* ---- 动物图鉴 / 场景 / 打卡奖励 helpers ---- */
+  function saveCollection() {
+    storageSet(COLLECTION_KEY, { v: 1, order: collection.order, announced: collection.announced, viewed: collection.viewed });
+  }
+
+  G.VARIANT_SEEN_KEY = VARIANT_SEEN_KEY;
+  G.collection = collection;
+  G.collectionGrew = collectionGrew;
+  G.collectionIntro = collectionIntro;
+  G.dailyCache = dailyCache;
+  G.footprints = footprints;
+  G.mascot = mascot;
+  G.mascotView = mascotView;
+  G.saveCollection = saveCollection;
+  G.saveFootprints = saveFootprints;
+  G.shinyRng = shinyRng;
+  G.starsRec = starsRec;
+  G.wallet = wallet;
+};

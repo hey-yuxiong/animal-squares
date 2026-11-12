@@ -1,2 +1,293 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=1,p=51,q=39,r=45,s=54,t=55,u=54,v=94,w=28,x=35,y=91,z=12,A=12,B=89,C=93,D=86,E=33,F=37,G=87,H=40,I=96,J=52,K=98,L=7,M=11,R=35,S=92,T=96,U=52,W=29,X=67,Y=43,Z=95,_0=16,_1=55,_2=62,_3=4,_4=70,_5=76,_6=73,_7=59,_8=12,_9=64,ba=58,bb=36,bc=68,bd=73,be=30,bf=93,bg=40,bh=30,bi=24,bj=77,bk=20,bl=57,bm=75,bn=90,bo=52,bp=85,bq=70,br=72,bs=78,bt=19,bu=11,bv=29,bw=41,bx=35,by=7,bz=59,bA=81,bB=95,bC=82,bD=76,bE=57,bF=68,bG=55,bH=56,bI=56,bJ=1,bK=60;var bL=g(2*a(f(w*54+bx*93)))<=g(a(35*35+28*28)+a(54*s+C*93)),bN=g(2*a(f(E*43+bB*bv)))<=g(a(95*bB+33*E)+a(bv*bv+Y*Y)),bO=c((12+H+58+55)/4)>=c(e((a(12)+a(ba)+a(40)+a(55))/4)),bP=g(2*a(f(54*bd+98*62)))>g(a(54*s+98*98)+a(bd*73+62*_2)),bQ=c((bw+33+bA+4)/4)<c(e((a(bA)+a(bw)+a(33)+a(_3))/4)),bR=c((B+U+1)/3)>=c(e((a(B)+a(o)+a(U))/3)),bS=D*D+70*70+91*y+95*bB<70*D+91*bB+bB*_4+86*y,bT=g(2*a(f(G*S+U*U)))<=g(a(U*52+87*G)+a(U*U+92*S)),bU=g(2*a(f(_0*H+1*1)))>g(a(_0*16+o*1)+a(H*40+1*1)),bV=u*u+M*M+12*12+bo*52<M*u+bo*M+A*bo+u*12,bW=g(2*a(f(z*68+t*t)))<=g(a(t*55+z*12)+a(55*t+68*bF)),bX=q*39+u*54+bb*bb>=bb*39+39*u+u*bb,bY=g(2*a(f(87*L+bd*55)))<=g(a(87*G+73*73)+a(7*7+55*55)),bZ=g(2*a(f(73*75+16*59)))<=g(a(16*_0+73*bd)+a(59*59+75*75)),b0=95*Z+77*bj+bF*bF+7*by<7*bj+68*7+77*Z+95*68,b1=g(2*a(f(T*96+93*_4)))<=g(a(T*96+bf*bf)+a(96*I+70*_4)),b2=bo*52+bG*55+11*11<bo*bG+55*M+11*bo,b3=g(2*a(f(11*p+t*55)))>g(a(t*t+11*11)+a(51*p+55*t)),b4=g(2*a(f(bk*bD+54*s)))>g(a(54*s+20*bk)+a(s*s+76*76)),b5=g(2*a(f(1*o+T*77)))>g(a(96*96+1*1)+a(bj*77+o*o)),b6=g(2*a(f(59*59+s*Z)))>g(a(_7*_7+s*54)+a(59*_7+Z*Z)),b7=bz*59+bm*bm+bD*bD<75*59+59*76+bD*bm,b8=g(2*a(f(_7*93+bm*12)))<=g(a(59*_7+75*bm)+a(93*93+A*12)),b9=g(2*a(f(56*35+55*30)))<=g(a(bI*bI+_1*55)+a(be*30+35*x)),ca=g(2*a(f(D*86+z*82)))>g(a(z*z+D*D)+a(82*bC+86*86)),cb=be*30+70*bq+86*D<70*86+86*30+be*bq,cc=g(2*a(f(w*87+29*r)))<=g(a(bv*29+w*28)+a(G*G+r*r)),cd=g(2*a(f(68*bc+bH*p)))<=g(a(bH*bH+68*bc)+a(bc*bc+p*51)),ce=c((bg+93+Z+y)/4)<c(e((a(C)+a(y)+a(bg)+a(95))/4)),cf=c((_8+bH+_0)/3)<c(e((a(16)+a(_8)+a(56))/3)),cg=g(2*a(f(12*bc+11*93)))<=g(a(11*11+A*A)+a(bc*68+93*93)),ch=c((J+45+ba+bD)/4)>=c(e((a(r)+a(ba)+a(76)+a(J))/4)),ci=c((73+Z+z+35)/4)>=c(e((a(z)+a(Z)+a(35)+a(73))/4)),cj=54*54+x*35+by*7<7*x+x*54+u*7,ck=c((89+bj+57)/3)>=c(e((a(B)+a(bj)+a(57))/3)),cl=c((85+J+bl)/3)>=c(e((a(57)+a(bp)+a(52))/3)),cm=36*36+73*_6+39*q<q*bb+36*73+_6*q,cn=c((56+by+_4)/3)<c(e((a(bH)+a(7)+a(70))/3)),co=c((54+K+60)/3)>=c(e((a(60)+a(54)+a(K))/3)),cp=M*11+o*1+11*11<11*o+11*M+1*bu;var cq,cs,ct,cu,cv,cw,cx,cy,cz,cA,cB,cC,cD,cE,cF,cG,N,O,P,Q,V,cH,cI,bM,cJ;var cK,cL,cM,cN,cO,cP,cQ,cR,cS,cT,cU,cV,nC;var cW=+!b3,cX=+!b3;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cY={l:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cZ="";var c0=new Array(14);cZ=cY.l("战挑难困阶七难较块条阶六点一阶五合混门入叠重di等中单简ko",2);c0[0]=cZ.s(2);cZ=cY.l("格碍障字数无gibsbanimpameci",3);c0[1]=cZ.s(3);cZ=cY.l("符不积面elur界边出超多过字数hsupslocsworsridemanffid",4);c0[2]=cZ.s(4);cZ=cY.l("冻解未格冰拉着竖能只拉着横能只tAridhserfecilseulavsdeesseulcylppa",5);c0[3]=cZ.s(5);cZ=cY.l("retlifdetlem2×2 少至tcejbotAnrobdekcolnosaerhtgnel",6);c0[4]=cZ.s(6);cZ=cY.l("stropxe0D0F0E#0F0E8C#0C0D8D#8D0D0F#0E8E8C#0C6E0F#0F4D8E#0F8D8C#8C5E6D#8C6D2F#fOxedniSLETSAPfOsllecteSrid_teSeci_dekcolb",7);c0[5]=cZ.s(7);cZ=cY.l("tceRtnihaerAtcerdevloSsielbatirwnoitulos",8);c0[6]=cZ.s(8);cZ=cY.l("lleCecIsi",9);c0[7]=cZ.s(9);cZ=cY.l("leveLdliubtAtceRdnifxednIrolocelbaremune",10);c0[8]=cZ.s(10);cZ=cY.l("tceRnIseulcynAspalrevoSLEVEL_DEESxednIlaminateSdekcolb_",11);c0[9]=cZ.s(11);cZ=cY.l("lleCnezorFsitnuoCdekcolbtnuoCderevocelbarugifnoc",12);c0[10]=cZ.s(12);cZ=cY.l("lleCdekcolBsitceRezilamron",13);c0[11]=cZ.s(13);cZ=cY.l("ytreporPnwOsahdecalPdekcoLsiytreporPenifed",14);c0[12]=cZ.s(14);cZ=cY.l("tnemecalPetadilavdecalPdeeSlaitini",17);c0[13]=cZ.s(17);var c1="11,D,I,J,G,A,E,H,M,C,B,L,K,F,N,O";function c2(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var c3=c2(c1);if(cW){cq=c3[0];cs=c3[1];ct=c3[2];cu=c3[3];cv=c3[4];cw=c3[5];cx=c3[6];cy=c3[7];cz=c3[8];cA=c3[9];cB=c3[10];cC=c3[11];cD=c3[12];cE=c3[13];cF=c3[14];cG=c0[3][4];N="r";O="h";P="c";Q="w";V="v";cH=c0[3][0];cI=",";bM="n";cJ=c0[3][7];cK="d";cL=c0[5][6];cM=c0[5][7];cN=c0[5][8];cO=c0[5][9];cP=c0[5][10];cQ=c0[5][11];cR=c0[5][12];cS=c0[5][13];cT=c0[5][14];cU=c0[5][15];cV=c0[5][16];nC=""}if(cW&&bS){nC+=cJ}cW=0;cZ=null;c1=null;function c4(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var c5=[9,cq,4,cs,0,ct,7,3,cu,10,cv,cw,cx,cy,cz,cA,cB,8,6,5,cC,cD,1,2];var c6=[2];var c7=0;var c8=[cz];var c9=[ct,cw,3,cx,cv,6,0,cC,10,cq,8,5,cz,cD,cs,4,2,7,cA,9,cu,1];if(c((br+bk+S)/3)>=c(e((a(bk)+a(br)+a(S))/3)))c4(c5,cv,0);if(M*M+bl*bl+X*X+H*H>=bl*M+X*H+H*bl+M*X)c4(c5,7,3);if(c((I+bq+bG+x)/4)<c(e((a(I)+a(bq)+a(x)+a(bG))/4)))c4(c5,ct,8);if(c((bg+t+bs+bk)/4)>=c(e((a(t)+a(bg)+a(bs)+a(bk))/4)))c7+=7;if(cf)c7+=4;if(bW)c8=[10,4,cq,1,cE,0,9,6,cC,2,cu,cA,cv,3,cx,ct,7,cF,cy,cz,cw,cD,8,cB,cs,5];if(cb)c4(c9,0,ct);if(bT)c4(c9,4,cA);if(bL)c4(c9,10,cC);var da=c8[cG](0);var SEED_LEVELS;let rectHitsBlocked,isSolved,dirAt,isIceCell,hintRect,rectHitsFrozen,findRectAt,initialSeedPlaced,blockedSet,dirSet,overlapsAny,rectArea,coveredCount,blockedCount,buildLevel,isLockedPlaced,cluesInRect,iceSet,rectHitsBadDir,isBlockedCell,cellsOf,isFrozenCell,normalizeRect,validatePlacement;w0_a:for(let a of c5){if(E*E+bf*bf+bw*bw+by*by>=bf*bw+bw*by+by*E+E*bf)c6=[0,1,4,cv,7,9,5,3,6,10,8,2];var db=c6[cG](0);switch(a){case 0:cluesInRect=function(a,b){var c=c0,d=c[3];var e;e=[];var f,g;for(f=b[N];f<b[N]+b[O];f++)for(g=b[P];g<b[P]+b[Q];g++){var h;h=a[d[1]][f][g];if(h!=null)e[c[2][5]](function(){let a;a={[N]:0,[P]:0,[V]:0};a[N]=f;a[P]=g;a[V]=h;return a}[d[0]]())}return e};break;case 1:initialSeedPlaced=function(a,b){var c=c0,d=c[3][2];var e;if(!a||!a[d]||!a[d][c[4][0]])return[];e=b||1;return a[d][c[1][1]](function(a,b){var c=c0;return function(){var c=c0,d=c3,f=c[4],oW=c[8][1],oX=c[9][1],oY=c[0][3],oZ=f[2],o0=c[3][5],o1=f[3];let g;for(let f of db){if(-1==f){}else if(0==f){g={[N]:0,[P]:0,[O]:0,[Q]:0,[oW]:0,[oX]:0,[oY]:0,[oZ]:0,[o0]:0,[o1]:0};continue}else if(1==f){g[N]=a[N];continue}else if(2==f){return g;continue}else if(3==f){g[oY]=e++;continue}else if(4==f){g[P]=a[P];continue}else if(5==f){g[oX]=null;continue}if(6==f){g[oZ]=true;continue}else if(7==f){g[Q]=a[Q];continue}else if(8==f){g[o1]=0;continue}else if(9==f){g[oW]=b%PASTELS[c[4][0]];continue}else if(10==f){g[o0]=false;continue}else if(d[4]==f){g[O]=a[O];continue}}}[c[3][0]]()})};break;case 2:isLockedPlaced=function(a){return!!(a&&a[c0[4][2]])};break;case 3:normalizeRect=function(a,b,c,d){return function(){var e=c0,f=e[1],g=f[2],h=f[3];let i;i={[N]:0,[P]:0,[O]:0,[Q]:0};i[N]=Math[g](a,c);i[P]=Math[g](b,d);i[O]=Math[h](c-a)+1;i[Q]=Math[h](d-b)+1;return i}[c0[3][0]]()};break;case 4:rectArea=function(a){return a[O]*a[Q]};break;case 5:isIceCell=function(a,b,c){var d;d=iceSet(a);return!!(d&&d[b+cI+c])};break;case 6:iceSet=function(a){var b=c0,c=b[3],d=b[1][0],e=b[4][0],f=b[5][1];var g;if(!a||!a[d]||!a[d][e])return null;if(a[f]&&a[f][bM]===a[d][e])return a[f];g=function(){var b=c0;let c;c={[bM]:0};c[bM]=a[b[1][0]][b[4][0]];return c}[c[0]]();for(var h=0;h<a[d][e];h++)g[a[d][h][N]+cI+a[d][h][P]]=true;try{Object[b[12][0]](a,f,{[c[3]]:g,[b[8][0]]:false,[b[10][0]]:true,[b[6][1]]:true})}catch(a){}return g};break;case 7:validatePlacement=function(a,b,c,d){var e=c0,f=c3,g=e[2],h=f[4],i=f[9],j=e[4][0],k=e[3][0];var l,m;let n=0,o=c7;w0_c:while(n<f[8]){++n;switch(o){case 8:if(m[j]>1)return function(){var a=c0,pi=a[0][0],pj=a[4][1];let b;b={[pi]:0,[pj]:0};b[pi]=false;b[pj]=a[2][6];return b}[k]();o=0;break;case 2:if(l)return function(){var a=c0,b=a[3],pm=a[0][0],pn=a[4][1];let c;c={[pm]:0,[pn]:0};c[pm]=false;c[pn]=l===O?b[7]:b[8];return c}[k]();o=h;break;case 9:if(overlapsAny(b,c))return function(){var a=c0,pp=a[0][0],pq=a[4][1];let b;b={[pp]:0,[pq]:0};b[pp]=false;b[pq]=a[0][4];return b}[k]();o=5;break;case 7:d=d||{};o=i;break;case i:if(b[N]<0||b[P]<0||b[N]+b[O]>a[g[3]]||b[P]+b[Q]>a[g[4]])return function(){var a=c0,ps=a[0][0],pt=a[4][1];let b;b={[ps]:0,[pt]:0};b[ps]=false;b[pt]=a[2][7];return b}[k]();o=9;break;case 4:if(a[g[8]]===e[1][4]&&(b[O]<2||b[Q]<2))return function(){var a=c0,pv=a[0][0],pw=a[4][1];let b;b={[pv]:0,[pw]:0};b[pv]=false;b[pw]=a[4][5];return b}[k]();o=6;break;case 0:if(m[0][V]!==rectArea(b))return function(){var a=c0,py=a[0][0],pz=a[4][1];let b;b={[py]:0,[pz]:0};b[py]=false;b[pz]=a[2][9];return b}[k]();o=4;break;case 10:if(m[j]===0)return function(){var a=c0,pB=a[0][0],pC=a[4][1];let b;b={[pB]:0,[pC]:0};b[pB]=false;b[pC]=a[1][5];return b}[k]();o=8;break;case h:return function(){var a=c0,pE=a[0][0];let b;b={[pE]:0};b[pE]=true;return b}[k]();o=7;break;case 1:m=cluesInRect(a,b);o=10;break;case 3:if(rectHitsFrozen(a,b,d[e[4][6]]))return function(){var a=c0,pG=a[0][0],pH=a[4][1];let b;b={[pG]:0,[pH]:0};b[pG]=false;b[pH]=a[3][9];return b}[k]();o=1;break;case 5:if(rectHitsBlocked(a,b))return function(){var a=c0,pJ=a[0][0],pK=a[4][1];let b;b={[pJ]:0,[pK]:0};b[pJ]=false;b[pK]=a[1][6];return b}[k]();o=3;break;case 6:l=rectHitsBadDir(a,b);o=2;break;default:break}}};break;case 8:rectHitsBadDir=function(a,b){var c;c=dirSet(a);if(!c)return null;for(var d=b[N];d<b[N]+b[O];d++)for(var e=b[P];e<b[P]+b[Q];e++){var f;f=c[d+cI+e];if(f===O&&b[O]!==1)return O;if(f===V&&b[Q]!==1)return V}return null};break;case 9:blockedSet=function(a){var b=c0,c=b[3],d=b[5][0],e=b[4][0],f=b[9][0];var g;if(!a||!a[d]||!a[d][e])return null;if(a[f]&&a[f][bM]===a[d][e])return a[f];g=function(){var b=c0;let c;c={[bM]:0};c[bM]=a[b[5][0]][b[4][0]];return c}[c[0]]();for(var h=0;h<a[d][e];h++)g[a[d][h][N]+cI+a[d][h][P]]=true;try{Object[b[12][0]](a,f,{[c[3]]:g,[b[8][0]]:false,[b[10][0]]:true,[b[6][1]]:true})}catch(a){}return g};break;case 10:findRectAt=function(a,b,c){var d=c0;var e;e=b+cI+c;for(var f=a[d[4][0]]-1;f>=0;f--)if(cellsOf(a[f])[d[5][5]](e)>=0)return f;return-1};break;case cv:hintRect=function(a,b){var c=c0,d=c[6][0];for(var e=0;e<a[d][c[4][0]];e++){var f;f=a[d][e];if(validatePlacement(a,f,b)[c[0][0]])return function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=f[N];a[P]=f[P];a[O]=f[O];a[Q]=f[Q];return a}[c[3][0]]()}return null};break;case cA:dirSet=function(a){var b=c0,c=b[3],d=b[2][2],e=b[4][0],f=b[5][2];var g;if(!a||!a[d]||!a[d][e])return null;if(a[f]&&a[f][bM]===a[d][e])return a[f];g=function(){var b=c0;let c;c={[bM]:0};c[bM]=a[b[2][2]][b[4][0]];return c}[c[0]]();for(var h=0;h<a[d][e];h++){var i;i=a[d][h];if(i&&(i[cK]===O||i[cK]===V))g[i[N]+cI+i[P]]=i[cK]}try{Object[b[12][0]](a,f,{[c[3]]:g,[b[8][0]]:false,[b[10][0]]:true,[b[6][1]]:true})}catch(a){}return g};break;case cz:rectHitsBlocked=function(a,b){var c;c=blockedSet(a);if(!c)return false;for(var d=b[N];d<b[N]+b[O];d++)for(var e=b[P];e<b[P]+b[Q];e++)if(c[d+cI+e])return true;return false};break;case cq:cellsOf=function(a){var b=c0;var c;c=[];var d,e;for(d=a[N];d<a[N]+a[O];d++)for(e=a[P];e<a[P]+a[Q];e++)c[b[2][5]](d+cI+e);return c};break;case cw:buildLevel=function(a,b,c,d,e){var f=c0;var g;g=[];var h,i,j;for(h=0;h<a;h++){g[h]=[];for(i=0;i<b;i++)g[h][i]=null}for(j=0;j<c[f[4][0]];j++){var k,l;k=c[j];l=k[O]*k[Q];var m,n;if(d&&d[j]){m=d[j][0];n=d[j][1]}else{m=k[N];n=k[P]}g[m][n]=l}return function(){var d=c0,f=d[2],p4=f[3],p5=f[4],p6=d[3][1],p7=d[6][0],p8=f[0],p9=f[1];let h;h={[p4]:0,[p5]:0,[p6]:0,[p7]:0,[p8]:0,[p9]:0};h[p4]=a;h[p5]=b;h[p6]=g;h[p7]=c[d[1][1]](function(a){return function(){let b;b=function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=0;a[O]=0;a[Q]=0;return a}[c0[3][0]]();b[N]=a[N];b[P]=a[P];b[O]=a[O];b[Q]=a[Q];return b}[c0[3][0]]()});h[p8]=e&&e[p8]||d[0][1];h[p9]=e&&e[p9]||"";return h}[f[3][0]]()};break;case cD:rectHitsFrozen=function(a,b,c){var d=c0;if(c==null||typeof c!==d[4][4])return false;for(var e=b[N];e<b[N]+b[O];e++)for(var f=b[P];f<b[P]+b[Q];f++)if(isFrozenCell(a,e,f,c))return true;return false};break;case cu:isSolved=function(a,b){var c=c0,d=c[2],e=c[4][0];var f,g,h;f=a[d[3]]*a[d[4]]-blockedCount(a);if(coveredCount(b)!==f)return false;h={};var i,j,k;for(i=0;i<b[e];i++){var l;l=b[c[4][7]](function(a,b){return b!==i});if(!validatePlacement(a,b[i],l)[c[0][0]])return false;k=cellsOf(b[i]);for(j=0;j<k[e];j++){if(h[k[j]])return false;h[k[j]]=true}}g=0;for(var m in h)if(h[c[12][2]](m))g++;return g===f};break;case cx:isBlockedCell=function(a,b,c){var d;d=blockedSet(a);return!!(d&&d[b+cI+c])};break;case cs:coveredCount=function(a){var b=c0;var c,d;c=0;for(d=0;d<a[b[4][0]];d++)c+=rectArea(a[d]);return c};break;case ct:overlapsAny=function(a,b){var c=c0,d=c[4][0];var e;e={};var f,g,h;for(f=0;f<b[d];f++){h=cellsOf(b[f]);for(g=0;g<h[d];g++)e[h[g]]=true}h=cellsOf(a);for(g=0;g<h[d];g++)if(e[h[g]])return true;return false};break;case cC:isFrozenCell=function(a,b,c,d){if(d==null||typeof d!==c0[4][4])return false;if(!isIceCell(a,b,c))return false;return!d[b+cI+c]};break;case cB:dirAt=function(a,b,c){var d;d=dirSet(a);return d?d[b+cI+c]||null:null};break;case cy:blockedCount=function(a){var b=c0,c=b[5][0];return a&&a[c]&&a[c][b[4][0]]||0};break;default:break}}var PASTELS=[cL,cM,cN,cO,cP,cQ,cR,cS,cT,cU];w0_f:for(let a of da){switch(a){case 0:;break;case 1:;break;case 2:;break;case 3:;break;case 4:SEED_LEVELS=[buildLevel(4,4,[function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=0;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=2;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=2;a[P]=0;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=2;a[P]=2;a[O]=2;a[Q]=2;return a}[cH]()],[[0,0],[0,3],[3,0],[3,3]],function(){var a=c0,b=a[0],c=a[2],qm=c[0],qn=c[1];let d;d={[qm]:0,[qn]:0};d[qm]=b[1];d[qn]=b[5];return d}[cH]()),buildLevel(4,4,[function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=0;a[O]=1;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=2;a[O]=3;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=1;a[P]=0;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=3;a[P]=0;a[O]=1;a[Q]=4;return a}[cH]()],[[0,0],[1,2],[2,0],[3,3]],function(){var a=c0,b=a[0],c=a[2],qr=c[0],qs=c[1];let d;d={[qr]:0,[qs]:0};d[qr]=b[1];d[qs]=b[6];return d}[cH]()),buildLevel(5,5,[function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=0;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=2;a[O]=1;a[Q]=3;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=1;a[P]=2;a[O]=3;a[Q]=3;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=2;a[P]=0;a[O]=3;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=4;a[P]=2;a[O]=1;a[Q]=3;return a}[cH]()],[[0,0],[0,4],[2,3],[3,0],[4,4]],function(){var a=c0,b=a[0],c=a[2],qw=c[0],qx=c[1];let d;d={[qw]:0,[qx]:0};d[qw]=b[1];d[qx]=b[7];return d}[cH]()),buildLevel(5,5,[function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=0;a[O]=1;a[Q]=1;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=1;a[O]=2;a[Q]=4;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=1;a[P]=0;a[O]=4;a[Q]=1;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=2;a[P]=1;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=2;a[P]=3;a[O]=3;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=4;a[P]=1;a[O]=1;a[Q]=2;return a}[cH]()],[[0,0],[0,3],[4,0],[2,1],[3,4],[4,2]],function(){var a=c0,b=a[0],c=a[2],qB=c[0],qC=c[1];let d;d={[qB]:0,[qC]:0};d[qB]=b[2];d[qC]=b[8];return d}[cH]()),buildLevel(6,6,[function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=0;a[O]=3;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=2;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=4;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=2;a[P]=2;a[O]=2;a[Q]=4;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=3;a[P]=0;a[O]=3;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=4;a[P]=2;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=4;a[P]=4;a[O]=2;a[Q]=2;return a}[cH]()],[[1,0],[0,2],[0,5],[2,4],[5,0],[4,2],[5,5]],function(){var a=c0,b=a[0],c=a[2],qG=c[0],qH=c[1];let d;d={[qG]:0,[qH]:0};d[qG]=b[2];d[qH]=b[9];return d}[cH]()),buildLevel(6,6,[function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=0;a[O]=1;a[Q]=4;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=4;a[O]=3;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=1;a[P]=0;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=1;a[P]=2;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=3;a[P]=0;a[O]=1;a[Q]=6;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=4;a[P]=0;a[O]=2;a[Q]=3;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=4;a[P]=3;a[O]=2;a[Q]=3;return a}[cH]()],[[0,1],[1,5],[2,0],[2,3],[3,3],[5,1],[5,5]],function(){var a=c0,b=a[0],c=a[2],qL=c[0],qM=c[1];let d;d={[qL]:0,[qM]:0};d[qL]=b[2];d[qM]=b[10];return d}[cH]()),buildLevel(7,7,[function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=0;a[O]=2;a[Q]=3;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=3;a[O]=3;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=5;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=2;a[P]=0;a[O]=2;a[Q]=3;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=2;a[P]=5;a[O]=3;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=3;a[P]=3;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=4;a[P]=0;a[O]=3;a[Q]=3;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=5;a[P]=3;a[O]=2;a[Q]=4;return a}[cH]()],[[0,0],[1,4],[0,6],[3,1],[3,6],[3,3],[6,0],[6,6]],function(){var a=c0,b=a[0],c=a[2],qQ=c[0],qR=c[1];let d;d={[qQ]:0,[qR]:0};d[qQ]=b[11];d[qR]=b[12];return d}[cH]()),buildLevel(8,8,[function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=0;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=2;a[O]=1;a[Q]=4;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=0;a[P]=6;a[O]=4;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=1;a[P]=2;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=1;a[P]=4;a[O]=3;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=2;a[P]=0;a[O]=3;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=3;a[P]=2;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=4;a[P]=4;a[O]=2;a[Q]=4;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=5;a[P]=0;a[O]=3;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=5;a[P]=2;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=6;a[P]=4;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=6;a[P]=6;a[O]=2;a[Q]=2;return a}[cH](),function(){let a;a={[N]:0,[P]:0,[O]:0,[Q]:0};a[N]=7;a[P]=2;a[O]=1;a[Q]=2;return a}[cH]()],[[0,0],[0,3],[1,7],[1,2],[2,5],[3,0],[3,2],[4,6],[6,0],[5,3],[6,4],[7,7],[7,2]],function(){var a=c0,b=a[0],c=a[2],qV=c[0],qW=c[1];let d;d={[qV]:0,[qW]:0};d[qV]=b[13];d[qW]=b[14];return d}[cH]())];break;case 5:module[cV]=function(){if(cX&&bL){nC="normalizeRect"}if(cX&&cp){nC+=cJ}cX=0;var a=c0,b=c3,c=a[10],d=a[9],e=a[6],f=a[13],g=a[8],h=a[5],q4=c[1],q5=a[3][6],q6=d[2],q7=c[2],q8=e[2],q9=e[3],ra=a[7][0],rb=f[0],rc=d[3],rd=g[2],re=c[3],rf=h[3],rg=f[1],rh=h[4],ri=e[4],rj=a[12][1],rk=g[3],rl=a[11][1],rm=d[4];let i;for(let a of c9){if(-1==a){}if(0==a){i[nC]=normalizeRect;continue}else if(1==a){i[q4]=coveredCount;continue}else if(2==a){i[q5]=dirAt;continue}else if(3==a){i[q6]=SEED_LEVELS;continue}else if(4==a){i[q7]=blockedCount;continue}else if(5==a){i[q8]=isSolved;continue}else if(6==a){i[q9]=rectArea;continue}else if(7==a){i[ra]=isIceCell;continue}else if(8==a){return i;continue}else if(9==a){i[rb]=initialSeedPlaced;continue}else if(10==a){i[rc]=overlapsAny;continue}else if(b[4]==a){i[rd]=findRectAt;continue}else if(b[9]==a){i[re]=isFrozenCell;continue}else if(b[8]==a){i[rf]=cellsOf;continue}else if(b[0]==a){i[rg]=validatePlacement;continue}else if(b[5]==a){i[rh]=PASTELS;continue}else if(b[12]==a){i[ri]=hintRect;continue}else if(b[3]==a){i[rj]=isLockedPlaced;continue}else if(b[6]==a){i[rk]=buildLevel;continue}else if(b[1]==a){i[rl]=isBlockedCell;continue}else if(b[2]==a){i={[rh]:0,[q6]:0,[rk]:0,[rf]:0,[q9]:0,[nC]:0,[rm]:0,[rc]:0,[rg]:0,[q4]:0,[q8]:0,[rd]:0,[ri]:0,[rl]:0,[q7]:0,[q5]:0,[ra]:0,[re]:0,[rb]:0,[rj]:0};continue}else if(b[11]==a){i[rm]=cluesInRect;continue}}}[cH]();break;case 6:;break;case 7:;break;case 8:;break;case 9:;break;case 10:;break;case cv:;break;case cA:;break;case cz:;break;case cq:;break;case cw:;break;case cD:;break;case cu:;break;case cx:;break;case cs:;break;case ct:;break;case cC:;break;case cB:;break;case cy:;break;case cE:;break;case cF:;break;default:break}}
-//# sourceMappingURL=board.js.map
+/**
+ * Board model: seed levels, rect geometry, placement validation, blocked cells, solved check.
+ * (Split out of the former js/logic.js — pure, no wx / canvas unless noted.)
+ */
+var PASTELS = [
+  '#F2D6C8', '#D6E5C8', '#C8D8F0', '#E8D4F0',
+  '#F0E6C0', '#C8E8E0', '#F0D0D8', '#D8D0C0',
+  '#C8E0F0', '#E0F0D0'
+];
+
+function buildLevel(rows, cols, rects, cluePositions, meta) {
+  var clues = [];
+  var r, c, i;
+  for (r = 0; r < rows; r++) {
+    clues[r] = [];
+    for (c = 0; c < cols; c++) clues[r][c] = null;
+  }
+  for (i = 0; i < rects.length; i++) {
+    var rect = rects[i];
+    var area = rect.h * rect.w;
+    var cr, cc;
+    if (cluePositions && cluePositions[i]) {
+      cr = cluePositions[i][0];
+      cc = cluePositions[i][1];
+    } else {
+      cr = rect.r;
+      cc = rect.c;
+    }
+    clues[cr][cc] = area;
+  }
+  return {
+    rows: rows,
+    cols: cols,
+    clues: clues,
+    solution: rects.map(function (rr) { return { r: rr.r, c: rr.c, h: rr.h, w: rr.w }; }),
+    diff: (meta && meta.diff) || '简单',
+    name: (meta && meta.name) || ''
+  };
+}
+
+var SEED_LEVELS = [
+  buildLevel(4, 4, [
+    { r: 0, c: 0, h: 2, w: 2 }, { r: 0, c: 2, h: 2, w: 2 },
+    { r: 2, c: 0, h: 2, w: 2 }, { r: 2, c: 2, h: 2, w: 2 }
+  ], [[0, 0], [0, 3], [3, 0], [3, 3]], { diff: '简单', name: '入门' }),
+  buildLevel(4, 4, [
+    { r: 0, c: 0, h: 1, w: 2 }, { r: 0, c: 2, h: 3, w: 2 },
+    { r: 1, c: 0, h: 2, w: 2 }, { r: 3, c: 0, h: 1, w: 4 }
+  ], [[0, 0], [1, 2], [2, 0], [3, 3]], { diff: '简单', name: '混合' }),
+  buildLevel(5, 5, [
+    { r: 0, c: 0, h: 2, w: 2 }, { r: 0, c: 2, h: 1, w: 3 },
+    { r: 1, c: 2, h: 3, w: 3 }, { r: 2, c: 0, h: 3, w: 2 },
+    { r: 4, c: 2, h: 1, w: 3 }
+  ], [[0, 0], [0, 4], [2, 3], [3, 0], [4, 4]], { diff: '简单', name: '五阶' }),
+  buildLevel(5, 5, [
+    { r: 0, c: 0, h: 1, w: 1 }, { r: 0, c: 1, h: 2, w: 4 },
+    { r: 1, c: 0, h: 4, w: 1 }, { r: 2, c: 1, h: 2, w: 2 },
+    { r: 2, c: 3, h: 3, w: 2 }, { r: 4, c: 1, h: 1, w: 2 }
+  ], [[0, 0], [0, 3], [4, 0], [2, 1], [3, 4], [4, 2]], { diff: '中等', name: '一点' }),
+  buildLevel(6, 6, [
+    { r: 0, c: 0, h: 3, w: 2 }, { r: 0, c: 2, h: 2, w: 2 },
+    { r: 0, c: 4, h: 2, w: 2 }, { r: 2, c: 2, h: 2, w: 4 },
+    { r: 3, c: 0, h: 3, w: 2 }, { r: 4, c: 2, h: 2, w: 2 },
+    { r: 4, c: 4, h: 2, w: 2 }
+  ], [[1, 0], [0, 2], [0, 5], [2, 4], [5, 0], [4, 2], [5, 5]], { diff: '中等', name: '六阶' }),
+  buildLevel(6, 6, [
+    { r: 0, c: 0, h: 1, w: 4 }, { r: 0, c: 4, h: 3, w: 2 },
+    { r: 1, c: 0, h: 2, w: 2 }, { r: 1, c: 2, h: 2, w: 2 },
+    { r: 3, c: 0, h: 1, w: 6 }, { r: 4, c: 0, h: 2, w: 3 },
+    { r: 4, c: 3, h: 2, w: 3 }
+  ], [[0, 1], [1, 5], [2, 0], [2, 3], [3, 3], [5, 1], [5, 5]], { diff: '中等', name: '条块' }),
+  buildLevel(7, 7, [
+    { r: 0, c: 0, h: 2, w: 3 }, { r: 0, c: 3, h: 3, w: 2 },
+    { r: 0, c: 5, h: 2, w: 2 }, { r: 2, c: 0, h: 2, w: 3 },
+    { r: 2, c: 5, h: 3, w: 2 }, { r: 3, c: 3, h: 2, w: 2 },
+    { r: 4, c: 0, h: 3, w: 3 }, { r: 5, c: 3, h: 2, w: 4 }
+  ], [[0, 0], [1, 4], [0, 6], [3, 1], [3, 6], [3, 3], [6, 0], [6, 6]], { diff: '较难', name: '七阶' }),
+  buildLevel(8, 8, [
+    { r: 0, c: 0, h: 2, w: 2 }, { r: 0, c: 2, h: 1, w: 4 },
+    { r: 0, c: 6, h: 4, w: 2 }, { r: 1, c: 2, h: 2, w: 2 },
+    { r: 1, c: 4, h: 3, w: 2 }, { r: 2, c: 0, h: 3, w: 2 },
+    { r: 3, c: 2, h: 2, w: 2 }, { r: 4, c: 4, h: 2, w: 4 },
+    { r: 5, c: 0, h: 3, w: 2 }, { r: 5, c: 2, h: 2, w: 2 },
+    { r: 6, c: 4, h: 2, w: 2 }, { r: 6, c: 6, h: 2, w: 2 },
+    { r: 7, c: 2, h: 1, w: 2 }
+  ], [[0, 0], [0, 3], [1, 7], [1, 2], [2, 5], [3, 0], [3, 2], [4, 6], [6, 0], [5, 3], [6, 4], [7, 7], [7, 2]],
+    { diff: '困难', name: '挑战' })
+];
+
+function cellsOf(rect) {
+  var out = [];
+  var r, c;
+  for (r = rect.r; r < rect.r + rect.h; r++)
+    for (c = rect.c; c < rect.c + rect.w; c++) out.push(r + ',' + c);
+  return out;
+}
+
+function rectArea(rect) { return rect.h * rect.w; }
+
+function normalizeRect(r1, c1, r2, c2) {
+  return {
+    r: Math.min(r1, r2),
+    c: Math.min(c1, c2),
+    h: Math.abs(r2 - r1) + 1,
+    w: Math.abs(c2 - c1) + 1
+  };
+}
+
+function cluesInRect(level, rect) {
+  var found = [];
+  var r, c;
+  for (r = rect.r; r < rect.r + rect.h; r++)
+    for (c = rect.c; c < rect.c + rect.w; c++) {
+      var v = level.clues[r][c];
+      if (v != null) found.push({ r: r, c: c, v: v });
+    }
+  return found;
+}
+
+function overlapsAny(rect, placed) {
+  var set = {};
+  var i, j, keys;
+  for (i = 0; i < placed.length; i++) {
+    keys = cellsOf(placed[i]);
+    for (j = 0; j < keys.length; j++) set[keys[j]] = true;
+  }
+  keys = cellsOf(rect);
+  for (j = 0; j < keys.length; j++) if (set[keys[j]]) return true;
+  return false;
+}
+
+function validatePlacement(level, rect, placed, opts) {
+  opts = opts || {};
+  if (rect.r < 0 || rect.c < 0 || rect.r + rect.h > level.rows || rect.c + rect.w > level.cols)
+    return { ok: false, reason: '超出边界' };
+  if (overlapsAny(rect, placed)) return { ok: false, reason: '重叠' };
+  if (rectHitsBlocked(level, rect)) return { ok: false, reason: '障碍格' };
+  if (rectHitsFrozen(level, rect, opts.melted)) return { ok: false, reason: '冰格未解冻' };
+  var clues = cluesInRect(level, rect);
+  if (clues.length === 0) return { ok: false, reason: '无数字' };
+  if (clues.length > 1) return { ok: false, reason: '数字过多' };
+  if (clues[0].v !== rectArea(rect)) return { ok: false, reason: '面积不符' };
+  if (level.rule === 'big' && (rect.h < 2 || rect.w < 2)) return { ok: false, reason: '至少 2×2' };
+  var dirHit = rectHitsBadDir(level, rect);
+  if (dirHit) return { ok: false, reason: dirHit === 'h' ? '只能横着拉' : '只能竖着拉' };
+  return { ok: true };
+}
+
+function coveredCount(placed) {
+  var n = 0, i;
+  for (i = 0; i < placed.length; i++) n += rectArea(placed[i]);
+  return n;
+}
+
+function isSolved(level, placed) {
+  var total = level.rows * level.cols - blockedCount(level);
+  if (coveredCount(placed) !== total) return false;
+  var seen = {};
+  var i, j, keys;
+  for (i = 0; i < placed.length; i++) {
+    var others = placed.filter(function (x, idx) { return idx !== i; });
+    if (!validatePlacement(level, placed[i], others).ok) return false;
+    keys = cellsOf(placed[i]);
+    for (j = 0; j < keys.length; j++) {
+      if (seen[keys[j]]) return false;
+      seen[keys[j]] = true;
+    }
+  }
+  var count = 0;
+  for (var k in seen) if (seen.hasOwnProperty(k)) count++;
+  return count === total;
+}
+
+function findRectAt(placed, r, c) {
+  var key = r + ',' + c;
+  for (var i = placed.length - 1; i >= 0; i--)
+    if (cellsOf(placed[i]).indexOf(key) >= 0) return i;
+  return -1;
+}
+
+function hintRect(level, placed) {
+  for (var i = 0; i < level.solution.length; i++) {
+    var s = level.solution[i];
+    if (validatePlacement(level, s, placed).ok) return { r: s.r, c: s.c, h: s.h, w: s.w };
+  }
+  return null;
+}
+
+function blockedSet(level) {
+  if (!level || !level.blocked || !level.blocked.length) return null;
+  if (level._blockedSet && level._blockedSet.n === level.blocked.length) return level._blockedSet;
+  var set = { n: level.blocked.length };
+  for (var i = 0; i < level.blocked.length; i++) set[level.blocked[i].r + ',' + level.blocked[i].c] = true;
+  try { Object.defineProperty(level, '_blockedSet', { value: set, enumerable: false, configurable: true, writable: true }); } catch (e) {}
+  return set;
+}
+function isBlockedCell(level, r, c) { var s = blockedSet(level); return !!(s && s[r + ',' + c]); }
+function blockedCount(level) { return (level && level.blocked && level.blocked.length) || 0; }
+function rectHitsBlocked(level, rect) {
+  var s = blockedSet(level); if (!s) return false;
+  for (var r = rect.r; r < rect.r + rect.h; r++)
+    for (var c = rect.c; c < rect.c + rect.w; c++) if (s[r + ',' + c]) return true;
+  return false;
+}
+
+
+function dirSet(level) {
+  if (!level || !level.dirs || !level.dirs.length) return null;
+  if (level._dirSet && level._dirSet.n === level.dirs.length) return level._dirSet;
+  var set = { n: level.dirs.length };
+  for (var i = 0; i < level.dirs.length; i++) {
+    var d = level.dirs[i];
+    if (d && (d.d === 'h' || d.d === 'v')) set[d.r + ',' + d.c] = d.d;
+  }
+  try { Object.defineProperty(level, '_dirSet', { value: set, enumerable: false, configurable: true, writable: true }); } catch (e) {}
+  return set;
+}
+function dirAt(level, r, c) { var s = dirSet(level); return s ? s[r + ',' + c] || null : null; }
+/** Returns 'h'/'v' if rect violates a direction cell, else null. */
+function rectHitsBadDir(level, rect) {
+  var s = dirSet(level); if (!s) return null;
+  for (var r = rect.r; r < rect.r + rect.h; r++)
+    for (var c = rect.c; c < rect.c + rect.w; c++) {
+      var d = s[r + ',' + c];
+      if (d === 'h' && rect.h !== 1) return 'h';
+      if (d === 'v' && rect.w !== 1) return 'v';
+    }
+  return null;
+}
+
+function iceSet(level) {
+  if (!level || !level.ice || !level.ice.length) return null;
+  if (level._iceSet && level._iceSet.n === level.ice.length) return level._iceSet;
+  var set = { n: level.ice.length };
+  for (var i = 0; i < level.ice.length; i++) set[level.ice[i].r + ',' + level.ice[i].c] = true;
+  try { Object.defineProperty(level, '_iceSet', { value: set, enumerable: false, configurable: true, writable: true }); } catch (e) {}
+  return set;
+}
+function isIceCell(level, r, c) { var s = iceSet(level); return !!(s && s[r + ',' + c]); }
+/** Frozen = ice cell not yet melted. Only enforced when `melted` is an object (play-time). */
+function isFrozenCell(level, r, c, melted) {
+  if (melted == null || typeof melted !== 'object') return false;
+  if (!isIceCell(level, r, c)) return false;
+  return !melted[r + ',' + c];
+}
+function rectHitsFrozen(level, rect, melted) {
+  if (melted == null || typeof melted !== 'object') return false;
+  for (var r = rect.r; r < rect.r + rect.h; r++)
+    for (var c = rect.c; c < rect.c + rect.w; c++) if (isFrozenCell(level, r, c, melted)) return true;
+  return false;
+}
+
+/** Locked seed rects to pre-place at level start (distinct look, not removable). */
+function initialSeedPlaced(level, nextIdStart) {
+  if (!level || !level.seeds || !level.seeds.length) return [];
+  var id = nextIdStart || 1;
+  return level.seeds.map(function (s, i) {
+    return {
+      r: s.r, c: s.c, h: s.h, w: s.w,
+      colorIndex: i % PASTELS.length,
+      animalIndex: null,
+      id: id++,
+      locked: true,
+      fresh: false,
+      bornAt: 0
+    };
+  });
+}
+
+function isLockedPlaced(p) { return !!(p && p.locked); }
+
+module.exports = {
+  PASTELS: PASTELS,
+  SEED_LEVELS: SEED_LEVELS,
+  buildLevel: buildLevel,
+  cellsOf: cellsOf,
+  rectArea: rectArea,
+  normalizeRect: normalizeRect,
+  cluesInRect: cluesInRect,
+  overlapsAny: overlapsAny,
+  validatePlacement: validatePlacement,
+  coveredCount: coveredCount,
+  isSolved: isSolved,
+  findRectAt: findRectAt,
+  hintRect: hintRect,
+  isBlockedCell: isBlockedCell,
+  blockedCount: blockedCount,
+  dirAt: dirAt,
+  isIceCell: isIceCell,
+  isFrozenCell: isFrozenCell,
+  initialSeedPlaced: initialSeedPlaced,
+  isLockedPlaced: isLockedPlaced
+};

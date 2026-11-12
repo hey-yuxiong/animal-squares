@@ -1,2 +1,47 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=46,p=69,q=63,r=66,s=24,t=59,u=55,v=45,w=7,x=52,y=89,z=27,A=96,B=27,C=5,D=79,E=14,F=78,G=9,L=99,M=90,N=19,O=61,P=53,Q=73,R=45,S=41,T=53,U=23,V=58,W=70,X=86,Y=26,Z=78,_0=90,_1=4,_2=13,_3=19,_4=75,_5=22,_6=14,_7=25,_8=12,_9=5,ba=68,bb=47,bc=29,bd=35,be=69,bf=84,bg=38,bh=66,bi=81,bj=73,bk=85,bl=64,bm=77,bn=26,bo=57,bp=63,bq=68,br=42,bs=36,bt=27,bu=81,bv=16,bw=67,bx=88,by=40,bz=77,bA=21,bB=16,bC=8,bD=69,bE=9,bF=14,bG=16,bH=79,bI=28,bJ=33;var bK=c((S+78+bA+bm)/4)<c(e((a(bA)+a(77)+a(41)+a(78))/4)),bL=c((bd+78+_3)/3)<c(e((a(19)+a(78)+a(bd))/3)),bM=c((bi+19+_8+35)/4)>=c(e((a(35)+a(bi)+a(12)+a(19))/4)),bN=c((B+Y+br+_7)/4)<c(e((a(25)+a(27)+a(br)+a(26))/4)),bO=c((be+63+89+23)/4)<c(e((a(y)+a(63)+a(U)+a(69))/4)),bP=c((Z+C+bJ+25)/4)>=c(e((a(_7)+a(Z)+a(5)+a(33))/4)),bQ=42*br+85*85+X*86<br*bk+bk*86+86*br,bR=g(2*a(f(7*19+69*bg)))<=g(a(w*7+p*69)+a(38*bg+19*N)),bS=28*bI+73*Q+29*bc+s*24>=28*29+73*bI+29*24+s*Q,bT=g(2*a(f(bz*77+77*G)))>g(a(77*77+77*77)+a(9*G+77*bz)),bU=g(2*a(f(bp*70+22*_5)))>g(a(_5*_5+bp*bp)+a(_5*22+W*70)),bV=c((66+53+27)/3)<c(e((a(53)+a(r)+a(27))/3)),bW=23*23+bx*bx+bq*bq>=68*88+bx*U+23*68,bX=g(2*a(f(19*14+s*36)))<=g(a(s*s+_3*_3)+a(E*E+bs*bs)),bY=g(2*a(f(4*4+53*C)))<=g(a(T*53+4*4)+a(C*C+4*_1)),bZ=c((68+bz+5)/3)<c(e((a(_9)+a(68)+a(bz))/3)),b0=c((41+bd+63)/3)<c(e((a(63)+a(35)+a(S))/3)),b1=c((bD+22+9+7)/4)>=c(e((a(w)+a(9)+a(bD)+a(22))/4)),b2=bt*bt+be*be+69*69+bm*77<bD*69+be*27+bm*69+27*bm,b3=c((53+19+bi)/3)>=c(e((a(81)+a(53)+a(19))/3)),b4=c((73+58+r+q)/4)<c(e((a(63)+a(58)+a(73)+a(r))/4)),b5=c((58+63+S)/3)<c(e((a(q)+a(V)+a(41))/3)),b6=c((81+58+bw+x)/4)<c(e((a(81)+a(x)+a(67)+a(V))/4)),b7=c((69+73+96)/3)>=c(e((a(A)+a(73)+a(bD))/3)),b8=g(2*a(f(M*21+bx*bx)))>g(a(88*88+M*90)+a(bx*bx+21*21)),b9=w*7+89*89+29*bc>=w*bc+89*7+bc*89,ca=S*S+81*81+bg*38+24*s>=38*S+24*bi+bi*bg+41*s,cb=g(2*a(f(bE*G+58*_3)))>g(a(V*V+bE*9)+a(19*_3+G*9)),cc=g(2*a(f(68*N+53*T)))>g(a(68*68+53*T)+a(T*53+19*19)),cd=g(2*a(f(46*46+t*5)))<=g(a(t*t+o*o)+a(_9*5+o*o)),ce=73*bj+52*x+81*bi+84*bf>=52*81+bf*73+bj*x+81*84,cf=63*bp+V*58+bb*47+bo*57<bb*58+bp*bo+bo*47+58*bp,cg=g(2*a(f(46*ba+S*bx)))<=g(a(41*S+o*46)+a(68*ba+88*88)),ch=g(2*a(f(90*90+bz*73)))>g(a(_0*_0+bz*77)+a(bj*bj+_0*_0)),ci=g(2*a(f(13*13+bf*bm)))<=g(a(84*bf+13*_2)+a(77*77+13*13)),cj=g(2*a(f(_6*77+bw*40)))<=g(a(67*67+_6*_6)+a(40*by+bm*bm)),ck=g(2*a(f(33*T+19*19)))>g(a(N*N+33*bJ)+a(T*53+19*N)),cl=g(2*a(f(22*58+bb*bb)))<=g(a(22*_5+47*bb)+a(V*58+bb*47)),cm=g(2*a(f(69*69+_7*69)))<=g(a(69*be+25*_7)+a(be*69+69*bD)),cn=q*q+br*br+38*38>=63*bg+38*br+br*q;var H,I,J,K,co,cp,cq,cs,ct,cu,cv,cw,cx,cy,cz,cA,cB,cC,cD,cE;var cF=+!cf;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cG={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cH="";var cI=new Array(16);cH=cG.f("gnrpam",3);cI[0]=cH.s(3);cH=cG.f("emanffidslocswor",4);cI[1]=cH.s(4);cH=cG.f("ecilsseulcylppa",5);cI[2]=cH.s(5);cH=cG.f("euqinuhtgnel",6);cI[3]=cH.s(6);cH=cG.f("stropxe",7);cI[4]=cH.s(7);cH=cG.f("noitulos",8);cI[5]=cH.s(8);cH=cG.f("sj.draob/.",10);cI[6]=cH.s(10);cH=cG.f("sj.revlos/.SLEVEL_DEES",11);cI[7]=cH.s(11);cH=cG.f("seulCezylana",12);cI[8]=cH.s(12);cH=cG.f("sj.llacllor/.leveLetarenegsj.stnairav/.",13);cI[9]=cH.s(13);cH=cG.f("sj.rotareneg/.",14);cI[10]=cH.s(14);cH=cG.f("xednIroFtnairavsj.ytluciffid/.",15);cI[11]=cH.s(15);cH=cG.f("SLEVEL_GNIDRAOBNOxednIroFleveLekam",17);cI[12]=cH.s(17);cH=cG.f("xednIroFytluciffidxednIroFelzzuPekam",18);cI[13]=cH.s(18);cH=cG.f("leveLtnairaVetareneg",20);cI[14]=cH.s(20);cH=cG.f("xednIroFleveLllacllor",21);cI[15]=cH.s(21);var cJ="undefined,";function cK(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cL=cK(cJ);if(cF){H="r";I="c";J="h";K="w";co=cI[2][0];cp=cI[6][0];cq=cI[7][0];cs=cI[11][0];ct=cI[12][1];cu=cI[13][1];cv=cI[10][0];cw=cI[9][1];cx=cI[7][1];cy=cI[8][0];cz=cI[9][0];cA=cI[14][0];cB=cI[11][1];cC=cI[9][2];cD=cI[15][0];cE=cI[4][0]}cF=0;cH=null;cJ=null;function cM(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}let makeLevelForIndex,makePuzzleForIndex;makePuzzleForIndex=function(a){var b=cI,c=b[3],d=b[2],e=b[1],f=e[0],g=e[1];var h,i;i=variantForIndex(a);if(i)return generateVariantLevel(a,i);h=difficultyForIndex(a);if(a<ONBOARDING_LEVELS&&a<SEED_LEVELS[c[0]]&&SEED_LEVELS[a][f]===h[f]&&SEED_LEVELS[a][g]===h[g]&&analyzeClues(h[f],h[g],SEED_LEVELS[a][d[1]])[c[1]]){var j;j=SEED_LEVELS[a];return function(){var a=cI,b=a[1],bF=b[0],bG=b[1],bH=a[2][1],bI=a[5][0],bJ=b[2],bK=b[3],c=a[0][0];let d;d={[bF]:0,[bG]:0,[bH]:0,[bI]:0,[bJ]:0,[bK]:0};d[bF]=j[bF];d[bG]=j[bG];d[bH]=j[bH][c](function(a){return a[cI[2][2]]()});d[bI]=j[bI][c](function(a){return function(){let b;b=function(){let a;a={[H]:0,[I]:0,[J]:0,[K]:0};a[H]=0;a[I]=0;a[J]=0;a[K]=0;return a}[cI[2][0]]();b[H]=a[H];b[I]=a[I];b[J]=a[J];b[K]=a[K];return b}[cI[2][0]]()});d[bJ]=j[bJ];d[bK]=j[bK];return d}[d[0]]()}return generateLevel(a)};makeLevelForIndex=function(a){var b;b=rollcallLevelForIndex(a,function(b){return generateLevel(a,function(){var a=cI,bN=a[0][1];let c;c={[bN]:0};c[bN]=b;return c}[cI[2][0]]())});return b||makePuzzleForIndex(a)};var SEED_LEVELS=require(cp)[cq];var ONBOARDING_LEVELS=require(cs)[ct];var difficultyForIndex=require(cs)[cu];var generateLevel=require(cv)[cw];var analyzeClues=require(cx)[cy];var generateVariantLevel=require(cz)[cA];var variantForIndex=require(cz)[cB];var rollcallLevelForIndex=require(cC)[cD];module[cE]=function(){var a=cI,bP=a[13][0],bQ=a[12][0];let b;b={[bP]:0,[bQ]:0};b[bP]=makePuzzleForIndex;b[bQ]=makeLevelForIndex;return b}[co]();
-//# sourceMappingURL=levels.js.map
+/**
+ * Level for a main-line index: seed levels, variants or generated boards.
+ * (Split out of the former js/logic.js — pure, no wx / canvas unless noted.)
+ */
+var SEED_LEVELS = require('./board.js').SEED_LEVELS;
+var ONBOARDING_LEVELS = require('./difficulty.js').ONBOARDING_LEVELS;
+var difficultyForIndex = require('./difficulty.js').difficultyForIndex;
+var generateLevel = require('./generator.js').generateLevel;
+var analyzeClues = require('./solver.js').analyzeClues;
+var generateVariantLevel = require('./variants.js').generateVariantLevel;
+var variantForIndex = require('./variants.js').variantForIndex;
+var rollcallLevelForIndex = require('./rollcall.js').rollcallLevelForIndex;
+
+function makePuzzleForIndex(index) {
+  var vr = variantForIndex(index);
+  if (vr) return generateVariantLevel(index, vr);
+  var cfg = difficultyForIndex(index);
+  // Hand-made seeds only for onboarding, and only when they match the size schedule.
+  if (index < ONBOARDING_LEVELS && index < SEED_LEVELS.length &&
+      SEED_LEVELS[index].rows === cfg.rows && SEED_LEVELS[index].cols === cfg.cols &&
+      analyzeClues(cfg.rows, cfg.cols, SEED_LEVELS[index].clues).unique) {
+    var s = SEED_LEVELS[index];
+    return {
+      rows: s.rows,
+      cols: s.cols,
+      clues: s.clues.map(function (row) { return row.slice(); }),
+      solution: s.solution.map(function (rr) { return { r: rr.r, c: rr.c, h: rr.h, w: rr.w }; }),
+      diff: s.diff,
+      name: s.name
+    };
+  }
+  return generateLevel(index);
+}
+
+/**
+ * What the game actually plays for level `index`: a seeded 点名任务 board when the schedule says so
+ * (js/core/rollcall.js, verified achievable), otherwise the regular puzzle.
+ */
+function makeLevelForIndex(index) {
+  var rc = rollcallLevelForIndex(index, function (rng) { return generateLevel(index, { rng: rng }); });
+  return rc || makePuzzleForIndex(index);
+}
+
+module.exports = {
+  makePuzzleForIndex: makePuzzleForIndex,
+  makeLevelForIndex: makeLevelForIndex
+};

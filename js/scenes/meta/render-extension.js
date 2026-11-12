@@ -1,2 +1,489 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=37,p=73,q=2,r=13,s=15,t=7,u=34,v=79,w=37,x=24,y=66,z=79,A=92,B=14,C=28,D=30,E=85,F=35,G=94,H=3,I=94,J=7,K=39,L=23,M=56,N=43,O=12,P=37,Q=74,R=55,S=16,T=62,U=15,V=1,W=18,X=78,Y=10,Z=90,_0=96,_1=18,_2=14,_3=62,_4=43,_5=58,_6=5,_7=37,_8=43,_9=6,ba=39,bb=93,bc=67,bd=47,be=15,bf=17,bg=90,bh=38,bi=58,bj=60,bk=97,bl=19,bm=22,bn=38,bo=10,bp=17,bq=13,br=98,bs=85,bt=24,bu=85,bv=13,bw=8,bx=88,by=20,bz=86,bA=18,bB=58,bC=44,bD=1,bE=25,bF=89;var bG=66*y+62*62+28*C>=28*y+62*28+66*62,bH=1*1+q*2+30*30>=1*2+2*D+30*1,bI=c((2+62+15)/3)<c(e((a(2)+a(15)+a(T))/3)),bJ=I*94+bf*bf+H*H<I*17+H*I+bf*H,bK=g(2*a(f(44*37+17*bf)))<=g(a(bC*bC+bf*bf)+a(37*37+17*17)),bL=20*by+bk*bk+bu*85+1*V>=1*97+bu*V+97*by+by*bu,bM=bp*bp+2*q+_6*5>=5*q+bp*_6+q*17,bN=90*90+37*37+79*79+37*37<o*90+79*o+_7*z+Z*_7,bO=c((R+bm+D+p)/4)>=c(e((a(R)+a(p)+a(bm)+a(D))/4)),bP=c((bs+90+v+E)/4)<c(e((a(79)+a(bg)+a(bs)+a(E))/4)),bQ=P*37+r*r+ba*ba<37*ba+r*P+39*r,bR=V*1+u*u+Q*Q>=74*34+V*Q+34*1,bS=c((bp+_7+10+B)/4)>=c(e((a(10)+a(14)+a(17)+a(37))/4)),bT=T*T+bl*bl+23*23+24*24>=24*L+19*24+L*T+62*bl,bU=bg*bg+47*47+M*56<bd*M+56*90+bg*47,bV=85*bu+bb*bb+19*bl>=85*bb+bb*bl+19*bu,bW=g(2*a(f(bu*bu+be*z)))>g(a(be*15+85*85)+a(z*79+85*85)),bX=t*7+bC*44+43*43<_4*7+t*44+44*_4,bY=g(2*a(f(85*7+1*w)))>g(a(85*E+1*bD)+a(t*t+w*w)),bZ=c((_8+br+15+58)/4)<c(e((a(bi)+a(43)+a(98)+a(U))/4)),b0=g(2*a(f(73*34+_0*96)))>g(a(p*73+96*96)+a(34*u+_0*_0)),b3=g(2*a(f(bE*bf+D*30)))>g(a(25*bE+30*D)+a(17*17+30*30)),b4=47*47+1*V+br*98+o*o>=98*bd+V*37+bd*V+37*br,b5=g(2*a(f(43*bs+15*K)))<=g(a(15*15+43*43)+a(85*bs+K*K)),b6=g(2*a(f(T*1+s*14)))<=g(a(T*62+15*15)+a(14*_2+V*V)),b7=_2*_2+18*18+93*93<93*_2+bA*bb+_2*bA,b8=g(2*a(f(39*v+79*35)))<=g(a(z*79+K*39)+a(F*F+79*79)),b9=c((18+V+R+bo)/4)<c(e((a(10)+a(R)+a(V)+a(_1))/4)),ca=c((43+Z+55+30)/4)<c(e((a(43)+a(D)+a(R)+a(Z))/4)),cb=g(2*a(f(14*_2+43*_6)))<=g(a(_8*_8+14*14)+a(5*_6+14*_2)),cc=c((18+85+q)/3)>=c(e((a(E)+a(2)+a(18))/3)),cd=18*W+bu*85+F*35+79*79>=18*bu+85*F+F*79+v*18,ce=be*be+y*y+17*17+bq*bq>=17*13+y*15+13*y+be*17,cf=c((y+2+43)/3)>=c(e((a(66)+a(q)+a(_8))/3)),cg=c((85+D+97)/3)<c(e((a(D)+a(bu)+a(bk))/3)),ch=bb*93+br*br+u*34>=98*34+bb*br+u*93,ci=W*W+L*23+bl*bl<bl*W+23*bl+18*23,cj=g(2*a(f(78*X+37*1)))>g(a(o*o+X*X)+a(1*V+78*78)),ck=g(2*a(f(60*93+15*39)))>g(a(bj*60+U*15)+a(ba*ba+93*93)),cl=c((bc+18+_6+s)/4)<c(e((a(67)+a(5)+a(18)+a(15))/4));var cm,cn,b1,b2;var co,cp,cq,cs,cL,cM,ct;var cu,cv,cw,cx,cy,cz,cA;var cB,cC;var cD,iK,iL,iM,iN,iO,iP;var cE=+bH;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cF={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cG="";var cH=new Array(23);cG=cF.f("IPycxcyddi",2);cH[0]=cG.s(2);cG=cF.f("niwdiu启开已pampxenisnowxamwonxtc",3);cH[1]=cG.s(3);cG=cF.f("knar出退要仍次一试再啦到间时llecylopelurwohsedihevaspilcdracllacwolg",4);cH[2]=cG.s(4);cG=cF.f("thgilepahs想想再己自HgiroYgiroladomlevelelytslebalylppaetatssratselacs",5);cH[3]=cG.s(5);cG=cF.f("yalperdecalptocsamhtgneltAnrobegnarotellawrednertiHdda",6);cH[4]=cG.s(6);cG=cF.f("stropxe拼己自，了道知yarrAsiniWwardniwyloperotserderaelc",7);cH[5]=cG.s(7);cG=cF.f("eziSllecyalPwarddelbasiddevloSsiniWkcehctAdecalprerednerntBesolcntBahcagntBtsoobnoitcnuf",8);cH[6]=cG.s(8);cG=cF.f("denifednunepo_knar啦点一差就，弃放别elbuoDnacepytotorpgnitaminadraoBwardlrUratavaladoMnepontBetivninocIesolcxednIylopetalsnartyradnoces",9);cH[7]=cG.s(9);cG=cF.f("GevitcAtegGevitcAtesxednIlevelretal_tnih好就点点一差，急着别rulBwodahsesolc_knarntBmrifnoc",10);cH[8]=cG.s(10);cG=cF.f("etivni_knareucser_tiuq)星2得( 续继时限不sj.tsoob/..xednIelzzuproloCwodahstuoyaLdraobemocleWwardniWyloPward",11);cH[9]=cG.s(11);cG=cF.f("ssimsid_knarmrifnoc_tiuq急着别？啦颈瓶的解难到遇yrter_puemitxaler_puemittrohSetarbivxdIyloPtsal_dnuoSniWyalp",12);cH[10]=cG.s(12);cG=cF.f("ladoMknaRwardediuGyloPward！局破松轻，示提得获频视看teehStniHwardeviver_puemittah_ahcag_niwdemialCelbuodreyaLyloPwardsratSlatoTtegdraCpupoPwardsoPnocIrenrocittefnoCnwapstratSevaWylopdraCladoMward",13);cH[11]=cG.s(13);cG=cF.f("da_eviver_tiuqtxen_ediugylopda_eviver_tnihpaMretpahCwardelbuod_niwyloperocSduolCcnysyalrevOniWwardpetSeceiPylop_nottuBofnIresu",14);cH[12]=cG.s(14);cG=cF.f("kcolb_drac_knar字数应对盖覆拽拖住按，转旋选点teehSpUemiTwardsj.weiv-ylop/..xdIcissalCtsal_laminAyloPward_revoCyloPtniap_",15);cH[13]=cG.s(15);cG=cF.f("mialc_tsehc_rats度进置重将出退，开解将即卡关前当kcolb_mircs_tiuq！块一放摆准精接直可频视看时关卡kcolb_mircs_tnih！星三战挑续继秒 03+ 频视看yaleDevaWyloPni_tratSevaWcissalc",16);cH[14]=cG.s(16);cG=cF.f("牌骨联多形 T 和形 L 是里盘托demialCelbuoDyloptceRnIlaminAward_tratSevaWyloPruc_",17);cH[15]=cG.s(17);cG=cF.f("nottuBknaRemoHwardkcolb_mircs_puemitdemialCtsehCyloPsissergorp_tsoob_niwedisnItsooBniWwardteSdecalPyloPverp_",18);cH[16]=cG.s(18);cG=cF.f("delbanEknaRdneirFsimrifnoc_ladom_tsehcssimsid_ladom_tsehcsj.xedni/eroc/../..yaleDevaWcissalCni_yarrAdecalPtnerruc_",19);cH[17]=cG.s(19);cG=cF.f("delbanEknaRdneirFtestsehCratSretpahCward ,552 ,552 ,552(abgrladoMdraweRtsehCwarddraweRtsehCevitcAtegdetpecretnIevaWylop_",20);cH[18]=cG.s(20);cG=cF.f("saerAtiHniWtnerruCteg！关过松轻你助，示提次 2 得获即立频视看kcolb_mircs_ediugylop",21);cH[19]=cG.s(21);cG=cF.f("snoisnetxEredneRhcattaecalp_eviver_ediugylopdehcattAnoisnetxEatem_detpecretnIniWcissalc_",22);cH[20]=cG.s(22);cG=cF.f("denwapSittefnoCcissalc_sj.oidua/mroftalp/../..",23);cH[21]=cG.s(23);cG=cF.f("mrifnoc_ladom_tsehc_niwylopssimsid_ladom_tsehc_niwylop",27);cH[22]=cG.s(27);var cI="12,K~,E,J?,C~,),h,D6,C,w,K},BS,6,Y,O,A";function cJ(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cK=cJ(cI);if(cE){cm=cH[9][5];cn=cH[13][3];b1="x";b2="y";co="r";cp="c";cq="W";cs="H";cL="w";cM="h";ct="G";cu="🎁 幸运百宝箱";cv="📺 看视频 +30秒";cw="💡 提示不足";cx="📺 看视频 +2次提示";cy="🧩 异形拼图灵感";cz="📺 看视频精准摆放 1 块";cA="📺 看视频 +2次提示并继续";cB="_";cC=")";cD=cH[5][6];iK=cH[20][3];iL=cH[8][6];iM=cH[8][7];iN=cH[19][2];iO=cH[18][5];iP=cH[17][5]}cE=0;cG=null;cI=null;var boost=require(cm);try{require(cn)}catch(a){}var currentWinHitAreas=null;var activeG=null;var enableFriendRank=false;function setFriendRankEnabled(a){enableFriendRank=!!a}function isFriendRankEnabled(){return enableFriendRank}function setActiveG(a){var b=cH,c=b[6],d=b[7][5],e=c[0],f=b[18][0],g=c[6],h=b[20][0];activeG=a;if(a&&typeof a[d]===e&&!a[f]){var i=a[d];a[d]=function(b){var c=cH,d=c[3],e=c[14][1],f=c[10][0],g=c[4][1];if(b===c[5][2]){var h=a[d[2]];if(h&&!h[e]){h[e]=true;h[c[11][1]]=Date[c[1][1]]();try{var j=require(c[21][0]);if(j&&j[f])j[f]()}catch(a){}setTimeout(function(){var b=cH,c=b[6],d=c[4],e=b[11][2],f=c[0],g=b[4][1];h[b[14][1]]=false;h[b[11][1]]=0;try{var j=a[d]||this&&this[d];if(j&&typeof j[e]===f)j[e]()}catch(a){}i[b[2][1]](a,b[5][2]);if(typeof a[g]===f){try{a[g]()}catch(a){}}},cK[0]);if(typeof a[g]===c[6][0]){try{a[g]()}catch(a){}}return}}return i[d[3]](a,arguments)};a[f]=true}if(a&&typeof a[g]===e&&!a[h]){var j=a[g];a[g]=function(){var b=cH,c=cK,d=b[3],e=b[2],f=b[1],g=b[4],h=b[6],i=b[3][6],k=g[7],l=h[7],m=h[0],n=b[17][1],o=b[10][0],p=g[1];var q=a[d[2]];var r=null;try{r=require(b[17][2])}catch(a){}if(q&&q[i]&&q[k]&&r&&typeof r[l]===m){var s=q[i]&&q[i][e[7]]===e[8]||q[b[7][2]]!=null;if(!s&&r[l](q[i],q[k])){if(!q[n]&&!q[f[3]]){q[n]=true;q[b[14][0]]=Date[f[1]]();try{var t=require(b[21][0]);if(t&&t[o])t[o]()}catch(a){}var u=setInterval(function(){var b=cH,c=b[4][1];if(typeof a[c]===b[6][0]){try{a[c]()}catch(a){}}},c[1]);setTimeout(function(){var b=cH,c=b[6],d=c[4],e=b[11][2],f=c[0],g=b[4][1];clearInterval(u);q[b[17][1]]=false;q[b[14][0]]=0;try{var h=a[d]||this&&this[d];if(h&&typeof h[e]===f)h[e]()}catch(a){}j[b[2][1]](a);if(typeof a[g]===f){try{a[g]()}catch(a){}}},c[2]);if(typeof a[p]===m){try{a[p]()}catch(a){}}return}}}return j[d[3]](a,arguments)};a[h]=true}}function getActiveG(){return activeG}function getCurrentWinHitAreas(){return currentWinHitAreas}function computeMotionTransform(a,b,c,d,e,f){var g=cH,h=cK,i=g[1],j=h[3],k=h[6],l=i[2],m=i[4],n=g[0][4];var o=1,p=0,q=0;if(f&&c-f<j){var r=Math[l](0,c-f)/j;o*=1+.2*Math[m](r*Math[n]*1.5)*Math[g[1][5]](-r*2)}if(d&&c-d<(e||h[2])){var s=c-d-(Math[l](0,a)*h[4]+Math[l](0,b)*h[5]);if(s>=0&&s<k){var t=Math[m](s/k*Math[n]);p-=h[7]*t;o*=1+.15*t;q=.5*t}}return{[g[3][0]]:o,[g[0][1]]:p,[g[2][0]]:q}}function computePolyMotion(a,b,c,d,e,f,g,h){var i=cH,j=cK,k=i[0],l=j[9],m=j[0],n=j[10],o=i[4][5],jY=i[3][0],jZ=i[0][1],j0=i[2][0];d=d||h&&(h[i[2][9]]||h[i[6][10]])||j[8];b=b!=null&&!isNaN(b)?b:h?h[b1]||0:0;c=c!=null&&!isNaN(c)?c:h?h[b2]||0:0;var p=l,q=-l,r=l,s=-l;if(a&&a[o]){for(var t=0;t<a[o];t++){var u=a[t];var v=u[co]!=null?u[co]:u[0]!=null?u[0]:0;var w=u[cp]!=null?u[cp]:u[1]!=null?u[1]:0;if(v<p)p=v;if(v>q)q=v;if(w<r)r=w;if(w>s)s=w}}else{p=q=r=s=0}var x=b+(r+s+1)*.5*d;var y=c+(p+q+1)*.5*d;var z=computeMotionTransform(r,p,e,f,m,g);return{[k[2]]:!isNaN(x)?x:b+n,[k[3]]:!isNaN(y)?y:c+n,[jY]:z[jY],[jZ]:z[jZ],[j0]:z[j0],[i[7][8]]:g&&e-g<j[3]||f&&e-f<m}}function wrapModalSheet(a,b,c,d,e,f){var g=a[b];if(typeof g===cH[6][0]){a[b]=function(){var a=cH,b=a[4][0];if(typeof this[b]===a[6][0])this[b](c,0,0,this[cq],this[cs]);this[a[11][0]](d,e,f)}}}function attachRenderExtensions(a){var b=cH,c=b[12],d=b[13],e=b[2],f=b[8],g=b[14],h=b[11],i=b[10],j=b[6],k=b[9],l=b[3],m=b[7],n=b[20][1],o=c[2],p=b[5][3],q=j[0],r=k[0],kk=b[0][0],kl=l[4],km=l[5],s=b[4][3],t=m[0],u=j[9],v=k[1],w=c[5],x=b[11][6],y=d[0],z=d[1],A=m[7],B=b[15][1];if(!a)return;var C=a[b[7][9]]||a;if(C[n])return;var D=C[o]||C[p];if(typeof D===q){var E=function(a,b){var c=cH,d=cK,e=c[11],f=c[3],g=c[16],h=c[18],i=c[17],j=c[4],k=c[6],kF=c[5][0],l=j[2],m=c[11][4],n=j[0],o=k[0],p=k[1],q=k[8],r=k[2],kN=c[3][1],s=c[8][0];var t=this;var u=this[c[1][0]];var v=b&&b[kF]||a&&a[l]&&a[l][kF]||a&&a[kF]||0;a=a||{};var w=!a[c[4][8]]&&!!(a[c[7][10]]&&!a[e[7]]);var x=w?d[11]:d[4];var y=t[m];var z=null;t[m]=function(a,b,c,d,e,f){var g=cH,h=g[3];var i=b-6;var j=d+x;z={[b1]:a,[b2]:i,[cL]:c,[cM]:j,[h[8]]:b,[h[9]]:d};return y[g[2][1]](t,a,i,c,j,e,f)};D[c[2][1]](t,a,b);t[m]=y;if(z){var A=z[f[8]]+z[f[9]]-(w?d[12]:d[13]);currentWinHitAreas=boost[g[1]](u,z,A,v,t[cq],t[cs]);if(typeof t[n]===o&&currentWinHitAreas){if(!currentWinHitAreas[p][q])t[n](g[2],currentWinHitAreas[p][b1],currentWinHitAreas[p][b2],currentWinHitAreas[p][cL],currentWinHitAreas[p][cM]);if(!currentWinHitAreas[r][q])t[n](e[8],currentWinHitAreas[r][b1],currentWinHitAreas[r][b2],currentWinHitAreas[r][cL],currentWinHitAreas[r][cM])}}try{var B=boost[e[5]](t[ct]&&t[ct][kN]||activeG&&activeG[kN]||a&&a[kN]);var C=b&&b[kF]||activeG&&activeG[l]&&activeG[l][kF]||a&&a[kF]||0;boost[c[12][3]]({[kN]:B,[kF]:C})}catch(a){}var E=boost[h[1]]();if(E){var F=boost[h[2]](u,E,t[cq],t[cs]);if(F&&typeof t[n]===o){t[n](i[3],0,0,t[cq],t[cs]);t[n](i[4],F[s][b1],F[s][b2],F[s][cL],F[s][cM])}}};C[o]=E;C[p]=E}var F=C[r];if(typeof F===q){C[r]=function(a){var b=cH,c=b[18],d=b[22],e=b[4],f=b[7][2],g=b[11][0],kX=b[3][1],h=e[2],kZ=b[5][0],i=e[0],j=b[8][0];var k=this;var l=this[b[1][0]];a=a||{};var m=a[f]!=null?a[f]:0;var n=boost[b[16][3]](m)||!!a[b[15][2]];var o=k[g];k[g]=function(a,b,c){var d=cH;if(c&&Array[d[5][4]](c)){c=c[d[1][6]](function(a){var b=cH,c=b[3],k5=b[0][0],d=b[12][4];return a[k5]===d?{[k5]:d,[c[4]]:n?b[1][7]:cu,[c[5]]:n?b[7][0]:b[4][3]}:a})}return o[d[2][1]](k,a,b,c)};F[b[2][1]](k,a);k[g]=o;try{var p=boost[b[11][5]](k[ct]&&k[ct][kX]||activeG&&activeG[kX]||a&&a[kX]);var q=activeG&&activeG[h]&&activeG[h][kZ]||a&&a[kZ]||0;boost[b[12][3]]({[kX]:p,[kZ]:q})}catch(a){}var r=boost[c[1]]();if(r){var s=boost[c[2]](l,r,k[cq],k[cs]);if(s&&typeof k[i]===b[6][0]){k[i](d[0],0,0,k[cq],k[cs]);k[i](d[1],s[j][b1],s[j][b2],s[j][cL],s[j][cM])}}}}wrapModalSheet(C,d[4],b[16][4],e[10],[f[3],g[2]],[{[kk]:h[9],[kl]:cv,[km]:s},{[kk]:i[3],[kl]:b[9][6],[km]:t},{[kk]:i[4],[kl]:e[11],[km]:t}]);wrapModalSheet(C,h[10],g[3],cw,[i[5],h[11]],[{[kk]:c[6],[kl]:cx,[km]:s},{[kk]:f[4],[kl]:b[3][10],[km]:t}]);wrapModalSheet(C,h[12],b[19][0],cy,[b[15][3],d[5],g[4]],[{[kk]:b[20][2],[kl]:cz,[km]:s},{[kk]:c[7],[kl]:b[5][5],[km]:t}]);var G=C[u];if(typeof G===q){C[u]=function(a,b){var c=cH,d=c[2],e=c[14],f=c[7],g=c[3],h=c[4][0],ld=c[0][0],le=g[4],lf=g[5];G[d[1]](this,a,b);if(a&&a[c[3][7]]===c[9][7]){if(typeof this[h]===c[6][0])this[h](e[5],0,0,this[cq],this[cs]);this[c[11][0]](f[11],[e[6],c[19][1]],[{[ld]:c[12][8],[le]:cA,[lf]:c[4][3]},{[ld]:c[10][6],[le]:d[12],[lf]:f[0]}])}}}var H=C[v];if(typeof H===q){C[v]=function(a,b,c){var d=cH,e=d[2],f=d[7],g=d[4],h=d[6],i=d[3],j=d[11][3],k=d[1][0],l=g[0],m=h[0],n=i[2],o=d[12][0],p=g[6],q=f[6],r=i[7],s=e[5],t=e[6],u=i[1],v=d[5][0],w=g[2],x=e[2],y=f[3],z=d[8][1],A=h[3],B=f[4];H[e[1]](this,a,b,c);if(enableFriendRank){var C=this[j]?this[j]():null;var D=boost[d[16][5]](this[k],this[cq],this[cs],C);if(D&&typeof this[l]===m)this[l](f[12],D[b1],D[b2],D[cL],D[cM])}var E=this[ct]&&this[ct][n]||activeG&&activeG[n];var F=this[ct]||activeG;if(typeof wx!==f[13]&&F&&F[o]){var G=!!(F[p]&&F[p][q]||this[p]&&this[p][q]);var I=!!(E&&E[r]);if(G||I){if(typeof F[o][s]===m){try{F[o][s]()}catch(a){}}}else{if(typeof F[o][t]===m){try{F[o][t]()}catch(a){}}}}if(E&&E[r]===e[13]){var J=this[ct]&&this[ct][u]||activeG&&(activeG[u]||activeG[n]&&activeG[n][u]);var K=a&&a[v]||activeG&&activeG[w]&&activeG[w][v]||E&&E[v]||0;var L=boost[d[11][13]](this[k],this[cq],this[cs],J,K);if(L&&typeof this[l]===m){this[l](d[10][7],0,0,this[cq],this[cs]);if(L[x])this[l](d[13][6],L[x][b1],L[x][b2],L[x][cL],L[x][cM]);if(L[y])this[l](z,L[y][b1]-4,L[y][b2]-4,L[y][cL]+8,L[y][cM]+8);if(L[A])this[l](z,L[A][b1],L[A][b2],L[A][cL],L[A][cM]);if(L[B])this[l](d[9][8],L[B][b1],L[B][b2],L[B][cL],L[B][cM])}}}}var I=C[w];if(typeof I===q){C[w]=function(a){var b=cH,c=b[3],d=b[11][3],e=c[1],f=c[2],g=b[4][0];I[b[2][1]](this,a);var h=this[d]?this[d]():null;var i=a&&a[e]||this[ct]&&this[ct][e]||activeG&&(activeG[e]||activeG[f]&&activeG[f][e]);var j=boost[b[18][4]](this[b[1][0]],i,this[cq],this[cs],h);if(j&&typeof this[g]===b[6][0]){this[g](b[14][7],j[b1],j[b2],j[cL],j[cM])}}}var J=C[x];if(typeof J===q){C[x]=function(a,b,c,d){var e=cH,f=e[3],g=e[1],h=e[10],i=e[4],j=e[3][2],k=e[7][2],l=h[1],m=i[5],n=e[16][0],o=i[4],p=h[2],q=e[17][0],r=e[15][0],s=e[11][1],t=e[1][0],u=e[2][3];var v=this[ct]&&this[ct][j]||activeG&&activeG[j];var w=v&&v[k]!=null?v[k]:0;if(this[l]!==w||!b||b[m]===0){this[l]=w;this[n]={}}if(b&&Array[e[5][4]](b)){var x=this[n]||{};var y={};for(var z=0;z<b[m];z++){var A=b[z];var B=A[g[8]]||A[e[0][0]]||A[f[11]]+cB+A[co]+cB+A[cp];y[B]=true;if(!x[B]){if(!A[o]&&!A[e[6][5]]){A[o]=Date[g[1]]()}try{var C=require(e[21][0]);if(C&&C[p])C[p](f[12])}catch(a){}}}this[n]=y}this[q]=b;this[e[12][1]]=0;this[r]=v?v[s]:0;var D=this[t][u];if(this[r]||v&&v[s]){this[t][u]=function(){}}try{J[f[3]](this,arguments)}finally{this[t][u]=D;this[q]=null;this[r]=0}}}var K=C[y];if(typeof K===q){C[y]=function(a,b,c,d,e,f,g){var h=cH,i=h[3],j=h[0],k=h[17][0],l=i[0],m=j[1],n=h[1][0],o=h[7][1],p=j[2],q=j[3],r=i[3];var s=this[k]&&(this[k][this[h[12][1]]]||this[k][0]);var t=s&&(s[h[4][4]]||s[h[6][5]]);var u=computePolyMotion(a,b,c,d,Date[h[1][1]](),this[h[15][0]],t,this[h[9][2]]);if(u[l]!==1||u[m]!==0){this[n][h[2][4]]();this[n][o](u[p],u[q]+u[m]);this[n][l](u[l],u[l]);this[n][o](-u[p],-u[q]);K[r](this,arguments);this[n][h[5][1]]()}else{K[r](this,arguments)}}}var L=C[z];if(typeof L===q){C[z]=function(a,b,c,d,e){var f=cH,g=f[9],h=f[3],i=f[0],j=f[17][0],k=f[12][1],l=h[0],m=i[1],n=f[2][0],o=f[1][0],p=f[7][1],q=i[2],r=i[3],s=h[3];var t=this[j]&&(this[j][this[k]]||this[j][0]);var u=t&&(t[f[4][4]]||t[f[6][5]]);var v=computePolyMotion(a,b,c,d,Date[f[1][1]](),this[f[15][0]],u,this[g[2]]);if(v[l]!==1||v[m]!==0||v[n]>0){this[o][f[2][4]]();this[o][p](v[q],v[r]+v[m]);this[o][l](v[l],v[l]);this[o][p](-v[q],-v[r]);if(v[n]>0){this[o][g[3]]=f[18][3]+v[n]+cC;this[o][f[8][2]]=cK[14]*v[n]}L[s](this,arguments);this[o][f[5][1]]()}else{L[s](this,arguments)}this[k]=(this[k]||0)+1}}var M=C[A];if(typeof M===q){C[A]=function(a,b,c,d){var e=cH,f=e[3],g=e[1],h=e[3][2],i=e[9][4],j=e[13][2];var k=this[ct]&&this[ct][h]||activeG&&activeG[h];var l=k&&(k[i]!=null?k[i]:k[e[8][5]])||0;if(this[j]!==l||k&&!k[g[3]]&&k[f[7]]!==g[9]){this[j]=l;if(k){k[e[14][0]]=0;k[e[21][1]]=false}}return M[f[3]](this,arguments)}}var N=C[B];if(typeof N===q){C[B]=function(a,b,c,d,e,f){var g=cH,h=cK,i=g[3],j=i[2],k=i[0],l=g[0][1],m=g[2][0],n=g[1][0],o=g[7][1],p=i[3];var q=this[ct]&&this[ct][j]||activeG&&activeG[j];var r=q?q[g[14][0]]:0;var s=a&&(a[g[4][4]]||a[g[6][5]]);var t=a&&a[cp]!=null?a[cp]:0;var u=a&&a[co]!=null?a[co]:0;var v=computeMotionTransform(t,u,Date[g[1][1]](),r,h[2],s);if(v[k]!==1||v[l]!==0||v[m]>0){var w=b+d*.5,x=c+e*.5;this[n][g[2][4]]();this[n][o](w,x+v[l]);this[n][k](v[k],v[k]);this[n][o](-w,-x);if(v[m]>0){this[n][g[9][3]]=g[18][3]+v[m]+cC;this[n][g[8][2]]=h[14]*v[m]}N[p](this,arguments);this[n][g[5][1]]()}else{N[p](this,arguments)}}}C[n]=true}module[cD]={[iK]:attachRenderExtensions,[iL]:setActiveG,[iM]:getActiveG,[iN]:getCurrentWinHitAreas,[iO]:setFriendRankEnabled,[iP]:isFriendRankEnabled};
-//# sourceMappingURL=render-extension.js.map
+/**
+ * 场景绘制无侵入式扩展 (Render Hooks & Overlay Extensions)
+ * 职责：
+ * 1. 经典结算与异形结算弹窗底部内嵌加速与百宝箱挂载 (drawWinOverlay, drawPolyWin)
+ * 2. 首页排行榜胶囊按钮挂载与原生透明头像按钮显隐控制 (drawWelcome)
+ * 3. 选关界面星级里程碑宝箱挂载 (drawChapterMap)
+ * 4. 时间到/零提示/中途放弃等挽救弹窗渲染挂载 (drawTimeUpSheet, drawHintSheet, drawPlay)
+ */
+
+var boost = require('../boost.js');
+try { require('../poly-view.js'); } catch (e) {}
+
+var currentWinHitAreas = null;
+var activeG = null;
+var enableFriendRank = false;
+
+function setFriendRankEnabled(enabled) { enableFriendRank = !!enabled; }
+function isFriendRankEnabled() { return enableFriendRank; }
+
+function setActiveG(G) {
+  activeG = G;
+  if (G && typeof G.openModal === 'function' && !G._polyWaveIntercepted) {
+    var origOpenModal = G.openModal;
+    G.openModal = function (name) {
+      if (name === 'polywin') {
+        var state = G.state;
+        if (state && !state._inPolyWaveDelay) {
+          state._inPolyWaveDelay = true;
+          state.polyWaveStart = Date.now();
+          try {
+            var audio = require('../../platform/audio.js');
+            if (audio && audio.playWinSound) audio.playWinSound();
+          } catch (e) {}
+          setTimeout(function () {
+            state._inPolyWaveDelay = false;
+            state.polyWaveStart = 0;
+            try {
+              var r = G.renderer || (this && this.renderer);
+              if (r && typeof r.spawnConfetti === 'function') r.spawnConfetti();
+            } catch (e) {}
+            origOpenModal.call(G, 'polywin');
+            if (typeof G.render === 'function') { try { G.render(); } catch (e) {} }
+          }, 1000);
+          if (typeof G.render === 'function') { try { G.render(); } catch (e) {} }
+          return;
+        }
+      }
+      return origOpenModal.apply(G, arguments);
+    };
+    G._polyWaveIntercepted = true;
+  }
+
+  // 经典模式通关 900ms 凝视波浪拦截
+  if (G && typeof G.checkWin === 'function' && !G._classicWinIntercepted) {
+    var origCheckWin = G.checkWin;
+    G.checkWin = function () {
+      var state = G.state;
+      var logic = null;
+      try { logic = require('../../core/index.js'); } catch (e) {}
+      if (state && state.level && state.placed && logic && typeof logic.isSolved === 'function') {
+        var isPoly = (state.level && state.level.rule === 'poly') || state.polyIndex != null;
+        if (!isPoly && logic.isSolved(state.level, state.placed)) {
+          if (!state._inClassicWaveDelay && !state.won) {
+            state._inClassicWaveDelay = true;
+            state.classicWaveStart = Date.now();
+            try {
+              var audio = require('../../platform/audio.js');
+              if (audio && audio.playWinSound) audio.playWinSound();
+            } catch (e) {}
+            var renderTimer = setInterval(function () {
+              if (typeof G.render === 'function') { try { G.render(); } catch (e) {} }
+            }, 16);
+            setTimeout(function () {
+              clearInterval(renderTimer);
+              state._inClassicWaveDelay = false;
+              state.classicWaveStart = 0;
+              try {
+                var r = G.renderer || (this && this.renderer);
+                if (r && typeof r.spawnConfetti === 'function') r.spawnConfetti();
+              } catch (e) {}
+              origCheckWin.call(G);
+              if (typeof G.render === 'function') { try { G.render(); } catch (e) {} }
+            }, 900);
+            if (typeof G.render === 'function') { try { G.render(); } catch (e) {} }
+            return;
+          }
+        }
+      }
+      return origCheckWin.apply(G, arguments);
+    };
+    G._classicWinIntercepted = true;
+  }
+}
+
+function getActiveG() { return activeG; }
+function getCurrentWinHitAreas() { return currentWinHitAreas; }
+
+function computeMotionTransform(col, row, now, waveStart, waveDur, bornAt) {
+  var scale = 1.0, dy = 0, glow = 0;
+  if (bornAt && (now - bornAt < 280)) {
+    var t = Math.max(0, now - bornAt) / 280;
+    scale *= (1 + 0.20 * Math.sin(t * Math.PI * 1.5) * Math.exp(-t * 2.0));
+  }
+  if (waveStart && (now - waveStart < (waveDur || 900))) {
+    var pt = (now - waveStart) - ((Math.max(0, col) * 80) + (Math.max(0, row) * 45));
+    if (pt >= 0 && pt < 340) {
+      var jump = Math.sin((pt / 340) * Math.PI);
+      dy -= 14 * jump;
+      scale *= (1 + 0.15 * jump);
+      glow = 0.5 * jump;
+    }
+  }
+  return { scale: scale, dy: dy, glow: glow };
+}
+
+function computePolyMotion(cells, bx, by, cellS, now, waveStart, bornAt, layout) {
+  cellS = cellS || (layout && (layout.cell || layout.cellSize)) || 60;
+  bx = (bx != null && !isNaN(bx)) ? bx : (layout ? (layout.x || 0) : 0);
+  by = (by != null && !isNaN(by)) ? by : (layout ? (layout.y || 0) : 0);
+
+  var minR = 999, maxR = -999, minC = 999, maxC = -999;
+  if (cells && cells.length) {
+    for (var ci = 0; ci < cells.length; ci++) {
+      var cell = cells[ci];
+      var cr = cell.r != null ? cell.r : (cell[0] != null ? cell[0] : 0);
+      var cc = cell.c != null ? cell.c : (cell[1] != null ? cell[1] : 0);
+      if (cr < minR) minR = cr;
+      if (cr > maxR) maxR = cr;
+      if (cc < minC) minC = cc;
+      if (cc > maxC) maxC = cc;
+    }
+  } else {
+    minR = maxR = minC = maxC = 0;
+  }
+
+  var cx = bx + (minC + maxC + 1) * 0.5 * cellS;
+  var cy = by + (minR + maxR + 1) * 0.5 * cellS;
+  var motion = computeMotionTransform(minC, minR, now, waveStart, 1000, bornAt);
+
+  return {
+    cx: !isNaN(cx) ? cx : bx + 120,
+    cy: !isNaN(cy) ? cy : by + 120,
+    scale: motion.scale,
+    dy: motion.dy,
+    glow: motion.glow,
+    animating: (bornAt && (now - bornAt < 280)) || (waveStart && (now - waveStart < 1000))
+  };
+}
+
+function wrapModalSheet(target, fnName, blockId, title, lines, buttons) {
+  var orig = target[fnName];
+  if (typeof orig === 'function') {
+    target[fnName] = function () {
+      if (typeof this.addHit === 'function') this.addHit(blockId, 0, 0, this.W, this.H);
+      this.drawModalCard(title, lines, buttons);
+    };
+  }
+}
+
+function attachRenderExtensions(Render) {
+  if (!Render) return;
+  var target = Render.prototype || Render;
+  if (target._metaExtensionAttached) return;
+
+  // 1. 挂载结算弹窗底部图鉴加速与幸运百宝箱
+  var origDrawWin = target.drawWinOverlay || target.drawWin;
+  if (typeof origDrawWin === 'function') {
+    var winWrapper = function (state, wallet) {
+      var self = this;
+      var ctx = this.ctx;
+      var cleared = (wallet && wallet.cleared) || (state && state.wallet && state.wallet.cleared) || (state && state.cleared) || 0;
+      state = state || {};
+      var isDualBtn = !state.replay && !!(state.canDouble && !state.doubleClaimed);
+      var extraH = isDualBtn ? 70 : 80;
+      var origDrawPopupCard = self.drawPopupCard;
+      var capturedCardRect = null;
+
+      self.drawPopupCard = function (x, y, w, h, r, col) {
+        var newY = y - 6;
+        var newH = h + extraH;
+        capturedCardRect = { x: x, y: newY, w: w, h: newH, origY: y, origH: h };
+        return origDrawPopupCard.call(self, x, newY, w, newH, r, col);
+      };
+
+      origDrawWin.call(self, state, wallet);
+      self.drawPopupCard = origDrawPopupCard;
+
+      if (capturedCardRect) {
+        var nextBtnBottomY = capturedCardRect.origY + capturedCardRect.origH - (isDualBtn ? 36 : 26);
+        currentWinHitAreas = boost.drawWinBoostInside(ctx, capturedCardRect, nextBtnBottomY, cleared, self.W, self.H);
+        if (typeof self.addHit === 'function' && currentWinHitAreas) {
+          if (!currentWinHitAreas.boostBtn.disabled) self.addHit('win_boost_progress', currentWinHitAreas.boostBtn.x, currentWinHitAreas.boostBtn.y, currentWinHitAreas.boostBtn.w, currentWinHitAreas.boostBtn.h);
+          if (!currentWinHitAreas.gachaBtn.disabled) self.addHit('win_gacha_hat', currentWinHitAreas.gachaBtn.x, currentWinHitAreas.gachaBtn.y, currentWinHitAreas.gachaBtn.w, currentWinHitAreas.gachaBtn.h);
+        }
+      }
+
+      try {
+        var winStars = boost.getTotalStars((self.G && self.G.stars) || (activeG && activeG.stars) || (state && state.stars));
+        var winCleared = (wallet && wallet.cleared) || (activeG && activeG.wallet && activeG.wallet.cleared) || (state && state.cleared) || 0;
+        boost.syncCloudScore({ stars: winStars, cleared: winCleared });
+      } catch (e) {}
+
+      var activeChest = boost.getActiveChestReward();
+      if (activeChest) {
+        var modalAreas = boost.drawChestRewardModal(ctx, activeChest, self.W, self.H);
+        if (modalAreas && typeof self.addHit === 'function') {
+          self.addHit('chest_modal_dismiss', 0, 0, self.W, self.H);
+          self.addHit('chest_modal_confirm', modalAreas.confirmBtn.x, modalAreas.confirmBtn.y, modalAreas.confirmBtn.w, modalAreas.confirmBtn.h);
+        }
+      }
+    };
+    target.drawWinOverlay = winWrapper;
+    target.drawWin = winWrapper;
+  }
+
+  // 2. 挂载异形模式（Polyomino）结算页百宝箱视觉与高光弹窗
+  var origDrawPolyWin = target.drawPolyWin;
+  if (typeof origDrawPolyWin === 'function') {
+    target.drawPolyWin = function (state) {
+      var self = this;
+      var ctx = this.ctx;
+      state = state || {};
+      var polyIndex = (state.polyIndex != null) ? state.polyIndex : 0;
+      var isClaimed = boost.isPolyChestClaimed(polyIndex) || !!state.polyDoubleClaimed;
+
+      var origDrawModalCard = self.drawModalCard;
+      self.drawModalCard = function (title, lines, buttons) {
+        if (buttons && Array.isArray(buttons)) {
+          buttons = buttons.map(function (btn) {
+            return (btn.id === 'polywin_double') ? { id: 'polywin_double', label: isClaimed ? '已开启' : '🎁 幸运百宝箱', style: isClaimed ? 'secondary' : 'orange' } : btn;
+          });
+        }
+        return origDrawModalCard.call(self, title, lines, buttons);
+      };
+
+      origDrawPolyWin.call(self, state);
+      self.drawModalCard = origDrawModalCard;
+
+      try {
+        var polyStars = boost.getTotalStars((self.G && self.G.stars) || (activeG && activeG.stars) || (state && state.stars));
+        var polyCleared = (activeG && activeG.wallet && activeG.wallet.cleared) || (state && state.cleared) || 0;
+        boost.syncCloudScore({ stars: polyStars, cleared: polyCleared });
+      } catch (e) {}
+
+      var activeChest = boost.getActiveChestReward();
+      if (activeChest) {
+        var modalAreas = boost.drawChestRewardModal(ctx, activeChest, self.W, self.H);
+        if (modalAreas && typeof self.addHit === 'function') {
+          self.addHit('polywin_chest_modal_dismiss', 0, 0, self.W, self.H);
+          self.addHit('polywin_chest_modal_confirm', modalAreas.confirmBtn.x, modalAreas.confirmBtn.y, modalAreas.confirmBtn.w, modalAreas.confirmBtn.h);
+        }
+      }
+    };
+  }
+
+  // 3. 挂载时间到/零提示/灵感求助挽救弹窗
+  wrapModalSheet(target, 'drawTimeUpSheet', 'timeup_scrim_block', '时间到啦',
+    ['别着急，差一点点就好', '看视频 +30 秒继续挑战三星！'],
+    [{ id: 'timeup_revive', label: '📺 看视频 +30秒', style: 'orange' }, { id: 'timeup_relax', label: '不限时继续 (得2星)', style: 'secondary' }, { id: 'timeup_retry', label: '再试一次', style: 'secondary' }]);
+
+  wrapModalSheet(target, 'drawHintSheet', 'hint_scrim_block', '💡 提示不足',
+    ['遇到难解的瓶颈啦？别着急', '看视频获得提示，轻松破局！'],
+    [{ id: 'hint_revive_ad', label: '📺 看视频 +2次提示', style: 'orange' }, { id: 'hint_later', label: '自己再想想', style: 'secondary' }]);
+
+  wrapModalSheet(target, 'drawPolyGuide', 'polyguide_scrim_block', '🧩 异形拼图灵感',
+    ['托盘里是 L 形和 T 形多联骨牌', '点选旋转，按住拖拽覆盖对应数字', '卡关时看视频可直接精准摆放一块！'],
+    [{ id: 'polyguide_revive_place', label: '📺 看视频精准摆放 1 块', style: 'orange' }, { id: 'polyguide_next', label: '知道了，自己拼', style: 'secondary' }]);
+
+  // 3.3 挂载闯关中途退出/放弃挽救弹窗
+  var origDrawPlay = target.drawPlay;
+  if (typeof origDrawPlay === 'function') {
+    target.drawPlay = function (state, wallet) {
+      origDrawPlay.call(this, state, wallet);
+      if (state && state.modal === 'quit_rescue') {
+        if (typeof this.addHit === 'function') this.addHit('quit_scrim_block', 0, 0, this.W, this.H);
+        this.drawModalCard('别放弃，就差一点啦',
+          ['当前关卡即将解开，退出将重置进度', '看视频立即获得 2 次提示，助你轻松过关！'],
+          [{ id: 'quit_revive_ad', label: '📺 看视频 +2次提示并继续', style: 'orange' }, { id: 'quit_confirm', label: '仍要退出', style: 'secondary' }]);
+      }
+    };
+  }
+
+  // 4. 挂载首页（Welcome）微信好友排行榜入口与原生透明头像按钮显隐控制
+  var origDrawWelcome = target.drawWelcome;
+  if (typeof origDrawWelcome === 'function') {
+    target.drawWelcome = function (wallet, adOpt, dailyOpt) {
+      origDrawWelcome.call(this, wallet, adOpt, dailyOpt);
+
+      if (enableFriendRank) {
+        var corner = this.cornerIconPos ? this.cornerIconPos() : null;
+        var rankArea = boost.drawHomeRankButton(this.ctx, this.W, this.H, corner);
+        if (rankArea && typeof this.addHit === 'function') this.addHit('rank_open', rankArea.x, rankArea.y, rankArea.w, rankArea.h);
+      }
+
+      var state = (this.G && this.G.state) || (activeG && activeG.state);
+      var currentG = this.G || activeG;
+
+      if (typeof wx !== 'undefined' && currentG && currentG.userInfoButton) {
+        var hasAvatar = !!((currentG.mascot && currentG.mascot.avatarUrl) || (this.mascot && this.mascot.avatarUrl));
+        var hasModal = !!(state && state.modal);
+        if (hasAvatar || hasModal) {
+          if (typeof currentG.userInfoButton.hide === 'function') { try { currentG.userInfoButton.hide(); } catch (e) {} }
+        } else {
+          if (typeof currentG.userInfoButton.show === 'function') { try { currentG.userInfoButton.show(); } catch (e) {} }
+        }
+      }
+
+      if (state && state.modal === 'rank') {
+        var starsObj = (this.G && this.G.stars) || (activeG && (activeG.stars || (activeG.state && activeG.state.stars)));
+        var cleared = (wallet && wallet.cleared) || (activeG && activeG.wallet && activeG.wallet.cleared) || (state && state.cleared) || 0;
+        var rankModalAreas = boost.drawRankModal(this.ctx, this.W, this.H, starsObj, cleared);
+        if (rankModalAreas && typeof this.addHit === 'function') {
+          this.addHit('rank_dismiss', 0, 0, this.W, this.H);
+          if (rankModalAreas.card) this.addHit('rank_card_block', rankModalAreas.card.x, rankModalAreas.card.y, rankModalAreas.card.w, rankModalAreas.card.h);
+          if (rankModalAreas.closeIcon) this.addHit('rank_close', rankModalAreas.closeIcon.x - 4, rankModalAreas.closeIcon.y - 4, rankModalAreas.closeIcon.w + 8, rankModalAreas.closeIcon.h + 8);
+          if (rankModalAreas.closeBtn) this.addHit('rank_close', rankModalAreas.closeBtn.x, rankModalAreas.closeBtn.y, rankModalAreas.closeBtn.w, rankModalAreas.closeBtn.h);
+          if (rankModalAreas.inviteBtn) this.addHit('rank_invite', rankModalAreas.inviteBtn.x, rankModalAreas.inviteBtn.y, rankModalAreas.inviteBtn.w, rankModalAreas.inviteBtn.h);
+        }
+      }
+    };
+  }
+
+  // 5. 挂载章节选择界面（Chapters）星级里程碑宝箱
+  var origDrawChapterMap = target.drawChapterMap;
+  if (typeof origDrawChapterMap === 'function') {
+    target.drawChapterMap = function (opts) {
+      origDrawChapterMap.call(this, opts);
+
+      var corner = this.cornerIconPos ? this.cornerIconPos() : null;
+      var starsObj = (opts && opts.stars) || (this.G && this.G.stars) || (activeG && (activeG.stars || (activeG.state && activeG.state.stars)));
+      var chestArea = boost.drawChapterStarChest(this.ctx, starsObj, this.W, this.H, corner);
+      if (chestArea && typeof this.addHit === 'function') {
+        this.addHit('star_chest_claim', chestArea.x, chestArea.y, chestArea.w, chestArea.h);
+      }
+    };
+  }
+
+  // 6. 挂载异形骨牌入槽果冻弹簧微缩放与通关波浪动效
+  var origDrawPolyLayer = target.drawPolyLayer;
+  if (typeof origDrawPolyLayer === 'function') {
+    target.drawPolyLayer = function (level, placed, drag, hintGhost) {
+      var curState = (this.G && this.G.state) || (activeG && activeG.state);
+      var curIdx = (curState && curState.polyIndex != null) ? curState.polyIndex : 0;
+      if (this._lastPolyIdx !== curIdx || !placed || placed.length === 0) {
+        this._lastPolyIdx = curIdx;
+        this._prevPolyPlacedSet = {};
+      }
+
+      if (placed && Array.isArray(placed)) {
+        var prevSet = this._prevPolyPlacedSet || {};
+        var currSet = {};
+        for (var pi = 0; pi < placed.length; pi++) {
+          var p = placed[pi];
+          var pkey = p.uid || p.id || (p.shape + '_' + p.r + '_' + p.c);
+          currSet[pkey] = true;
+          if (!prevSet[pkey]) {
+            if (!p.bornAt && !p.placedAt) {
+              p.bornAt = Date.now();
+            }
+            try {
+              var audio = require('../../platform/audio.js');
+              if (audio && audio.vibrateShort) audio.vibrateShort('light');
+            } catch (e) {}
+          }
+        }
+        this._prevPolyPlacedSet = currSet;
+      }
+
+      this._currentPlacedArray = placed;
+      this._polyPieceStep = 0;
+      this._curPolyWaveStart = curState ? curState.polyWaveStart : 0;
+
+      var origClip = this.ctx.clip;
+      if (this._curPolyWaveStart || (curState && curState.polyWaveStart)) {
+        this.ctx.clip = function () {};
+      }
+
+      try {
+        origDrawPolyLayer.apply(this, arguments);
+      } finally {
+        this.ctx.clip = origClip;
+        this._currentPlacedArray = null;
+        this._curPolyWaveStart = 0;
+      }
+    };
+  }
+
+  var origPaintPolyCover = target._paintPolyCover;
+  if (typeof origPaintPolyCover === 'function') {
+    target._paintPolyCover = function (cells, x, y, cellSize, color, strokeColor, strokeWidth) {
+      var piece = this._currentPlacedArray && (this._currentPlacedArray[this._polyPieceStep] || this._currentPlacedArray[0]);
+      var bornAt = piece && (piece.bornAt || piece.placedAt);
+      var motion = computePolyMotion(cells, x, y, cellSize, Date.now(), this._curPolyWaveStart, bornAt, this.boardLayout);
+
+      if (motion.scale !== 1.0 || motion.dy !== 0) {
+        this.ctx.save();
+        this.ctx.translate(motion.cx, motion.cy + motion.dy);
+        this.ctx.scale(motion.scale, motion.scale);
+        this.ctx.translate(-motion.cx, -motion.cy);
+        origPaintPolyCover.apply(this, arguments);
+        this.ctx.restore();
+      } else {
+        origPaintPolyCover.apply(this, arguments);
+      }
+    };
+  }
+
+  var origDrawPolyAnimal = target._drawPolyAnimal;
+  if (typeof origDrawPolyAnimal === 'function') {
+    target._drawPolyAnimal = function (cells, x, y, cellSize, animalIndex) {
+      var piece = this._currentPlacedArray && (this._currentPlacedArray[this._polyPieceStep] || this._currentPlacedArray[0]);
+      var bornAt = piece && (piece.bornAt || piece.placedAt);
+      var motion = computePolyMotion(cells, x, y, cellSize, Date.now(), this._curPolyWaveStart, bornAt, this.boardLayout);
+
+      if (motion.scale !== 1.0 || motion.dy !== 0 || motion.glow > 0) {
+        this.ctx.save();
+        this.ctx.translate(motion.cx, motion.cy + motion.dy);
+        this.ctx.scale(motion.scale, motion.scale);
+        this.ctx.translate(-motion.cx, -motion.cy);
+        if (motion.glow > 0) {
+          this.ctx.shadowColor = 'rgba(255, 255, 255, ' + motion.glow + ')';
+          this.ctx.shadowBlur = 12 * motion.glow;
+        }
+        origDrawPolyAnimal.apply(this, arguments);
+        this.ctx.restore();
+      } else {
+        origDrawPolyAnimal.apply(this, arguments);
+      }
+
+      this._polyPieceStep = (this._polyPieceStep || 0) + 1;
+    };
+  }
+
+  // 7. 挂载经典关卡棋盘通关 900ms 波浪凝视与动物贴纸起跳动效
+  var origDrawBoard = target.drawBoard;
+  if (typeof origDrawBoard === 'function') {
+    target.drawBoard = function (level, placed, drag, anim) {
+      var curState = (this.G && this.G.state) || (activeG && activeG.state);
+      var curIdx = (curState && (curState.puzzleIndex != null ? curState.puzzleIndex : curState.levelIndex)) || 0;
+      if (this._lastClassicIdx !== curIdx || (curState && !curState.won && curState.modal !== 'win')) {
+        this._lastClassicIdx = curIdx;
+        if (curState) {
+          curState.classicWaveStart = 0;
+          curState._classicConfettiSpawned = false;
+        }
+      }
+      return origDrawBoard.apply(this, arguments);
+    };
+  }
+
+  var origDrawAnimalInRect = target._drawAnimalInRect;
+  if (typeof origDrawAnimalInRect === 'function') {
+    target._drawAnimalInRect = function (placedItem, bx, by, bw, bh, cellS) {
+      var curState = (this.G && this.G.state) || (activeG && activeG.state);
+      var waveStart = curState ? curState.classicWaveStart : 0;
+      var bornAt = placedItem && (placedItem.bornAt || placedItem.placedAt);
+      var col = (placedItem && placedItem.c != null) ? placedItem.c : 0;
+      var row = (placedItem && placedItem.r != null) ? placedItem.r : 0;
+      var motion = computeMotionTransform(col, row, Date.now(), waveStart, 900, bornAt);
+
+      if (motion.scale !== 1.0 || motion.dy !== 0 || motion.glow > 0) {
+        var cx = bx + bw * 0.5, cy = by + bh * 0.5;
+        this.ctx.save();
+        this.ctx.translate(cx, cy + motion.dy);
+        this.ctx.scale(motion.scale, motion.scale);
+        this.ctx.translate(-cx, -cy);
+        if (motion.glow > 0) {
+          this.ctx.shadowColor = 'rgba(255, 255, 255, ' + motion.glow + ')';
+          this.ctx.shadowBlur = 12 * motion.glow;
+        }
+        origDrawAnimalInRect.apply(this, arguments);
+        this.ctx.restore();
+      } else {
+        origDrawAnimalInRect.apply(this, arguments);
+      }
+    };
+  }
+
+  target._metaExtensionAttached = true;
+}
+
+module.exports = {
+  attachRenderExtensions: attachRenderExtensions,
+  setActiveG: setActiveG,
+  getActiveG: getActiveG,
+  getCurrentWinHitAreas: getCurrentWinHitAreas,
+  setFriendRankEnabled: setFriendRankEnabled,
+  isFriendRankEnabled: isFriendRankEnabled
+};

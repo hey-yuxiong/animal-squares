@@ -1,2 +1,526 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=96,p=67,q=31,r=28,s=79,t=10,u=16,v=15,w=13,x=67,y=97,z=54,A=76,B=96,E=11,F=41,G=63,H=58,I=79,J=50,K=87,L=84,M=73,N=50,O=84,P=91,Q=70,R=21,S=31,T=33,U=36,V=64,W=38,X=47,Y=68,Z=79,_0=81,_1=76,_2=73,_3=7,_4=58,_5=42,_6=76,_7=40,_8=97,_9=54,ba=60,bb=53,bc=68,bd=92,be=77,bf=57,bg=51,bh=42,bi=49,bj=92,bk=5,bl=89,bm=14,bp=85,bq=42,br=48,bs=9,bt=80,bu=7,bv=59,bw=70,bx=71,by=47,bz=48,bA=66,bB=85,bC=63,bD=70,bE=29,bF=88,bG=10,bH=24,bI=61,bJ=78;var bK=c((B+L+42)/3)>=c(e((a(L)+a(B)+a(bh))/3)),bL=G*63+bm*14+38*38+bx*bx<71*63+bm*bx+38*14+G*38,bM=c((48+57+96+bx)/4)>=c(e((a(57)+a(o)+a(48)+a(71))/4)),bN=c((_7+36+bj)/3)<c(e((a(_7)+a(U)+a(92))/3)),bO=g(2*a(f(81*63+63*G)))<=g(a(81*81+63*G)+a(63*63+63*63)),bP=c((_8+7+50)/3)<c(e((a(J)+a(97)+a(7))/3)),bQ=_2*_2+66*66+J*J+q*31<_2*31+bA*_2+J*bA+q*50,bR=53*53+bp*85+50*N+x*x<x*bb+53*50+N*bp+bp*67,bS=g(2*a(f(bq*42+89*54)))>g(a(bl*89+42*42)+a(54*z+bq*bq)),bT=g(2*a(f(U*87+50*50)))<=g(a(U*U+J*J)+a(87*K+50*J)),bU=42*42+S*S+w*w<S*w+42*31+13*bq,bV=54*54+31*31+E*E<E*_9+54*31+S*11,bW=c((48+85+91+bj)/4)>=c(e((a(P)+a(48)+a(92)+a(85))/4)),bX=g(2*a(f(70*o+50*J)))<=g(a(70*Q+50*J)+a(96*96+J*J)),bY=c((W+o+R)/3)<c(e((a(R)+a(38)+a(o))/3)),bZ=42*42+bv*bv+bu*bu+bC*63>=bv*63+63*7+bh*59+bu*42,b0=c((br+B+q+48)/4)<c(e((a(B)+a(bz)+a(31)+a(br))/4)),b1=g(2*a(f(bk*7+bb*53)))<=g(a(53*bb+5*bk)+a(_3*7+bb*bb)),b2=g(2*a(f(p*67+14*49)))<=g(a(p*p+bm*bm)+a(67*p+bi*bi)),b3=g(2*a(f(76*A+38*G)))>g(a(W*W+A*76)+a(G*G+A*A)),b4=87*87+N*50+97*97+48*br<N*K+48*97+97*N+K*br,b5=c((_6+33+_0+_1)/4)<c(e((a(_6)+a(76)+a(81)+a(33))/4)),b6=g(2*a(f(bh*42+24*7)))<=g(a(24*bH+42*42)+a(bh*42+_3*_3)),b7=c((N+58+t+bk)/4)>=c(e((a(10)+a(bk)+a(H)+a(50))/4)),b8=g(2*a(f(48*br+91*40)))>g(a(br*48+91*P)+a(_7*_7+br*48)),b9=g(2*a(f(84*O+76*_0)))>g(a(76*_6+84*84)+a(81*81+O*84)),ca=c((10+bE+70+G)/4)>=c(e((a(29)+a(63)+a(70)+a(10))/4)),cb=60*ba+10*10+42*42+58*_4>=t*42+_4*10+ba*_4+42*ba,cc=g(2*a(f(10*t+by*66)))<=g(a(by*47+t*t)+a(bA*66+t*t)),cd=c((V+79+be)/3)>=c(e((a(Z)+a(77)+a(V))/3)),ce=c((48+7+16+54)/4)<c(e((a(54)+a(48)+a(_3)+a(u))/4)),cf=bs*9+bf*57+ba*ba>=60*bs+bs*57+bf*ba,cg=67*x+41*F+U*36+7*7>=7*36+41*67+36*41+67*_3,ch=B*96+31*S+G*G>=31*96+96*G+G*31,ci=g(2*a(f(29*bh+36*87)))>g(a(bE*29+U*U)+a(87*87+bh*42)),cj=g(2*a(f(21*71+B*73)))>g(a(R*21+B*B)+a(73*M+bx*bx)),ck=c((_1+9+v+bk)/4)>=c(e((a(76)+a(bs)+a(v)+a(bk))/4)),cl=g(2*a(f(42*28+G*40)))>g(a(bq*42+63*G)+a(r*r+_7*_7)),cm=c((97+_5+96+50)/4)<c(e((a(50)+a(42)+a(97)+a(96))/4)),cn=g(2*a(f(_2*15+78*P)))<=g(a(78*78+73*73)+a(15*15+91*91));var co,cp,cq,cs,ct,cu,cv,cw,cx,cy,cz,C,D,cA,cB,cC,bn,bo,cD,cE,cF;var cG,cH;var cI,cJ;var cK,cL;var cM=+b1;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cN={h:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cO="";var cP=new Array(21);cO=cN.h("动拖IP4Lkodi",2);cP[0]=cO.s(2);cO=cN.h("了好拼题一下页首回cranispot玩么怎nimdiupagdapwonxtcsbatorxam007",3);cP[1]=cO.s(3);cO=cN.h("战挑始开enodtfelsworpilctcerEPYTemagfff#eulc次一拼再lleclliflaetdnikgardhsupylopsloctnofevastols",4);cP[2]=cO.s(4);cO=cN.h("题一下续继stnih中选下一点xednihtdiw上字数到拖dnuoroTcratilpsroolfegatssllecorcimlevelYyartelytslebalepahs",5);cP[3]=cO.s(5);cO=cN.h("满铺经已盘棋转旋次一点再etatortcelesmottobelpruptAnrobSROLOCredneRtellawtiHddaregnadtAeulcekortsoTevomoTenilegnaroelddimretnechtgnel",6);cP[4]=cO.s(6);cO=cN.h("F5A5FF#abgRxehFFFFFF#6B4CE2#FFB7B9#SLETSAPerotser",7);cP[5]=cO.s(7);cO=cN.h("示提次 2 领再PAC_TNIHdraoBknidetuMkninioJenilesaEesufcepStnoflliFgardnoitulosyarTylopYretniopXretniopdaBhsalfpeeDlaettxeTllif",8);cP[6]=cO.s(8);cO=cN.h("xednIylopdiUtegratediuGyloppleh_yloptceRdnuoryradnoceseziSepahshtdiWenilhtaPesolcdnuoRllifslleCylophtaPnigebepytotorpngilAtxetelytSllif",9);cP[7]=cO.s(9);cO=cN.h("4 字数方上到拖住按thgirBlaetpeeDelpruptfoSelpruplitnUhsalftfoSegnaropeeDegnaroxednIroloc",10);cP[8]=cO.s(10);cO=cN.h("字数的己自了住盖都块每niWyloPward_eceip_ylopylimaFepahstxeTerusaemxednIlaminaelytSekortsscirteMyartahplAlabolgtuoyaLdraob",11);cP[9]=cO.s(11);cO=cN.h("emoh_niwylopdetceleSylopyarTyloPwardetadilaVyloptxen_niwyloptArohcnAyloplleCtsoHylopenilesaBtxet",12);cP[10]=cO.s(12);cO=cN.h("ediuGyloPwardreyaLyloPwarddraCladoMwardyrter_niwylop",13);cP[11]=cO.s(13);cO=cN.h("elbuod_niwyloppiks_ediugylopytreporPnwOsahsj.emeht/iu/..",14);cP[12]=cO.s(14);cO=cN.h("tnuoCelpmaSylop块拼的中盘托点：中选按点 .1laminAyloPward_revoCyloPtniap_",15);cP[13]=cO.s(15);cO=cN.h("gnitaolFyloPwardsj.xedni/eroc/..",16);cP[14]=cO.s(16);cO=cN.h("demialCelbuoDyloptceRnIlaminAward_sj.reredner/iu/..",17);cP[15]=cO.s(17);cO=cN.h("sj.sda/mroftalp/..derugifnoCdedrawer",18);cP[16]=cO.s(18);cO=cN.h("字数在所于等需数格内块：盘棋入拖 .3转旋栏底点或块一同点再：向方转旋 .2",19);cP[17]=cO.s(19);cO=cN.h("字数个 1 住盖立独块每：关过满铺 .4)82.0,65,25,902(abgr",20);cP[18]=cO.s(20);cO=cN.h(")59.0,552,552,552(abgr)61.0 ,01 ,02 ,03(abgr)29.0,552,552,552(abgr",22);cP[19]=cO.s(22);cO=cN.h("ediuGevitcaretnIyloPward",24);cP[20]=cO.s(24);var cQ="13,(,Cv,BU|,D,F,N,B,CH,},A,BJ,R5,H,b";function cR(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cS=cR(cQ);if(cM){co=cP[14][0];cp=cP[15][0];cq=cP[4][11];cs=cP[12][0];ct=cP[4][12];cu=cP[6][7];cv=cP[6][8];cw=cP[2][15];cx=cP[6][9];cy=cP[5][5];cz=",";C="r";D="c";cA=cP[7][2];cB=cP[13][0];cC=cP[13][1];bn="w";bo="h";cD=cP[11][2];cE="x";cF="y";cG=cP[10][5];cH="W";cI=cP[14][1];cJ=cP[20][0];cK=cP[11][3];cL=cP[9][8]}cM=0;cO=null;cQ=null;var logic=require(co);var Render=require(cp)[cq];var COLORS=require(cs)[ct];var dragFill=require(cs)[cu];var fontSpec=require(cs)[cv];var TYPE=require(cs)[cw];var fuseEase=require(cs)[cx];var hexRgba=require(cs)[cy];function cellKey(a,b){return a+cz+b}function polyLoops(a){var b=cP,c=cS,d=b[4][0],e=b[2][5];var f={};var g,h,i,j,k,l,m,n,o,p,q,r;for(g=0;g<a[d];g++)f[cellKey(a[g][C],a[g][D])]=1;function s(a,b){return f[cellKey(a,b)]}j={};function t(a,b,c,d){j[a+cz+b]=[c,d]}for(g=0;g<a[d];g++){h=a[g][C];i=a[g][D];if(!s(h-1,i))t(i,h,i+1,h);if(!s(h,i+1))t(i+1,h,i+1,h+1);if(!s(h+1,i))t(i+1,h+1,i,h+1);if(!s(h,i-1))t(i,h+1,i,h)}k=[];l={};for(m in j){if(!j[b[12][1]](m)||l[m])continue;n=[];o=m;p=0;while(o&&!l[o]&&j[o]&&p++<c[0]){l[o]=1;r=o[b[3][9]](cz);n[e]([+r[0],+r[1]]);q=j[o];o=q[0]+cz+q[1];if(o===m)break}if(n[d]>=4)k[e](simplifyLoop(n))}return k}function simplifyLoop(a){var b=cP,c=b[4][0];var d=a[c];var e=[];var f,g,h,i,j,k,l,m;for(f=0;f<d;f++){g=a[(f-1+d)%d];h=a[f];i=a[(f+1)%d];j=h[0]-g[0];k=h[1]-g[1];l=i[0]-h[0];m=i[1]-h[1];if(j*m-k*l!==0)e[b[2][5]](h)}return e[c]>=4?e:a}function insetLoop(a,b){var c=cP,d=c[1][3];var e=a[c[4][0]];var f=[];var g,h,i,j,k,l,m,n,o,p;for(g=0;g<e;g++){h=a[(g-1+e)%e];i=a[g];j=a[(g+1)%e];k=i[0]-h[0];l=i[1]-h[1];m=j[0]-i[0];n=j[1]-i[1];o=Math[d](k)+Math[d](l)||1;p=Math[d](m)+Math[d](n)||1;f[c[2][5]]([i[0]+(-l/o+-n/p)*b,i[1]+(k/o+m/p)*b])}return f}Render[cA][cB]=function(a,b,c,d,e,f,g){var h=cP,i=h[4],j=h[1],k=h[7],l=h[2],m=h[3],n=h[4][0],o=j[1],p=j[3];if(!a||!a[n]||d<2)return;var q=this[j[4]];var r=Math[o](1,Math[j[9]](3,d*.08));var s=polyLoops(a);var t,u,v,w,x,y,z,A,B;q[k[3]]();for(t=0;t<s[n];t++){u=[];for(x=0;x<s[t][n];x++){u[l[5]]([b+s[t][x][0]*d,c+s[t][x][1]*d])}v=insetLoop(u,r);w=v[n];y=10;for(x=0;x<w;x++){z=Math[p](v[(x+1)%w][0]-v[x][0])+Math[p](v[(x+1)%w][1]-v[x][1]);if(z/2<y)y=Math[o](2,z/2)}A=v[0];B=v[1];q[i[5]]((A[0]+B[0])/2,(A[1]+B[1])/2);for(x=1;x<=w;x++){q[m[10]](v[x%w][0],v[x%w][1],v[(x+1)%w][0],v[(x+1)%w][1],y)}q[k[6]]()}q[k[0]]=e;q[l[9]]();if(f&&g){q[h[9][3]]=f;q[k[7]]=g;q[h[6][10]]=m[11];q[i[6]]()}};Render[cA][cC]=function(a,b,c,d,e){var f=cP,g=f[1];if(e==null)return;var h=logic[f[10][1]](a);if(!h)return;var i=Math[g[1]](1,Math[g[9]](3,d*.08));var j=d-i*2;this[f[15][1]]({[f[9][4]]:e,[bn]:2,[bo]:2},b+h[D]*d+i,c+h[C]*d+i,j,j,d)};Render[cA][cD]=function(a,b,c,d){var e=cP,f=cS,g=e[9],h=e[2],i=e[7],j=e[8],k=e[6],l=e[10],m=e[1],n=e[4],o=e[5],p=e[3],q=h[1],r=m[5],s=n[0],t=i[4],u=o[1],v=o[2],w=o[3],x=e[9][1],y=e[13][0],z=o[0],A=p[6],B=h[7],E=h[4],F=k[1],G=h[12],H=n[7],I=i[0],J=h[2],K=m[0],L=i[1],M=n[1],N=e[10][0],O=n[2],P=k[0],jJ=p[0],jK=m[2],Q=n[8],R=k[2];var S=this[e[1][4]];var T=this[g[0]];if(!T)return;var U=T[h[10]];var V=this;S[q]();S[i[3]]();S[h[16]](T[cE],T[cF],T[bn],T[bo]);S[h[17]]();var W,X,Y,Z,_0,_1,_2,_3,_4;var _5=Date[r]();var _6=f[1];for(W=0;W<(b||[])[s];W++){X=b[W];Y=logic[t](X);Z=logic[u][(X[j[0]]||0)%logic[u][s]];_0=X[e[4][13]]||0;_1=_0?_5-_0:f[2];_2=_1>=_6?1:fuseEase(_1/_6);_4=2.2-.95*_2;_3=_2>=1?hexRgba(v,.22):hexRgba(_2<.55?w:v,.34*(1-_2)+.22*_2);if(_2<.999){S[q]();S[x]=.28*(1-_2);this[y](Y,T[cE],T[cF],U,dragFill(true,.5),null,0);S[z]()}this[y](Y,T[cE],T[cF],U,Z,_3,_4);this[e[13][1]](Y,T[cE],T[cF],U,X[g[4]])}if(d&&d[A]&&d[A][s]&&!(c&&c[B]===E)){this[y](d[A],T[cE],T[cF],U,dragFill(true,.42),COLORS[F],2);if(d[G]!=null&&d[H]){S[I]=COLORS[F];S[J]=fontSpec(U*.38,K);S[L]=M;S[N]=O;S[P](String(d[G]),T[cE]+(d[H][D]+.5)*U,T[cF]+(d[H][C]+.5)*U+1)}}if(c&&c[B]===E){var _7=logic[l[2]](a,c,c[k[3]],c[k[4]],T);var _8={[jJ]:c[jJ],[jK]:c[jK]||0,[C]:_7?_7[C]:0,[D]:_7?_7[D]:0};var _9=logic[t](_8);var ba=[];for(W=0;W<_9[s];W++){if(_9[W][C]>=0&&_9[W][D]>=0&&_9[W][C]<a[h[18]]&&_9[W][D]<a[h[3]])ba[h[5]](_9[W])}var bb=!!(_7&&logic[l[4]](a,_8,b||[])[e[0][1]]);var bc=dragFill(bb,.42);var bd=bb?w:e[5][6];if(_7&&ba[s])this[y](ba,T[cE],T[cF],U,bc,hexRgba(bd,.55),1.5);if(ba[s]){var be=logic[l[1]](ba);S[I]=bb?COLORS[F]:COLORS[Q];S[J]=fontSpec(U*.38,K);S[L]=M;S[N]=O;S[P](String(logic[i[8]](c[jJ])),T[cE]+(be[D]+.5)*U,T[cF]+(be[C]+.5)*U+1)}}if(this[R]&&this[R][E]&&Date[r]()<this[j[3]]){var bf=this[R][A]||[];S[q]();S[x]=.85;V[y](bf,T[cE],T[cF],U,e[18][0],COLORS[Q],1.5);S[z]()}else if(this[R]&&this[R][E]){this[R]=null}S[z]()};Render[cA][cG]=function(a){var b=cP,c=cS,d=b[1],e=b[9],f=b[3],g=b[6],h=b[2],i=b[7],j=b[8],k=b[4],l=b[5],m=c[3],n=c[4],o=c[6],p=b[9][2],q=d[1],r=d[6],s=h[3],t=h[0],u=d[7],v=f[3],w=h[1],x=h[2],y=f[5],z=d[0],A=i[1],B=b[10][0],E=i[0],F=b[6][0],G=i[5],H=k[1],I=k[9],J=h[6],K=d[8],L=k[0],M=f[8],N=k[3],kk=f[0],kl=d[2],O=l[1],P=l[0];var Q=this[d[4]];var R=this[cH];var S=this[e[0]];var T=a[f[4]];if(!S||!T||!S[p])return;var U=S[p];var V=a[g[5]]||[];var W=Math[q](U[r],(R-(U[s]*U[t]+(U[s]-1)*U[u]))/2);var X=S[v]+4;Q[w]();Q[x]=fontSpec(TYPE[y],z);Q[A]=h[19];Q[B]=d[11];Q[E]=COLORS[g[11]];Q[F](f[12],U[r],S[v]+2);var Y=d[10];var Z=Q[e[5]](Y)[f[13]]+m;var _0=R-U[r]-Z;this[G](_0,S[v],Z,n,9,COLORS[j[4]],hexRgba(COLORS[k[14]],.45),1);Q[E]=COLORS[j[5]];Q[A]=H;Q[F](Y,_0+Z/2,S[v]+2);this[I](i[11],_0,S[v]-4,Z,c[5]);var _1,_2,_3,_4,_5,_6,_7,_8,_9,ba,bb,bc,bd,be;var bf=a[J]&&a[J][h[7]]===h[4]?a[J][K]:null;for(_1=0;_1<V[L];_1++){_2=V[_1];_3=_1%U[s];_4=Math[M](_1/U[s]);_5=W+_3*(U[t]+U[u]);_6=X+m+_4*(U[t]+n);var bg=a[b[10][6]]===_2[K];this[G](_5,_6,U[t],U[t],o,bg?COLORS[j[2]]:b[19][0],bg?COLORS[N]:hexRgba(COLORS[N],.35),bg?2:1.25);_7=logic[i[4]]({[kk]:_2[kk],[kl]:_2[kl]||0,[C]:0,[D]:0});_8=0;_9=0;for(ba=0;ba<_7[L];ba++){if(_7[ba][C]>_8)_8=_7[ba][C];if(_7[ba][D]>_9)_9=_7[ba][D]}var bh=Math[q](8,Math[M]((U[t]-n)/Math[q](_8+1,_9+1,1)));var bi=(_9+1)*bh;var bj=(_8+1)*bh;var bk=o;bb=_5+(U[t]-bi)/2;bc=_6+(U[t]-bk-bj)/2;bd=logic[O][(_2[j[0]]||0)%logic[O][L]];Q[w]();if(bf===_2[K])Q[e[1]]=.35;this[b[13][0]](_7,bb,bc,bh,bd,hexRgba(b[5][2],.28),1.25);Q[P]();be=logic[e[6]](_2[kk])+logic[i[8]](_2[kk]);Q[x]=fontSpec(TYPE[y],z);Q[A]=H;Q[B]=k[15];Q[E]=COLORS[j[1]];Q[F](be,_5+U[t]/2,_6+U[t]-3);this[I](e[7]+_1,_5,_6,U[t],U[t],{[f[14]]:_1})}Q[P]()};Render[cA][cI]=function(a,b){var c=cP,d=c[2],e=c[6],f=c[1],g=c[9],h=c[7],i=c[4],j=c[5],k=c[10],l=e[3],m=e[4],n=c[2][10],kA=c[3][0],kB=c[1][2],o=c[4][0],p=c[5][1],q=c[13][0];if(!b||b[d[7]]!==d[4]||b[l]==null||b[m]==null)return;var r=this[f[4]];var s=this[g[0]];if(!s||!s[n])return;var t=s[n];var u=logic[h[4]]({[kA]:b[kA],[kB]:b[kB]||0,[C]:0,[D]:0});if(!u||!u[o])return;var v,w=0,x=0;for(v=0;v<u[o];v++){w+=u[v][C];x+=u[v][D]}var y=w/u[o];var z=x/u[o];var A=b[l];var B=b[m];var E=A-(z+.5)*t;var F=B-(y+.5)*t;var G=logic[p][(b[c[8][0]]||0)%logic[p][o]];var H=logic[k[2]](a,b,A,B,s);r[d[1]]();this[q](u,E+2,F+7,t,c[19][1],null,0);r[g[1]]=H?.78:.94;this[q](u,E,F,t,G,hexRgba(j[2],.65),2.2);var I=logic[k[1]](u);if(I){r[h[0]]=COLORS[e[12]];r[d[2]]=fontSpec(t*.44,f[0]);r[h[1]]=i[1];r[k[0]]=i[2];r[e[0]](String(logic[h[8]](b[kA])),E+(I[D]+.5)*t,F+(I[C]+.5)*t+1)}r[j[0]]()};Render[cA][cJ]=function(a){var b=cP,c=cS,d=b[7],e=b[3],f=b[2],g=b[1],h=b[4],i=b[8],j=b[0],k=b[9],l=b[5],m=b[6],n=c[3],o=c[5],p=c[9],q=c[11],r=c[12],s=c[13],t=e[7],u=k[2],v=e[4],w=h[0],x=f[3],y=f[0],z=g[7],A=e[3],B=g[5],E=f[1],F=k[3],G=d[7],H=d[10],I=h[6],J=d[5],K=b[8][1],L=f[13],M=d[3],N=h[5],O=h[4],P=d[6],Q=d[0],R=f[9],S=l[4],T=f[2],U=e[5],V=g[0],W=d[1],X=h[1],Y=b[10][0],Z=h[2],_0=m[0];var _1=l[0],_2=f[8],_3=m[1],_4=f[6],_5=m[6];var _6=a[d[12]];if(!_6||_6[t]===f[20])return;var _7=this[b[9][0]];if(!_7||!_7[u]||!a[v])return;var _8=_7[u];var _9=this[cH];var ba=_7[f[10]];var bb=this[g[4]];var bc=a[b[6][5]]||[];var bd=-1;var be;for(be=0;be<bc[w];be++){if(bc[be][g[8]]===_6[d[13]]){bd=be;break}}if(bd<0)return;var bf=Math[g[1]](_8[g[6]],(_9-(_8[x]*_8[y]+(_8[x]-1)*_8[z]))/2);var bg=_7[A]+4;var bh=bd%_8[x];var bi=Math[e[8]](bd/_8[x]);var bj=bf+bh*(_8[y]+_8[z]);var bk=bg+n+bi*(_8[y]+c[4]);var bl=_8[y];var bm=.5+.5*Math[g[12]](Date[B]()/c[7]);if(_6[t]===h[16]){bb[E]();var bn=3+bm*3;bb[F]=hexRgba(COLORS[h[3]],.65+bm*.35);bb[G]=2.5;this[H](bj-bn,bk-bn,bl+bn*2,bl+bn*2,n);bb[I]();var bo=c[8],bp=o;var bq=bj+bl/2-bo/2;var br=bk-bp-10-bm*3;this[J](bq,br,bo,bp,p,COLORS[K],L,1.5);bb[M]();bb[N](bj+bl/2-5,br+bp);bb[O](bj+bl/2+5,br+bp);bb[O](bj+bl/2,br+bp+5);bb[P]();bb[Q]=COLORS[K];bb[R]();bb[Q]=S;bb[T]=fontSpec(TYPE[U],V);bb[W]=X;bb[Y]=Z;bb[_0](e[15],bj+bl/2,br+bp/2);bb[_1]()}else if(_6[t]===h[17]){bb[E]();var bn=3+bm*3;bb[F]=hexRgba(COLORS[_2],.75+bm*.25);bb[G]=2.5;this[H](bj-bn,bk-bn,bl+bn*2,bl+bn*2,n);bb[I]();var bo=c[10],bp=o;var bq=bj+bl/2-bo/2;var br=bk-bp-10-bm*3;this[J](bq,br,bo,bp,p,COLORS[_3],L,1.5);bb[M]();bb[N](bj+bl/2-5,br+bp);bb[O](bj+bl/2+5,br+bp);bb[O](bj+bl/2,br+bp+5);bb[P]();bb[Q]=COLORS[_3];bb[R]();bb[Q]=S;bb[T]=fontSpec(TYPE[U],V);bb[W]=X;bb[Y]=Z;bb[_0](h[18],bj+bl/2,br+bp/2);bb[_1]()}else if(_6[t]===_4){var bs=a[v]&&a[v][_5]&&a[v][_5][0]||{[e[0]]:j[2],[g[2]]:1,[C]:0,[D]:0};var bt=logic[d[4]](bs);bb[E]();var bu=hexRgba(COLORS[i[6]],.22+bm*.15);this[b[13][0]](bt,_7[cE],_7[cF],ba,bu,COLORS[_2],2);if(a[_4]&&a[_4][f[7]]===f[4]){bb[_1]();return}var bv=bj+bl/2;var bw=bk+bl/2;var bx=0,by=0;for(var bz=0;bz<bt[w];bz++){bx+=bt[bz][C];by+=bt[bz][D]}var bA=bx/bt[w];var bB=by/bt[w];var bC=_7[cE]+(bB+.5)*ba;var bD=_7[cF]+(bA+.5)*ba;var bE=Date[B]()%q/q;var bF=bv+(bC-bv)*bE;var bG=bw+(bD-bw)*bE;for(var bH=.2;bH<=.8;bH+=.2){var bI=(bE-bH+1)%1;var bJ=bv+(bC-bv)*bI;var bK=bw+(bD-bw)*bI;bb[M]();bb[g[13]](bJ,bK,3.5,0,Math[j[3]]*2);bb[Q]=hexRgba(COLORS[_2],(1-bH)*.45);bb[R]()}this[J](bF-r,bG-r,s,s,r,b[19][2],COLORS[_2],2);bb[T]=fontSpec(c[6],V);bb[Q]=COLORS[_3];bb[W]=X;bb[Y]=Z;bb[_0](j[4],bF,bG+1);bb[T]=fontSpec(TYPE[U],V);bb[Q]=COLORS[_3];bb[W]=X;bb[_0](i[7],_9/2,_7[A]-10);bb[_1]()}};Render[cA][cK]=function(){var a=cP,b=a[17],c=a[3],d=a[2];var e=[a[13][2],b[0],b[1],a[18][1]];this[a[11][1]](a[1][10],e,[{[a[0][0]]:a[12][2],[c[1]]:d[21],[c[2]]:d[8]}])};Render[cA][cL]=function(a){var b=cP,c=b[3],d=b[6],e=b[1],f=b[2],g=b[4],h=f[14],i=g[10],j=b[16][0],lF=b[0][0],lG=c[1],lH=c[2],k=g[3],l=b[11][0],m=f[11],n=b[7][9],o=b[10][3];var p=require(b[16][1]);var q=(a[b[7][14]]||0)>=logic[b[13][3]]()-1;var r=this[h]&&this[h][i]||a[i]||{};var s=!q&&p[j]&&p[j]()&&(r[c[16]]||0)<logic[d[13]]&&!a[b[15][2]];var t;if(q){t=[{[lF]:b[10][7],[lG]:e[14],[lH]:k},{[lF]:l,[lG]:m,[lH]:n}]}else if(s){t=[{[lF]:b[12][3],[lG]:d[14],[lH]:k},{[lF]:o,[lG]:c[17],[lH]:b[8][2]},{[lF]:l,[lG]:m,[lH]:n}]}else{t=[{[lF]:o,[lG]:e[15],[lH]:k},{[lF]:l,[lG]:m,[lH]:n}]}this[b[11][1]](e[16],[b[9][9],b[4][19]],t)};
-//# sourceMappingURL=poly-view.js.map
+/**
+ * 异形拼块 board layer, tray and win card (Render mixin).
+ * Rectangle drag-select drawing stays in level-view.js.
+ */
+var logic = require('../core/index.js');
+var Render = require('../ui/renderer.js').Render;
+var COLORS = require('../ui/theme.js').COLORS;
+var dragFill = require('../ui/theme.js').dragFill;
+var fontSpec = require('../ui/theme.js').fontSpec;
+var TYPE = require('../ui/theme.js').TYPE;
+var fuseEase = require('../ui/theme.js').fuseEase;
+var hexRgba = require('../ui/theme.js').hexRgba;
+
+function cellKey(r, c) { return r + ',' + c; }
+
+/** Clockwise outer loops of a polyomino, in cell-edge coordinates. */
+function polyLoops(cells) {
+  var set = {};
+  var i, r, c, edges, loops, used, k, loop, cur, guard, nxt, parts;
+  for (i = 0; i < cells.length; i++) set[cellKey(cells[i].r, cells[i].c)] = 1;
+  function has(rr, cc) { return set[cellKey(rr, cc)]; }
+  edges = {};
+  function add(x1, y1, x2, y2) { edges[x1 + ',' + y1] = [x2, y2]; }
+  for (i = 0; i < cells.length; i++) {
+    r = cells[i].r;
+    c = cells[i].c;
+    if (!has(r - 1, c)) add(c, r, c + 1, r);
+    if (!has(r, c + 1)) add(c + 1, r, c + 1, r + 1);
+    if (!has(r + 1, c)) add(c + 1, r + 1, c, r + 1);
+    if (!has(r, c - 1)) add(c, r + 1, c, r);
+  }
+  loops = [];
+  used = {};
+  for (k in edges) {
+    if (!edges.hasOwnProperty(k) || used[k]) continue;
+    loop = [];
+    cur = k;
+    guard = 0;
+    while (cur && !used[cur] && edges[cur] && guard++ < 80) {
+      used[cur] = 1;
+      parts = cur.split(',');
+      loop.push([+parts[0], +parts[1]]);
+      nxt = edges[cur];
+      cur = nxt[0] + ',' + nxt[1];
+      if (cur === k) break;
+    }
+    if (loop.length >= 4) loops.push(simplifyLoop(loop));
+  }
+  return loops;
+}
+
+function simplifyLoop(loop) {
+  var n = loop.length;
+  var out = [];
+  var i, prev, cur, next, dx1, dy1, dx2, dy2;
+  for (i = 0; i < n; i++) {
+    prev = loop[(i - 1 + n) % n];
+    cur = loop[i];
+    next = loop[(i + 1) % n];
+    dx1 = cur[0] - prev[0];
+    dy1 = cur[1] - prev[1];
+    dx2 = next[0] - cur[0];
+    dy2 = next[1] - cur[1];
+    if (dx1 * dy2 - dy1 * dx2 !== 0) out.push(cur);
+  }
+  return out.length >= 4 ? out : loop;
+}
+
+function insetLoop(loop, inset) {
+  var n = loop.length;
+  var out = [];
+  var i, prev, cur, next, dx1, dy1, dx2, dy2, len1, len2;
+  for (i = 0; i < n; i++) {
+    prev = loop[(i - 1 + n) % n];
+    cur = loop[i];
+    next = loop[(i + 1) % n];
+    dx1 = cur[0] - prev[0];
+    dy1 = cur[1] - prev[1];
+    dx2 = next[0] - cur[0];
+    dy2 = next[1] - cur[1];
+    len1 = Math.abs(dx1) + Math.abs(dy1) || 1;
+    len2 = Math.abs(dx2) + Math.abs(dy2) || 1;
+    // Inward for a clockwise loop in y-down space.
+    out.push([
+      cur[0] + (-dy1 / len1 + -dy2 / len2) * inset,
+      cur[1] + (dx1 / len1 + dx2 / len2) * inset
+    ]);
+  }
+  return out;
+}
+
+/**
+ * One connected cover, same inset / radius / stroke language as a mainline rectangle.
+ * `cells` use the same grid as originX/originY.
+ */
+Render.prototype._paintPolyCover = function (cells, originX, originY, cs, fill, stroke, sw) {
+  if (!cells || !cells.length || cs < 2) return;
+  var ctx = this.ctx;
+  var inset = Math.max(1, Math.min(3, cs * 0.08));
+  var loops = polyLoops(cells);
+  var li, loop, pts, n, i, rad, len, p0, p1;
+  ctx.beginPath();
+  for (li = 0; li < loops.length; li++) {
+    loop = [];
+    for (i = 0; i < loops[li].length; i++) {
+      loop.push([originX + loops[li][i][0] * cs, originY + loops[li][i][1] * cs]);
+    }
+    pts = insetLoop(loop, inset);
+    n = pts.length;
+    rad = 10;
+    for (i = 0; i < n; i++) {
+      len = Math.abs(pts[(i + 1) % n][0] - pts[i][0]) + Math.abs(pts[(i + 1) % n][1] - pts[i][1]);
+      if (len / 2 < rad) rad = Math.max(2, len / 2);
+    }
+    p0 = pts[0];
+    p1 = pts[1];
+    ctx.moveTo((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2);
+    for (i = 1; i <= n; i++) {
+      ctx.arcTo(pts[i % n][0], pts[i % n][1], pts[(i + 1) % n][0], pts[(i + 1) % n][1], rad);
+    }
+    ctx.closePath();
+  }
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke && sw) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = sw;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  }
+};
+
+/** Animal on the host cell, using the same centering as a mainline block. */
+Render.prototype._drawPolyAnimal = function (cells, originX, originY, cs, animalIndex) {
+  if (animalIndex == null) return;
+  var host = logic.polyHostCell(cells);
+  if (!host) return;
+  var inset = Math.max(1, Math.min(3, cs * 0.08));
+  var side = cs - inset * 2;
+  this._drawAnimalInRect(
+    { animalIndex: animalIndex, w: 2, h: 2 },
+    originX + host.c * cs + inset,
+    originY + host.r * cs + inset,
+    side, side, cs
+  );
+};
+
+Render.prototype.drawPolyLayer = function (level, placed, drag, hint) {
+  var ctx = this.ctx;
+  var bl = this.boardLayout;
+  if (!bl) return;
+  var cs = bl.cell;
+  var self = this;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(bl.x, bl.y, bl.w, bl.h);
+  ctx.clip();
+
+  var i, piece, cells, past, born, age, settleU, strokeCol, strokeW;
+  var now = Date.now();
+  var SETTLE_MS = 240;
+  for (i = 0; i < (placed || []).length; i++) {
+    piece = placed[i];
+    cells = logic.polyCells(piece);
+    past = logic.PASTELS[(piece.colorIndex || 0) % logic.PASTELS.length];
+    born = piece.bornAt || 0;
+    age = born ? (now - born) : 9999;
+    settleU = age >= SETTLE_MS ? 1 : fuseEase(age / SETTLE_MS);
+    strokeW = 2.2 - 0.95 * settleU;
+    strokeCol = settleU >= 1
+      ? hexRgba('#9B7BFF', 0.22)
+      : hexRgba(settleU < 0.55 ? '#2EC4B6' : '#9B7BFF', 0.34 * (1 - settleU) + 0.22 * settleU);
+    if (settleU < 0.999) {
+      ctx.save();
+      ctx.globalAlpha = 0.28 * (1 - settleU);
+      this._paintPolyCover(cells, bl.x, bl.y, cs, dragFill(true, 0.5), null, 0);
+      ctx.restore();
+    }
+    this._paintPolyCover(cells, bl.x, bl.y, cs, past, strokeCol, strokeW);
+    this._drawPolyAnimal(cells, bl.x, bl.y, cs, piece.animalIndex);
+  }
+
+  if (hint && hint.cells && hint.cells.length && !(drag && drag.kind === 'poly')) {
+    this._paintPolyCover(hint.cells, bl.x, bl.y, cs, dragFill(true, 0.42), COLORS.tealDeep, 2);
+    if (hint.clue != null && hint.clueAt) {
+      ctx.fillStyle = COLORS.tealDeep;
+      ctx.font = fontSpec(cs * 0.38, '700');
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(hint.clue), bl.x + (hint.clueAt.c + 0.5) * cs, bl.y + (hint.clueAt.r + 0.5) * cs + 1);
+    }
+  }
+
+  if (drag && drag.kind === 'poly') {
+    var anchor = logic.polyAnchorAt(level, drag, drag.pointerX, drag.pointerY, bl);
+    var ghost = {
+      shape: drag.shape,
+      rot: drag.rot || 0,
+      r: anchor ? anchor.r : 0,
+      c: anchor ? anchor.c : 0
+    };
+    var gCells = logic.polyCells(ghost);
+    var onBoard = [];
+    for (i = 0; i < gCells.length; i++) {
+      if (gCells[i].r >= 0 && gCells[i].c >= 0 && gCells[i].r < level.rows && gCells[i].c < level.cols) onBoard.push(gCells[i]);
+    }
+    var ok = !!(anchor && logic.polyValidate(level, ghost, placed || []).ok);
+    var fill = dragFill(ok, 0.42);
+    var stroke = ok ? '#2EC4B6' : '#FF5A5F';
+    if (anchor && onBoard.length) this._paintPolyCover(onBoard, bl.x, bl.y, cs, fill, hexRgba(stroke, 0.55), 1.5);
+    if (onBoard.length) {
+      var host = logic.polyHostCell(onBoard);
+      ctx.fillStyle = ok ? COLORS.tealDeep : COLORS.danger;
+      ctx.font = fontSpec(cs * 0.38, '700');
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(logic.shapeSize(drag.shape)), bl.x + (host.c + 0.5) * cs, bl.y + (host.r + 0.5) * cs + 1);
+    }
+  }
+
+  if (this.flashBad && this.flashBad.poly && Date.now() < this.flashUntil) {
+    var fCells = this.flashBad.cells || [];
+    ctx.save();
+    ctx.globalAlpha = 0.85;
+    self._paintPolyCover(fCells, bl.x, bl.y, cs, 'rgba(209,52,56,0.28)', COLORS.danger, 1.5);
+    ctx.restore();
+  } else if (this.flashBad && this.flashBad.poly) {
+    this.flashBad = null;
+  }
+  ctx.restore();
+};
+
+Render.prototype.drawPolyTray = function (state) {
+  var ctx = this.ctx;
+  var W = this.W;
+  var bl = this.boardLayout;
+  var level = state.level;
+  if (!bl || !level || !bl.trayMetrics) return;
+  var m = bl.trayMetrics;
+  var tray = state.polyTray || [];
+  var x0 = Math.max(m.pad, (W - (m.cols * m.slot + (m.cols - 1) * m.gap)) / 2);
+  var y0 = bl.trayY + 4;
+  ctx.save();
+  ctx.font = fontSpec(TYPE.micro, '700');
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = COLORS.inkMuted;
+  ctx.fillText('拖到数字上', m.pad, bl.trayY + 2);
+  var help = '怎么玩';
+  var helpW = ctx.measureText(help).width + 16;
+  var helpX = W - m.pad - helpW;
+  this.fillRound(helpX, bl.trayY, helpW, 18, 9, COLORS.purpleSoft, hexRgba(COLORS.purple, 0.45), 1);
+  ctx.fillStyle = COLORS.purpleDeep;
+  ctx.textAlign = 'center';
+  ctx.fillText(help, helpX + helpW / 2, bl.trayY + 2);
+  this.addHit('poly_help', helpX, bl.trayY - 4, helpW, 26);
+  var i, piece, col, row, sx, sy, local, maxR, maxC, k, ox, oy, past, label;
+  var dragging = state.drag && state.drag.kind === 'poly' ? state.drag.uid : null;
+  for (i = 0; i < tray.length; i++) {
+    piece = tray[i];
+    col = i % m.cols;
+    row = Math.floor(i / m.cols);
+    sx = x0 + col * (m.slot + m.gap);
+    sy = y0 + 16 + row * (m.slot + 18);
+    var selected = state.polySelected === piece.uid;
+    this.fillRound(sx, sy, m.slot, m.slot, 14, selected ? COLORS.orangeSoft : 'rgba(255,255,255,0.92)',
+      selected ? COLORS.orange : hexRgba(COLORS.orange, 0.35), selected ? 2 : 1.25);
+    local = logic.polyCells({ shape: piece.shape, rot: piece.rot || 0, r: 0, c: 0 });
+    maxR = 0;
+    maxC = 0;
+    for (k = 0; k < local.length; k++) {
+      if (local[k].r > maxR) maxR = local[k].r;
+      if (local[k].c > maxC) maxC = local[k].c;
+    }
+    var mini = Math.max(8, Math.floor((m.slot - 18) / Math.max(maxR + 1, maxC + 1, 1)));
+    var gridW = (maxC + 1) * mini;
+    var gridH = (maxR + 1) * mini;
+    var labelBand = 14;
+    ox = sx + (m.slot - gridW) / 2;
+    oy = sy + (m.slot - labelBand - gridH) / 2;
+    past = logic.PASTELS[(piece.colorIndex || 0) % logic.PASTELS.length];
+    ctx.save();
+    if (dragging === piece.uid) ctx.globalAlpha = 0.35;
+    this._paintPolyCover(local, ox, oy, mini, past, hexRgba('#9B7BFF', 0.28), 1.25);
+    ctx.restore();
+    label = logic.shapeFamily(piece.shape) + logic.shapeSize(piece.shape);
+    ctx.font = fontSpec(TYPE.micro, '700');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillStyle = COLORS.orangeDeep;
+    ctx.fillText(label, sx + m.slot / 2, sy + m.slot - 3);
+    this.addHit('poly_piece_' + i, sx, sy, m.slot, m.slot, { index: i });
+  }
+  ctx.restore();
+};
+
+/**
+ * Floating drag proxy following the pointer in hand.
+ * Rendered on top of both the board and the blank tray gap with a soft drop shadow,
+ * ensuring clear visual feedback across the entire drag path.
+ */
+Render.prototype.drawPolyFloating = function (level, drag) {
+  if (!drag || drag.kind !== 'poly' || drag.pointerX == null || drag.pointerY == null) return;
+  var ctx = this.ctx;
+  var bl = this.boardLayout;
+  if (!bl || !bl.cell) return;
+
+  var cs = bl.cell;
+  var local = logic.polyCells({ shape: drag.shape, rot: drag.rot || 0, r: 0, c: 0 });
+  if (!local || !local.length) return;
+
+  var i, sr = 0, sc = 0;
+  for (i = 0; i < local.length; i++) {
+    sr += local[i].r;
+    sc += local[i].c;
+  }
+  var midR = sr / local.length;
+  var midC = sc / local.length;
+
+  var cx = drag.pointerX;
+  var cy = drag.pointerY;
+
+  var ox = cx - (midC + 0.5) * cs;
+  var oy = cy - (midR + 0.5) * cs;
+
+  var past = logic.PASTELS[(drag.colorIndex || 0) % logic.PASTELS.length];
+  var anchor = logic.polyAnchorAt(level, drag, cx, cy, bl);
+
+  ctx.save();
+  // 1. Soft elevated drop shadow under the piece
+  this._paintPolyCover(local, ox + 2, oy + 7, cs, 'rgba(30, 20, 10, 0.16)', null, 0);
+
+  // 2. Translucent floating body with soft outline
+  // If anchored on board, slightly more translucent so player sees grid cells underneath clearly
+  ctx.globalAlpha = anchor ? 0.78 : 0.94;
+  this._paintPolyCover(local, ox, oy, cs, past, hexRgba('#9B7BFF', 0.65), 2.2);
+
+  // 3. Size badge / number in the host cell
+  var host = logic.polyHostCell(local);
+  if (host) {
+    ctx.fillStyle = COLORS.inkBoard;
+    ctx.font = fontSpec(cs * 0.44, '700');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(logic.shapeSize(drag.shape)), ox + (host.c + 0.5) * cs, oy + (host.r + 0.5) * cs + 1);
+  }
+  ctx.restore();
+};
+
+/**
+ * In-game contextual interactive guide on sample 0 (Plan A):
+ * Pulsing glow, floating speech bubble tips, and a sliding hand gesture.
+ */
+Render.prototype.drawPolyInteractiveGuide = function (state) {
+  var g = state.polyGuide;
+  if (!g || g.stage === 'done') return;
+  var bl = this.boardLayout;
+  if (!bl || !bl.trayMetrics || !state.level) return;
+  var m = bl.trayMetrics;
+  var W = this.W;
+  var cs = bl.cell;
+  var ctx = this.ctx;
+
+  var tray = state.polyTray || [];
+  var targetIdx = -1;
+  var i;
+  for (i = 0; i < tray.length; i++) {
+    if (tray[i].uid === g.targetUid) { targetIdx = i; break; }
+  }
+  if (targetIdx < 0) return;
+
+  var x0 = Math.max(m.pad, (W - (m.cols * m.slot + (m.cols - 1) * m.gap)) / 2);
+  var y0 = bl.trayY + 4;
+  var col = targetIdx % m.cols;
+  var row = Math.floor(targetIdx / m.cols);
+  var sx = x0 + col * (m.slot + m.gap);
+  var sy = y0 + 16 + row * (m.slot + 18);
+  var slot = m.slot;
+
+  var pulse = 0.5 + 0.5 * Math.sin(Date.now() / 200);
+
+  if (g.stage === 'select') {
+    ctx.save();
+    var expand = 3 + pulse * 3;
+    ctx.strokeStyle = hexRgba(COLORS.orange, 0.65 + pulse * 0.35);
+    ctx.lineWidth = 2.5;
+    this.roundRect(sx - expand, sy - expand, slot + expand * 2, slot + expand * 2, 16);
+    ctx.stroke();
+
+    var bw = 100, bh = 26;
+    var bx = sx + slot / 2 - bw / 2;
+    var by = sy - bh - 10 - pulse * 3;
+    this.fillRound(bx, by, bw, bh, 13, COLORS.orangeDeep, '#fff', 1.5);
+    ctx.beginPath();
+    ctx.moveTo(sx + slot / 2 - 5, by + bh);
+    ctx.lineTo(sx + slot / 2 + 5, by + bh);
+    ctx.lineTo(sx + slot / 2, by + bh + 5);
+    ctx.closePath();
+    ctx.fillStyle = COLORS.orangeDeep;
+    ctx.fill();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = fontSpec(TYPE.micro, '700');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('点一下选中', sx + slot / 2, by + bh / 2);
+    ctx.restore();
+
+  } else if (g.stage === 'rotate') {
+    ctx.save();
+    var expand = 3 + pulse * 3;
+    ctx.strokeStyle = hexRgba(COLORS.teal, 0.75 + pulse * 0.25);
+    ctx.lineWidth = 2.5;
+    this.roundRect(sx - expand, sy - expand, slot + expand * 2, slot + expand * 2, 16);
+    ctx.stroke();
+
+    var bw = 112, bh = 26;
+    var bx = sx + slot / 2 - bw / 2;
+    var by = sy - bh - 10 - pulse * 3;
+    this.fillRound(bx, by, bw, bh, 13, COLORS.tealDeep, '#fff', 1.5);
+    ctx.beginPath();
+    ctx.moveTo(sx + slot / 2 - 5, by + bh);
+    ctx.lineTo(sx + slot / 2 + 5, by + bh);
+    ctx.lineTo(sx + slot / 2, by + bh + 5);
+    ctx.closePath();
+    ctx.fillStyle = COLORS.tealDeep;
+    ctx.fill();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = fontSpec(TYPE.micro, '700');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('再点一次旋转', sx + slot / 2, by + bh / 2);
+    ctx.restore();
+
+  } else if (g.stage === 'drag') {
+    var targetSol = (state.level && state.level.solution && state.level.solution[0]) || { shape: 'L4', rot: 1, r: 0, c: 0 };
+    var targetCells = logic.polyCells(targetSol);
+    ctx.save();
+    var fill = hexRgba(COLORS.tealBright, 0.22 + pulse * 0.15);
+    this._paintPolyCover(targetCells, bl.x, bl.y, cs, fill, COLORS.teal, 2);
+
+    if (state.drag && state.drag.kind === 'poly') {
+      ctx.restore();
+      return;
+    }
+
+    var fromX = sx + slot / 2;
+    var fromY = sy + slot / 2;
+
+    var sumR = 0, sumC = 0;
+    for (var ci = 0; ci < targetCells.length; ci++) {
+      sumR += targetCells[ci].r;
+      sumC += targetCells[ci].c;
+    }
+    var midR = sumR / targetCells.length;
+    var midC = sumC / targetCells.length;
+    var toX = bl.x + (midC + 0.5) * cs;
+    var toY = bl.y + (midR + 0.5) * cs;
+
+    var animU = (Date.now() % 1600) / 1600;
+    var curX = fromX + (toX - fromX) * animU;
+    var curY = fromY + (toY - fromY) * animU;
+
+    for (var d = 0.2; d <= 0.8; d += 0.2) {
+      var dotU = (animU - d + 1) % 1;
+      var dx = fromX + (toX - fromX) * dotU;
+      var dy = fromY + (toY - fromY) * dotU;
+      ctx.beginPath();
+      ctx.arc(dx, dy, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = hexRgba(COLORS.teal, (1 - d) * 0.45);
+      ctx.fill();
+    }
+
+    this.fillRound(curX - 20, curY - 20, 40, 40, 20, 'rgba(255,255,255,0.95)', COLORS.teal, 2);
+    ctx.font = fontSpec(14, '700');
+    ctx.fillStyle = COLORS.tealDeep;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('拖动', curX, curY + 1);
+
+    ctx.font = fontSpec(TYPE.micro, '700');
+    ctx.fillStyle = COLORS.tealDeep;
+    ctx.textAlign = 'center';
+    ctx.fillText('按住拖到上方数字 4', W / 2, bl.trayY - 10);
+    ctx.restore();
+  }
+};
+
+Render.prototype.drawPolyGuide = function () {
+  var lines = [
+    '1. 点按选中：点托盘中的拼块',
+    '2. 旋转方向：再点同一块或点底栏旋转',
+    '3. 拖入棋盘：块内格数需等于所在数字',
+    '4. 铺满过关：每块独立盖住 1 个数字'
+  ];
+  this.drawModalCard('怎么玩', lines, [
+    { id: 'polyguide_skip', label: '开始挑战', style: 'teal' }
+  ]);
+};
+
+Render.prototype.drawPolyWin = function (state) {
+  var ads = require('../platform/ads.js');
+  var last = (state.polyIndex || 0) >= logic.polySampleCount() - 1;
+  var wallet = (this.game && this.game.wallet) || state.wallet || {};
+  var canDouble = !last && ads.rewardedConfigured && ads.rewardedConfigured() && ((wallet.hints || 0) < logic.HINT_CAP) && !state.polyDoubleClaimed;
+  var buttons;
+  if (last) {
+    buttons = [
+      { id: 'polywin_home', label: '回首页', style: 'orange' },
+      { id: 'polywin_retry', label: '再拼一次', style: 'secondary' }
+    ];
+  } else if (canDouble) {
+    buttons = [
+      { id: 'polywin_double', label: '再领 2 次提示', style: 'orange' },
+      { id: 'polywin_next', label: '继续下一题', style: 'orangeSoft' },
+      { id: 'polywin_retry', label: '再拼一次', style: 'secondary' }
+    ];
+  } else {
+    buttons = [
+      { id: 'polywin_next', label: '下一题', style: 'orange' },
+      { id: 'polywin_retry', label: '再拼一次', style: 'secondary' }
+    ];
+  }
+  this.drawModalCard('拼好了', ['每块都盖住了自己的数字', '棋盘已经铺满'], buttons);
+};

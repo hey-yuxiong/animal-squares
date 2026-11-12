@@ -1,2 +1,62 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=34,p=29,q=83,r=91,s=45,t=16,u=16,v=85,w=79,x=20,y=11,z=96,A=42,B=34,C=66,D=39,E=20,F=74,G=20,H=42,I=64,J=23,K=79,L=18,M=72,N=53,O=2,P=37,Q=41,R=72,S=51,T=31,U=76,V=1,W=51,X=64,Y=44,Z=92,_0=88,_1=70,_2=82,_3=57,_4=33,_5=20,_6=49,_7=51,_8=34,_9=24,ba=31,bb=51,bc=91,bd=21,be=50,bf=48,bg=67,bh=57,bi=56,bj=12,bk=13,bl=41,bm=82,bn=48,bo=92,bp=35,bq=8,br=35,bs=24,bt=4,bu=80,bv=21,bw=53,bx=99,by=35,bz=68,bA=33,bB=48,bC=73,bD=26,bE=64,bF=55;var bG=c((t+_4+H+Z)/4)<c(e((a(33)+a(92)+a(42)+a(t))/4)),bH=c((53+_9+bs+51)/4)<c(e((a(_7)+a(24)+a(N)+a(24))/4)),bI=g(2*a(f(bz*bz+bE*U)))<=g(a(64*64+bz*bz)+a(bz*68+76*U)),bJ=c((82+92+39+bl)/4)<c(e((a(41)+a(_2)+a(D)+a(92))/4)),bK=g(2*a(f(34*bl+bj*bj)))>g(a(bj*12+o*o)+a(12*12+bl*41)),bL=g(2*a(f(48*55+bp*91)))<=g(a(48*bn+35*35)+a(55*55+91*r)),bM=_7*_7+bs*bs+S*51+64*bE>=S*51+64*24+_7*bE+24*51,bN=c((V+_3+x)/3)>=c(e((a(57)+a(1)+a(x))/3)),bO=c((1+bu+K)/3)<c(e((a(79)+a(bu)+a(V))/3)),bP=g(2*a(f(42*83+13*20)))>g(a(42*H+bk*bk)+a(83*83+20*G)),bQ=g(2*a(f(45*57+70*bc)))>g(a(_1*70+s*45)+a(bc*91+57*bh)),bR=c((_8+z+12)/3)>=c(e((a(_8)+a(96)+a(12))/3)),bS=c((64+70+21+bg)/4)>=c(e((a(_1)+a(67)+a(64)+a(bd))/4)),bT=c((48+q+bw)/3)<c(e((a(48)+a(83)+a(bw))/3)),bU=g(2*a(f(92*92+_4*29)))<=g(a(33*33+Z*92)+a(p*29+92*92)),bV=82*82+r*91+_5*_5+bl*41<20*r+41*_2+82*20+91*bl,bW=_2*82+64*X+bz*68>=X*_2+bz*64+_2*68,bX=c((C+bt+_4+D)/4)<c(e((a(4)+a(66)+a(33)+a(39))/4)),bY=g(2*a(f(R*72+82*1)))<=g(a(bm*82+R*R)+a(V*1+72*R)),bZ=g(2*a(f(20*34+R*34)))>g(a(72*R+G*G)+a(34*34+34*34)),b0=g(2*a(f(E*20+12*N)))<=g(a(20*E+12*12)+a(53*53+E*20)),b1=c((92+39+70)/3)>=c(e((a(bo)+a(_1)+a(D))/3)),b2=g(2*a(f(31*31+bm*N)))>g(a(bm*bm+T*T)+a(T*31+N*53)),b3=c((_2+bx+88+29)/4)>=c(e((a(82)+a(29)+a(88)+a(bx))/4)),b4=_8*_8+bj*12+33*bA<12*34+33*12+34*bA,b5=c((X+w+br+1)/4)>=c(e((a(V)+a(79)+a(35)+a(X))/4)),b6=c((42+33+79+82)/4)>=c(e((a(79)+a(_2)+a(_4)+a(42))/4)),b7=g(2*a(f(D*D+bx*t)))<=g(a(bx*99+39*39)+a(16*16+D*D)),b8=G*20+2*O+bm*82>=G*bm+O*G+bm*2,b9=U*U+66*66+51*_7+35*35<_7*35+35*76+76*66+66*51,ca=g(2*a(f(34*bF+16*B)))>g(a(t*16+o*o)+a(bF*55+B*B)),cb=bg*bg+u*u+82*_2<u*67+bg*_2+_2*16,cc=c((by+18+79+44)/4)>=c(e((a(Y)+a(K)+a(by)+a(18))/4)),cd=bx*99+E*20+64*64+41*41<99*41+41*E+E*64+X*99,ce=_7*_7+64*bE+34*34+t*16>=_7*t+_8*_7+t*64+64*34,cf=c((M+11+V)/3)>=c(e((a(1)+a(M)+a(y))/3)),cg=g(2*a(f(Y*44+8*V)))>g(a(bq*bq+Y*44)+a(V*V+44*Y)),ch=q*83+50*be+bC*bC+57*bh>=bh*73+50*bh+q*be+73*83,ci=c((41+Y+13+31)/4)<c(e((a(Y)+a(13)+a(31)+a(41))/4)),cj=g(2*a(f(29*34+T*51)))>g(a(T*31+p*29)+a(S*51+B*34));var ck,cl,cm,cn,co,cp,cq,cs,ct,cu,cv,cw;var cx=+ch;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cy={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cz="";var cA=new Array(14);cz=cy.f("nimxamyad",3);cA[0]=cz.s(3);cz=cy.f("tset",4);cA[1]=cz.s(4);cz=cy.f("stnihylppa",5);cA[2]=cz.s(5);cz=cy.f("gnirtsYEK_SLtcejborebmun",6);cA[3]=cz.s(6);cz=cy.f("stropxederaelcdehcaerdegnahc",7);cA[4]=cz.s(7);cz=cy.f("PAC_TNIHyeKyadotknaBtnihyadoTsdadellifer",8);cA[5]=cz.s(8);cz=cy.f("tellaWevastellaWdaol",10);cA[6]=cz.s(10);cz=cy.f("yeKyaDemaSsi",12);cA[7]=cz.s(12);cz=cy.f("NOSJteSegarots",14);cA[8]=cz.s(14);cz=cy.f("EERF_YLIAD_TNIH",15);cA[9]=cz.s(15);cz=cy.f("tcirtSteGegarotsyaDtellaWhserfersj.stnih/eroc/..sj.yliad/eroc/..",16);cA[10]=cz.s(16);cz=cy.f("sj.egarots-nosj/.",17);cA[11]=cz.s(17);cz=cy.f("esUtniHecniSsraelc",18);cA[12]=cz.s(18);cz=cy.f("1v_tellaw_tnih_ukakihs",22);cA[13]=cz.s(22);var cB="11,E,B,D,A,C";function cC(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cD=cC(cB);if(cx){ck=cA[2][0];cl=cA[10][0];cm=cA[7][0];cn=cA[5][3];co=cA[10][1];cp=cA[5][4];cq=cA[9][0];cs=cA[11][0];ct=cA[10][3];cu=cA[8][0];cv=cA[13][0];cw=cA[4][3]}cx=0;cz=null;cB=null;function cE(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var cF=0;if(g(2*a(f(by*r+P*P)))<=g(a(by*by+P*P)+a(r*r+P*P)))cF+=1;if(b2)cF+=0;let loadWallet,refreshWalletDay,saveWallet;saveWallet=function(a){storageSetJSON(LS_KEY,a)};refreshWalletDay=function(a){var b=cA,c=cD,d=b[0],e=b[3],f=b[2],g=b[4],h=c[1],i=c[2],j=c[3],k=c[4],l=b[0][0],m=f[0],n=b[12][0],o=b[3][0],p=f[1],q=g[1],r=g[2],s=b[1][0];var t,u,v;let w=0,x=cF;w0_a:while(w<c[0]){++w;switch(x){case h:if(a[l]===t)return function(){var a=cA,bS=a[4][0],bT=a[5][0];let b;b={[bS]:0,[bT]:0};b[bS]=false;b[bT]=0;return b}[m]();x=i;break;case 6:a[b[5][1]]=0;x=j;break;case 3:if(typeof a[n]!==o)a[n]=0;x=10;break;case 10:saveWallet(a);x=8;break;case k:v=typeof a[p]===o?Math[d[1]](0,Math[d[2]](a[p],HINT_CAP)):0;x=7;break;case 1:t=todayKey();x=2;break;case 2:if(!a||typeof a!==e[1])return function(){var a=cA,bV=a[4][0],bW=a[5][0];let b;b={[bV]:0,[bW]:0};b[bV]=false;b[bW]=0;return b}[m]();x=h;break;case 4:a[q]=a[q]||0;x=3;break;case 7:u=v>=HINT_DAILY_FREE?v:HINT_DAILY_FREE;x=5;break;case 5:a[l]=t;x=9;break;case j:a[r]=a[r]||0;x=4;break;case 0:if(isSameDayKey(a[l],t)){a[l]=t;saveWallet(a);return function(){var a=cA,bY=a[4][0],bZ=a[5][0];let b;b={[bY]:0,[bZ]:0};b[bY]=true;b[bZ]=0;return b}[m]()};x=k;break;case 9:a[p]=u;x=6;break;case i:if(typeof a[l]===e[3]&&/^\d{8}$/[s](a[l])&&/^\d{8}$/[s](t)&&t<a[l]){return function(){var a=cA,b1=a[4][0],b2=a[5][0];let b;b={[b1]:0,[b2]:0};b[b1]=false;b[b2]=0;return b}[m]()};x=0;break;case 8:return function(){var a=cA,b4=a[4][0],b5=a[5][0];let b;b={[b4]:0,[b5]:0};b[b4]=true;b[b5]=u-v;return b}[m]();x=1;break;default:break}}};loadWallet=function(){var a=cA,b=a[12][0],c=a[3][0],d=a[5][2];var e;e=storageGetStrict(LS_KEY);if(!e||typeof e!==a[3][1]){e=function(){var a=cA,b=a[4],cc=a[0][0],cd=a[2][1],ce=a[5][1],cf=b[2],cg=b[1],ch=a[12][0];let c;c={[cc]:0,[cd]:0,[ce]:0,[cf]:0,[cg]:0,[ch]:0};c[cc]=null;c[cd]=0;c[ce]=0;c[cf]=0;c[cg]=0;c[ch]=0;return c}[a[2][0]]()}refreshWalletDay(e);if(typeof e[b]!==c)e[b]=0;if(typeof e[d]!==c||e[d]<0)e[d]=0;return e};var isSameDayKey=require(cl)[cm];var todayKey=require(cl)[cn];var HINT_CAP=require(co)[cp];var HINT_DAILY_FREE=require(co)[cq];var storageGetStrict=require(cs)[ct];var storageSetJSON=require(cs)[cu];var LS_KEY=cv;module[cw]=function(){var a=cA,b=a[6],ck=a[3][2],cl=a[10][2],cm=b[0],cn=b[1];let c;c={[ck]:0,[cl]:0,[cm]:0,[cn]:0};c[ck]=LS_KEY;c[cl]=refreshWalletDay;c[cm]=loadWallet;c[cn]=saveWallet;return c}[ck]();
-//# sourceMappingURL=wallet.js.map
+/**
+ * Hint wallet persistence + daily top-up (key 'shikaku_hint_wallet_v1', unchanged).
+ */
+var isSameDayKey = require('../core/daily.js').isSameDayKey;
+var todayKey = require('../core/daily.js').todayKey;
+var HINT_CAP = require('../core/hints.js').HINT_CAP;
+var HINT_DAILY_FREE = require('../core/hints.js').HINT_DAILY_FREE;
+var storageGetStrict = require('./json-storage.js').storageGetStrict;
+var storageSetJSON = require('./json-storage.js').storageSetJSON;
+
+var LS_KEY = 'shikaku_hint_wallet_v1';
+
+function saveWallet(w) { storageSetJSON(LS_KEY, w); }
+
+/**
+ * 跨天检查（冷启动 + 每次 wx.onShow 调用）。就地修改 wallet，同一天内重复调用不会重复补发。
+ * Soft daily top-up: if below daily free, refill to daily free; never wipe surplus.
+ * 返回 { changed, refilled }。
+ */
+function refreshWalletDay(w) {
+  var today = todayKey(); // server-time clock when installed (js/platform/server-time.js)
+  if (!w || typeof w !== 'object') return { changed: false, refilled: 0 };
+  if (w.day === today) return { changed: false, refilled: 0 };
+  // Clock set back (or clamp): do not treat an older day as a fresh refill.
+  if (typeof w.day === 'string' && /^\d{8}$/.test(w.day) && /^\d{8}$/.test(today) && today < w.day) {
+    return { changed: false, refilled: 0 };
+  }
+  if (isSameDayKey(w.day, today)) {
+    // 旧格式迁移到北京日历日键，不补发
+    w.day = today;
+    saveWallet(w);
+    return { changed: true, refilled: 0 };
+  }
+  var carry = typeof w.hints === 'number' ? Math.max(0, Math.min(w.hints, HINT_CAP)) : 0;
+  var hints = carry >= HINT_DAILY_FREE ? carry : HINT_DAILY_FREE;
+  w.day = today;
+  w.hints = hints;
+  w.adsToday = 0;
+  w.cleared = w.cleared || 0;
+  w.reached = w.reached || 0;
+  if (typeof w.clearsSinceHintUse !== 'number') w.clearsSinceHintUse = 0;
+  saveWallet(w);
+  return { changed: true, refilled: hints - carry };
+}
+
+function loadWallet() {
+  var raw = storageGetStrict(LS_KEY);
+  if (!raw || typeof raw !== 'object') {
+    raw = { day: null, hints: 0, adsToday: 0, cleared: 0, reached: 0, clearsSinceHintUse: 0 };
+  }
+  refreshWalletDay(raw);
+  if (typeof raw.clearsSinceHintUse !== 'number') raw.clearsSinceHintUse = 0;
+  if (typeof raw.hintBank !== 'number' || raw.hintBank < 0) raw.hintBank = 0; // streak rewards waiting for room
+  return raw;
+}
+
+module.exports = {
+  LS_KEY: LS_KEY,
+  refreshWalletDay: refreshWalletDay,
+  loadWallet: loadWallet,
+  saveWallet: saveWallet
+};

@@ -1,2 +1,56 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=32,p=87,q=8,r=96,s=67,t=82,u=29,v=15,w=50,x=56,y=92,z=43,A=88,B=28,C=74,D=10,E=23,F=91,G=79,H=35,I=24,J=10,K=43,L=37,M=65,N=94,O=75,P=81,Q=60,R=82,S=26,T=17,U=55,V=90,W=10,X=54,Y=1,Z=39,_0=52,_1=31,_2=68,_3=36,_4=40,_5=91,_6=82,_7=2,_8=18,_9=30,ba=46,bb=63,bc=16,bd=29,be=21,bf=34,bg=65,bh=47,bi=41,bj=30,bk=33,bl=24,bm=20,bn=98,bo=6,bp=56,bq=49,br=98,bs=32,bt=35,bu=27,bv=30,bw=56,bx=48,by=67,bz=3,bA=39,bB=18,bC=92,bD=10,bE=5,bF=31;var bG=Z*39+2*_7+bs*bs<39*2+_7*bs+bs*39,bH=bn*bn+_1*_1+65*65+98*br>=98*65+_1*98+bg*98+98*_1,bI=g(2*a(f(v*15+w*br)))>g(a(50*50+15*v)+a(15*v+br*br)),bJ=c((R+A+33+52)/4)<c(e((a(52)+a(bk)+a(A)+a(82))/4)),bK=c((10+35+q)/3)<c(e((a(D)+a(bt)+a(8))/3)),bL=L*L+_7*2+_0*_0+bc*bc<bc*L+37*2+_7*52+52*bc,bM=g(2*a(f(bw*30+bE*5)))<=g(a(bE*bE+56*bw)+a(30*bv+bE*bE)),bN=g(2*a(f(A*bc+43*_4)))>g(a(A*88+43*43)+a(bc*bc+40*40)),bO=c((_3+bD+49+bz)/4)>=c(e((a(49)+a(bz)+a(10)+a(_3))/4)),bP=g(2*a(f(54*79+bs*98)))>g(a(32*bs+54*54)+a(br*98+79*G)),bQ=g(2*a(f(36*_3+_2*M)))<=g(a(_3*36+_2*_2)+a(M*65+36*_3)),bR=g(2*a(f(A*bt+K*K)))>g(a(K*43+A*88)+a(bt*bt+K*K)),bS=c((_4+Q+w)/3)>=c(e((a(Q)+a(w)+a(40))/3)),bT=c((U+bE+24)/3)<c(e((a(bE)+a(24)+a(U))/3)),bU=c((27+68+_1)/3)<c(e((a(_2)+a(_1)+a(bu))/3)),bV=g(2*a(f(bb*U+bc*16)))>g(a(bb*63+bc*16)+a(bc*bc+U*U)),bW=g(2*a(f(_5*91+G*18)))>g(a(_5*91+79*G)+a(18*_8+_5*91)),bX=g(2*a(f(50*46+35*43)))<=g(a(w*50+bt*35)+a(z*43+ba*46)),bY=g(2*a(f(bb*31+92*29)))>g(a(bb*63+y*92)+a(29*29+bF*31)),bZ=c((_0+_2+bc+X)/4)>=c(e((a(_0)+a(54)+a(bc)+a(_2))/4)),b0=17*17+21*be+55*U<55*be+be*T+T*55,b1=52*52+20*bm+_3*_3>=36*20+_0*36+bm*52,b2=g(2*a(f(O*be+34*Q)))<=g(a(bf*34+75*75)+a(Q*60+21*be)),b3=c((30+v+82+56)/4)>=c(e((a(v)+a(bj)+a(56)+a(t))/4)),b4=bl*24+55*55+29*u>=u*24+U*u+bl*55,b5=g(2*a(f(74*91+32*Q)))<=g(a(32*32+74*C)+a(Q*Q+_5*91)),b6=79*G+bC*bC+40*40<G*92+40*G+92*_4,b7=O*75+T*T+D*10+40*40>=10*_4+O*T+40*75+T*D,b8=c((98+N+bz)/3)<c(e((a(98)+a(94)+a(bz))/3)),b9=56*bw+q*q+92*92+Y*Y>=92*1+1*56+56*q+8*92,ca=21*21+bC*92+82*R>=92*R+21*92+R*be,cb=g(2*a(f(y*2+by*67)))>g(a(by*67+92*y)+a(by*by+2*_7)),cc=by*67+_5*91+31*31<_5*bF+by*_5+bF*by,cd=35*35+6*6+bF*bF+O*O<H*31+6*O+75*H+bF*bo,ce=c((ba+82+90)/3)<c(e((a(46)+a(82)+a(90))/3)),cf=c((2+X+52)/3)>=c(e((a(X)+a(_7)+a(52))/3)),cg=31*31+92*92+10*J+w*50>=10*_1+31*50+92*10+w*bC,ch=82*_6+U*55+24*24>=_6*I+I*55+U*_6,ci=52*52+18*bB+C*74+98*br>=52*br+bB*C+C*_0+98*18,cj=56*bp+p*p+X*X+Y*1>=54*1+bp*X+Y*87+p*56;var ck,cl,cm,cn;var co=+ca;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cp={g:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cq="";var cs=new Array(6);cq=cp.g("dnr",3);cs[0]=cq.s(3);cq=cp.g("lumi",4);cs[1]=cq.s(4);cq=cp.g("ylppaecilsroolf",5);cs[2]=cq.s(5);cq=cp.g("modnargnRtesgnRteghtgnel",6);cs[3]=cq.s(6);cq=cp.g("stropxetnIdnarelffuhs",7);cs[4]=cq.s(7);cq=cp.g("tAedoCrahcgnirtShsah23yrreblum",10);cs[5]=cq.s(10);var ct="14,b^nVJ,B,v,A,%p0?!,hBiUv,XBb<";function cu(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cv=cu(ct);if(co){ck=cs[2][1];cl=cs[3][3];cm=cs[4][2];cn=cs[2][2]}co=0;cq=null;ct=null;function cw(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var cx=[0];var cy=[6,1,7,4,5,2,3,0];if(g(2*a(f(F*_8+bo*bo)))<=g(a(bo*bo+F*F)+a(_8*_8+bo*bo)))cx=[2,1,4,3,6,5,0];if(bU)cw(cy,3,5);if(b3)cw(cy,3,2);if(cj)cw(cy,1,0);var cz=cx[ck](0);let rnd,hashString,shuffle,getRng,mulberry32,setRng,randInt;w0_a:for(let a of cz){switch(a){case 0:shuffle=function(a){var b=cs;for(var c=a[b[3][0]]-1;c>0;c--){var d,e;e=Math[b[2][0]](rnd()*(c+1));d=a[c];a[c]=a[e];a[e]=d}return a};break;case 1:setRng=function(a){_rng=a};break;case 2:rnd=function(){return _rng()};break;case 3:mulberry32=function(a){var b;b=a>>>0;return function(){var a=cs,c=cv,d=a[1][0];var e;b=b+c[0]>>>0;e=b;e=Math[d](e^e>>>c[1],e|1);e^=e+Math[d](e^e>>>7,e|c[2]);return((e^e>>>c[3])>>>0)/c[4]}};break;case 4:getRng=function(){return _rng};break;case 5:randInt=function(a,b){return a+Math[cs[2][0]](rnd()*(b-a+1))};break;case 6:hashString=function(a){var b=cs,c=cv;var d;d=c[5];for(var e=0;e<a[b[3][0]];e++){d^=a[b[5][2]](e);d=Math[b[1][0]](d,c[6])>>>0}return d>>>0};break;default:break}}var _rng=Math[cl];for(let a of cy){if(-1==a){}if(0==a){module[cm]=function(){var a=cs,b=a[4],c=a[5],d=a[3],_5=b[0],_6=c[0],_7=c[1],_8=d[1],_9=b[1],ba=a[0][0],bb=d[2];let e;e={[_5]:0,[_6]:0,[_7]:0,[_8]:0,[_9]:0,[ba]:0,[bb]:0};e[_5]=shuffle;e[_6]=mulberry32;e[_7]=hashString;e[_8]=getRng;e[_9]=randInt;e[ba]=rnd;e[bb]=setRng;return e}[cn]();continue}else if(1==a){continue}else if(2==a){continue}else if(3==a){continue}else if(4==a){continue}else if(5==a){continue}else if(6==a){continue}if(7==a){continue}}
-//# sourceMappingURL=rng.js.map
+/**
+ * Seeded randomness for the puzzle generator (rnd / mulberry32 / hashString).
+ * (Split out of the former js/logic.js — pure, no wx / canvas unless noted.)
+ */
+/* ---- Seeded randomness ----
+ * Generator code calls rnd() instead of Math.random(). Normally rnd() is
+ * Math.random; generateLevel(index, { rng }) swaps in a seeded PRNG so that the
+ * same seed yields the identical board on every device (每日挑战).
+ */
+var _rng = Math.random;
+function rnd() { return _rng(); }
+/** Swap the generator's PRNG (seeded daily / variant boards); returns nothing. */
+function setRng(fn) { _rng = fn; }
+function getRng() { return _rng; }
+
+/** mulberry32: tiny 32-bit seeded PRNG (integer math only → identical on JSC / V8). */
+function mulberry32(seed) {
+  var a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** FNV-1a 32-bit string hash → PRNG seed. */
+function hashString(str) {
+  var h = 0x811C9DC5;
+  for (var i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h >>> 0;
+}
+
+function randInt(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+
+function shuffle(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(rnd() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+
+module.exports = {
+  shuffle: shuffle,
+  mulberry32: mulberry32,
+  hashString: hashString,
+  getRng: getRng,
+  randInt: randInt,
+  rnd: rnd,
+  setRng: setRng
+};

@@ -1,2 +1,101 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=84,q=34,r=67,s=6,u=39,v=12,w=97,x=11,y=54,z=16,A=46,B=44,C=98,D=74,E=5,F=55,G=51,H=85,I=68,J=73,K=95,L=24,M=21,N=64,O=35,P=24,Q=25,R=24,S=11,T=5,U=48,V=34,W=34,X=52,Y=52,Z=47,_0=4,_1=48,_2=54,_3=8,_4=26,_5=36,_6=98,_7=74,_8=17,_9=65,ba=78,bb=61,bc=76,bd=60,be=37,bf=93,bg=92,bh=96,bi=88,bj=60,bk=84,bl=49,bm=72,bn=85,bo=52,bp=60,bq=13,br=47,bs=6,bt=89,bu=2,bv=68,bw=31,bx=78,by=57,bz=28,bA=28,bB=48,bC=72,bD=41,bE=96,bF=86,bG=97,bH=49;var bI=g(2*a(f(bD*73+93*Z)))<=g(a(bD*bD+93*bf)+a(J*J+Z*Z)),bJ=g(2*a(f(y*y+w*C)))>g(a(y*y+97*97)+a(54*54+C*C)),bK=c((x+bB+bG)/3)<c(e((a(11)+a(bG)+a(bB))/3)),bL=c((11+x+41+B)/4)>=c(e((a(41)+a(44)+a(11)+a(x))/4)),bM=O*O+bF*86+60*60+57*57<O*by+bj*35+86*bj+by*86,bN=c((q+F+48)/3)>=c(e((a(U)+a(q)+a(55))/3)),bO=o*84+55*F+_6*_6>=F*_6+84*55+_6*84,bP=g(2*a(f(Y*bC+bD*br)))<=g(a(41*41+Y*Y)+a(bC*72+br*47)),bQ=c((bk+89+68)/3)<c(e((a(bt)+a(68)+a(84))/3)),bR=c((C+5+47)/3)>=c(e((a(5)+a(C)+a(47))/3)),bS=31*31+68*68+60*60+21*21<bw*M+M*bv+68*60+bd*bw,bT=g(2*a(f(47*br+48*86)))<=g(a(Z*47+48*48)+a(br*br+bF*bF)),bU=2*2+68*bv+V*V>=68*2+34*68+2*V,bV=g(2*a(f(54*74+bA*ba)))>g(a(54*_2+bA*bA)+a(78*ba+_7*_7)),bW=bn*bn+95*95+s*s+73*73>=85*6+s*95+73*85+K*73,bX=c((35+M+5+98)/4)<c(e((a(21)+a(35)+a(E)+a(98))/4)),bY=68*68+97*w+89*89+17*_8>=97*89+I*97+bt*17+17*I,bZ=c((74+48+bg+6)/4)>=c(e((a(s)+a(74)+a(48)+a(92))/4)),b0=g(2*a(f(55*by+11*S)))<=g(a(F*55+S*S)+a(11*S+57*57)),b1=g(2*a(f(bu*57+bc*96)))<=g(a(bc*bc+bu*bu)+a(by*by+bh*96)),b2=g(2*a(f(12*_4+92*78)))>g(a(bg*bg+v*v)+a(26*_4+78*bx)),b3=g(2*a(f(13*54+55*95)))<=g(a(13*13+55*F)+a(K*K+54*_2)),b4=g(2*a(f(Y*26+S*_1)))>g(a(11*S+52*Y)+a(_1*48+_4*26)),b5=28*bz+V*34+bs*bs+_4*26<bs*34+V*bz+26*bs+bz*_4,b6=c((bD+bp+21+T)/4)>=c(e((a(T)+a(60)+a(bD)+a(21))/4)),b7=g(2*a(f(67*67+L*55)))>g(a(24*24+r*67)+a(F*F+r*r)),b8=g(2*a(f(49*54+60*L)))>g(a(bd*bd+bl*bl)+a(L*24+_2*54)),b9=g(2*a(f(61*60+_6*24)))<=g(a(bb*bb+_6*_6)+a(bd*bd+24*P)),ca=c((x+q+52)/3)<c(e((a(Y)+a(11)+a(q))/3)),cb=76*76+16*16+be*be+y*54<16*37+bc*z+be*y+y*bc,cc=c((61+52+95+bB)/4)>=c(e((a(bB)+a(X)+a(bb)+a(95))/4)),cd=68*68+51*G+28*28<G*28+68*51+bz*bv,ce=g(2*a(f(G*bF+bb*89)))>g(a(bb*61+51*51)+a(89*bt+bF*86)),cf=g(2*a(f(H*bb+28*bz)))>g(a(H*85+bz*bz)+a(28*bz+61*bb)),cg=g(2*a(f(26*26+78*o)))<=g(a(bx*78+_4*_4)+a(_4*_4+84*o)),ch=g(2*a(f(49*49+4*bh)))<=g(a(_0*4+bH*49)+a(49*49+96*96)),ci=c((bp+34+24+v)/4)>=c(e((a(60)+a(34)+a(L)+a(12))/4)),cj=g(2*a(f(52*A+84*21)))>g(a(84*bk+52*Y)+a(A*A+M*21)),ck=34*34+_7*_7+97*bG<_7*34+34*bG+bG*74,cl=21*M+24*24+57*by+47*47<21*Z+by*L+L*M+Z*by;var cm,p,cp,t;var cn=+cc;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var co={g:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cq="";var cs=new Array(16);cq=co.g("di",2);cs[0]=cq.s(2);cq=co.g("pxenimxamwonsba",3);cs[1]=cq.s(3);cq=co.g("_lvlllocgard",4);cs[2]=cq.s(4);cq=co.g("Hllecrenniroolf_pahcladometatsdevomYtsalTtsalsucof",5);cs[3]=cq.s(5);cq=co.g("woRreprednerslevelXtratsYtratsneercs",6);cs[4]=cq.s(6);cq=co.g("tseTtihstropxefOxedni",7);cs[5]=cq.s(7);cq=co.g("sretpahcgnilFsaw",8);cs[6]=cq.s(8);cq=co.g("edirtSwor_dracllocllorcSxam",9);cs[7]=cq.s(9);cq=co.g("noitisnartnoitcelloc",10);cs[8]=cq.s(10);cq=co.g("llorcStrats",11);cs[9]=cq.s(11);cq=co.g("eliTleveLpat",12);cs[10]=cq.s(12);cq=co.g("dnEllorcSlloc",13);cs[11]=cq.s(13);cq=co.g("evoMllorcSllocdraCretpahCpatweiVnoitcelloc",14);cs[12]=cq.s(14);cq=co.g("tratSllorcSlloc",15);cs[13]=cq.s(15);cq=co.g("llorcSlloCetadpu",16);cs[14]=cq.s(16);cq=co.g("draCnoitcelloCpat",17);cs[15]=cq.s(17);var ct="14,a,K|,=,c&,O,u,A";function cu(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cv=cu(ct);if(cn){cm=cs[5][1];p="y";cp="h";t="v"}cn=0;cq=null;ct=null;module[cm]=function a(a){var b=cs;var c=a[b[4][4]],d=a[b[3][4]];var e=.35;var f=8;var g=cv[0];function h(a,b){var e=cs,f=e[3],h=e[1],i=e[4],j=e[2],k=j[1],cn=j[0],co=e[3][0];var l=c[e[12][0]];if(!l||b<l[p]||b>l[p]+l[cp])return;var m=d[k]||(d[k]={[p]:0,[t]:0,[cn]:null,[co]:null});var n=l[e[7][0]]||0;var o=Math[h[0]](m[t])>g||m[p]<-.5||m[p]>n+.5;m[co]=null;m[t]=0;m[cn]={[i[2]]:a,[i[1]]:b,[e[9][0]]:m[p],[f[2]]:b,[f[1]]:Date[h[1]](),[f[3]]:false,[e[6][0]]:o}}function i(a,b){var g=cs,h=g[2],i=g[3],j=i[3],k=g[4][1],l=g[9][0],m=i[2],n=i[1],o=g[1][1],q=g[12][0];var r=d[h[1]],s=r&&r[h[0]];if(!s)return false;if(!s[j]){var u=a-s[g[4][2]],v=b-s[k];if(u*u+v*v<f*f)return true;s[j]=true;s[k]=b;s[l]=r[p];s[m]=b;s[n]=Date[o]()}var w=c[q]&&c[q][g[7][0]]||0;if(!w&&r[p]===0)return true;var x=s[l]-(b-s[k]);if(x<0)x=x*e;else if(x>w)x=w+(x-w)*e;var y=Date[o]();var z=Math[g[1][2]](1,y-s[n])/cv[1];var A=-(b-s[m])/z;r[t]=r[t]*.35+A*.65;s[m]=b;s[n]=y;r[p]=x;return true}function j(b,e,f){var g=cs,h=cv,i=g[2],j=g[3],k=g[6],l=g[4],m=g[8],n=g[1],o=h[3],p=g[2][0],q=g[4][0],r=g[0][0],s=g[5][0];var u=d[i[1]],v=u&&u[p];if(!v)return false;u[p]=null;if(!v[j[3]]){u[t]=0;if(!f&&!v[k[0]]&&(d[q]===m[0]||d[q]===l[3]||d[q]===k[1])&&!d[j[5]]&&!d[m[1]]){var w=c[g[5][2]](v[l[2]],v[l[1]]);if(w&&w[r][s](g[7][1])===0)a[g[15][0]](w);else if(w&&w[r][s](i[2])===0)a[g[10][0]](w);else if(w&&w[r][s](j[6])===0)a[g[12][1]](w)}return true}if(Date[n[1]]()-v[j[1]]>h[2])u[t]=0;u[t]=Math[n[2]](-o,Math[n[3]](o,u[t]));return true}function k(a){var b=cs,e=cv,f=b[4],g=b[7],h=b[3],i=b[1],j=b[4][0],k=b[3][0],l=b[2][0],m=i[3],n=i[0],o=i[4];var q=d[b[2][1]];if(d[j]!==b[8][0]&&d[j]!==f[3]&&d[j]!==b[6][1]||!q)return;var r=c[b[12][0]];if(!r)return;var s=r[g[0]]||0;if(q[k]!=null&&!q[l]){var u=Math[h[7]](q[k]/(r[f[5]]||2));var v=r[h[8]]+u*r[g[2]]-(r[cp]-r[h[9]])/2;q[p]=Math[b[1][2]](0,Math[m](s,v));q[k]=null;q[t]=0;return}if(q[l])return;if(Math[n](q[t])>4){q[p]+=q[t]*a;q[t]*=Math[o](-4.2*a);if(q[p]<0||q[p]>s)q[t]*=Math[o](-e[4]*a)}else q[t]=0;var w=q[p]<0?0:q[p]>s?s:null;if(w!=null&&Math[n](q[t])<e[5]){q[t]=0;q[p]+=(w-q[p])*Math[m](1,a*e[6]);if(Math[n](w-q[p])<.5)q[p]=w}}a[b[11][0]]=j;a[b[12][2]]=i;a[b[13][0]]=h;a[b[14][0]]=k};
-//# sourceMappingURL=list-scroll.js.map
+/**
+ * Shared vertical list scroll (图鉴 + 选关): rubber band, tap slop, fling.
+ * (Split out of the former js/main.js createGame closure; code unchanged.)
+ */
+
+module.exports = function install(G) {
+  var render = G.render, state = G.state;
+
+  /* ---- 图鉴 list scroll (drag + inertia + rubber band). Cards have no tap targets,
+   * the only button (home) sits outside the list, so scrolling never fires a tap. ---- */
+  var COLL_RUBBER = 0.35;
+  var COLL_TAP_SLOP = 8;      // px: more movement than this = scroll, never a tap
+  var COLL_FLING_STOP = 40;   // px/s: touching a list moving faster only stops it
+  function collScrollStart(x, y) {
+    var v = render.collectionView;
+    if (!v || y < v.y || y > v.y + v.h) return;
+    var c = state.coll || (state.coll = { y: 0, v: 0, drag: null, focus: null });
+    var max = v.maxScroll || 0;
+    var moving = Math.abs(c.v) > COLL_FLING_STOP || c.y < -0.5 || c.y > max + 0.5;
+    c.focus = null;
+    c.v = 0;
+    c.drag = { startX: x, startY: y, startScroll: c.y, lastY: y, lastT: Date.now(), moved: false, wasFling: moving };
+  }
+  function collScrollMove(x, y) {
+    var c = state.coll, d = c && c.drag;
+    if (!d) return false;
+    if (!d.moved) {
+      var mdx = x - d.startX, mdy = y - d.startY;
+      if (mdx * mdx + mdy * mdy < COLL_TAP_SLOP * COLL_TAP_SLOP) return true;
+      d.moved = true;
+      d.startY = y; // start following from here (no jump by the slop distance)
+      d.startScroll = c.y;
+      d.lastY = y;
+      d.lastT = Date.now();
+    }
+    var max = (render.collectionView && render.collectionView.maxScroll) || 0;
+    if (!max && c.y === 0) return true; // nothing to scroll (tall screen)
+    var raw = d.startScroll - (y - d.startY);
+    if (raw < 0) raw = raw * COLL_RUBBER;
+    else if (raw > max) raw = max + (raw - max) * COLL_RUBBER;
+    var now = Date.now();
+    var dt = Math.max(1, now - d.lastT) / 1000;
+    var inst = -(y - d.lastY) / dt;
+    c.v = c.v * 0.35 + inst * 0.65;
+    d.lastY = y;
+    d.lastT = now;
+    c.y = raw;
+    return true;
+  }
+  function collScrollEnd(x, y, cancelled) {
+    var c = state.coll, d = c && c.drag;
+    if (!d) return false;
+    c.drag = null;
+    if (!d.moved) {
+      c.v = 0;
+      // A clean tap (still finger, list at rest) on a card opens it; tapping a fling only stops it
+      if (!cancelled && !d.wasFling && (state.screen === 'collection' || state.screen === 'levels' || state.screen === 'chapters') && !state.modal && !state.transition) {
+        var hz = render.hitTest(d.startX, d.startY);
+        if (hz && hz.id.indexOf('collcard_') === 0) G.tapCollectionCard(hz);
+        else if (hz && hz.id.indexOf('lvl_') === 0) G.tapLevelTile(hz);
+        else if (hz && hz.id.indexOf('chap_') === 0) G.tapChapterCard(hz);
+      }
+      return true;
+    }
+    if (Date.now() - d.lastT > 90) c.v = 0; // finger rested before lifting → no fling
+    c.v = Math.max(-2600, Math.min(2600, c.v));
+    return true;
+  }
+  function updateCollScroll(dt) {
+    var c = state.coll;
+    if ((state.screen !== 'collection' && state.screen !== 'levels' && state.screen !== 'chapters') || !c) return;
+    var view = render.collectionView;
+    if (!view) return;
+    var max = view.maxScroll || 0;
+    if (c.focus != null && !c.drag) {
+      var row = Math.floor(c.focus / (view.perRow || 2));
+      var target = view.inner + row * view.rowStride - (view.h - view.cellH) / 2;
+      c.y = Math.max(0, Math.min(max, target));
+      c.focus = null;
+      c.v = 0;
+      return;
+    }
+    if (c.drag) return;
+    if (Math.abs(c.v) > 4) {
+      c.y += c.v * dt;
+      c.v *= Math.exp(-4.2 * dt);
+      if (c.y < 0 || c.y > max) c.v *= Math.exp(-28 * dt); // hit an edge: bleed speed into the rubber band
+    } else c.v = 0;
+    var bound = c.y < 0 ? 0 : (c.y > max ? max : null);
+    if (bound != null && Math.abs(c.v) < 60) {
+      c.v = 0;
+      c.y += (bound - c.y) * Math.min(1, dt * 14);
+      if (Math.abs(bound - c.y) < 0.5) c.y = bound;
+    }
+  }
+
+  G.collScrollEnd = collScrollEnd;
+  G.collScrollMove = collScrollMove;
+  G.collScrollStart = collScrollStart;
+  G.updateCollScroll = updateCollScroll;
+};

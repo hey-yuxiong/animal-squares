@@ -1,2 +1,58 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=7,p=46,r=11,s=21,t=5,u=33,v=48,w=34,x=8,y=54,z=9,A=48,B=83,C=42,D=55,E=44,F=66,G=77,H=50,I=9,J=36,K=84,M=33,N=1,O=2,P=90,Q=26,R=59,S=36,T=44,U=66,V=92,W=10,X=12,Y=15,Z=87,_0=81,_1=54,_2=75,_3=64,_4=99,_5=13,_6=64,_7=96,_8=31,_9=27,ba=36,bb=18,bc=92,bd=92,be=49,bf=69,bg=79,bh=64,bi=41,bj=90,bk=31,bl=57,bm=24,bn=22,bo=54,bp=32,bq=94,br=5,bs=73,bt=74,bu=75,bv=82,bw=56,bx=45,by=59,bz=3,bA=8,bB=26,bC=5,bD=98,bE=82,bF=99,bG=39,bH=42;var bI=c((15+90+55+36)/4)>=c(e((a(D)+a(ba)+a(bj)+a(15))/4)),bJ=g(2*a(f(B*B+44*34)))>g(a(44*T+B*83)+a(83*83+w*w)),bK=94*94+50*H+z*9+J*J<bq*9+z*36+50*94+J*50,bL=24*24+bq*bq+59*by>=bq*by+by*24+24*94,bM=g(2*a(f(bc*44+J*73)))>g(a(bc*92+36*36)+a(73*73+T*44)),bN=74*bt+bh*bh+66*U>=U*74+64*U+74*64,bO=y*y+bv*bv+10*W<82*10+W*y+y*82,bP=c((bc+Z+bi)/3)>=c(e((a(Z)+a(bi)+a(bc))/3)),bQ=N*1+73*73+bG*bG+82*bE<bG*bs+bE*N+1*39+73*82,bR=42*42+90*90+64*64<42*90+bj*64+bh*bH,bS=g(2*a(f(32*15+Z*87)))<=g(a(87*Z+bp*bp)+a(Y*Y+Z*87)),bT=o*o+87*Z+5*5>=5*7+Z*bC+o*87,bU=Q*Q+57*bl+bg*bg>=bl*Q+Q*79+79*57,bV=y*54+bv*82+33*M+90*bj<bv*54+54*M+33*bj+bj*bv,bW=c((48+w+bA+66)/4)<c(e((a(34)+a(F)+a(48)+a(bA))/4)),bX=g(2*a(f(66*bg+bt*82)))<=g(a(bt*bt+F*F)+a(bv*bv+bg*bg)),bY=64*_3+o*7+bq*94<64*bq+94*7+o*_3,bZ=c((50+s+bH+C)/4)<c(e((a(s)+a(C)+a(H)+a(bH))/4)),b0=g(2*a(f(64*U+99*26)))>g(a(99*_4+64*64)+a(26*bB+66*U)),b1=g(2*a(f(z*5+92*bi)))>g(a(bd*bd+9*z)+a(5*5+41*bi)),b2=c((_7+31+_5+_3)/4)>=c(e((a(_5)+a(96)+a(_8)+a(64))/4)),b3=1*1+8*8+br*5+z*z>=5*N+8*9+N*bA+9*br,b4=g(2*a(f(bH*bf+bl*36)))<=g(a(bH*42+bl*bl)+a(69*69+J*36)),b5=g(2*a(f(39*77+V*56)))<=g(a(bG*bG+92*92)+a(56*56+77*G)),b6=g(2*a(f(F*bA+t*5)))>g(a(66*66+5*t)+a(5*5+8*bA)),b7=bl*bl+w*w+bk*31+o*7<31*o+w*bk+bl*w+o*bl,b8=64*64+92*92+41*bi+bG*bG<64*bc+bG*_6+41*39+92*41,b9=g(2*a(f(_3*by+24*C)))<=g(a(bm*24+64*64)+a(42*C+by*59)),ca=C*42+bq*bq+64*64+44*44>=bq*44+E*bh+C*bq+64*C,cb=g(2*a(f(3*12+64*bh)))>g(a(64*bh+3*3)+a(12*X+bh*64)),cc=75*75+bz*3+bq*94+A*A>=3*75+48*bq+bu*48+94*3,cd=g(2*a(f(99*48+44*26)))<=g(a(99*99+T*T)+a(48*v+26*bB)),ce=54*y+_0*_0+Z*Z+8*x>=8*_0+_0*Z+Z*54+54*8,cf=g(2*a(f(X*32+34*34)))>g(a(X*12+w*w)+a(32*bp+34*34)),cg=32*bp+77*G+81*81>=81*32+32*77+77*_0,ch=50*50+M*33+X*X<50*12+12*M+M*H,ci=g(2*a(f(X*bx+bb*bb)))>g(a(18*bb+12*12)+a(bx*bx+18*18)),cj=c((36+P+77+64)/4)>=c(e((a(36)+a(77)+a(90)+a(64))/4)),ck=c((_2+o+31)/3)>=c(e((a(o)+a(_2)+a(bk))/3)),cl=c((bh+_9+64+99)/4)<c(e((a(_3)+a(99)+a(bh)+a(27))/4));var cm,cn,q,co,cp,cq,L,cs,ct;var cu=+cg;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cv={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cw="";var cx=new Array(12);cw=cv.f("sm",2);cx[0]=cw.s(2);cw=cv.f("nimxam",3);cx[1]=cw.s(3);cw=cv.f("× 击连× 亮漂× 棒超× 速神tsetksatslocsworverptseb",4);cx[2]=cw.s(4);cw=cv.f("stnihsratsylppa",5);cx[3]=cw.s(5);cw=cv.f("tcejbo",6);cx[4]=cw.s(6);cw=cv.f("stropxedexalerdekcolb",7);cx[5]=cw.s(7);cw=cv.f("obmoCxamsekatsimroFsratsdevorpmi",8);cx[6]=cw.s(8);cw=cv.f("sMemiTrap",9);cx[7]=cw.s(9);cw=cv.f("lebaLobmocsratSlatot",10);cx[8]=cw.s(10);cw=cv.f("sratSdrocer",11);cx[9]=cw.s(11);cw=cv.f("leveLroFsrats",13);cx[10]=cw.s(13);cw=cv.f("sratSezilamronytreporPnwOsah",14);cx[11]=cw.s(14);var cy='11,E,A,D,B,T,K",C';function cz(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cA=cz(cy);if(cu){cm=cA[0];cn=cA[1];q="s";co=cA[2];cp=cA[3];cq=cA[6];L="v";cs=cx[3][0];ct=cx[5][2]}cu=0;cw=null;cy=null;function cB(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var cC=0;if(bU)cC+=0;if(bR)cC+=0;let recordStars,parTimeMs,comboLabel,totalStars,starsFor,normalizeStars,starsForLevel;let cD=0,cE=cC;w0_a:while(cD<cm){++cD;switch(cE){case 6:;cE=5;break;case cn:starsForLevel=function(a,b){return(a&&a[q]&&a[q][String(b|0)])|0};cE=co;break;case 2:starsFor=function(a){var b=cx,c=b[6],d=b[2],e=b[5],f=b[1],g=f[0],h=b[0][0],i=f[1];var j,k,l;a=a||{};j=Math[g](0,(a[c[2]]|0)-((a[c[3]]|0)>=5?1:0));k=3;if(j>=5)k-=2;else if(j>=2)k-=1;l=parTimeMs(a[d[2]]||6,a[d[3]]||6,a[e[0]]||0);if(a[h]!=null&&a[h]>l*2.5)k-=1;if((a[b[3][2]]|0)>0||a[e[1]])k=Math[i](k,2);if(a[d[4]]===false)k=Math[i](k,2);return Math[g](1,Math[i](3,k))};cE=1;break;case 9:;cE=10;break;case 7:totalStars=function(a){var b=cx;var c;c=0;for(var d in a[q])if(a[q][b[11][0]](d))c+=a[q][d]|0;return c};cE=cn;break;case cp:;cE=9;break;case 0:parTimeMs=function(a,b,c){var d=cA;return(d[4]+1.5*(a*b-(c||0)))*d[5]};cE=2;break;case cq:;cE=cp;break;case 1:normalizeStars=function(a){var b=cx,c=b[4][0];var d;d=function(){let a;a={[L]:0,[q]:0};a[L]=1;a[q]={};return a}[b[3][0]]();if(a&&typeof a===c&&a[q]&&typeof a[q]===c){for(var e in a[q])if(a[q][b[11][0]](e)){var f;f=a[q][e]|0;if(/^\d+$/[b[2][5]](e)&&f>=1&&f<=3)d[q][e]=f}}return d};cE=3;break;case co:comboLabel=function(a){var b=cx,c=b[2];if(a>=9)return c[6]+a;if(a>=6)return c[7]+a;if(a>=4)return c[8]+a;return c[9]+a};cE=4;break;case 4:;cE=6;break;case 3:recordStars=function(a,b,c){var d=cx,e=d[1];var f,g,h;g=String(b|0),h=a[q][g]|0;c=Math[e[0]](1,Math[e[1]](3,c|0));f=c>h;if(f)a[q][g]=c;return function(){var a=cx,b=a[2],bN=a[3][1],bO=b[0],bP=b[1],bQ=a[6][0];let d;d={[bN]:0,[bO]:0,[bP]:0,[bQ]:0};d[bN]=c;d[bO]=Math[a[1][0]](h,c);d[bP]=h;d[bQ]=f;return d}[d[3][0]]()};cE=7;break;case 10:module[ct]=function(){var a=cx,b=a[8],bT=a[6][1],bU=a[7][0],bV=a[11][1],bW=a[9][0],bX=b[0],bY=a[10][0],bZ=b[1];let c;c={[bT]:0,[bU]:0,[bV]:0,[bW]:0,[bX]:0,[bY]:0,[bZ]:0};c[bT]=starsFor;c[bU]=parTimeMs;c[bV]=normalizeStars;c[bW]=recordStars;c[bX]=totalStars;c[bY]=starsForLevel;c[bZ]=comboLabel;return c}[cs]();cE=0;break;case 8:;cE=cq;break;case 5:;cE=8;break;default:break}}
-//# sourceMappingURL=scoring.js.map
+/**
+ * 三星评价 math + combo labels (storage lives in js/store/stars.js).
+ * (Split out of the former js/logic.js — pure, no wx / canvas unless noted.)
+ */
+function parTimeMs(rows, cols, blocked) { return (30 + 1.5 * (rows * cols - (blocked || 0))) * 1000; }
+function starsFor(o) {
+  o = o || {};
+  var mistakes = Math.max(0, (o.mistakes | 0) - ((o.maxCombo | 0) >= 5 ? 1 : 0));
+  var s = 3;
+  if (mistakes >= 5) s -= 2; else if (mistakes >= 2) s -= 1;
+  var par = parTimeMs(o.rows || 6, o.cols || 6, o.blocked || 0);
+  if (o.ms != null && o.ms > par * 2.5) s -= 1;
+  if ((o.hints | 0) > 0 || o.relaxed) s = Math.min(s, 2);
+  // 点名任务: the 3rd star needs the objective too (task === null / undefined → level has none)
+  if (o.task === false) s = Math.min(s, 2);
+  return Math.max(1, Math.min(3, s));
+}
+function normalizeStars(raw) {
+  var out = { v: 1, s: {} };
+  if (raw && typeof raw === 'object' && raw.s && typeof raw.s === 'object') {
+    for (var k in raw.s) if (raw.s.hasOwnProperty(k)) {
+      var n = raw.s[k] | 0;
+      if (/^\d+$/.test(k) && n >= 1 && n <= 3) out.s[k] = n;
+    }
+  }
+  return out;
+}
+/** Keep the best result per level. Returns { stars, best, improved }. */
+function recordStars(rec, index, stars) {
+  var k = String(index | 0), prev = rec.s[k] | 0;
+  stars = Math.max(1, Math.min(3, stars | 0));
+  var improved = stars > prev;
+  if (improved) rec.s[k] = stars;
+  return { stars: stars, best: Math.max(prev, stars), prev: prev, improved: improved };
+}
+function totalStars(rec) {
+  var t = 0; for (var k in rec.s) if (rec.s.hasOwnProperty(k)) t += rec.s[k] | 0; return t;
+}
+function starsForLevel(rec, index) { return (rec && rec.s && rec.s[String(index | 0)]) | 0; }
+
+/* ---- 连击 ---- */
+/** Combo text tiers: ×2.. plain, ×4 "漂亮", ×6 "超棒", ×9 "神速". */
+function comboLabel(n) {
+  if (n >= 9) return '神速 ×' + n;
+  if (n >= 6) return '超棒 ×' + n;
+  if (n >= 4) return '漂亮 ×' + n;
+  return '连击 ×' + n;
+}
+
+module.exports = {
+  starsFor: starsFor,
+  parTimeMs: parTimeMs,
+  normalizeStars: normalizeStars,
+  recordStars: recordStars,
+  totalStars: totalStars,
+  starsForLevel: starsForLevel,
+  comboLabel: comboLabel
+};

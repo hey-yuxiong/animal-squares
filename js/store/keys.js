@@ -1,2 +1,35 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=1,p=4,q=1,r=59,s=42,t=54,u=97,v=25,w=4,x=86,y=2,z=7,A=78,B=95,C=85,D=15,E=83,F=20,G=21,H=20,I=14,J=33,K=49,L=31,M=99,N=25,O=57,P=65,Q=84,R=3,S=70,T=70,U=38,V=3,W=27,X=41,Y=84,Z=58,_0=11,_1=74,_2=98,_3=66,_4=74,_5=19,_6=31,_7=84,_8=6,_9=42,ba=96,bb=65,bc=47,bd=24,be=34,bf=75,bg=63,bh=2,bi=78,bj=66,bk=7,bl=7,bm=34,bn=25,bo=39,bp=81,bq=49,br=58,bs=45,bt=36,bu=55,bv=49,bw=72,bx=38,by=24,bz=38,bA=43,bB=43,bC=18,bD=85,bE=29,bF=42;var bG=c((4+W+34)/3)<c(e((a(W)+a(34)+a(4))/3)),bH=c((A+br+27)/3)>=c(e((a(br)+a(78)+a(27))/3)),bI=c((74+86+q+84)/4)>=c(e((a(84)+a(x)+a(q)+a(_4))/4)),bJ=g(2*a(f(bi*83+G*49)))>g(a(21*21+bi*78)+a(49*49+83*83)),bK=g(2*a(f(59*r+U*27)))<=g(a(r*59+38*38)+a(59*r+27*27)),bL=39*39+bp*bp+84*Q>=39*Q+Q*81+81*bo,bM=bD*bD+70*S+49*bq>=70*bq+85*70+49*bD,bN=c((_6+6+M)/3)>=c(e((a(99)+a(_8)+a(_6))/3)),bO=g(2*a(f(v*25+31*br)))>g(a(v*v+31*31)+a(v*25+br*58)),bP=g(2*a(f(2*1+66*_3)))>g(a(2*2+_3*66)+a(_3*66+1*1)),bQ=55*bu+85*85+21*21+24*by>=55*85+G*24+24*55+bD*G,bR=c((3+25+84+bn)/4)>=c(e((a(84)+a(v)+a(3)+a(25))/4)),bS=42*42+J*J+t*54+bk*7>=33*42+42*t+t*bk+bk*33,bT=c((25+42+Q)/3)<c(e((a(Q)+a(25)+a(42))/3)),bU=c((31+74+bj+u)/4)<c(e((a(97)+a(bj)+a(_1)+a(31))/4)),bV=g(2*a(f(29*49+bt*bt)))>g(a(36*bt+bE*bE)+a(bv*bv+36*bt)),bW=g(2*a(f(_4*M+49*98)))>g(a(_4*_4+K*K)+a(M*M+98*_2)),bX=g(2*a(f(ba*65+20*bo)))<=g(a(20*H+ba*96)+a(P*P+bo*bo)),bY=g(2*a(f(7*84+K*bk)))>g(a(K*49+bl*bl)+a(7*bk+84*Q)),bZ=54*54+99*M+q*1<M*54+1*99+t*q,b0=c((1+66+bg+65)/4)<c(e((a(bg)+a(bj)+a(bb)+a(o))/4)),b1=_6*31+K*K+R*R<31*R+3*49+49*_6,b2=g(2*a(f(81*v+C*85)))<=g(a(bp*81+85*85)+a(25*v+85*C)),b3=c((66+3+_0)/3)<c(e((a(11)+a(66)+a(3))/3)),b4=g(2*a(f(t*s+78*42)))>g(a(54*t+78*78)+a(bF*bF+s*s)),b5=c((3+bC+bc+O)/4)>=c(e((a(R)+a(57)+a(bc)+a(18))/4)),b6=c((63+55+I)/3)>=c(e((a(55)+a(14)+a(63))/3)),b7=c((bD+84+47+83)/4)>=c(e((a(E)+a(Y)+a(bc)+a(85))/4)),b8=g(2*a(f(70*83+F*F)))>g(a(F*F+T*T)+a(83*83+F*F)),b9=bq*49+bC*bC+bf*75>=18*bq+75*bC+49*bf,ca=g(2*a(f(B*6+81*25)))<=g(a(95*B+bp*81)+a(_8*_8+25*N)),cb=g(2*a(f(1*q+L*bF)))>g(a(q*q+31*31)+a(q*1+bF*bF)),cc=43*bA+41*X+_0*11<X*bA+43*11+11*X,cd=c((4+57+84+bw)/4)<c(e((a(57)+a(Y)+a(4)+a(bw))/4)),ce=85*bD+_9*42+o*1+L*31>=31*bD+_9*1+o*L+bD*42,cf=c((bE+72+_3)/3)>=c(e((a(66)+a(29)+a(72))/3)),cg=c((70+w+84+R)/4)>=c(e((a(4)+a(_7)+a(R)+a(S))/4)),ch=4*w+I*I+_4*_4+B*95<74*B+w*_4+I*w+B*I,ci=v*v+24*by+bA*43+54*54<bA*v+25*24+24*54+54*43,cj=g(2*a(f(7*_2+39*70)))<=g(a(7*7+39*bo)+a(70*S+98*_2));var ck,cl,cm,cn,co,cp,cq,cs,ct,cu,cv,cw,cx,cy,cz,cA;var cB=+bM;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cC={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cD="";var cE=new Array(13);cD=cC.f("ylppaecils",5);cE[0]=cD.s(5);cD=cC.f("stropxe",7);cE[1]=cD.s(7);cD=cC.f("YEK_ENECSYEK_YLIADYEK_DRAOB",9);cE[2]=cD.s(9);cD=cC.f("YEK_TOCSAM",10);cE[3]=cD.s(10);cD=cC.f("YEK_NOINAPMOCYEK_TNIRPTOOF",13);cE[4]=cD.s(13);cD=cC.f("YEK_PUPOT_TNIHYEK_NOITCELLOC",14);cE[5]=cD.s(14);cD=cC.f("YEK_DRAOB_YLIADYEK_EMIT_REVRES",15);cE[6]=cD.s(15);cD=cC.f("PAC_YROTSIH_DRAOB",17);cE[7]=cD.s(17);cD=cC.f("1v_draob_serauqs_lamina1v_enecs_serauqs_lamina1v_yliad_serauqs_lamina",23);cE[8]=cD.s(23);cD=cC.f("1v_tocsam_serauqs_lamina",24);cE[9]=cD.s(24);cD=cC.f("1v_noinapmoc_serauqs_lamina",27);cE[10]=cD.s(27);cD=cC.f("1v_stnirptoof_serauqs_lamina1v_pupot_tnih_serauqs_lamina1v_noitcelloc_serauqs_lamina",28);cE[11]=cD.s(28);cD=cC.f("1v_draob_yliad_serauqs_lamina1v_emit_revres_serauqs_lamina",29);cE[12]=cD.s(29);var cF="11,A,B,d";function cG(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cH=cG(cF);if(cB){ck=cH[0];cl=cH[1];cm=cE[0][0];cn=cE[9][0];co=cE[12][0];cp=cE[10][0];cq=cE[11][0];cs=cE[8][0];ct=cE[12][1];cu=cH[2];cv=cE[8][1];cw=cE[8][2];cx=cE[11][1];cy=cE[11][2];cz=cE[1][0];cA=cE[0][1]}cB=0;cD=null;cF=null;function cI(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var cJ=[1];var cK=[ck];if(bL)cJ=[0,2,8,6,4,5,3,10,7,9,1,ck];if(bX)cK=[cl,2,7,1,8,5,9,4,6,ck,10,0,3];var cL=cJ[cm](0);var cM=cK[cm](0);var SCENE_KEY,FOOTPRINT_KEY,MASCOT_KEY,COLLECTION_KEY,DAILY_KEY,DAILY_BOARD_KEY,BOARD_KEY,SERVER_TIME_KEY,COMPANION_KEY,HINT_TOPUP_KEY,BOARD_HISTORY_CAP;for(let a of cL){if(-1==a){}else if(0==a){MASCOT_KEY=cn;continue}else if(1==a){SERVER_TIME_KEY=co;continue}else if(2==a){COMPANION_KEY=cp;continue}else if(3==a){COLLECTION_KEY=cq;continue}else if(4==a){DAILY_KEY=cs;continue}else if(5==a){DAILY_BOARD_KEY=ct;continue}else if(6==a){BOARD_HISTORY_CAP=cu;continue}else if(7==a){SCENE_KEY=cv;continue}else if(8==a){BOARD_KEY=cw;continue}else if(9==a){HINT_TOPUP_KEY=cx;continue}else if(10==a){FOOTPRINT_KEY=cy;continue}else if(ck==a){module[cz]=function(){var a=cE,b=cH,c=a[6],d=a[2],e=a[5],f=a[4],_9=c[0],ba=d[0],bb=a[3][0],bc=e[0],bd=d[1],be=f[0],bf=f[1],bg=a[7][0],bh=c[1],bi=e[1],bj=d[2];let g;for(let a of cM){if(-1==a){}else if(0==a){g[_9]=SERVER_TIME_KEY;continue}else if(1==a){g[ba]=BOARD_KEY;continue}else if(2==a){g[bb]=MASCOT_KEY;continue}else if(3==a){return g;continue}else if(4==a){g[bc]=COLLECTION_KEY;continue}else if(5==a){g[bd]=DAILY_KEY;continue}else if(6==a){g[be]=FOOTPRINT_KEY;continue}else if(7==a){g[bf]=COMPANION_KEY;continue}else if(8==a){g[bg]=BOARD_HISTORY_CAP;continue}else if(9==a){g[bh]=DAILY_BOARD_KEY;continue}else if(10==a){g[bi]=HINT_TOPUP_KEY;continue}else if(b[0]==a){g[bj]=SCENE_KEY;continue}else if(b[1]==a){g={[bb]:0,[bf]:0,[ba]:0,[bg]:0,[bd]:0,[bh]:0,[bc]:0,[be]:0,[bj]:0,[bi]:0,[_9]:0};continue}}}[cA]();continue}}
-//# sourceMappingURL=keys.js.map
+/**
+ * Storage keys (unchanged; existing saves keep working).
+ * (Split out of the former js/main.js; code unchanged.)
+ */
+
+var MASCOT_KEY = 'animal_squares_mascot_v1';
+// 选伙伴 { v: 1, animal } — missing → the home mascot above is the companion
+var COMPANION_KEY = 'animal_squares_companion_v1';
+var BOARD_KEY = 'animal_squares_board_v1';
+var BOARD_HISTORY_CAP = 40;
+// 每日挑战: own record + own in-progress board (never touches main-line BOARD_KEY / wallet progress)
+var DAILY_KEY = 'animal_squares_daily_v1';
+var DAILY_BOARD_KEY = 'animal_squares_daily_board_v1';
+// 动物图鉴 { v, order, announced, viewed } and last scene toast shown { seen }
+var COLLECTION_KEY = 'animal_squares_collection_v1';
+var FOOTPRINT_KEY = 'animal_squares_footprints_v1'; // 伙伴足迹 + 闪光版
+var SCENE_KEY = 'animal_squares_scene_v1';
+// 提示补给 { v: 1, day: 'YYYYMMDD', free: n } — 每日免费领取次数（js/core/topup.js）
+var HINT_TOPUP_KEY = 'animal_squares_hint_topup_v1';
+// 服务器时间锚点 { offsetMs, lastSyncedServerMs, lastSyncedLocalMs, lastClaimServerDay, provisional }
+var SERVER_TIME_KEY = 'animal_squares_server_time_v1';
+
+module.exports = {
+  MASCOT_KEY: MASCOT_KEY,
+  COMPANION_KEY: COMPANION_KEY,
+  BOARD_KEY: BOARD_KEY,
+  BOARD_HISTORY_CAP: BOARD_HISTORY_CAP,
+  DAILY_KEY: DAILY_KEY,
+  DAILY_BOARD_KEY: DAILY_BOARD_KEY,
+  COLLECTION_KEY: COLLECTION_KEY,
+  FOOTPRINT_KEY: FOOTPRINT_KEY,
+  SCENE_KEY: SCENE_KEY,
+  HINT_TOPUP_KEY: HINT_TOPUP_KEY,
+  SERVER_TIME_KEY: SERVER_TIME_KEY
+};

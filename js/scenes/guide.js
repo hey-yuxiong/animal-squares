@@ -1,2 +1,286 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=14,p=17,q=79,r=46,s=95,t=30,u=92,v=27,w=83,x=72,y=24,z=4,A=92,B=69,C=68,D=51,E=40,F=22,G=47,H=80,I=70,J=69,K=89,L=94,O=90,P=16,Q=57,R=66,S=51,T=53,U=49,V=82,W=66,X=81,Y=42,Z=80,_2=98,_3=24,_4=29,_5=22,_6=67,_7=32,_8=17,_9=25,ba=48,bb=17,bc=58,bd=43,be=55,bf=98,bg=12,bh=53,bi=31,bj=32,bk=34,bl=40,bm=65,bn=92,bo=56,bp=68,bq=32,br=51,bs=10,bt=37,bu=76,bv=81,bw=27,bx=66,by=12,bz=85,bA=44,bB=55,bC=75,bD=88,bE=64,bF=75,bG=17,bH=90,bI=7,bJ=51;var bK=c((ba+51+17+46)/4)<c(e((a(_8)+a(r)+a(48)+a(51))/4)),bL=92*u+t*30+_7*32<92*32+30*u+_7*t,bM=bB*bB+56*56+16*P+66*bx>=bB*bx+bo*bB+66*16+16*bo,bN=g(2*a(f(12*12+T*53)))<=g(a(53*53+12*12)+a(53*T+by*by)),bO=92*bn+51*br+y*y>=bn*24+24*br+br*92,bP=B*B+12*12+bb*17<12*69+bb*bg+69*17,bQ=c((12+L+67+75)/4)<c(e((a(67)+a(L)+a(12)+a(75))/4)),bR=66*bx+bb*17+ba*48+31*31>=bi*48+bx*bi+bb*66+ba*17,bS=12*by+7*7+bz*85<bz*bI+bI*by+12*bz,bT=bg*12+17*p+bd*43+bc*bc>=bg*bc+58*43+p*12+43*17,bU=c((_5+27+R)/3)>=c(e((a(22)+a(R)+a(27))/3)),bV=c((46+I+bp)/3)<c(e((a(r)+a(I)+a(bp))/3)),bW=68*68+L*94+92*92>=L*68+92*94+68*bn,bX=c((bx+64+bu)/3)>=c(e((a(76)+a(bE)+a(66))/3)),bY=bg*bg+65*bm+D*D<51*12+bm*D+bg*65,bZ=c((43+W+40+42)/4)<c(e((a(W)+a(Y)+a(40)+a(bd))/4)),b0=g(2*a(f(P*P+49*_4)))<=g(a(U*49+16*P)+a(_4*29+P*P)),b1=g(2*a(f(22*80+92*12)))<=g(a(bn*bn+F*F)+a(Z*Z+bg*12)),b2=c((94+bi+Q+z)/4)<c(e((a(31)+a(57)+a(94)+a(4))/4)),b3=g(2*a(f(bD*K+80*92)))<=g(a(80*H+88*bD)+a(A*92+89*K)),b4=g(2*a(f(32*48+75*75)))>g(a(bF*bF+32*32)+a(48*ba+75*bF)),b5=c((24+bG+30)/3)<c(e((a(bG)+a(30)+a(24))/3)),b6=22*F+75*75+69*J+bj*bj<69*F+bC*bj+F*75+bj*69,b7=q*q+69*B+55*be+81*81>=be*X+B*79+79*55+81*B,b8=g(2*a(f(92*D+_3*I)))<=g(a(92*A+24*_3)+a(D*51+70*I)),b9=g(2*a(f(bp*29+70*66)))<=g(a(bp*bp+I*I)+a(66*R+29*_4)),ca=c((bH+bz+bE+69)/4)>=c(e((a(bz)+a(J)+a(bH)+a(64))/4)),cb=c((80+Y+30)/3)<c(e((a(80)+a(30)+a(Y))/3)),cc=g(2*a(f(89*bC+y*58)))>g(a(y*y+89*K)+a(75*75+58*58)),cd=82*V+51*S+46*r+bk*bk<S*82+34*51+82*46+46*34,ce=c((bv+bb+30+_3)/4)<c(e((a(t)+a(24)+a(81)+a(17))/4)),cf=bu*bu+ba*48+bb*bb<bb*76+76*ba+ba*bb,cg=17*bG+bI*bI+46*r+4*z>=z*46+46*bG+bG*bI+7*z,ch=g(2*a(f(_2*49+25*25)))>g(a(_2*_2+_9*_9)+a(49*U+_9*_9)),ci=c((bd+92+68+69)/4)<c(e((a(bd)+a(A)+a(J)+a(68))/4)),cj=c((81+Z+bC)/3)<c(e((a(X)+a(75)+a(80))/3)),ck=g(2*a(f(bE*V+55*55)))<=g(a(55*55+bE*64)+a(55*55+V*V)),cl=90*O+bm*65+68*68+_4*29>=bp*_4+O*bp+65*O+29*65,cm=g(2*a(f(C*24+55*_2)))<=g(a(55*be+68*68)+a(y*24+_2*_2)),cn=92*bn+U*49+53*53+85*85>=bz*49+T*bn+bn*bz+49*T;var co,cp,cq,cs,ct,cu,cv,M,N,cw,cx,_0,_1;var cy,cz,cA,cB;var cC,cD,cE,cF;var cG=+b7;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cH={g:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cI="";var cJ=new Array(21);cI=cH.g("动拖IP",2);cJ[0]=cI.s(2);cI=cH.g("golniswonxtccraxamnim",3);cJ[1]=cI.s(3);cI=cH.g("llacdracevasylopelurEPYTdlobtnoflleclliflaetgard",4);cJ[2]=cI.s(4);cI=cH.g(" 字数住按seulclevel",5);cJ[3]=cI.s(5);cI=cH.g("redneRoTevomekortsevitcaSROLOCoTenilelddimretnechtgneldecalp",6);cJ[4]=cI.s(6);cI=cH.g("llatsnierotserHredaehmetItesmetItegabgRxehFFFFFF#6B4CE2#090820#stropxe",7);cJ[5]=cI.s(7);cI=cH.g("cepStnoftxen_niwyalPwardtxeTllifnoitulospeeDlaetnoitcnuf",8);cJ[6]=cI.s(8);cI=cH.g("htaPesolcpoTredaehtceRdnuorhtdiWenilngilAtxethtaPnigebdnuoRllifdenifednuepytotorpelytSllif",9);cJ[7]=cI.s(9);cI=cH.g("egarotStesegarotStegxednIlevel",10);cJ[8]=cI.s(10);cI=cH.g("elytSekortstuoyaLdraobahplAlabolgxednIelzzuphsaDeniLtessreldnaHtih",11);cJ[9]=cI.s(11);cI=cH.g("enilesaBtxet",12);cJ[10]=cI.s(12);cI=cH.g("wolGtfoStniap",13);cJ[11]=cI.s(13);cI=cH.g("redneRoThcattatesffOhsaDenilsj.emeht/iu/..cnySegarotStescnySegarotSteg",14);cJ[12]=cI.s(14);cI=cH.g("ediuGwohSdluohseunitnoc_elanif",15);cJ[13]=cI.s(15);cI=cH.g("形矩 2×2 出框，拽拖下右向 ",16);cJ[14]=cI.s(16);cI=cH.g("ediuGcissalCtesersj.reredner/iu/..",17);cJ[15]=cI.s(17);cI=cH.g("DEDIUG_YEK_EGAROTS",18);cJ[16]=cI.s(18);cI=cH.g("depparWediuGcissalc_",20);cJ[17]=cI.s(20);cI=cH.g("ediuGevitcaretnIcissalCward",27);cJ[18]=cI.s(27);cI=cH.g("dediug_cissalc_serauqs_lamina",29);cJ[19]=cI.s(29);cI=cH.g("画动导引看查次再可即关 1 第入进新重，记标导引手新卡关典经置重已 ]ediug[",41);cJ[20]=cI.s(41);var cK='11,WJ,C",d,F,J,A,T,C@,R,B';function cL(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cM=cL(cK);if(cG){co=cJ[12][2];cp=cJ[4][5];cq=cJ[5][4];cs=cJ[6][6];ct=cJ[2][6];cu=cJ[11][0];cv=cJ[19][0];M="w";N="h";cw="x";cx="y";_0="r";_1="c";cy="W";cz=cJ[5][0];cA=cJ[5][9];cB=cJ[12][4];cC=cJ[13][1];cD=cJ[16][0];cE=cJ[8][1];cF=cJ[8][2]}cG=0;cI=null;cK=null;var theme=require(co);var COLORS=theme[cp];var hexRgba=theme[cq];var fontSpec=theme[cs];var TYPE=theme[ct];var paintSoftGlow=theme[cu];var STORAGE_KEY_GUIDED=cv;function getStorage(a){var b=cJ,c=b[7][2],d=b[12][0];try{if(typeof wx!==c&&typeof wx[d]===b[6][0]){return wx[d](a)}if(typeof localStorage!==c){return localStorage[b[5][5]](a)}}catch(a){}return null}function setStorage(a,b){var c=cJ,d=c[7][2],e=c[12][1];try{if(typeof wx!==d&&typeof wx[e]===c[6][0]){wx[e](a,b);return}if(typeof localStorage!==d){localStorage[c[5][6]](a,String(b))}}catch(a){}}function shouldShowGuide(a){var b=cJ,c=b[2],d=b[4],e=b[3][0],f=b[9][2],g=b[2][0],h=b[4][0];if(!a||!a[e])return false;if(a[e][c[7]]===c[8])return false;var i=a[f]!=null?a[f]:a[b[8][0]]||0;if(i!==0)return false;if(a[g]&&(a[g][M]>0||a[g][N]>0||a[g][d[6]]))return false;if(a[h]&&a[h][d[1]]>0)return false;if(getStorage(STORAGE_KEY_GUIDED))return false;return true}function attachToRender(a){var b=cJ,c=b[7][1],d=b[6][4],e=b[17][0];if(!a||!a[c])return;a[c][b[18][0]]=function(a){var b=cJ,c=cM,d=b[3],e=b[9],f=b[2],g=b[1],h=b[7],i=b[5],j=b[4],k=b[6],l=c[3],m=c[9],n=f[3],o=k[2],p=h[0],q=f[1],r=i[2],s=h[3],t=k[1],u=i[1],v=e[1],w=g[0],x=g[1],y=h[4],z=g[2],A=b[0][0],B=f[2],C=e[3],D=i[3],E=f[4],F=f[5],G=h[5],H=j[2],I=b[10][0],J=j[3],K=k[3],L=b[3][1],O=j[4];if(!shouldShowGuide(a))return;var P=a[d[0]];var Q=this[e[4]];if(!Q||!Q[n]||!P)return;var R=this[g[3]];var S=Q[n];var T=Q[cw];var U=Q[cx];var V=P[o]&&P[o][0]||{[_0]:0,[_1]:0,[M]:2,[N]:2};var W=V[_0]||0;var X=V[_1]||0;var Y=V[M]||2;var Z=V[N]||2;var _2=T+(X+.5)*S;var _3=U+(W+.5)*S;var _4=T+(X+Y-.5)*S;var _5=U+(W+Z-.5)*S;var _6=T+X*S+3;var _7=U+W*S+3;var _8=Y*S-6;var _9=Z*S-6;var ba=Date[g[4]]();var bb=c[0];var bc=ba%bb/bb;var bd=.5+.5*Math[g[5]](ba/c[1]);R[f[9]]();var be=.22+.14*bd;R[p]=hexRgba(COLORS[q]||r,be);this[s](_6,_7,_8,_9,10,R[p],null,0);R[e[5]]=hexRgba(COLORS[t]||u,.8+.2*bd);R[h[6]]=2.5;if(R[v]){R[v]([6,4]);R[b[12][3]]=-(ba/c[2]%10)}this[h[7]](_6,_7,_8,_9,10);R[j[7]]();if(R[v])R[v]([]);var bf=0;var bg=1;if(bc<.15){bf=0;bg=Math[w](1,bc/.1)}else if(bc<.75){var bh=(bc-.15)/.6;bf=bh*bh*(3-2*bh);bg=1}else if(bc<.9){bf=1;bg=1}else{bf=1;bg=1-(bc-.9)/.1}var bi=_2+(_4-_2)*bf;var bj=_3+(_5-_3)*bf;if(bf>.05&&bg>.1){var bk=[.15,.3,.45,.6];for(var bl=0;bl<bk[j[1]];bl++){var bm=bk[bl];var bn=Math[x](0,bf-bm*.7);var bo=_2+(_4-_2)*bn;var bp=_3+(_5-_3)*bn;R[y]();R[z](bo,bp,3.5,0,Math[A]*2);R[p]=hexRgba(COLORS[q]||r,(1-bm)*.4*bg);R[B]()}}if(bg>.02){R[C]=bg;var bq=Math[x](l,Math[w](c[4],S*.34));R[y]();R[z](bi,bj,bq+3+bd*3,0,Math[A]*2);R[p]=hexRgba(COLORS[q]||r,.25*bd);R[B]();this[s](bi-bq,bj-bq,bq*2,bq*2,bq,COLORS[f[10]]||D,COLORS[t]||u,2);R[E]=fontSpec(c[5],F);R[p]=COLORS[t]||u;R[G]=H;R[I]=J;R[K](b[0][1],bi,bj+.5)}var br=P[L]&&P[L][W]&&P[L][W][X]||4;var bs=d[2]+br+b[14][0];var bt=Math[w](this[cy]-c[6],c[7]);var bu=c[8];var bv=(this[cy]-bt)/2;var bw=Math[x](Q[h[8]]+Q[i[7]]+8,U-bu-m);R[C]=1;this[s](bv,bw,bt,bu,bu/2,hexRgba(COLORS[t]||u,.95),null,0);var bx=_2;var by=bw+bu;if(bx>=bv+l&&bx<=bv+bt-l){R[y]();R[j[8]](bx-5,by);R[O](bx+5,by);R[O](bx,by+5);R[h[9]]();R[p]=hexRgba(COLORS[t]||u,.95);R[B]()}R[E]=fontSpec(m,F);R[p]=D;R[G]=H;R[I]=J;R[K](bs,bv+bt/2,bw+bu/2+.5);R[i[8]]()};var f=a[c][d];if(typeof f===b[6][0]&&!a[c][e]){a[c][d]=function(a,b){var c=cJ,d=c[18][0];f[c[2][11]](this,a,b);if(this[d]){this[d](a)}};a[c][e]=true}}function install(a){var b=cJ,c=b[15],d=b[6],e=b[9][0],f=d[5],g=d[0],h=b[13][0];var i=require(c[0])[b[4][9]];attachToRender(i);if(a&&a[e]){var j=a[e][f];if(typeof j===g){a[e][f]=function(){setStorage(STORAGE_KEY_GUIDED,true);j()}}var k=a[e][h];if(typeof k===g){a[e][h]=function(){setStorage(STORAGE_KEY_GUIDED,true);k()}}}if(typeof wx!==b[7][2]){wx[c[1]]=function(){var a=cJ;setStorage(STORAGE_KEY_GUIDED,null);console[a[1][6]](a[20][0])}}}module[cz]=install;module[cz][cA]=install;module[cz][cB]=attachToRender;module[cz][cC]=shouldShowGuide;module[cz][cD]=STORAGE_KEY_GUIDED;module[cz][cE]=getStorage;module[cz][cF]=setStorage;
-//# sourceMappingURL=guide.js.map
+/**
+ * 开始闯关（经典关卡）新手交互引导动画:
+ * 视觉效果与手势动画完全对齐「异形闯关」标准 (drawPolyInteractiveGuide):
+ * 1. 起点到终点平滑轨迹插值与对角线拖拽模拟
+ * 2. 4 个拖尾粒子圆点 (Trailing Particles) 渐隐跟随
+ * 3. 动态「拖动」指示手势圆环 (Touch Pointer Pill) 与呼吸光效
+ * 4. 棋盘目标区域 2x2 矩形半透明虚线高光轮廓预选 (Target Ghost Highlight)
+ * 5. 顶部可爱气泡提示文案与小箭头引导
+ * 6. 严密生命周期：用户手指按下开始拖拽或完成首次放置后自动隐藏，通关后永久静音
+ */
+
+var theme = require('../ui/theme.js');
+var COLORS = theme.COLORS;
+var hexRgba = theme.hexRgba;
+var fontSpec = theme.fontSpec;
+var TYPE = theme.TYPE;
+var paintSoftGlow = theme.paintSoftGlow;
+
+var STORAGE_KEY_GUIDED = 'animal_squares_classic_guided';
+
+function getStorage(key) {
+  try {
+    if (typeof wx !== 'undefined' && typeof wx.getStorageSync === 'function') {
+      return wx.getStorageSync(key);
+    }
+    if (typeof localStorage !== 'undefined') {
+      return localStorage.getItem(key);
+    }
+  } catch (e) {}
+  return null;
+}
+
+function setStorage(key, val) {
+  try {
+    if (typeof wx !== 'undefined' && typeof wx.setStorageSync === 'function') {
+      wx.setStorageSync(key, val);
+      return;
+    }
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(key, String(val));
+    }
+  } catch (e) {}
+}
+
+/**
+ * 判断是否应向玩家展示经典关卡新手引导
+ */
+function shouldShowGuide(state) {
+  if (!state || !state.level) return false;
+  // 异形关卡自有 polyGuide，经典关卡仅在非 poly 规则下生效
+  if (state.level.rule === 'poly') return false;
+
+  // 仅在第 1 关（索引为 0）或初次进入时触发
+  var puzzleIndex = state.puzzleIndex != null ? state.puzzleIndex : (state.levelIndex || 0);
+  if (puzzleIndex !== 0) return false;
+
+  // 玩家当前正在拖拽划线，立即隐藏引导，避免遮挡玩家手势
+  if (state.drag && (state.drag.w > 0 || state.drag.h > 0 || state.drag.active)) return false;
+
+  // 如果已经放置了矩形，说明已掌握规则，温和退场
+  if (state.placed && state.placed.length > 0) return false;
+
+  // 已经通关过第 1 关并持久化记录，不再打扰
+  if (getStorage(STORAGE_KEY_GUIDED)) return false;
+
+  return true;
+}
+
+/**
+ * 在 Render 原型上挂载 drawClassicInteractiveGuide
+ */
+function attachToRender(Render) {
+  if (!Render || !Render.prototype) return;
+
+  Render.prototype.drawClassicInteractiveGuide = function (state) {
+    if (!shouldShowGuide(state)) return;
+
+    var level = state.level;
+    var layout = this.boardLayout;
+    if (!layout || !layout.cell || !level) return;
+
+    var ctx = this.ctx;
+    var cellSize = layout.cell;
+    var boardX = layout.x;
+    var boardY = layout.y;
+
+    // 针对第 1 关的经典 4x4 目标矩形：左上角 (0, 0) 覆盖面积为 4 的 2x2 矩形
+    var targetRect = (level.solution && level.solution[0]) || { r: 0, c: 0, w: 2, h: 2 };
+    var r = targetRect.r || 0;
+    var c = targetRect.c || 0;
+    var w = targetRect.w || 2;
+    var h = targetRect.h || 2;
+
+    var startCellX = boardX + (c + 0.5) * cellSize;
+    var startCellY = boardY + (r + 0.5) * cellSize;
+    var targetCellX = boardX + (c + w - 0.5) * cellSize;
+    var targetCellY = boardY + (r + h - 0.5) * cellSize;
+
+    var targetBoxX = boardX + c * cellSize + 3;
+    var targetBoxY = boardY + r * cellSize + 3;
+    var targetBoxW = w * cellSize - 6;
+    var targetBoxH = h * cellSize - 6;
+
+    var now = Date.now();
+    var cycle = 2000; // 动画周期 2 秒
+    var phase = (now % cycle) / cycle; // 0.0 ~ 1.0
+    var breath = 0.5 + 0.5 * Math.sin((now / 280));
+
+    ctx.save();
+
+    // 1. 目标区域半透明虚线背景与呼吸光晕高亮 (Ghost Preview)
+    var glowAlpha = 0.22 + 0.14 * breath;
+    ctx.fillStyle = hexRgba(COLORS.teal || '#2EC4B6', glowAlpha);
+    this.fillRound(targetBoxX, targetBoxY, targetBoxW, targetBoxH, 10, ctx.fillStyle, null, 0);
+
+    ctx.strokeStyle = hexRgba(COLORS.tealDeep || '#028090', 0.8 + 0.2 * breath);
+    ctx.lineWidth = 2.5;
+    if (ctx.setLineDash) {
+      ctx.setLineDash([6, 4]);
+      ctx.lineDashOffset = -((now / 40) % 10);
+    }
+    this.roundRect(targetBoxX, targetBoxY, targetBoxW, targetBoxH, 10);
+    ctx.stroke();
+    if (ctx.setLineDash) ctx.setLineDash([]);
+
+    // 2. 动画插值计算（模拟真人对角线拖拽手势）
+    // phase: 0.0 ~ 0.15 停留起点蓄力; 0.15 ~ 0.75 平滑向右下拖移; 0.75 ~ 0.90 到达终点停留; 0.90 ~ 1.00 渐隐淡出
+    var moveProgress = 0;
+    var pointerAlpha = 1;
+
+    if (phase < 0.15) {
+      moveProgress = 0;
+      pointerAlpha = Math.min(1, phase / 0.1);
+    } else if (phase < 0.75) {
+      var moveT = (phase - 0.15) / 0.6;
+      // smoothstep 缓动
+      moveProgress = moveT * moveT * (3 - 2 * moveT);
+      pointerAlpha = 1;
+    } else if (phase < 0.9) {
+      moveProgress = 1;
+      pointerAlpha = 1;
+    } else {
+      moveProgress = 1;
+      pointerAlpha = 1 - (phase - 0.9) / 0.1;
+    }
+
+    var currX = startCellX + (targetCellX - startCellX) * moveProgress;
+    var currY = startCellY + (targetCellY - startCellY) * moveProgress;
+
+    // 3. 拖尾粒子圆点 (与「异形闯关」同款 Trailing Particles)
+    if (moveProgress > 0.05 && pointerAlpha > 0.1) {
+      var trailOffsets = [0.15, 0.3, 0.45, 0.6];
+      for (var i = 0; i < trailOffsets.length; i++) {
+        var off = trailOffsets[i];
+        var trailProgress = Math.max(0, moveProgress - off * 0.7);
+        var tx = startCellX + (targetCellX - startCellX) * trailProgress;
+        var ty = startCellY + (targetCellY - startCellY) * trailProgress;
+
+        ctx.beginPath();
+        ctx.arc(tx, ty, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = hexRgba(COLORS.teal || '#2EC4B6', (1 - off) * 0.4 * pointerAlpha);
+        ctx.fill();
+      }
+    }
+
+    // 4. 手势指示圆环与文字「拖动」（与「异形闯关」Touch Pointer Pill 风格一致）
+    if (pointerAlpha > 0.02) {
+      ctx.globalAlpha = pointerAlpha;
+      var pillR = Math.max(16, Math.min(20, cellSize * 0.34));
+
+      // 呼吸外圈微波
+      ctx.beginPath();
+      ctx.arc(currX, currY, pillR + 3 + breath * 3, 0, Math.PI * 2);
+      ctx.fillStyle = hexRgba(COLORS.teal || '#2EC4B6', 0.25 * breath);
+      ctx.fill();
+
+      // 指示圆盘背景
+      this.fillRound(
+        currX - pillR,
+        currY - pillR,
+        pillR * 2,
+        pillR * 2,
+        pillR,
+        COLORS.card || '#FFFFFF',
+        COLORS.tealDeep || '#028090',
+        2
+      );
+
+      // 「拖动」文字
+      ctx.font = fontSpec(11, 'bold');
+      ctx.fillStyle = COLORS.tealDeep || '#028090';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('拖动', currX, currY + 0.5);
+    }
+
+    // 5. 顶部新手提示气泡与指示文字
+    var clueNum = (level.clues && level.clues[r] && level.clues[r][c]) || 4;
+    var tipText = '按住数字 ' + clueNum + ' 向右下拖拽，框出 2×2 矩形';
+    var tipW = Math.min(this.W - 30, 270);
+    var tipH = 28;
+    var tipX = (this.W - tipW) / 2;
+    var tipY = Math.max(layout.headerTop + layout.headerH + 8, boardY - tipH - 12);
+
+    ctx.globalAlpha = 1;
+    // 气泡卡片
+    this.fillRound(tipX, tipY, tipW, tipH, tipH / 2, hexRgba(COLORS.tealDeep || '#028090', 0.95), null, 0);
+
+    // 气泡向下小三角指示箭头
+    var arrowX = startCellX;
+    var arrowY = tipY + tipH;
+    if (arrowX >= tipX + 16 && arrowX <= tipX + tipW - 16) {
+      ctx.beginPath();
+      ctx.moveTo(arrowX - 5, arrowY);
+      ctx.lineTo(arrowX + 5, arrowY);
+      ctx.lineTo(arrowX, arrowY + 5);
+      ctx.closePath();
+      ctx.fillStyle = hexRgba(COLORS.tealDeep || '#028090', 0.95);
+      ctx.fill();
+    }
+
+    // 气泡文字
+    ctx.font = fontSpec(12, 'bold');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(tipText, tipX + tipW / 2, tipY + tipH / 2 + 0.5);
+
+    ctx.restore();
+  };
+
+  // 包装原有 drawPlay：绘制完毕主棋盘后，自动叠渲染新手引导动画
+  var origDrawPlay = Render.prototype.drawPlay;
+  if (typeof origDrawPlay === 'function' && !Render.prototype._classicGuideWrapped) {
+    Render.prototype.drawPlay = function (state, assets) {
+      origDrawPlay.call(this, state, assets);
+      if (this.drawClassicInteractiveGuide) {
+        this.drawClassicInteractiveGuide(state);
+      }
+    };
+    Render.prototype._classicGuideWrapped = true;
+  }
+}
+
+/**
+ * 安装器：注入引导逻辑，并劫持通关事件以持久化记录
+ */
+function install(G) {
+  var Render = require('../ui/renderer.js').Render;
+  attachToRender(Render);
+
+  if (G && G.hitHandlers) {
+    // 关卡完成/结算点击「下一关」或「继续」时，持久化标记新手引导完成
+    var prevWinNext = G.hitHandlers.win_next;
+    if (typeof prevWinNext === 'function') {
+      G.hitHandlers.win_next = function () {
+        setStorage(STORAGE_KEY_GUIDED, true);
+        prevWinNext();
+      };
+    }
+
+    var prevFinale = G.hitHandlers.finale_continue;
+    if (typeof prevFinale === 'function') {
+      G.hitHandlers.finale_continue = function () {
+        setStorage(STORAGE_KEY_GUIDED, true);
+        prevFinale();
+      };
+    }
+  }
+
+  // 暴露控制台调试命令
+  if (typeof wx !== 'undefined') {
+    wx.resetClassicGuide = function () {
+      setStorage(STORAGE_KEY_GUIDED, null);
+      console.log('[guide] 已重置经典关卡新手引导标记，重新进入第 1 关即可再次查看引导动画');
+    };
+  }
+}
+
+module.exports = install;
+module.exports.install = install;
+module.exports.attachToRender = attachToRender;
+module.exports.shouldShowGuide = shouldShowGuide;
+module.exports.STORAGE_KEY_GUIDED = STORAGE_KEY_GUIDED;
+module.exports.getStorage = getStorage;
+module.exports.setStorage = setStorage;

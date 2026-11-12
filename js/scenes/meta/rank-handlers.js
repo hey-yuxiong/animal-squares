@@ -1,2 +1,373 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,m=Math.PI,n=Math.SQRT1_2,o=Math.SQRT2;var p=99,q=42,r=84,s=66,t=20,u=40,v=31,w=94,x=40,y=59,z=85,A=53,B=41,C=52,D=37,E=13,F=70,G=66,H=44,I=81,J=8,K=60,L=91,M=73,N=21,O=17,P=57,Q=9,R=57,S=62,T=44,U=12,V=25,W=80,X=18,Y=27,Z=44,_0=38,_1=77,_2=28,_3=69,_4=23,_5=32,_6=61,_7=40,_8=23,_9=61,ba=45,bb=13,bc=6,bd=19,be=10,bf=24,bg=76,bh=52,bi=6,bj=44,bk=87,bl=58,bm=41,bn=11,bo=44,bp=71,bq=43,br=39,bs=42,bt=3,bu=21,bv=1,bw=96,bx=76,by=52,bz=53,bA=30,bB=22,bC=27,bD=74,bE=21,bF=79,bG=59;var bH=13*13+N*21+M*73>=E*N+M*E+21*73,bI=g(2*a(f(21*76+87*87)))<=g(a(87*bk+21*bu)+a(76*76+bk*87)),bJ=6*bc+57*57+_7*40>=_7*P+6*40+57*6,bK=bq*bq+_6*_6+F*70+10*be<43*10+F*bq+_6*70+be*_6,bL=Y*Y+8*8+66*66+bE*21>=Y*66+J*27+21*J+s*bE,bM=23*23+_7*_7+45*ba<40*45+_4*_7+45*23,bN=_8*_8+76*76+58*bl>=58*23+_8*bg+bg*bl,bO=c((bB+52+57+B)/4)<c(e((a(R)+a(bB)+a(bh)+a(41))/4)),bP=c((bh+_3+59+bf)/4)>=c(e((a(59)+a(bh)+a(69)+a(24))/4)),bQ=g(2*a(f(bh*Y+27*30)))>g(a(bC*27+52*52)+a(bA*30+Y*27)),bR=11*bn+43*bq+F*70+76*bg<70*76+bn*43+43*70+bg*bn,bS=c((38+59+Z+_6)/4)>=c(e((a(38)+a(61)+a(59)+a(Z))/4)),bT=44*44+28*_2+41*bm+59*bG<bm*59+44*_2+28*41+bG*Z,bU=g(2*a(f(94*R+21*N)))>g(a(94*94+N*21)+a(R*R+21*21)),bV=c((11+bq+41+R)/4)<c(e((a(43)+a(57)+a(bn)+a(B))/4)),bW=X*X+t*t+94*w+D*D>=37*94+w*X+t*D+18*t,bX=p*99+bo*44+80*80>=44*W+99*bo+W*99,bY=c((ba+43+_9)/3)>=c(e((a(ba)+a(43)+a(_9))/3)),bZ=g(2*a(f(bn*bn+M*T)))>g(a(11*11+M*M)+a(bn*bn+T*T)),b0=c((43+41+_6)/3)<c(e((a(43)+a(41)+a(_6))/3)),b1=_8*_8+60*60+41*bm>=_8*K+41*23+60*41,b2=c((p+bf+32)/3)<c(e((a(bf)+a(p)+a(32))/3)),b3=Z*Z+87*bk+bj*44>=bj*87+bk*44+Z*44,b4=c((40+18+81)/3)>=c(e((a(18)+a(x)+a(I))/3)),b5=c((N+21+73)/3)<c(e((a(73)+a(N)+a(21))/3)),b6=66*G+K*K+39*39<G*br+K*G+br*60,b7=g(2*a(f(bD*74+40*A)))<=g(a(u*40+74*74)+a(bD*74+53*53)),b8=c((18+bq+81+45)/4)<c(e((a(X)+a(81)+a(43)+a(ba))/4)),b9=g(2*a(f(_5*Z+bm*G)))>g(a(41*bm+32*32)+a(Z*44+66*G)),ca=22*22+25*25+p*p+32*_5>=32*bB+p*32+V*p+22*25,cb=c((58+bA+B+21)/4)<c(e((a(bl)+a(21)+a(30)+a(41))/4)),cc=U*12+44*Z+_2*28+I*81>=_2*12+12*81+I*Z+44*28,cd=c((44+br+52)/3)>=c(e((a(H)+a(br)+a(52))/3)),ce=c((22+bm+21+W)/4)>=c(e((a(41)+a(bB)+a(W)+a(21))/4)),cf=c((73+43+52)/3)<c(e((a(43)+a(M)+a(bh))/3)),cg=c((p+U+32)/3)<c(e((a(32)+a(99)+a(12))/3)),ch=c((Z+D+p+74)/4)>=c(e((a(99)+a(Z)+a(bD)+a(D))/4)),ci=31*31+bz*bz+bj*44<bj*bz+bz*v+v*44,cj=g(2*a(f(74*R+41*bm)))>g(a(bD*bD+41*bm)+a(bm*bm+57*R)),ck=g(2*a(f(96*12+bn*11)))<=g(a(bn*11+bw*bw)+a(11*11+12*U));var cl,cm,l;var cn,co,cp,cq,cs;var ct,ey;var cu=+bJ;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cv={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cw="";var cx=new Array(27);cw=cv.f("消取",2);cx[0]=cw.s(2);cw=cv.f("golpot置设去 满集xam",3);cx[1]=cw.s(3);cw=cv.f("csedemantfelgnalepyttxet⭐星颗 nrawliafknarwohs",4);cx[2]=cw.s(4);cw=cv.f("paTnorolochtdiwelytsNC_hzxaMsiyreuqepocseltitladomdnuorsratsetats",5);cx[3]=cw.s(5);cw=cv.f("retnecthgiehtegratdrawertellawtocsamredner",6);cx[4]=cw.s(6);cw=cv.f("stropxedaolerpyortsedffffff#mrifnoctnetnochserfererocSymdnammocsseccusderaelc",7);cx[5]=cw.s(7);cw=cv.f("！步同已像头信微eziStnof限权息信友朋要需！启开可即星颗 ofnIresulrUegamiemaNkcinrerednernoitcnuf",8);cx[6]=cw.s(8);cw=cv.f("tsooBatemngilAtxet～啦位就已像头信微nepo_knartocsaMtesladoMwohsladoMnepolrUratavaezirohtuadenifednu",9);cx[7]=cw.s(9);cw=cv.f("tocsaMevasthgieHenilesolc_knartxeTlecnac！箱宝级星有所完领已gnitteStegladoMesolc",10);cx[8]=cw.s(10);cw=cv.f("htdiWredrob！吧玩起一友好请邀去快etivni_knartxeTmrifnocsj.tsoob/..gnitteSnepognitteShtuaegasseMtsopsreldnaHtih",11);cx[9]=cw.s(11);cw=cv.f("信微权授以像头击点次再请蛋脸爱可用先，权授消取已suidaRredrobssimsid_knar",12);cx[10]=cw.s(12);cw=cv.f("taHkcolnUtset)0,0,0,0(abgr权授像头持支不本版信微前当tsehCnepOtsettsaoTemaGwohssratSlatoTteg",13);cx[11]=cw.s(13);cw=cv.f("tsehCykcuLneponottuBofnIresuemoclew_ratavaerocSduolCcnys",14);cx[12]=cw.s(14);cw=cv.f("roloCdnuorgkcabslaitnederChtiwkcolb_drac_knaregasseMppAerahs",15);cx[13]=cw.s(15);cw=cv.f("=srats&unem=morf=srats&knar=morfmialc_tsehc_rats",16);cx[14]=cw.s(16);cw=cv.f("ssergorPtsooBtset:箱宝百运幸启开已 ]tsehc[tceRratavAemoclewsj.repleh-tsaot/.egasseMppAerahSno",17);cx[15]=cw.s(17);cw=cv.f("enotseliMratSmialcssergorp_tsoob_niwtxetnoCataDnepOteg",18);cx[16]=cw.s(18);cw=cv.f(" 了集收块方物动在经已我！拼比我和来快",19);cx[17]=cw.s(19);cw=cv.f("sreldnaHknaRretsigernottuBofnIresUetaerc",20);cx[18]=cw.s(20);cw=cv.f("sj.tocsam/erots/../..",21);cx[19]=cw.s(21);cw=cv.f("ezirohtuAycavirPeriuqer",23);cx[20]=cw.s(23);cw=cv.f("ssergorPenotseliMratSteg",24);cx[21]=cw.s(24);cw=cv.f("noitcaretnIdneirFxW.epocs",25);cx[22]=cw.s(25);cw=cv.f("？启开置设往前否是，榜行排友好示展以息信友朋信微取获要需",28);cx[23]=cw.s(28);cw=cv.f("gpj.tluafed-erahs/erahs/segami",30);cx[24]=cw.s(30);cw=cv.f(":liaf noitcaretnIdneirFxW.epocs ]htua[",38);cx[25]=cw.s(38);cw=cv.f(":liaf ezirohtuAycavirPeriuqer.xw ]ycavirp[",42);cx[26]=cw.s(42);var cy="14,B=,C4,C,A";function cz(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cA=cz(cy);if(cu){cl=cx[9][4];cm=cx[15][1];l=cx[11][1];cn="超治愈的动物益智拼图！快来和我一起收集全图鉴小动物 🐾";co="w";cp="h";cq="x";cs="y";ct=cx[5][10];ey=cx[18][1]}cu=0;cw=null;cy=null;var boost=require(cl);var toastHelper=require(cm);function showGameToast(a,b){return toastHelper[cx[11][1]](a,b,true)}function registerRankHandlers(a){var b=cx,c=b[7],d=b[5],e=b[9],f=b[3],g=e[0],h=b[12][1],i=b[4][2],fa=b[5][0],j=f[0],fc=f[1],k=b[7][0],l=b[16][0],m=b[6][0],n=e[1],o=b[15][0],p=b[11][2];if(!a)return;var q=null;function r(){if(q){clearInterval(q);q=null}}function s(){var b=cx,c=b[3][0],d=b[8][0],e=b[6][0],f=b[4][0];r();if(a[c]){if(typeof a[d]===e){a[d]()}else{a[c][b[3][3]]=null}}if(a&&typeof a[f]===e){try{a[f]()}catch(a){}}}if(a[g]){a[g][b[14][0]]=function(){var b=cx,c=b[6],d=b[3],e=d[1],f=d[0],g=b[4][0];var h=a[e]||a[f]&&a[f][e];var i=boost[b[16][2]](a,h);if(i){if(a&&typeof a[g]===c[0]){try{a[g]()}catch(a){}}}else{var j=boost[b[21][0]](h);var k=j[b[3][7]]?b[8][2]:b[1][1]+j[b[4][4]]+c[5];showGameToast(a,k)}};a[g][c[6]]=function(){var b=cx,c=cA,d=b[2],e=b[5],f=b[3],g=b[7],h=f[0],i=g[3],j=b[6][0],k=b[2][1],fz=f[1],fA=b[5][0],l=g[0],m=b[20][0],n=b[16][0],o=b[9][1],p=b[4][0];if(a[h]){if(typeof a[i]===j){a[i](k)}else{a[h][b[3][3]]=k}}var s=boost[b[11][0]](a[h]&&a[h][fz]||a[fz]);var t=a[h]&&a[h][fA]||a[fA]||0;try{boost[b[12][0]]({[fz]:s,[fA]:t})}catch(a){}if(typeof wx!==l){var u=b[22][0];var v=function(){var a=cx,b=a[5],c=a[9][1];try{var d=wx[a[16][0]]();if(d&&typeof d[c]===a[6][0]){d[c]({[b[2]]:b[4]})}}catch(a){}};var w=function(){var b=cx,c=b[8][1];if(typeof wx[c]===b[6][0]){try{wx[c]({[b[5][1]]:function(b){var c=cx,d=c[9],e=c[3],f=c[7],g=f[4],h=c[6][0],fR=c[5][1],i=f[1];var j=b[d[2]]||{};if(j[u]===true){v()}else if(j[u]===false){if(typeof wx[g]===h){wx[g]({[e[4]]:c[6][6],[c[5][5]]:c[23][0],[d[5]]:c[1][2],[c[8][3]]:c[0][0],[fR]:function(b){var c=cx,d=c[5],e=c[9][3];if(b[d[6]]&&typeof wx[e]===c[6][0]){wx[e]({[d[1]]:function(b){var c=cx,d=c[9][2],e=c[4][0];if(b[d]&&b[d][u]){v();if(a&&typeof a[e]===c[6][0]){try{a[e]()}catch(a){}}}}})}}})}}else{if(typeof wx[i]===h){wx[i]({[e[5]]:u,[fR]:v,[c[2][2]]:function(a){var b=cx;console[b[2][3]](b[25][0],a)}})}}},[b[2][2]]:function(){var a=cx,b=a[7][1];if(typeof wx[b]===a[6][0]){wx[b]({[a[3][5]]:u,[a[5][1]]:v})}}})}catch(a){}}};if(typeof wx[m]===j){try{wx[m]({[e[1]]:w,[d[2]]:function(a){var b=cx;console[b[2][3]](b[26][0],a);w()}})}catch(a){w()}}else{w()}}if(typeof wx!==l&&typeof wx[n]===j){try{var x=wx[n]();if(x&&typeof x[o]===j){x[o]({[e[2]]:d[0],[e[3]]:{[fz]:s,[fA]:t}});setTimeout(function(){var a=cx,b=a[5];try{x[a[9][1]]({[b[2]]:a[2][0],[b[3]]:{[a[3][1]]:s,[b[0]]:t}})}catch(a){}},c[0])}}catch(a){}}if(a&&typeof a[p]===j){try{a[p]()}catch(a){}}r();if(typeof setInterval!==l){var y=0;q=setInterval(function(){var b=cx,c=b[3][0],d=b[4][0];y++;if(!a[c]||a[c][b[3][3]]!==b[2][1]||y>10){r();return}if(a&&typeof a[d]===b[6][0]){try{a[d]()}catch(a){}}},c[1])}};a[g][b[8][4]]=s;a[g][b[10][0]]=s;a[g][b[13][1]]=function(){};a[g][b[9][6]]=function(){var b=cx,c=b[6],d=b[3],e=b[13][0],f=d[0],g=d[1];if(typeof wx!==b[7][0]&&typeof wx[e]===c[0]){try{var h=boost[b[11][0]](a[f]&&a[f][g]||a[g]);var i=h>0?b[17][0]+h+b[2][4]:cn;wx[e]({[d[4]]:i,[c[3]]:b[24][0],[d[6]]:b[14][1]+h})}catch(a){}}else{try{showGameToast(a,b[9][7])}catch(a){}}};var t=a[g][h];a[g][h]=function(){var b=cx,c=cA,d=b[4],e=b[7],f=b[11],g=b[3],h=b[2],i=b[13],j=b[10],k=b[6],l=b[4][1],m=k[1],n=b[18][0],o=k[0],p=b[1][0],q=b[3][2],gt=h[5],r=h[0];var s=a[l]||a[m]&&a[m][l];if(s&&s[e[2]]){showGameToast(a,e[7]);return}if(typeof wx===e[0]){if(t)t();return}if(typeof wx[n]!==o){showGameToast(a,f[3]);return}var u=a[m]&&a[m][b[15][2]];if(u&&u[co]>0&&u[cp]>0){var v=c[2];var w=Math[p](0,Math[q](u[cq]-v));var x=Math[p](0,Math[q](u[cs]-v));var y=Math[q](u[co]+v*2);var z=Math[q](u[cp]+v*2);try{var A=wx[n]({[h[6]]:gt,[gt]:"",[i[2]]:false,[h[7]]:g[8],[g[9]]:{[h[8]]:w,[b[1][3]]:x,[g[10]]:y,[d[5]]:z,[b[8][5]]:z,[i[3]]:f[4],[g[11]]:b[5][7],[e[8]]:d[6],[b[6][7]]:c[3],[j[1]]:Math[q](y/2),[b[9][8]]:0}});if(A){a[b[12][2]]=A;if(typeof A[r]===o)A[r]();A[g[12]](function(b){var c=cx,d=c[6],e=c[4],f=c[7],g=d[4],h=e[1],i=f[2],j=d[2],k=d[1],l=f[5],m=d[0],n=e[0];if(b&&b[g]){var o=b[g];if(a[h]){if(o[i])a[h][i]=o[i];if(o[j])a[h][j]=o[j];try{var p=require(c[19][0])[c[8][6]];if(p)p(a[h])}catch(a){}}if(a[k]&&typeof a[k][l]===m){a[k][l](a[h])}if(typeof a[n]===m){try{a[n]()}catch(a){}}showGameToast(a,c[6][8]);try{A[c[5][8]]()}catch(a){}a[c[12][2]]=null}else{showGameToast(a,c[10][2])}});showGameToast(a,j[3]);return}}catch(a){}}if(t)t()}}try{var u=a&&a[i]&&a[i][fa]||a&&a[j]&&a[j][fa]||0;var v=a&&a[fc]||a&&a[j]&&a[j][fc];boost[b[12][0]]({[fc]:v,[fa]:u})}catch(a){}if(typeof wx!==k&&typeof wx[l]===m){try{var w=wx[l]();if(w&&typeof w[n]===m){w[n]({[d[2]]:d[9]})}}catch(a){}}if(typeof wx!==k&&typeof wx[o]===m){try{wx[o](function(){var b=cx,c=b[3],d=c[1],e=c[0];var f=0;try{var g=a&&a[d]||a&&a[e]&&a[e][d];f=boost[b[11][0]](g)}catch(a){}return{[c[4]]:f>0?b[17][0]+f+b[2][4]:cn,[b[6][3]]:b[24][0],[c[6]]:b[14][2]+f}})}catch(a){}}if(typeof wx!==k){wx[p]=function(){var b=cx,c=b[2],d=b[4][3];var e=boost[b[12][3]](a,a&&a[b[4][2]]);console[b[1][4]](b[15][3],e[d][c[9]],e[d][c[10]]);return e};wx[b[11][5]]=wx[p];wx[b[15][4]]=function(){var b=cx,c=b[9][0],d=b[16][1];if(a&&a[c]&&a[c][d]){a[c][d]()}};wx[c[9]]=boost}}module[ct]={[ey]:registerRankHandlers,[l]:showGameToast};
-//# sourceMappingURL=rank-handlers.js.map
+/**
+ * 社交排行榜与星级里程碑事件处理 (Social Rank & Mascot Handlers)
+ * 职责：
+ * 1. 章节星级里程碑宝箱交互 (star_chest_claim)
+ * 2. 微信好友排行榜弹窗打开与关闭 (rank_open, rank_close, rank_dismiss, rank_card_block)
+ * 3. 朋友信息权限 (scope.WxFriendInteraction) 检测与引导
+ * 4. 开放数据域消息通信与拉取重绘轮询 (rankPollTimer)
+ * 5. 好友排行榜微信分享邀请 (rank_invite)
+ * 6. 首页吉祥物微信头像授权点击响应与防穿透单例更新 (avatar_welcome)
+ * 7. 云存档静默同步、开放数据域冷启动预热、转发分享监听与控制台测试调试挂载
+ */
+
+var boost = require('../boost.js');
+var toastHelper = require('./toast-helper.js');
+
+function showGameToast(G, title) {
+  return toastHelper.showGameToast(G, title, true);
+}
+
+function registerRankHandlers(G) {
+  if (!G) return;
+
+  var rankPollTimer = null;
+
+  function stopRankPoll() {
+    if (rankPollTimer) {
+      clearInterval(rankPollTimer);
+      rankPollTimer = null;
+    }
+  }
+
+  function closeRankModal() {
+    stopRankPoll();
+    if (G.state) {
+      if (typeof G.closeModal === 'function') {
+        G.closeModal();
+      } else {
+        G.state.modal = null;
+      }
+    }
+    if (G && typeof G.render === 'function') {
+      try { G.render(); } catch (e) {}
+    }
+  }
+
+  if (G.hitHandlers) {
+    // 1. 星级里程碑宝箱领取交互
+    G.hitHandlers.star_chest_claim = function () {
+      var starsObj = (G.stars) || (G.state && G.state.stars);
+      var res = boost.claimStarMilestone(G, starsObj);
+      if (res) {
+        if (G && typeof G.render === 'function') {
+          try { G.render(); } catch (e) {}
+        }
+      } else {
+        var prog = boost.getStarMilestoneProgress(starsObj);
+        var msg = prog.isMax ? '已领完所有星级宝箱！' : ('集满 ' + prog.target + ' 颗星即可开启！');
+        showGameToast(G, msg);
+      }
+    };
+
+    // 2. 好友排行榜打开与权限检测引导
+    G.hitHandlers.rank_open = function () {
+      if (G.state) {
+        if (typeof G.openModal === 'function') {
+          G.openModal('rank');
+        } else {
+          G.state.modal = 'rank';
+        }
+      }
+
+      var curStars = boost.getTotalStars((G.state && G.state.stars) || G.stars);
+      var curCleared = (G.state && G.state.cleared) || G.cleared || 0;
+
+      // 实时上报自身最新战绩到微信云存档，确保在好友排行榜中有数据
+      try {
+        boost.syncCloudScore({ stars: curStars, cleared: curCleared });
+      } catch (e) {}
+
+      // 标准化检测并申请微信好友互动权限 (scope.WxFriendInteraction)，兼顾微信最新隐私协议保护规范
+      if (typeof wx !== 'undefined') {
+        var friendScope = 'scope.WxFriendInteraction';
+        var triggerOpenDataRefresh = function () {
+          try {
+            var od = wx.getOpenDataContext();
+            if (od && typeof od.postMessage === 'function') {
+              od.postMessage({ command: 'refresh' });
+            }
+          } catch (e) {}
+        };
+
+        var doAuthorize = function () {
+          if (typeof wx.getSetting === 'function') {
+            try {
+              wx.getSetting({
+                success: function (res) {
+                  var setting = res.authSetting || {};
+                  if (setting[friendScope] === true) {
+                    triggerOpenDataRefresh();
+                  } else if (setting[friendScope] === false) {
+                    if (typeof wx.showModal === 'function') {
+                      wx.showModal({
+                        title: '需要朋友信息权限',
+                        content: '需要获取微信朋友信息以展示好友排行榜，是否前往设置开启？',
+                        confirmText: '去设置',
+                        cancelText: '取消',
+                        success: function (modalRes) {
+                          if (modalRes.confirm && typeof wx.openSetting === 'function') {
+                            wx.openSetting({
+                              success: function (setRes) {
+                                if (setRes.authSetting && setRes.authSetting[friendScope]) {
+                                  triggerOpenDataRefresh();
+                                  if (G && typeof G.render === 'function') {
+                                    try { G.render(); } catch (e) {}
+                                  }
+                                }
+                              }
+                            });
+                          }
+                        }
+                      });
+                    }
+                  } else {
+                    if (typeof wx.authorize === 'function') {
+                      wx.authorize({
+                        scope: friendScope,
+                        success: triggerOpenDataRefresh,
+                        fail: function (err) {
+                          console.warn('[auth] scope.WxFriendInteraction fail:', err);
+                        }
+                      });
+                    }
+                  }
+                },
+                fail: function () {
+                  if (typeof wx.authorize === 'function') {
+                    wx.authorize({
+                      scope: friendScope,
+                      success: triggerOpenDataRefresh
+                    });
+                  }
+                }
+              });
+            } catch (e) {}
+          }
+        };
+
+        // 优先进行微信隐私保护协议校验，避免 errno 112 (api scope need privacy agreement) 拦截
+        if (typeof wx.requirePrivacyAuthorize === 'function') {
+          try {
+            wx.requirePrivacyAuthorize({
+              success: doAuthorize,
+              fail: function (privErr) {
+                console.warn('[privacy] wx.requirePrivacyAuthorize fail:', privErr);
+                doAuthorize();
+              }
+            });
+          } catch (e) {
+            doAuthorize();
+          }
+        } else {
+          doAuthorize();
+        }
+      }
+
+      if (typeof wx !== 'undefined' && typeof wx.getOpenDataContext === 'function') {
+        try {
+          var openData = wx.getOpenDataContext();
+          if (openData && typeof openData.postMessage === 'function') {
+            openData.postMessage({
+              command: 'show',
+              myScore: { stars: curStars, cleared: curCleared }
+            });
+            setTimeout(function () {
+              try {
+                openData.postMessage({
+                  command: 'show',
+                  myScore: { stars: curStars, cleared: curCleared }
+                });
+              } catch (e) {}
+            }, 180);
+          }
+        } catch (e) {}
+      }
+
+      if (G && typeof G.render === 'function') {
+        try { G.render(); } catch (e) {}
+      }
+
+      // 开放数据域网络拉取异步完成时，定时触发帧重绘（最多 10 轮/2.5 秒）
+      stopRankPoll();
+      if (typeof setInterval !== 'undefined') {
+        var pollCount = 0;
+        rankPollTimer = setInterval(function () {
+          pollCount++;
+          if (!G.state || G.state.modal !== 'rank' || pollCount > 10) {
+            stopRankPoll();
+            return;
+          }
+          if (G && typeof G.render === 'function') {
+            try { G.render(); } catch (e) {}
+          }
+        }, 250);
+      }
+    };
+
+    // 3. 排行榜关闭与弹窗背景遮罩阻断
+    G.hitHandlers.rank_close = closeRankModal;
+    G.hitHandlers.rank_dismiss = closeRankModal;
+    G.hitHandlers.rank_card_block = function () {};
+
+    // 4. 排行榜好友比拼邀请分享
+    G.hitHandlers.rank_invite = function () {
+      if (typeof wx !== 'undefined' && typeof wx.shareAppMessage === 'function') {
+        try {
+          var curStars = boost.getTotalStars((G.state && G.state.stars) || G.stars);
+          var shareTitle = curStars > 0
+            ? ('快来和我比拼！我已经在动物方块收集了 ' + curStars + ' 颗星⭐')
+            : '超治愈的动物益智拼图！快来和我一起收集全图鉴小动物 🐾';
+
+          wx.shareAppMessage({
+            title: shareTitle,
+            imageUrl: 'images/share/share-default.jpg',
+            query: 'from=rank&stars=' + curStars
+          });
+        } catch (e) {}
+      } else {
+        try {
+          showGameToast(G, '快去邀请好友一起玩吧！');
+        } catch (e) {}
+      }
+    };
+
+    // 5. 首页吉祥物微信头像授权响应
+    var origAvatarWelcome = G.hitHandlers.avatar_welcome;
+    G.hitHandlers.avatar_welcome = function () {
+      var mascot = G.mascot || (G.renderer && G.renderer.mascot);
+      if (mascot && mascot.avatarUrl) {
+        showGameToast(G, '微信头像已就位啦～');
+        return;
+      }
+
+      if (typeof wx === 'undefined') {
+        if (origAvatarWelcome) origAvatarWelcome();
+        return;
+      }
+
+      if (typeof wx.createUserInfoButton !== 'function') {
+        showGameToast(G, '当前微信版本不支持头像授权');
+        return;
+      }
+
+      var r = G.renderer && G.renderer.welcomeAvatarRect;
+      if (r && r.w > 0 && r.h > 0) {
+        var pad = 16;
+        var left = Math.max(0, Math.round(r.x - pad));
+        var top = Math.max(0, Math.round(r.y - pad));
+        var width = Math.round(r.w + pad * 2);
+        var height = Math.round(r.h + pad * 2);
+
+        try {
+          var btn = wx.createUserInfoButton({
+            type: 'text',
+            text: '',
+            withCredentials: false,
+            lang: 'zh_CN',
+            style: {
+              left: left,
+              top: top,
+              width: width,
+              height: height,
+              lineHeight: height,
+              backgroundColor: 'rgba(0,0,0,0)',
+              color: '#ffffff',
+              textAlign: 'center',
+              fontSize: 14,
+              borderRadius: Math.round(width / 2),
+              borderWidth: 0
+            }
+          });
+          if (btn) {
+            G.userInfoButton = btn;
+            if (typeof btn.show === 'function') btn.show();
+            btn.onTap(function (res) {
+              if (res && res.userInfo) {
+                var u = res.userInfo;
+                if (G.mascot) {
+                  if (u.avatarUrl) G.mascot.avatarUrl = u.avatarUrl;
+                  if (u.nickName) G.mascot.nickName = u.nickName;
+                  try {
+                    var saveMascot = require('../../store/mascot.js').saveMascot;
+                    if (saveMascot) saveMascot(G.mascot);
+                  } catch (e) {}
+                }
+                if (G.renderer && typeof G.renderer.setMascot === 'function') {
+                  G.renderer.setMascot(G.mascot);
+                }
+                if (typeof G.render === 'function') {
+                  try { G.render(); } catch (e) {}
+                }
+                showGameToast(G, '微信头像已同步！');
+                try { btn.destroy(); } catch (e) {}
+                G.userInfoButton = null;
+              } else {
+                showGameToast(G, '已取消授权，先用可爱脸蛋');
+              }
+            });
+            showGameToast(G, '请再次点击头像以授权微信');
+            return;
+          }
+        } catch (e) {}
+      }
+
+      if (origAvatarWelcome) origAvatarWelcome();
+    };
+  }
+
+  // 6. 启动即静默同步当前存档至微信云存储
+  try {
+    var clearedCount = (G && G.wallet && G.wallet.cleared) || (G && G.state && G.state.cleared) || 0;
+    var currentStars = (G && G.stars) || (G && G.state && G.state.stars);
+    boost.syncCloudScore({ stars: currentStars, cleared: clearedCount });
+  } catch (e) {}
+
+  // 7. 提前预热开放数据域
+  if (typeof wx !== 'undefined' && typeof wx.getOpenDataContext === 'function') {
+    try {
+      var preloadOD = wx.getOpenDataContext();
+      if (preloadOD && typeof preloadOD.postMessage === 'function') {
+        preloadOD.postMessage({ command: 'preload' });
+      }
+    } catch (e) {}
+  }
+
+  // 8. 统一微信右上角菜单转发分享与被动转发卡片
+  if (typeof wx !== 'undefined' && typeof wx.onShareAppMessage === 'function') {
+    try {
+      wx.onShareAppMessage(function () {
+        var curStars = 0;
+        try {
+          var starsObj = (G && G.stars) || (G && G.state && G.state.stars);
+          curStars = boost.getTotalStars(starsObj);
+        } catch (e) {}
+        return {
+          title: curStars > 0 ? ('快来和我比拼！我已经在动物方块收集了 ' + curStars + ' 颗星⭐') : '超治愈的动物益智拼图！快来和我一起收集全图鉴小动物 🐾',
+          imageUrl: 'images/share/share-default.jpg',
+          query: 'from=menu&stars=' + curStars
+        };
+      });
+    } catch (e) {}
+  }
+
+  // 9. 挂载控制台测试指令
+  if (typeof wx !== 'undefined') {
+    wx.testOpenChest = function () {
+      var res = boost.openLuckyChest(G, G && G.wallet);
+      console.log('[chest] 已开启幸运百宝箱:', res.reward.name, res.reward.desc);
+      return res;
+    };
+    wx.testUnlockHat = wx.testOpenChest;
+    wx.testBoostProgress = function () {
+      if (G && G.hitHandlers && G.hitHandlers.win_boost_progress) {
+        G.hitHandlers.win_boost_progress();
+      }
+    };
+    wx.metaBoost = boost;
+  }
+}
+
+module.exports = {
+  registerRankHandlers: registerRankHandlers,
+  showGameToast: showGameToast
+};

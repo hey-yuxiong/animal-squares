@@ -1,2 +1,2017 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=58,p=4,q=4,r=96,s=21,t=79,u=42,v=61,w=80,x=76,y=8,z=55,A=67,B=46,C=73,D=28,E=82,F=54,G=45,H=15,I=46,J=41,K=54,L=3,M=70,N=33,O=28,P=5,Q=40,R=98,S=72,T=6,U=97,V=8,W=8,X=92,Y=60,Z=54,_0=73,_1=92,_2=34,_3=18,_4=7,_7=97,_8=5,_9=5,ba=88,bb=64,bc=52,bd=25,be=36,bf=71,bg=61,bh=33,bi=87,bj=36,bk=52,bl=39,bm=35,bn=49,bo=30,bp=19,bq=46,br=22,bs=87,bt=81,bu=17,bv=59,bw=47,bx=59,by=8,bz=29,bA=96,bB=81,bC=93,bD=3,bE=69,bF=10,bG=39,bH=5;var bI=c((bh+73+15)/3)>=c(e((a(15)+a(C)+a(bh))/3)),bJ=40*Q+bh*bh+bk*52>=bh*40+40*bk+bk*bh,bK=Z*54+K*K+bt*bt+t*79>=54*bt+79*54+81*54+Z*79,bL=g(2*a(f(p*o+T*47)))>g(a(4*p+6*6)+a(47*47+o*o)),bM=39*bl+5*5+42*u>=42*39+5*u+bl*_9,bN=87*87+3*bD+10*bF<bs*bF+3*87+10*bD,bO=c((E+28+5+R)/4)<c(e((a(28)+a(E)+a(R)+a(bH))/4)),bP=g(2*a(f(39*br+61*71)))<=g(a(bl*39+bg*bg)+a(22*22+71*bf)),bQ=96*96+bs*87+bF*10<10*87+87*r+96*10,bR=5*5+8*8+25*bd+G*45>=y*G+bH*y+45*25+25*bH,bS=g(2*a(f(v*82+41*71)))>g(a(J*J+v*v)+a(71*71+E*E)),bT=96*bA+w*80+61*bg+97*U>=80*61+61*96+96*97+U*w,bU=g(2*a(f(q*59+5*bH)))<=g(a(bH*bH+4*q)+a(bH*5+59*bx)),bV=g(2*a(f(54*bF+bj*36)))>g(a(bj*bj+Z*Z)+a(bF*bF+bj*bj)),bW=g(2*a(f(8*87+35*35)))<=g(a(bm*35+8*by)+a(bs*87+35*bm)),bX=c((bF+5+15)/3)>=c(e((a(_9)+a(bF)+a(H))/3)),bY=g(2*a(f(bG*bq+_7*97)))>g(a(bG*bG+_7*_7)+a(bq*bq+97*97)),bZ=B*B+bt*bt+bE*bE+8*8<69*bt+bt*8+46*69+W*46,b0=c((B+42+59)/3)>=c(e((a(B)+a(42)+a(59))/3)),b1=g(2*a(f(18*17+8*W)))<=g(a(W*8+18*_3)+a(W*W+17*17)),b2=47*47+by*8+H*H+C*73<C*8+8*H+bw*C+H*bw,b3=C*C+3*bD+bp*bp+_8*_8>=3*73+5*bD+73*bp+bp*5,b4=35*35+36*bj+30*30+54*54>=bo*35+K*30+bj*K+bm*bj,b5=c((18+40+_9+61)/4)>=c(e((a(Q)+a(bg)+a(5)+a(_3))/4)),b6=g(2*a(f(60*81+M*bF)))<=g(a(Y*60+70*M)+a(10*10+81*81)),b7=4*p+82*82+33*33+r*96<33*r+4*82+r*p+82*bh,b8=c((17+59+bt+15)/4)<c(e((a(59)+a(15)+a(81)+a(bu))/4)),b9=g(2*a(f(96*49+bt*40)))>g(a(96*r+81*bt)+a(49*bn+Q*Q)),ca=c((54+E+96)/3)<c(e((a(bA)+a(E)+a(K))/3)),cb=c((H+t+_3+bD)/4)<c(e((a(79)+a(_3)+a(H)+a(3))/4)),cc=c((5+O+T+59)/4)<c(e((a(T)+a(bx)+a(5)+a(28))/4)),cd=bm*35+o*o+_8*_8>=o*35+35*_8+5*58,ce=g(2*a(f(_4*_4+bs*5)))>g(a(7*_4+bs*87)+a(bH*bH+7*_4)),cf=g(2*a(f(S*97+10*36)))<=g(a(10*bF+72*S)+a(36*36+97*97)),cg=c((be+42+3)/3)<c(e((a(bD)+a(36)+a(42))/3)),ch=4*q+F*54+K*K<q*F+54*4+54*K,ci=c((_0+bd+55+bC)/4)>=c(e((a(bd)+a(55)+a(73)+a(bC))/4)),cj=c((36+96+J)/3)>=c(e((a(bA)+a(bj)+a(41))/3)),ck=bd*bd+52*52+q*q<52*q+25*bc+q*25,cl=c((8+5+21)/3)<c(e((a(8)+a(_9)+a(21))/3));var cm,cn,co,cp,cq,cs,ct,cu,cv,cw,cx,cy,cz,cA,cB,cC,cD,cE,cF,_5,_6,cG,cH,cI,cJ,cK,cL,cM,cN;var cZ,cO,cP,cQ,cR,cS,cT,cU;var cV,cW,cX;var cY,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,da,db,dc,dd,de,df,dg,dh;var di=+b1;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var dj={m:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var dk="";var dl=new Array(21);dk=dj.m("smKO来再块拼门入k_等中单简难较kodi4T4L3L",2);dl[0]=dk.s(2);dk=dj.m("gibBOJsbapopdappagnimwonyekdiu下不放golxampamtor",3);dl[1]=dk.s(3);dk=dj.m("tixeniamliecENONvgratolselurllecylopniojtroshsupffidemansworsloc",4);dl[2]=dk.s(4);dk=dj.m("rorreroolftnuocseulcecilssllecepahsylppa",5);dl[3]=dk.s(5);dk=dj.m("9-ylop8-ylop7-ylop6-ylop5-ylop4-ylop3-ylopSEPAHSthgieh2-ylop1-ylopylimafnosaerseceiphtgnel",6);dl[4]=dk.s(6);dk=dj.m("golatacstropxe61-ylop51-ylop41-ylop31-ylop21-ylop11-ylop01-ylopyarrAsi字数个一住盖要数格于等要字数字数个一盖能只fOxednielpmaxe",7);dl[5]=dk.s(7);dk=dj.m("tla-ylopnoitulos",8);dl[6]=dk.s(8);dk=dj.m("golatac--)1 tnaw( 2tla-ylopseulCyravslleCylopeziSepahsyfignirtsskooHeulcslleCeulc",9);dl[7]=dk.s(9);dk=dj.m("revocsid--elpmaSyloptAdniFylopxednIroloc",10);dl[8]=dk.s(10);dk=dj.m("SLEVEL_YLOPsrevoCtnuocslleCetatorylimaFepahsnruTeriuqer",11);dl[9]=dk.s(11);dk=dj.m("OFNI_TNAIRAVtArohcnAylopyarTekaMylopdevloSsIylopetadilaVyloplleCtsoHylop",12);dl[10]=dk.s(12);dk=dj.m("REDRO_TNAIRAVsj.stnairav/. tnuoc revoc selpmaSyfirevleveLrevocsid",13);dl[11]=dk.s(13);dk=dj.m("slleClacoLylopytreporPnwOsah",14);dl[12]=dk.s(14);dk=dj.m("xednIroFtnairavscirteMyarTylopeulCderevoCyloptnuoCelpmaSylop",15);dl[13]=dk.s(15);dk=dj.m("( KO selpmas ylopsleveLyloPgolatac",17);dl[14]=dk.s(17);dk=dj.m("spalrevo noitulos ",18);dl[15]=dk.s(18);dk=dj.m("sj.atad-slevel-ylop/.eceiPnoituloStxeNylop",21);dl[16]=dk.s(21);dk=dj.m("ypoc ortni ylop gnissimnoitulos dekcol on sah ",23);dl[17]=dk.s(23);dk=dj.m("gnitator tuohtiw elbavlos si ",29);dl[18]=dk.s(29);dk=dj.m("REDRO_TNAIRAV fo tuo yats tsum ylopelur eht yfsitas ton seod noitulos ",35);dl[19]=dk.s(35);dk=dj.m("elur kcolb-gib eht eb llits dluohs 31 level",43);dl[20]=dk.s(43);var dm="0,P,N,M,O,L,R,S,Q,T,U,W,X,V,b,a,Y,Z,A,PV&.K,e,B+,EP,Fe,0,s,k,c,y";function dn(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var dp=dn(dm);if(di){cm=dp[0];cn=dp[1];co=dp[2];cp=dp[3];cq=dp[4];cs=dp[5];ct=dp[6];cu=dp[7];cv=dp[8];cw=dp[9];cx=dp[10];cy=dp[11];cz=dp[12];cA=dp[13];cB=dp[14];cC=dp[15];cD=dp[16];cE=dl[3][3];cF=dl[3][0];_5="r";_6="c";cG=dl[4][0];cH=dl[2][4];cI="x";cJ=":";cK=dl[2][6];cL="+";cM="y";cN=",";cZ="v";cO="p";cP="?";cQ=dl[2][7];cR="窄";cS="高";cT=dl[1][3];cU=dl[7][2];cV="L";cW="T";cX=dl[5][13];cY=dl[2][14];c0=dl[2][11];c1=dl[5][1];c2=dl[7][8];c3=dl[3][7];c4=dl[5][14];c5=dl[8][3];c6=dl[11][3];c7=dl[11][4];c8=dl[19][1];c9=dl[13][3];da=dl[1][14];db=dl[20][0];dc=dl[10][5];dd=dl[17][1];de="\n";df=dl[2][15];dg=dl[14][1];dh=")"}di=0;dk=null;dm=null;function dq(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var dr=[3];var ds=[0];var dt=[5];var du=[cm,8,2,3,10,cn,9,5,co,0,6,7,1,cp,cq,4];var dv=[10];var dw=3;var dx=[8];var dy=[0,1];var dz=[0,1];var dA=0;var dB=0;var dC=[0,1];var dD=[1,0,2];var dE=[3,8,1,0,4,7,6,2,5];var dF=[6,cq,1,co,cp,9,cs,ct,4,3,10,8,2,0,5,cm,7,cn,cu];var dG=1;var dH=[0,cn,cv,3,5,cu,cp,6,cs,4,7,9,co,8,cm,ct,cw,1,cx,cy,cz,cq,10,2];if(b1)dr=[cx,co,cn,10,cz,cv,9,5,cA,1,0,cB,cu,7,cq,6,cs,2,cC,cp,cm,cw,8,4,cD,3,cy,ct];if(bP)ds=[0,3,7,6,9,4,8,2,5,1];if(bM)dt=[0,6,7,8,5,2,3,4,9,1];if(c((r+bf+bj+Y)/4)>=c(e((a(Y)+a(r)+a(bf)+a(bj))/4)))dq(du,cq,1);if(b0)dq(du,cm,cn);if(bZ)dq(du,cp,3);if(ci)dv=[9,10,3,1,7,8,0,4,cq,5,2,6];if(c((bg+y+v)/3)>=c(e((a(bg)+a(y)+a(v))/3)))dw+=1;if(g(2*a(f(z*z+bm*_8)))>g(a(bm*bm+z*z)+a(z*z+_8*_8)))dw+=0;if(ch)dq(dy,0,1);if(b0)dq(dy,0,1);if(G*G+C*C+D*D+O*O<D*O+G*D+O*C+C*G)dq(dz,0,1);if(bM)dq(dz,0,1);if(cd)dA=0;if(G*G+_3*_3+_9*_9>=_3*G+G*_9+_9*_3)dB=2;if(bU)dq(dC,1,0);if(b9)dq(dC,0,1);if(cd)dq(dD,0,1);if(bY)dq(dD,1,0);if(g(2*a(f(bd*bd+u*Z)))<=g(a(bd*bd+u*u)+a(bd*bd+Z*Z)))dq(dE,1,2);if(bV)dq(dE,2,3);if(b6)dq(dE,8,3);if(L*L+K*K+v*v+z*z>=z*L+K*v+L*K+v*z)dq(dF,cu,4);if(b0)dq(dF,8,cn);if(ch)dq(dF,5,cq);if(bR)dG+=2;if(b2)dG+=0;if(bT)dq(dH,cw,co);if(ci)dq(dH,cv,cs);if(bL)dq(dH,cq,9);var dI=dr[cE](0);var dJ=ds[cE](0);var dK=dt[cE](0);var dL=dv[cE](0);var dM=dA;var dN=dB;let discoverAndPrint,cellKey,shapeFamily,rotateCells,polyCoveredClue,polyCells,discoverLevel,polySample,polyTrayMetrics,polyIsSolved,polyLocalCells,polyNextSolutionPiece,polySampleCount,shapeCells,countCovers,verifySamples,polyMakeTray,clueOnPiece,polyFindAt,placementsFor,materialize,polyValidate,shapeSize,sortedPieceCells,polyAnchorAt,polyHostCell,occupiedMap,catalogPolyLevels;w0_l:for(let b of dI){switch(b){case 0:polyValidate=function(a,b,c){var d=dl,e=d[3],f=d[2],g=d[3][0];var h,i,j,k,l,m,n,o;w0_n:for(let p of dJ){switch(p){case 0:if(!a||!b||!SHAPES[b[e[1]]])return function(){var a=dl,_4b=a[0][4],_4c=a[4][2];let b;b={[_4b]:0,[_4c]:0};b[_4b]=false;b[_4c]=a[1][4];return b}[g]();break;case 1:return function(){var a=dl,_4e=a[0][4];let b;b={[_4e]:0};b[_4e]=true;return b}[g]();break;case 2:if(i>1)return function(){var a=dl,_4g=a[0][4],_4h=a[4][2];let b;b={[_4g]:0,[_4h]:0};b[_4g]=false;b[_4h]=a[5][2];return b}[g]();break;case 3:n=polyCells(b);break;case 4:for(m=0;m<o;m++){l=n[m];if(l[_5]<0||l[_6]<0||l[_5]>=a[f[1]]||l[_6]>=a[f[0]]){return function(){var a=dl,_4j=a[0][4],_4k=a[4][2];let b;b={[_4j]:0,[_4k]:0};b[_4j]=false;b[_4k]=a[1][4];return b}[g]()}if(k[cellKey(l[_5],l[_6])])return function(){var a=dl,_4m=a[0][4],_4n=a[4][2];let b;b={[_4m]:0,[_4n]:0};b[_4m]=false;b[_4n]=a[1][4];return b}[g]();j=a[e[4]][l[_5]][l[_6]];if(j!=null){i++;h=j}};break;case 5:if(h!==o)return function(){var a=dl,_4p=a[0][4],_4q=a[4][2];let b;b={[_4p]:0,[_4q]:0};b[_4p]=false;b[_4q]=a[5][3];return b}[g]();break;case 6:i=0,h=null;break;case 7:o=n[d[4][0]];break;case 8:if(i===0)return function(){var a=dl,_4s=a[0][4],_4t=a[4][2];let b;b={[_4s]:0,[_4t]:0};b[_4s]=false;b[_4t]=a[5][4];return b}[g]();break;case 9:k=occupiedMap(c||[]);break;default:break}}};break;case 1:occupiedMap=function(a){var b=dl,c=b[4][0];var d;d={};var e,f,g;for(e=0;e<a[c];e++){g=polyCells(a[e]);for(f=0;f<g[c];f++)d[cellKey(g[f][_5],g[f][_6])]=true}return d};break;case 2:catalogPolyLevels=function(a){var b=dl,c=b[0],d=b[2],e=b[4][0];var f,g;let h;h=function(a,b){var c=dl,d=c[4][0],e=c[2][4];if(b[d]>=3)j[e](b[c[3][3]]());if(b[d]>=6)return;var f;for(f=a;f<i[d];f++){b[e](i[f]);h(f,b);b[c[1][11]]()}};var i=[c[0],c[1],c[2]];var j=[];h(0,[]);f=[];g={};var k,l,m,n,o,p,q;for(k=0;k<j[e];k++){q=j[k];l=0;for(m=0;m<q[e];m++)l+=shapeSize(q[m]);for(m=3;m<=6;m++){if(l%m)continue;n=l/m;if(n<3||n>8||n<m)continue;o=m+cI+n+cJ+q[d[6]](cL);if(g[o])continue;p=discoverLevel(m,n,q,8,function(){var a=dl,_4E=a[9][0];let b;b={[_4E]:0};b[_4E]=true;return b}[b[3][0]]());if(!p)continue;g[o]=1;f[d[4]](p)}}f[d[5]](function(a,b){var c=dl,d=c[4],e=c[2],f=d[1],g=d[0],h=e[1],i=e[0];var j,k,l,m;l=a[f][g],j=b[f][g];k=a[h]*a[i],m=b[h]*b[i];if(l!==j)return l-j;if(k!==m)return k-m;if(a[i]!==b[i])return a[i]-b[i];return a[h]-b[h]});if(a&&f[e]>a)f[e]=a;return f};break;case 3:polyAnchorAt=function(a,b,c,d,e){var f=dl,g=f[2],h=f[3],i=f[2][8],j=f[4][0];var k,l,m,n,o,p,q,r;for(let s of dK){if(-1==s){}else if(0==s){if(!a||!b||!e||!e[i])return null;continue}else if(1==s){return function(){var a=dl,b=a[3][6];let c;c={[_5]:0,[_6]:0};c[_5]=Math[b](q-m);c[_6]=Math[b](o-k);return c}[h[0]]();continue}else if(2==s){n=0,p=0;continue}else if(3==s){for(r=0;r<l[j];r++){n+=l[r][0];p+=l[r][1]}continue}else if(4==s){m=n/l[j];continue}else if(5==s){l=rotateCells(shapeCells(b[h[1]]),b[f[1][0]]||0);continue}else if(6==s){o=(c-e[cI])/e[i];continue}else if(7==s){q=(d-e[cM])/e[i];continue}else if(8==s){if(o<-.75||q<-.75||o>a[g[0]]+.75||q>a[g[1]]+.75)return null;continue}if(9==s){k=p/l[j];continue}}};break;case 4:polyCoveredClue=function(a,b){var c=dl,d=c[3][4];var e,f,g,h,i;if(!a||!b)return null;f=polyCells(b);i=null;for(g=0;g<f[c[4][0]];g++){h=f[g];if(!a[d][h[_5]])continue;e=a[d][h[_5]][h[_6]];if(e!=null)i=e}return i};break;case 5:cellKey=function(a,b){return a+cN+b};break;case 6:sortedPieceCells=function(a){var b=dl,c=b[3];return a[c[2]][c[3]]()[b[2][5]](function(a,b){return a[_5]-b[_5]||a[_6]-b[_6]})};break;case 7:countCovers=function(a,b,c,d,e){var f=dl,g=f[3][0];let h,i;h=function(c){if(!k[c])k[c]=placementsFor(c,a,b,j);return k[c]};i=function(a,b,c){var e=dl,f=dp,g=e[4][0],j=e[12][0],k=e[0][8],o=e[3][2];var s,t,u;if(p>1&&q)return;if(a===l[g]){var v;v=0;var w;for(w in b)if(b[j](w))v++;if(v!==m)return;p++;if(!q){q=r[e[1][1]](function(a){return function(){var b=dl,_43=b[3][1],_44=b[1][0];let c;c={[_43]:0,[_44]:0,[_5]:0,[_6]:0};c[_43]=a[_43];c[_44]=a[_44];c[_5]=a[_5];c[_6]=a[_6];return c}[dl[3][0]]()})}return}u=l[a];t=h(u);s=a>0&&l[a-1]===u?r[a-1][k]+1:0;var x,y,z,A,B,C,D,E,F,G;w0_d:for(x=s;x<t[g];x++){for(let h of du){if(-1==h){}else if(0==h){for(z=0;z<y[o][g];z++)F[cellKey(y[o][z][_5],y[o][z][_6])]=true;continue}else if(1==h){y[k]=x;continue}else if(2==h){D=-1;continue}else if(3==h){for(z=0;z<y[o][g];z++){A=y[o][z];E=cellKey(A[_5],A[_6]);if(b[E]){C=true;break}if(n[j](E)){if(D>=0){C=true;break}D=n[E]}}continue}else if(4==h){r[a]=y;continue}else if(5==h){F={};continue}else if(6==h){G=c[e[3][3]]();continue}else if(7==h){C=false;continue}else if(8==h){G[D]=1;continue}else if(9==h){if(d[D][cZ]!==y[o][g])continue w0_d;continue}else if(10==h){if(C||D<0)continue w0_d;continue}else if(f[4]==h){i(a+1,F,G);continue}else if(f[2]==h){for(B in b)if(b[j](B))F[B]=true;continue}else if(f[1]==h){if(c[D])continue w0_d;continue}else if(f[3]==h){if(p>1&&q)return;continue}else if(f[0]==h){y=t[x];continue}}}};var j=e?function(){let a={[dp[17]]:0};a[0]=true;return a}[g]():null;var k={};var l=c[f[3][3]]()[f[2][5]]();var m=a*b;var n={};var o;for(o=0;o<d[f[4][0]];o++)n[cellKey(d[o][_5],d[o][_6])]=o;var p=0;var q=null;var r=[];i(0,{},d[f[1][1]](function(){return 0}));return function(){var a=dl,_48=a[3][5],_49=a[5][0];let b;b={[_48]:0,[_49]:0};b[_48]=p;b[_49]=q;return b}[g]()};break;case 8:polyMakeTray=function(a){var b=dl,c=b[4];var d,e;d=a&&a[c[1]]||[];e=[];var f;for(f=0;f<d[c[0]];f++){e[b[2][4]](function(){var a=dl,b=a[1],_5e=b[5],_5f=a[3][1],_5g=b[0],_5h=a[8][0];let c;c={[_5e]:0,[_5f]:0,[_5g]:0,[_5h]:0};c[_5e]=cO+f;c[_5f]=d[f][_5f];c[_5g]=0;c[_5h]=f;return c}[b[3][0]]())}return e};break;case 9:polyHostCell=function(a){var b=dl,c=dp,d=b[4][0];var e,f,g,h,i,j;if(!a||!a[d])return null;h=0,i=0;for(f=0;f<a[d];f++){h+=a[f][_5];i+=a[f][_6]}h/=a[d];i/=a[d];j=a[0];e=c[18];for(f=0;f<a[d];f++){g=(a[f][_5]-h)*(a[f][_5]-h)+(a[f][_6]-i)*(a[f][_6]-i);if(g<e-1e-9||Math[b[1][12]](g-e)<1e-9&&(a[f][_5]<j[_5]||a[f][_5]===j[_5]&&a[f][_6]<j[_6])){e=g;j=a[f]}}return function(){let a;a={[_5]:0,[_6]:0};a[_5]=j[_5];a[_6]=j[_6];return a}[b[3][0]]()};break;case 10:rotateCells=function(a,b){var c=dl,d=dp,e=d[18],f=c[4][0],g=c[2][4];var h,i;h=(b%4+4)%4;i=a;var j,k,l,m,n,o,p,q,r;for(j=0;j<h;j++){r=[];for(k=0;k<i[f];k++){l=i[k][0];m=i[k][1];n=m;o=-l;r[g]([n,o])}i=r}p=e;q=e;for(k=0;k<i[f];k++){if(i[k][0]<p)p=i[k][0];if(i[k][1]<q)q=i[k][1]}r=[];for(k=0;k<i[f];k++)r[g]([i[k][0]-p,i[k][1]-q]);return r};break;case cq:clueOnPiece=function(a,b,c){var d=dl,e=d[3][2];var f;f=a[e][0];var g,h;for(g=1;g<a[e][d[4][0]];g++){h=a[e][g];if(h[_5]<f[_5]||h[_5]===f[_5]&&h[_6]<f[_6])f=h}return function(){var b=dl,_5q=b[3][1];let c;c={[_5]:0,[_6]:0,[cZ]:0,[_5q]:0};c[_5]=f[_5];c[_6]=f[_6];c[cZ]=a[b[3][2]][b[4][0]];c[_5q]=a[_5q];return c}[d[3][0]]()};break;case co:shapeSize=function(a){return shapeCells(a)[dl[4][0]]};break;case cn:shapeFamily=function(a){return SHAPES[a]&&SHAPES[a][dl[4][3]]||cP};break;case cp:materialize=function(a){var b=dl,c=b[2];var d,e;d=[];var f,g,h;for(f=0;f<a[c[1]];f++){d[f]=[];for(g=0;g<a[c[0]];g++)d[f][g]=null}e=a[b[7][0]]||[];for(h=0;h<e[b[4][0]];h++){d[e[h][_5]][e[h][_6]]=e[h][cZ]}return function(){var b=dl,c=dp,e=b[0],f=b[2],_5w=b[4][1],g=b[1][1],_5y=f[1],_5z=b[7][1],_5A=f[9],_5B=b[6][0],_5C=f[2],_5D=f[0],_5E=b[3][4],_5F=b[0][3],_5G=f[3];let h;w0_B:for(let f of dL){switch(f){case 0:h[_5w]=a[_5w][g](function(a){return function(){var b=dl,c=b[3][1];let d;d=function(){var a=dl,_5I=a[3][1];let b;b={[_5I]:0};b[_5I]=0;return b}[b[3][0]]();d[c]=a[c];return d}[dl[3][0]]()});break;case 1:h[_5y]=a[_5y];break;case 2:h[_5z]=null;break;case 3:h[_5A]=b[2][7];break;case 4:h[_5B]=(a[_5B]||[])[g](function(a){return function(){var b=dl,c=b[3][1],d=b[1][0];let e;e=function(){var a=dl,_5M=a[3][1],_5N=a[1][0];let b;b={[_5M]:0,[_5N]:0,[_5]:0,[_6]:0};b[_5M]=0;b[_5N]=0;b[_5]=0;b[_6]=0;return b}[b[3][0]]();e[c]=a[c];e[d]=a[d];e[_5]=a[_5];e[_6]=a[_6];return e}[dl[3][0]]()});break;case 5:h[_5C]=a[_5C]||e[10];break;case 6:return h;break;case 7:h[_5D]=a[_5D];break;case 8:h[_5E]=d;break;case 9:h={[_5F]:0,[_5A]:0,[_5y]:0,[_5D]:0,[_5E]:0,[_5w]:0,[_5B]:0,[_5G]:0,[_5C]:0,[_5z]:0};break;case 10:h[_5F]=a[_5F];break;case c[4]:h[_5G]=a[_5G]||e[6];break;default:break}}}[b[3][0]]()};break;case cm:polySample=function(a){var b;b=POLY_LEVELS[(a|0)%POLY_LEVELS[dl[4][0]]];return materialize(b)};break;case cu:placementsFor=function(a,b,c,d){var e=dl,f=e[2],g=e[4][0],h=e[2][4],i=e[3][0];var j,k;k=[];j={};var l,m,n,o,p,q,r,s,t,u,v;for(l=0;l<4;l++){if(d&&!d[l])continue;m=rotateCells(shapeCells(a),l);o=0;p=0;for(n=0;n<m[g];n++){if(m[n][0]>o)o=m[n][0];if(m[n][1]>p)p=m[n][1]}for(q=0;q<=b-(o+1);q++){for(r=0;r<=c-(p+1);r++){u=[];t=[];for(n=0;n<m[g];n++){u[h](function(){let a;a={[_5]:0,[_6]:0};a[_5]=m[n][0]+q;a[_6]=m[n][1]+r;return a}[i]());t[h]((m[n][0]+q)*c+(m[n][1]+r))}t[f[5]](function(a,b){return a-b});v=t[f[6]](cN);if(j[v])continue;j[v]=1;s=function(){var b=dl,c=b[3],d=b[1],_5Z=c[1],_50=d[0],_51=c[2],_52=d[6];let e;e={[_5Z]:0,[_50]:0,[_5]:0,[_6]:0,[_51]:0,[_52]:0};e[_5Z]=a;e[_50]=l;e[_5]=q;e[_6]=r;e[_51]=u;e[_52]=a+cJ+v;return e}[i]();k[h](s)}}}return k};break;case cs:discoverLevel=function(b,d,f,g,h){var i=dl,j=dp,k=i[3][3],l=i[4][0],m=i[1][1];if(c((B+bu+bB)/3)>=c(e((a(bB)+a(bu)+a(B))/3)))dx=[10,8,6,1,2,5,0,9,3,7,4];var n=dx[k](0);var o,p;let q,r,s,t;let u=0,v=dw;w0_q:while(u<5){++u;switch(v){case 0:h=h||{};v=4;break;case 3:s=function(a,b){return function(){let c;c={[_5]:0,[_6]:0,[cZ]:0};c[_5]=a[_5];c[_6]=a[_6];c[cZ]=b;return c}[dl[3][0]]()};v=1;break;case 4:t=function(a){if(!z[a])z[a]=placementsFor(a,b,d,null);return z[a]};v=2;break;case 1:q=function(a){var c=dl,e=c[3],g=e[5],h=e[0];var i,j,k;k=countCovers(b,d,f,a,false);if(k[g]!==1||!k[c[5][0]])return null;if(w&&countCovers(b,d,f,a,true)[g]!==0)return null;i=function(){var a=dl,b=a[0],_6d=b[0],_6e=b[1],_6f=b[2];let c;c={[_6d]:0,[_6e]:0,[_6f]:0};c[_6d]=0;c[_6e]=1;c[_6f]=2;return c}[h]();j=f[c[3][3]]()[c[2][5]](function(a,b){return i[a]-i[b]||(a<b?-1:1)});return function(){var c=dl,e=c[2],_6i=e[1],_6j=e[0],_6k=c[4][1],_6l=c[6][0],_6m=c[7][0],f=c[1][1];let g;g={[_6i]:0,[_6j]:0,[_6k]:0,[_6l]:0,[_6m]:0};g[_6i]=b;g[_6j]=d;g[_6k]=j[f](function(a){return function(){var b=dl,c=b[3];let d;d=function(){var a=dl,_6p=a[3][1];let b;b={[_6p]:0};b[_6p]=0;return b}[c[0]]();d[c[1]]=a;return d}[dl[3][0]]()});g[_6l]=k[c[5][0]];g[_6m]=a[f](function(a){return function(){let b;b=function(){let a;a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();b[_5]=a[_5];b[_6]=a[_6];b[cZ]=a[cZ];return b}[dl[3][0]]()});return g}[h]()};v=0;break;case 2:r=function(a,b){var c=dl,d=c[4][0],e=c[0][8],f=c[3][2];var g,h,i;if(D[d]>=F)return;if(a===y[d]){D[c[2][4]](E[c[1][1]](function(a){return function(){var b=dl,c=b[3],_6y=c[1],_6z=b[1][0],_6A=c[2];let d;d={[_6y]:0,[_6z]:0,[_5]:0,[_6]:0,[_6A]:0};d[_6y]=a[_6y];d[_6z]=a[_6z];d[_5]=a[_5];d[_6]=a[_6];d[_6A]=a[_6A];return d}[dl[3][0]]()}));return}g=y[a];i=t(g);h=a>0&&y[a-1]===g?E[a-1][e]+1:0;var j,k,l,m,o,p;w0_f:for(j=h;j<i[d];j++){for(let g of n){if(-1==g){}if(0==g){for(l=0;l<k[f][d];l++)o[cellKey(k[f][l][_5],k[f][l][_6])]=true;continue}else if(1==g){if(m)continue w0_f;continue}else if(2==g){o={};continue}else if(3==g){E[a]=k;continue}else if(4==g){if(D[d]>=F)return;continue}else if(5==g){for(p in b)if(b[c[12][0]](p))o[p]=true;continue}else if(6==g){for(l=0;l<k[f][d];l++){p=cellKey(k[f][l][_5],k[f][l][_6]);if(b[p]){m=true;break}}continue}else if(7==g){r(a+1,o);continue}else if(8==g){m=false;continue}else if(9==g){k[e]=j;continue}else if(10==g){k=i[j];continue}}}};v=3;break;default:break}}var w=h[i[9][0]]!==false;w0_t:for(let a of dy){switch(a){case 0:o=0;break;case 1:p=b*d;break;default:break}}var x;for(let a of dz){if(-1==a){}else if(0==a){if(o!==p)return null;continue}else if(1==a){for(x=0;x<f[l];x++)o+=shapeSize(f[x]);continue}}var y=f[k]()[i[2][5]]();var z={};let A=0,C=dM;w0_w:while(A<1){++A;switch(C){case 0:;C=0;break;default:break}}var D=[];var E=[];var F=g||j[15];let G=0,H=dN;w0_y:while(G<4){++G;switch(H){case 1:;H=2;break;case 0:r(0,{});H=3;break;case 2:;H=0;break;case 3:;H=1;break;default:break}}var I,J,K;for(let a of dC){if(-1==a){}else if(0==a){return null;continue}if(1==a){for(I=0;I<D[l];I++){var L,M,N,O;O=D[I];L=O[m](sortedPieceCells);N=L[m](function(a){return s(a[0],a[dl[4][0]])});M=q(N);if(M)return M;if(h[i[7][5]]===false)continue;for(J=0;J<L[l];J++){for(K=1;K<L[J][l];K++){var P;P=N[m](function(a){return function(){let b;b={[_5]:0,[_6]:0,[cZ]:0};b[_5]=a[_5];b[_6]=a[_6];b[cZ]=a[cZ];return b}[dl[3][0]]()});P[J]=s(L[J][K],L[J][l]);M=q(P);if(M)return M}}}continue}}};break;case ct:discoverAndPrint=function(){var a=dl,b=dp,c=a[4],d=a[0],e=a[1],f=a[2],g=a[3][0],h=e[7],i=f[1],j=f[0],k=e[3];var l;l=[function(){var a=dl,b=a[2],c=a[0],_6E=b[1],_6F=b[0],_6G=a[4][1],_6H=c[3],_6I=b[2],d=c[1],e=c[2];let f;f={[_6E]:0,[_6F]:0,[_6G]:0,[_6H]:0,[_6I]:0};f[_6E]=4;f[_6F]=4;f[_6G]=[d,d,e,e];f[_6H]=a[4][4];f[_6I]=a[0][9];return f}[g](),function(){var a=dl,b=a[0],c=a[2],_6Y=c[1],_6Z=c[0],_60=a[4][1],_61=b[3],_62=c[2],d=b[1],e=b[2];let f;f={[_6Y]:0,[_6Z]:0,[_60]:0,[_61]:0,[_62]:0};f[_6Y]=4;f[_6Z]=5;f[_60]=[b[0],d,d,e,e];f[_61]=a[4][5];f[_62]=b[11];return f}[g](),function(){var a=dl,b=a[2],c=a[0],_68=b[1],_69=b[0],_7a=a[4][1],_7b=c[3],_7c=b[2],d=c[1];let e;e={[_68]:0,[_69]:0,[_7a]:0,[_7b]:0,[_7c]:0};e[_68]=3;e[_69]=4;e[_7a]=[d,d,a[0][2]];e[_7b]=a[6][1];e[_7c]=cR;return e}[g](),function(){var a=dl,b=a[2],c=a[0],_7h=b[1],_7i=b[0],_7j=a[4][1],_7k=c[3],_7l=b[2],d=c[0],e=c[2];let f;f={[_7h]:0,[_7i]:0,[_7j]:0,[_7k]:0,[_7l]:0};f[_7h]=5;f[_7i]=4;f[_7j]=[d,d,a[0][1],e,e];f[_7k]=a[7][6];f[_7l]=cS;return f}[g]()];var m,n;for(m=0;m<l[c[0]];m++){var o;o=Date[h]();n=discoverLevel(l[m][i],l[m][j],l[m][c[1]],b[19]);console[k](a[1][13],l[m][d[3]],l[m][i]+cI+l[m][j],n?d[12]:a[2][12],Date[h]()-o+d[13]);if(n)console[k](JSON[a[7][2]](n,null,2))}};break;case cv:polyCells=function(a){var b=dl;var c,d;c=polyLocalCells(a);d=[];var e;for(e=0;e<c[b[4][0]];e++){d[b[2][4]](function(){let b;b={[_5]:0,[_6]:0};b[_5]=c[e][0]+a[_5];b[_6]=c[e][1]+a[_6];return b}[b[3][0]]())}return d};break;case cw:polySampleCount=function(){return POLY_LEVELS[dl[4][0]]};break;case cz:polyLocalCells=function(a){var b=dl;return rotateCells(shapeCells(a[b[3][1]]),a[b[1][0]]||0)};break;case cx:shapeCells=function(a){var b;b=SHAPES[a];if(!b)return[];return b[dl[3][2]]};break;case cy:verifySamples=function(){var a=dl,b=a[3],c=a[2],d=a[4][0],e=a[6][0],f=c[4],g=a[0][3],h=c[1],i=c[0],j=a[3][5];var k;k=[];var l,m,n,o,p,q,r,s,t,u;w0_k:for(l=0;l<POLY_LEVELS[d];l++){w0_E:for(let b of dD){switch(b){case 0:m=polySample(l);break;case 1:if(!m[e]||!m[e][d]){k[f](m[g]+a[17][0]);continue w0_k};break;case 2:n=[];break;default:break}}var v,w;w0_G:for(let c of dE){switch(c){case 0:for(r=0;r<m[e][d];r++){s=polyCells(m[e][r]);for(w=0;w<s[d];w++){t=cellKey(s[w][_5],s[w][_6]);if(u[t])k[f](m[g]+a[15][0]);u[t]=1}};break;case 1:o=m[a[4][1]][a[1][1]](function(a){return a[dl[3][1]]});break;case 2:u={};break;case 3:for(v=0;v<m[h];v++){for(w=0;w<m[i];w++){if(m[b[4]][v][w]!=null)n[f](function(){let a;a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=v;a[_6]=w;a[cZ]=m[dl[3][4]][v][w];return a}[b[0]]())}};break;case 4:if(p[j]!==1)k[f](m[g]+a[11][2]+p[j]+a[7][7]);break;case 5:p=countCovers(m[h],m[i],o,n,false);break;case 6:if(q[j]!==0)k[f](m[g]+a[18][0]);break;case 7:q=countCovers(m[h],m[i],o,n,true);break;case 8:if(!polyIsSolved(m,m[e]))k[f](m[g]+a[19][0]);break;default:break}}}return k};break;case cC:polyTrayMetrics=function(a,b){var c=dl,d=dp,e=c[1],f=d[23],g=d[24],h=e[2],i=e[8],j=c[3][6];var k,l,m,n,o,p,q;k=Math[h](0,a|0);o=d[7];p=8;n=Math[h](d[20],Math[i](b||d[21],d[22])-o*2);q=f;l=Math[h](1,k||1);if(k>0){var r;r=Math[j]((n-p*(k-1))/k);if(r>=g)q=Math[i](f,r);else if(r>=d[25])q=r;else{l=Math[h](1,Math[j]((n+p)/(g+p)));q=g}}m=Math[h](1,Math[c[2][13]]((k||1)/l));return function(){var a=dl,b=dp,c=a[2],d=a[1],_7I=c[10],_7J=d[9],_7K=d[10],_7L=c[0],_7M=c[1],_7N=a[4][6];let e;e={[_7I]:0,[_7J]:0,[_7K]:0,[_7L]:0,[_7M]:0,[_7N]:0};e[_7I]=q;e[_7J]=p;e[_7K]=o;e[_7L]=l;e[_7M]=m;e[_7N]=b[26]+m*(q+b[6]);return e}[c[3][0]]()};break;case cD:polyNextSolutionPiece=function(a,b){var c=dl,d=c[2],e=c[6][0],f=c[4][0],g=c[1][1],h=d[5],i=d[6],j=c[3][1];var k,l;if(!a||!a[e])return null;l={};var m,n,o;for(m=0;m<(b||[])[f];m++){n=polyCells(b[m]);o=n[g](function(b){return b[_5]*a[dl[2][0]]+b[_6]})[h](function(a,b){return a-b})[i](cN);l[b[m][j]+cJ+o]=(l[b[m][j]+cJ+o]||0)+1}k={};for(m=0;m<a[e][f];m++){var p;n=polyCells(a[e][m]);o=a[e][m][j]+cJ+n[g](function(b){return b[_5]*a[dl[2][0]]+b[_6]})[h](function(a,b){return a-b})[i](cN);p=k[o]||0;if((l[o]||0)>p){k[o]=p+1;continue}return function(){var b=dl,_7X=b[3][1],_7Y=b[1][0],c=b[6][0];let d;d={[_7X]:0,[_7Y]:0,[_5]:0,[_6]:0};d[_7X]=a[c][m][_7X];d[_7Y]=a[c][m][_7Y];d[_5]=a[c][m][_5];d[_6]=a[c][m][_6];return d}[c[3][0]]()}return null};break;case cB:polyIsSolved=function(a,b){var c=dl,d=c[2],e=d[1],f=d[0],g=c[4][0];var h,i,j;if(!a||a[d[9]]!==d[7])return false;i=a[e]*a[f];h={};j=0;var k,l,m,n,o;if(!b||!b[g])return false;for(k=0;k<b[g];k++){o=[];for(l=0;l<b[g];l++)if(l!==k)o[d[4]](b[l]);if(!polyValidate(a,b[k],o)[c[0][4]])return false;m=polyCells(b[k]);for(l=0;l<m[g];l++){n=cellKey(m[l][_5],m[l][_6]);if(h[n])return false;h[n]=true;j++}}if(j!==i)return false;var p,q;for(p=0;p<a[e];p++){for(q=0;q<a[f];q++){if(a[c[3][4]][p][q]!=null&&!h[cellKey(p,q)])return false}}return true};break;case cA:polyFindAt=function(a,b,c){var d=dl,e=d[4][0];var f;f=cellKey(b,c);var g,h,i;for(g=(a?a[e]:0)-1;g>=0;g--){i=polyCells(a[g]);for(h=0;h<i[e];h++){if(cellKey(i[h][_5],i[h][_6])===f)return g}}return-1};break;default:break}}var SHAPES=function(){var a=dl,b=a[0],_79=b[0],_8a=b[1],_8b=b[2],c=a[3][0];let d={[_79]:0,[_8a]:0,[_8b]:0};d[_79]=function(){var a=dl,b=a[3];let c=function(){var a=dl,_8e=a[4][3],_8f=a[3][2];let b={[_8e]:0,[_8f]:0};b[_8e]=0;b[_8f]=0;return b}[b[0]]();c[a[4][3]]=cV;c[b[2]]=[[0,0],[1,0],[1,1]];return c}[c]();d[_8a]=function(){var a=dl,b=a[3];let c=function(){var a=dl,_8j=a[4][3],_8k=a[3][2];let b={[_8j]:0,[_8k]:0};b[_8j]=0;b[_8k]=0;return b}[b[0]]();c[a[4][3]]=cV;c[b[2]]=[[0,0],[1,0],[2,0],[2,1]];return c}[c]();d[_8b]=function(){var a=dl,b=a[3];let c=function(){var a=dl,_8o=a[4][3],_8p=a[3][2];let b={[_8o]:0,[_8p]:0};b[_8o]=0;b[_8p]=0;return b}[b[0]]();c[a[4][3]]=cW;c[b[2]]=[[0,0],[0,1],[0,2],[1,1]];return c}[c]();return d}[cF]();for(let a of dF){if(-1==a){}else if(0==a){continue}else if(1==a){continue}else if(2==a){continue}else if(3==a){continue}else if(4==a){continue}else if(5==a){continue}else if(6==a){continue}else if(7==a){continue}if(8==a){continue}else if(9==a){continue}else if(10==a){continue}else if(cq==a){continue}else if(co==a){continue}if(cn==a){continue}else if(cp==a){continue}else if(cm==a){continue}else if(cu==a){continue}else if(cs==a){continue}else if(ct==a){continue}}var POLY_LEVELS=function(){var a=dl,b=a[3][0];try{var c=require(a[16][1]);if(Array[a[5][5]](c)&&c[a[4][0]]>=dp[27])return c}catch(a){}return[function(){var a=dl,b=a[0],c=a[2],_8x=a[0][3],_8y=c[2],_8z=c[3],_8A=c[1],_8B=c[0],_8C=a[4][1],_8D=a[6][0],_8E=a[7][0],d=a[3][0];let e={[_8x]:0,[_8y]:0,[_8z]:0,[_8A]:0,[_8B]:0,[_8C]:0,[_8D]:0,[_8E]:0};e[_8x]=a[4][4];e[_8y]=b[9];e[_8z]=b[6];e[_8A]=3;e[_8B]=4;e[_8C]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,_8H=a[3][1];let b={[_8H]:0};b[_8H]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[d](),function(){var a=dl,b=a[3];let c=function(){var a=dl,_8L=a[3][1];let b={[_8L]:0};b[_8L]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[d](),function(){var a=dl,b=a[3];let c=function(){var a=dl,_8P=a[3][1];let b={[_8P]:0};b[_8P]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[d]()];e[_8D]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,_8T=a[3][1],_8U=a[1][0];let b={[_8T]:0,[_8U]:0,[_5]:0,[_6]:0};b[_8T]=0;b[_8U]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=1;c[_5]=0;c[_6]=0;return c}[d](),function(){var a=dl,b=a[3];let c=function(){var a=dl,_8Y=a[3][1],_8Z=a[1][0];let b={[_8Y]:0,[_8Z]:0,[_5]:0,[_6]:0};b[_8Y]=0;b[_8Z]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=1;c[_5]=0;c[_6]=2;return c}[d](),function(){var a=dl,b=a[3];let c=function(){var a=dl,_83=a[3][1],_84=a[1][0];let b={[_83]:0,[_84]:0,[_5]:0,[_6]:0};b[_83]=0;b[_84]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=2;c[_5]=1;c[_6]=0;return c}[d]()];e[_8E]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=4;return a}[d](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=3;a[cZ]=4;return a}[d](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=1;a[cZ]=4;return a}[d]()];return e}[b](),function(){var a=dl,b=a[0],c=a[2],_9a=b[3],_9b=c[2],_9c=c[3],_9d=c[1],_9e=c[0],_9f=a[4][1],_9g=a[6][0],_9h=a[7][0],d=b[6],e=a[3][0];let f={[_9a]:0,[_9b]:0,[_9c]:0,[_9d]:0,[_9e]:0,[_9f]:0,[_9g]:0,[_9h]:0};f[_9a]=a[4][5];f[_9b]=d;f[_9c]=d;f[_9d]=3;f[_9e]=4;f[_9f]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,_9l=a[3][1];let b={[_9l]:0};b[_9l]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,_9p=a[3][1];let b={[_9p]:0};b[_9p]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,_9t=a[3][1];let b={[_9t]:0};b[_9t]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,_9x=a[3][1];let b={[_9x]:0};b[_9x]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e]()];f[_9g]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,_9B=a[3][1],_9C=a[1][0];let b={[_9B]:0,[_9C]:0,[_5]:0,[_6]:0};b[_9B]=0;b[_9C]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=1;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,_9G=a[3][1],_9H=a[1][0];let b={[_9G]:0,[_9H]:0,[_5]:0,[_6]:0};b[_9G]=0;b[_9H]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=1;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,_9L=a[3][1],_9M=a[1][0];let b={[_9L]:0,[_9M]:0,[_5]:0,[_6]:0};b[_9L]=0;b[_9M]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=2;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,_9Q=a[3][1],_9R=a[1][0];let b={[_9Q]:0,[_9R]:0,[_5]:0,[_6]:0};b[_9Q]=0;b[_9R]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=2;c[_5]=0;c[_6]=2;return c}[e]()];f[_9h]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=0;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=2;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=2;a[cZ]=3;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],_9X=b[3],_9Y=c[2],_9Z=c[3],_90=c[1],_91=c[0],_92=a[4][1],_93=a[6][0],_94=a[7][0],d=b[6],e=a[3][0];let f={[_9X]:0,[_9Y]:0,[_9Z]:0,[_90]:0,[_91]:0,[_92]:0,[_93]:0,[_94]:0};f[_9X]=a[4][8];f[_9Y]=d;f[_9Z]=d;f[_90]=3;f[_91]=5;f[_92]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,_98=a[3][1];let b={[_98]:0};b[_98]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bac=a[3][1];let b={[bac]:0};b[bac]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bag=a[3][1];let b={[bag]:0};b[bag]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bak=a[3][1];let b={[bak]:0};b[bak]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e]()];f[_93]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bao=a[3][1],bap=a[1][0];let b={[bao]:0,[bap]:0,[_5]:0,[_6]:0};b[bao]=0;b[bap]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=0;c[_6]=1;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bat=a[3][1],bau=a[1][0];let b={[bat]:0,[bau]:0,[_5]:0,[_6]:0};b[bat]=0;b[bau]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=0;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bay=a[3][1],baz=a[1][0];let b={[bay]:0,[baz]:0,[_5]:0,[_6]:0};b[bay]=0;b[baz]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=3;c[_5]=1;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,baD=a[3][1],baE=a[1][0];let b={[baD]:0,[baE]:0,[_5]:0,[_6]:0};b[baD]=0;b[baE]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=0;c[_5]=0;c[_6]=2;return c}[e]()];f[_94]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=1;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=4;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=2;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],baK=b[3],baL=c[2],baM=c[3],baN=c[1],baO=c[0],baP=a[4][1],baQ=a[6][0],baR=a[7][0],d=b[6],e=a[3][0];let f={[baK]:0,[baL]:0,[baM]:0,[baN]:0,[baO]:0,[baP]:0,[baQ]:0,[baR]:0};f[baK]=a[4][9];f[baL]=d;f[baM]=d;f[baN]=4;f[baO]=4;f[baP]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,baV=a[3][1];let b={[baV]:0};b[baV]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,baZ=a[3][1];let b={[baZ]:0};b[baZ]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,ba3=a[3][1];let b={[ba3]:0};b[ba3]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,ba7=a[3][1];let b={[ba7]:0};b[ba7]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e]()];f[baQ]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bbb=a[3][1],bbc=a[1][0];let b={[bbb]:0,[bbc]:0,[_5]:0,[_6]:0};b[bbb]=0;b[bbc]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=0;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bbg=a[3][1],bbh=a[1][0];let b={[bbg]:0,[bbh]:0,[_5]:0,[_6]:0};b[bbg]=0;b[bbh]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=1;c[_5]=0;c[_6]=1;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bbl=a[3][1],bbm=a[1][0];let b={[bbl]:0,[bbm]:0,[_5]:0,[_6]:0};b[bbl]=0;b[bbm]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=2;c[_5]=1;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bbq=a[3][1],bbr=a[1][0];let b={[bbq]:0,[bbr]:0,[_5]:0,[_6]:0};b[bbq]=0;b[bbr]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=3;c[_5]=2;c[_6]=0;return c}[e]()];f[baR]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=1;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=2;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=2;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],bbx=b[3],bby=c[2],bbz=c[3],bbA=c[1],bbB=c[0],bbC=a[4][1],bbD=a[6][0],bbE=a[7][0],d=b[6],e=a[3][0];let f={[bbx]:0,[bby]:0,[bbz]:0,[bbA]:0,[bbB]:0,[bbC]:0,[bbD]:0,[bbE]:0};f[bbx]=a[4][10];f[bby]=d;f[bbz]=d;f[bbA]=4;f[bbB]=4;f[bbC]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bbI=a[3][1];let b={[bbI]:0};b[bbI]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bbM=a[3][1];let b={[bbM]:0};b[bbM]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bbQ=a[3][1];let b={[bbQ]:0};b[bbQ]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bbU=a[3][1];let b={[bbU]:0};b[bbU]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e]()];f[bbD]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bbY=a[3][1],bbZ=a[1][0];let b={[bbY]:0,[bbZ]:0,[_5]:0,[_6]:0};b[bbY]=0;b[bbZ]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=0;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bb3=a[3][1],bb4=a[1][0];let b={[bb3]:0,[bb4]:0,[_5]:0,[_6]:0};b[bb3]=0;b[bb4]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=1;c[_5]=0;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bb8=a[3][1],bb9=a[1][0];let b={[bb8]:0,[bb9]:0,[_5]:0,[_6]:0};b[bb8]=0;b[bb9]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=2;c[_5]=2;c[_6]=1;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bcd=a[3][1],bce=a[1][0];let b={[bcd]:0,[bce]:0,[_5]:0,[_6]:0};b[bcd]=0;b[bce]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=3;c[_5]=1;c[_6]=0;return c}[e]()];f[bbE]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=3;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=2;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=0;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],bck=b[3],bcl=c[2],bcm=c[3],bcn=c[1],bco=c[0],bcp=a[4][1],bcq=a[6][0],bcr=a[7][0],d=b[7],e=a[3][0];let f={[bck]:0,[bcl]:0,[bcm]:0,[bcn]:0,[bco]:0,[bcp]:0,[bcq]:0,[bcr]:0};f[bck]=a[4][11];f[bcl]=d;f[bcm]=d;f[bcn]=4;f[bco]=4;f[bcp]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bcv=a[3][1];let b={[bcv]:0};b[bcv]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bcz=a[3][1];let b={[bcz]:0};b[bcz]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bcD=a[3][1];let b={[bcD]:0};b[bcD]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bcH=a[3][1];let b={[bcH]:0};b[bcH]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bcL=a[3][1];let b={[bcL]:0};b[bcL]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e]()];f[bcq]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bcP=a[3][1],bcQ=a[1][0];let b={[bcP]:0,[bcQ]:0,[_5]:0,[_6]:0};b[bcP]=0;b[bcQ]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=1;c[_6]=1;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bcU=a[3][1],bcV=a[1][0];let b={[bcU]:0,[bcV]:0,[_5]:0,[_6]:0};b[bcU]=0;b[bcV]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=2;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bcZ=a[3][1],bc0=a[1][0];let b={[bcZ]:0,[bc0]:0,[_5]:0,[_6]:0};b[bcZ]=0;b[bc0]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=3;c[_5]=0;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bc4=a[3][1],bc5=a[1][0];let b={[bc4]:0,[bc5]:0,[_5]:0,[_6]:0};b[bc4]=0;b[bc5]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=3;c[_5]=2;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bc9=a[3][1],bda=a[1][0];let b={[bc9]:0,[bda]:0,[_5]:0,[_6]:0};b[bc9]=0;b[bda]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=1;c[_5]=0;c[_6]=0;return c}[e]()];f[bcr]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=1;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=0;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=3;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=3;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],bdg=b[3],bdh=c[2],bdi=c[3],bdj=c[1],bdk=c[0],bdl=a[4][1],bdm=a[6][0],bdn=a[7][0],d=b[7],e=a[3][0];let f={[bdg]:0,[bdh]:0,[bdi]:0,[bdj]:0,[bdk]:0,[bdl]:0,[bdm]:0,[bdn]:0};f[bdg]=a[4][12];f[bdh]=d;f[bdi]=d;f[bdj]=3;f[bdk]=6;f[bdl]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bdr=a[3][1];let b={[bdr]:0};b[bdr]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bdv=a[3][1];let b={[bdv]:0};b[bdv]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bdz=a[3][1];let b={[bdz]:0};b[bdz]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bdD=a[3][1];let b={[bdD]:0};b[bdD]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bdH=a[3][1];let b={[bdH]:0};b[bdH]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e]()];f[bdm]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bdL=a[3][1],bdM=a[1][0];let b={[bdL]:0,[bdM]:0,[_5]:0,[_6]:0};b[bdL]=0;b[bdM]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=0;c[_6]=1;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bdQ=a[3][1],bdR=a[1][0];let b={[bdQ]:0,[bdR]:0,[_5]:0,[_6]:0};b[bdQ]=0;b[bdR]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=2;c[_5]=0;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bdV=a[3][1],bdW=a[1][0];let b={[bdV]:0,[bdW]:0,[_5]:0,[_6]:0};b[bdV]=0;b[bdW]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=0;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bd0=a[3][1],bd1=a[1][0];let b={[bd0]:0,[bd1]:0,[_5]:0,[_6]:0};b[bd0]=0;b[bd1]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=2;c[_5]=0;c[_6]=4;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bd5=a[3][1],bd6=a[1][0];let b={[bd5]:0,[bd6]:0,[_5]:0,[_6]:0};b[bd5]=0;b[bd6]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=3;c[_5]=1;c[_6]=2;return c}[e]()];f[bdn]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=1;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=2;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=4;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=4;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],bec=b[3],bed=c[2],bee=c[3],bef=c[1],beg=c[0],beh=a[4][1],bei=a[6][0],bej=a[7][0],d=b[7],e=a[3][0];let f={[bec]:0,[bed]:0,[bee]:0,[bef]:0,[beg]:0,[beh]:0,[bei]:0,[bej]:0};f[bec]=a[4][13];f[bed]=d;f[bee]=d;f[bef]=3;f[beg]=6;f[beh]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,ben=a[3][1];let b={[ben]:0};b[ben]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,ber=a[3][1];let b={[ber]:0};b[ber]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bev=a[3][1];let b={[bev]:0};b[bev]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bez=a[3][1];let b={[bez]:0};b[bez]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,beD=a[3][1];let b={[beD]:0};b[beD]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e]()];f[bei]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,beH=a[3][1],beI=a[1][0];let b={[beH]:0,[beI]:0,[_5]:0,[_6]:0};b[beH]=0;b[beI]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=1;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,beM=a[3][1],beN=a[1][0];let b={[beM]:0,[beN]:0,[_5]:0,[_6]:0};b[beM]=0;b[beN]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=3;c[_5]=0;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,beR=a[3][1],beS=a[1][0];let b={[beR]:0,[beS]:0,[_5]:0,[_6]:0};b[beR]=0;b[beS]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=2;c[_5]=0;c[_6]=4;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,beW=a[3][1],beX=a[1][0];let b={[beW]:0,[beX]:0,[_5]:0,[_6]:0};b[beW]=0;b[beX]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=3;c[_5]=1;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,be1=a[3][1],be2=a[1][0];let b={[be1]:0,[be2]:0,[_5]:0,[_6]:0};b[be1]=0;b[be2]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=0;c[_5]=0;c[_6]=0;return c}[e]()];f[bej]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=0;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=3;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=4;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=4;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],be8=b[3],be9=c[2],bfa=c[3],bfb=c[1],bfc=c[0],bfd=a[4][1],bfe=a[6][0],bff=a[7][0],d=b[7],e=a[3][0];let f={[be8]:0,[be9]:0,[bfa]:0,[bfb]:0,[bfc]:0,[bfd]:0,[bfe]:0,[bff]:0};f[be8]=a[4][14];f[be9]=d;f[bfa]=d;f[bfb]=3;f[bfc]=6;f[bfd]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bfj=a[3][1];let b={[bfj]:0};b[bfj]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bfn=a[3][1];let b={[bfn]:0};b[bfn]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bfr=a[3][1];let b={[bfr]:0};b[bfr]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bfv=a[3][1];let b={[bfv]:0};b[bfv]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bfz=a[3][1];let b={[bfz]:0};b[bfz]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e]()];f[bfe]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bfD=a[3][1],bfE=a[1][0];let b={[bfD]:0,[bfE]:0,[_5]:0,[_6]:0};b[bfD]=0;b[bfE]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=0;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bfI=a[3][1],bfJ=a[1][0];let b={[bfI]:0,[bfJ]:0,[_5]:0,[_6]:0};b[bfI]=0;b[bfJ]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=1;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bfN=a[3][1],bfO=a[1][0];let b={[bfN]:0,[bfO]:0,[_5]:0,[_6]:0};b[bfN]=0;b[bfO]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=3;c[_5]=1;c[_6]=3;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bfS=a[3][1],bfT=a[1][0];let b={[bfS]:0,[bfT]:0,[_5]:0,[_6]:0};b[bfS]=0;b[bfT]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=0;c[_5]=0;c[_6]=3;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bfX=a[3][1],bfY=a[1][0];let b={[bfX]:0,[bfY]:0,[_5]:0,[_6]:0};b[bfX]=0;b[bfY]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=2;c[_5]=1;c[_6]=0;return c}[e]()];f[bff]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=2;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=5;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=3;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=1;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],bf4=b[3],bf5=c[2],bf6=c[3],bf7=c[1],bf8=c[0],bf9=a[4][1],bga=a[6][0],bgb=a[7][0],d=b[7],e=a[3][0];let f={[bf4]:0,[bf5]:0,[bf6]:0,[bf7]:0,[bf8]:0,[bf9]:0,[bga]:0,[bgb]:0};f[bf4]=a[5][6];f[bf5]=d;f[bf6]=d;f[bf7]=4;f[bf8]=5;f[bf9]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bgf=a[3][1];let b={[bgf]:0};b[bgf]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bgj=a[3][1];let b={[bgj]:0};b[bgj]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bgn=a[3][1];let b={[bgn]:0};b[bgn]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bgr=a[3][1];let b={[bgr]:0};b[bgr]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bgv=a[3][1];let b={[bgv]:0};b[bgv]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e]()];f[bga]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bgz=a[3][1],bgA=a[1][0];let b={[bgz]:0,[bgA]:0,[_5]:0,[_6]:0};b[bgz]=0;b[bgA]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=0;c[_5]=1;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bgE=a[3][1],bgF=a[1][0];let b={[bgE]:0,[bgF]:0,[_5]:0,[_6]:0};b[bgE]=0;b[bgF]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=0;c[_5]=1;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bgJ=a[3][1],bgK=a[1][0];let b={[bgJ]:0,[bgK]:0,[_5]:0,[_6]:0};b[bgJ]=0;b[bgK]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=2;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bgO=a[3][1],bgP=a[1][0];let b={[bgO]:0,[bgP]:0,[_5]:0,[_6]:0};b[bgO]=0;b[bgP]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=0;c[_5]=0;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bgT=a[3][1],bgU=a[1][0];let b={[bgT]:0,[bgU]:0,[_5]:0,[_6]:0};b[bgT]=0;b[bgU]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=1;c[_5]=1;c[_6]=3;return c}[e]()];f[bgb]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=0;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=2;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=2;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=4;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],bg0=b[3],bg1=c[2],bg2=c[3],bg3=c[1],bg4=c[0],bg5=a[4][1],bg6=a[6][0],bg7=a[7][0],d=b[5],e=a[3][0];let f={[bg0]:0,[bg1]:0,[bg2]:0,[bg3]:0,[bg4]:0,[bg5]:0,[bg6]:0,[bg7]:0};f[bg0]=a[5][7];f[bg1]=d;f[bg2]=d;f[bg3]=4;f[bg4]=5;f[bg5]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bhb=a[3][1];let b={[bhb]:0};b[bhb]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bhf=a[3][1];let b={[bhf]:0};b[bhf]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bhj=a[3][1];let b={[bhj]:0};b[bhj]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bhn=a[3][1];let b={[bhn]:0};b[bhn]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bhr=a[3][1];let b={[bhr]:0};b[bhr]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bhv=a[3][1];let b={[bhv]:0};b[bhv]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e]()];f[bg6]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bhz=a[3][1],bhA=a[1][0];let b={[bhz]:0,[bhA]:0,[_5]:0,[_6]:0};b[bhz]=0;b[bhA]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bhE=a[3][1],bhF=a[1][0];let b={[bhE]:0,[bhF]:0,[_5]:0,[_6]:0};b[bhE]=0;b[bhF]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=2;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bhJ=a[3][1],bhK=a[1][0];let b={[bhJ]:0,[bhK]:0,[_5]:0,[_6]:0};b[bhJ]=0;b[bhK]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=2;c[_5]=0;c[_6]=1;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bhO=a[3][1],bhP=a[1][0];let b={[bhO]:0,[bhP]:0,[_5]:0,[_6]:0};b[bhO]=0;b[bhP]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=2;c[_5]=0;c[_6]=3;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bhT=a[3][1],bhU=a[1][0];let b={[bhT]:0,[bhU]:0,[_5]:0,[_6]:0};b[bhT]=0;b[bhU]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=3;c[_5]=1;c[_6]=1;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bhY=a[3][1],bhZ=a[1][0];let b={[bhY]:0,[bhZ]:0,[_5]:0,[_6]:0};b[bhY]=0;b[bhZ]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=3;c[_5]=2;c[_6]=2;return c}[e]()];f[bg7]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=0;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=1;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=3;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=3;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=4;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],bh5=b[3],bh6=c[2],bh7=c[3],bh8=c[1],bh9=c[0],bia=a[4][1],bib=a[6][0],bic=a[7][0],d=b[5],e=a[3][0];let f={[bh5]:0,[bh6]:0,[bh7]:0,[bh8]:0,[bh9]:0,[bia]:0,[bib]:0,[bic]:0};f[bh5]=a[5][8];f[bh6]=d;f[bh7]=d;f[bh8]=4;f[bh9]=5;f[bia]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,big=a[3][1];let b={[big]:0};b[big]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bik=a[3][1];let b={[bik]:0};b[bik]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bio=a[3][1];let b={[bio]:0};b[bio]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bis=a[3][1];let b={[bis]:0};b[bis]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bix=a[3][1];let b={[bix]:0};b[bix]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,biB=a[3][1];let b={[biB]:0};b[biB]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e]()];f[bib]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,biF=a[3][1],biG=a[1][0];let b={[biF]:0,[biG]:0,[_5]:0,[_6]:0};b[biF]=0;b[biG]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=0;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,biK=a[3][1],biL=a[1][0];let b={[biK]:0,[biL]:0,[_5]:0,[_6]:0};b[biK]=0;b[biL]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=1;c[_6]=1;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,biP=a[3][1],biQ=a[1][0];let b={[biP]:0,[biQ]:0,[_5]:0,[_6]:0};b[biP]=0;b[biQ]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=2;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,biU=a[3][1],biV=a[1][0];let b={[biU]:0,[biV]:0,[_5]:0,[_6]:0};b[biU]=0;b[biV]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=1;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,biZ=a[3][1],bi0=a[1][0];let b={[biZ]:0,[bi0]:0,[_5]:0,[_6]:0};b[biZ]=0;b[bi0]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=2;c[_5]=0;c[_6]=3;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bi4=a[3][1],bi5=a[1][0];let b={[bi4]:0,[bi5]:0,[_5]:0,[_6]:0};b[bi4]=0;b[bi5]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=2;c[_5]=2;c[_6]=2;return c}[e]()];f[bic]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=2;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=1;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=0;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=3;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=3;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],bjb=b[3],bjc=c[2],bjd=c[3],bje=c[1],bjf=c[0],bjg=a[4][1],bjh=a[6][0],bji=a[7][0],d=b[5],e=a[3][0];let f={[bjb]:0,[bjc]:0,[bjd]:0,[bje]:0,[bjf]:0,[bjg]:0,[bjh]:0,[bji]:0};f[bjb]=a[5][9];f[bjc]=d;f[bjd]=d;f[bje]=4;f[bjf]=5;f[bjg]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bjm=a[3][1];let b={[bjm]:0};b[bjm]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bjq=a[3][1];let b={[bjq]:0};b[bjq]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bju=a[3][1];let b={[bju]:0};b[bju]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bjy=a[3][1];let b={[bjy]:0};b[bjy]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bjC=a[3][1];let b={[bjC]:0};b[bjC]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bjG=a[3][1];let b={[bjG]:0};b[bjG]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e]()];f[bjh]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bjK=a[3][1],bjL=a[1][0];let b={[bjK]:0,[bjL]:0,[_5]:0,[_6]:0};b[bjK]=0;b[bjL]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bjP=a[3][1],bjQ=a[1][0];let b={[bjP]:0,[bjQ]:0,[_5]:0,[_6]:0};b[bjP]=0;b[bjQ]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=2;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bjU=a[3][1],bjV=a[1][0];let b={[bjU]:0,[bjV]:0,[_5]:0,[_6]:0};b[bjU]=0;b[bjV]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=2;c[_6]=3;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bjZ=a[3][1],bj0=a[1][0];let b={[bjZ]:0,[bj0]:0,[_5]:0,[_6]:0};b[bjZ]=0;b[bj0]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=2;c[_5]=2;c[_6]=1;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bj4=a[3][1],bj5=a[1][0];let b={[bj4]:0,[bj5]:0,[_5]:0,[_6]:0};b[bj4]=0;b[bj5]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=0;c[_5]=0;c[_6]=1;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bj9=a[3][1],bka=a[1][0];let b={[bj9]:0,[bka]:0,[_5]:0,[_6]:0};b[bj9]=0;b[bka]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=1;c[_5]=0;c[_6]=3;return c}[e]()];f[bji]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=0;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=3;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=1;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=1;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=4;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],bkg=b[3],bkh=c[2],bki=c[3],bkj=c[1],bkk=c[0],bkl=a[4][1],bkm=a[6][0],bkn=a[7][0],d=b[5],e=a[3][0];let f={[bkg]:0,[bkh]:0,[bki]:0,[bkj]:0,[bkk]:0,[bkl]:0,[bkm]:0,[bkn]:0};f[bkg]=a[5][10];f[bkh]=d;f[bki]=d;f[bkj]=3;f[bkk]=7;f[bkl]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bkr=a[3][1];let b={[bkr]:0};b[bkr]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bkv=a[3][1];let b={[bkv]:0};b[bkv]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bkz=a[3][1];let b={[bkz]:0};b[bkz]=0;return b}[b[0]]();c[b[1]]=a[0][0];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bkD=a[3][1];let b={[bkD]:0};b[bkD]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bkH=a[3][1];let b={[bkH]:0};b[bkH]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bkL=a[3][1];let b={[bkL]:0};b[bkL]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e]()];f[bkm]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bkP=a[3][1],bkQ=a[1][0];let b={[bkP]:0,[bkQ]:0,[_5]:0,[_6]:0};b[bkP]=0;b[bkQ]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=0;c[_6]=3;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bkU=a[3][1],bkV=a[1][0];let b={[bkU]:0,[bkV]:0,[_5]:0,[_6]:0};b[bkU]=0;b[bkV]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=1;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bkZ=a[3][1],bk0=a[1][0];let b={[bkZ]:0,[bk0]:0,[_5]:0,[_6]:0};b[bkZ]=0;b[bk0]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][0];c[a[1][0]]=0;c[_5]=1;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bk4=a[3][1],bk5=a[1][0];let b={[bk4]:0,[bk5]:0,[_5]:0,[_6]:0};b[bk4]=0;b[bk5]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=3;c[_5]=1;c[_6]=4;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bk9=a[3][1],bla=a[1][0];let b={[bk9]:0,[bla]:0,[_5]:0,[_6]:0};b[bk9]=0;b[bla]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=0;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,ble=a[3][1],blf=a[1][0];let b={[ble]:0,[blf]:0,[_5]:0,[_6]:0};b[ble]=0;b[blf]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=0;c[_5]=0;c[_6]=4;return c}[e]()];f[bkn]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=3;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=0;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=2;a[cZ]=3;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=6;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=4;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],bll=b[3],blm=c[2],bln=c[3],blo=c[1],blp=c[0],blq=a[4][1],blr=a[6][0],bls=a[7][0],d=b[5],e=a[3][0];let f={[bll]:0,[blm]:0,[bln]:0,[blo]:0,[blp]:0,[blq]:0,[blr]:0,[bls]:0};f[bll]=a[5][11];f[blm]=d;f[bln]=d;f[blo]=4;f[blp]=6;f[blq]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,blw=a[3][1];let b={[blw]:0};b[blw]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,blA=a[3][1];let b={[blA]:0};b[blA]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,blE=a[3][1];let b={[blE]:0};b[blE]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,blI=a[3][1];let b={[blI]:0};b[blI]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,blM=a[3][1];let b={[blM]:0};b[blM]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,blQ=a[3][1];let b={[blQ]:0};b[blQ]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e]()];f[blr]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,blU=a[3][1],blV=a[1][0];let b={[blU]:0,[blV]:0,[_5]:0,[_6]:0};b[blU]=0;b[blV]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=0;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,blZ=a[3][1],bl0=a[1][0];let b={[blZ]:0,[bl0]:0,[_5]:0,[_6]:0};b[blZ]=0;b[bl0]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=1;c[_5]=0;c[_6]=1;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bl4=a[3][1],bl5=a[1][0];let b={[bl4]:0,[bl5]:0,[_5]:0,[_6]:0};b[bl4]=0;b[bl5]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=2;c[_5]=0;c[_6]=4;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bl9=a[3][1],bma=a[1][0];let b={[bl9]:0,[bma]:0,[_5]:0,[_6]:0};b[bl9]=0;b[bma]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=3;c[_5]=2;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bme=a[3][1],bmf=a[1][0];let b={[bme]:0,[bmf]:0,[_5]:0,[_6]:0};b[bme]=0;b[bmf]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=0;c[_5]=1;c[_6]=2;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bmj=a[3][1],bmk=a[1][0];let b={[bmj]:0,[bmk]:0,[_5]:0,[_6]:0};b[bmj]=0;b[bmk]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=2;c[_5]=2;c[_6]=3;return c}[e]()];f[bls]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=1;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=4;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=2;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=2;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=2;a[_6]=4;a[cZ]=4;return a}[e]()];return f}[b](),function(){var a=dl,b=a[0],c=a[2],bmq=b[3],bmr=c[2],bms=c[3],bmt=c[1],bmu=c[0],bmv=a[4][1],bmw=a[6][0],bmx=a[7][0],d=b[5],e=a[3][0];let f={[bmq]:0,[bmr]:0,[bms]:0,[bmt]:0,[bmu]:0,[bmv]:0,[bmw]:0,[bmx]:0};f[bmq]=a[5][12];f[bmr]=d;f[bms]=d;f[bmt]=4;f[bmu]=6;f[bmv]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bmB=a[3][1];let b={[bmB]:0};b[bmB]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bmF=a[3][1];let b={[bmF]:0};b[bmF]=0;return b}[b[0]]();c[b[1]]=a[0][1];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bmJ=a[3][1];let b={[bmJ]:0};b[bmJ]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bmN=a[3][1];let b={[bmN]:0};b[bmN]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bmR=a[3][1];let b={[bmR]:0};b[bmR]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bmV=a[3][1];let b={[bmV]:0};b[bmV]=0;return b}[b[0]]();c[b[1]]=a[0][2];return c}[e]()];f[bmw]=[function(){var a=dl,b=a[3];let c=function(){var a=dl,bmZ=a[3][1],bm0=a[1][0];let b={[bmZ]:0,[bm0]:0,[_5]:0,[_6]:0};b[bmZ]=0;b[bm0]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=0;c[_5]=1;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bm4=a[3][1],bm5=a[1][0];let b={[bm4]:0,[bm5]:0,[_5]:0,[_6]:0};b[bm4]=0;b[bm5]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][1];c[a[1][0]]=0;c[_5]=1;c[_6]=3;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bm9=a[3][1],bna=a[1][0];let b={[bm9]:0,[bna]:0,[_5]:0,[_6]:0};b[bm9]=0;b[bna]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=0;c[_5]=0;c[_6]=0;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bne=a[3][1],bnf=a[1][0];let b={[bne]:0,[bnf]:0,[_5]:0,[_6]:0};b[bne]=0;b[bnf]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=0;c[_5]=0;c[_6]=3;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bnj=a[3][1],bnk=a[1][0];let b={[bnj]:0,[bnk]:0,[_5]:0,[_6]:0};b[bnj]=0;b[bnk]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=1;c[_5]=1;c[_6]=1;return c}[e](),function(){var a=dl,b=a[3];let c=function(){var a=dl,bno=a[3][1],bnp=a[1][0];let b={[bno]:0,[bnp]:0,[_5]:0,[_6]:0};b[bno]=0;b[bnp]=0;b[_5]=0;b[_6]=0;return b}[b[0]]();c[b[1]]=a[0][2];c[a[1][0]]=1;c[_5]=1;c[_6]=4;return c}[e]()];f[bmx]=[function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=0;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=3;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=0;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=0;a[_6]=3;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=2;a[cZ]=4;return a}[e](),function(){let a=function(){let a={[_5]:0,[_6]:0,[cZ]:0};a[_5]=0;a[_6]=0;a[cZ]=0;return a}[dl[3][0]]();a[_5]=1;a[_6]=5;a[cZ]=4;return a}[e]()];return f}[b]()]}();let dO=0,dP=dG;w0_J:while(dO<cq){++dO;switch(dP){case 1:;dP=10;break;case 6:;dP=4;break;case 4:;dP=9;break;case 10:;dP=0;break;case 5:;dP=6;break;case 0:;dP=8;break;case 2:;dP=5;break;case 7:module[cX]=function(){var a=dl,b=dp,c=a[7],d=a[9],e=a[10],f=a[8],g=a[11],h=a[13],bnz=a[4][7],bnA=c[3],bnB=d[1],bnC=d[2],bnD=c[4],bnE=e[0],bnF=a[12][1],bnG=f[1],bnH=e[1],bnI=e[2],bnJ=d[3],bnK=g[0],bnL=a[14][0],bnM=f[2],bnN=h[0],bnO=e[3],bnP=a[16][0],bnQ=h[1],bnR=e[4],bnS=h[2],bnT=g[1],bnU=d[4];let i;for(let a of dH){if(-1==a){}else if(0==a){i={[bnz]:0,[bnA]:0,[bnB]:0,[bnC]:0,[bnD]:0,[bnE]:0,[bnF]:0,[bnG]:0,[bnH]:0,[bnI]:0,[bnJ]:0,[bnK]:0,[bnL]:0,[bnM]:0,[bnN]:0,[bnO]:0,[bnP]:0,[bnQ]:0,[bnR]:0,[bnS]:0,[bnT]:0,[bnU]:0};continue}else if(1==a){i[bnR]=polyAnchorAt;continue}else if(2==a){return i;continue}else if(3==a){i[bnB]=shapeFamily;continue}else if(4==a){i[bnH]=polyValidate;continue}else if(5==a){i[bnC]=rotateCells;continue}else if(6==a){i[bnF]=polyLocalCells;continue}else if(7==a){i[bnI]=polyIsSolved;continue}else if(8==a){i[bnL]=catalogPolyLevels;continue}else if(9==a){i[bnJ]=countCovers;continue}if(10==a){i[bnU]=POLY_LEVELS;continue}else if(b[4]==a){i[bnT]=verifySamples;continue}else if(b[2]==a){i[bnS]=polyTrayMetrics;continue}if(b[1]==a){i[bnz]=SHAPES;continue}else if(b[3]==a){i[bnE]=polyHostCell;continue}else if(b[0]==a){i[bnM]=polySample;continue}else if(b[7]==a){i[bnD]=polyCells;continue}else if(b[5]==a){i[bnG]=polyFindAt;continue}else if(b[6]==a){i[bnN]=polySampleCount;continue}else if(b[8]==a){i[bnA]=shapeSize;continue}else if(b[9]==a){i[bnO]=polyMakeTray;continue}if(b[12]==a){i[bnK]=discoverLevel;continue}else if(b[10]==a){i[bnQ]=polyCoveredClue;continue}if(b[11]==a){i[bnP]=polyNextSolutionPiece;continue}}}[cF]();dP=3;break;case 8:if(require[cY]===module){if(process[c0][c1](c2)>=0){var cat;cat=catalogPolyLevels(cC);console[cT](JSON[cU](cat,null,2));console[c3](c4,cat[cG])}else if(process[c0][c1](c5)>=0){discoverAndPrint()}else{var errs,variants;errs=verifySamples();variants=require(c6);if(variants[c7][c1](cQ)>=0)errs[cH](c8);if(variants[c9](co)!==da)errs[cH](db);if(!variants[dc][cQ])errs[cH](dd);if(errs[cG]){console[c3](errs[cK](de));process[df](1)}console[cT](dg+POLY_LEVELS[cG]+dh)}};dP=7;break;case 9:;dP=1;break;case 3:;dP=2;break;default:break}}
-//# sourceMappingURL=polyomino.js.map
+/**
+ * 异形拼块 (polyomino cover) — sample mode, separate from the main-line rectangle drag.
+ *
+ * v1 rule (cover-complete + area clue, same spirit as 数字 = 面积):
+ *   - The tray holds fixed L / T pieces. Rotate in 90° steps. No flip.
+ *   - A piece may be placed only if it lies on the board, does not overlap,
+ *     and covers exactly one clue whose value equals the piece's cell count.
+ *   - Win when every cell is covered (which forces every clue to be used).
+ *   - Samples are hand-locked and checked unique under that rule.
+ *   - They do not stack blocked / dir / seed / ice, and they are not in VARIANT_ORDER.
+ *
+ * Animal-identity clues are intentionally not enforced yet. `clueHooks` is reserved
+ * so a later pass can require a named animal on the clue cell without changing placement.
+ */
+var SHAPES = {
+  // L tromino. Mirrors are rotations, so one shape is enough.
+  L3: { family: 'L', cells: [[0, 0], [1, 0], [1, 1]] },
+  // L tetromino, one chirality. The mirror is J4 and is not in the v1 samples.
+  L4: { family: 'L', cells: [[0, 0], [1, 0], [2, 0], [2, 1]] },
+  // T tetromino. Mirrors are rotations.
+  T4: { family: 'T', cells: [[0, 0], [0, 1], [0, 2], [1, 1]] }
+};
+
+function shapeCells(shape) {
+  var spec = SHAPES[shape];
+  if (!spec) return [];
+  return spec.cells;
+}
+
+function shapeSize(shape) {
+  return shapeCells(shape).length;
+}
+
+function shapeFamily(shape) {
+  return (SHAPES[shape] && SHAPES[shape].family) || '?';
+}
+
+/** Rotate local cells `rot` times clockwise and shift so min row/col is 0. */
+function rotateCells(cells, rot) {
+  var turns = ((rot % 4) + 4) % 4;
+  var cur = cells;
+  var k, i, r, c, nr, nc, minR, minC, next;
+  for (k = 0; k < turns; k++) {
+    next = [];
+    for (i = 0; i < cur.length; i++) {
+      r = cur[i][0];
+      c = cur[i][1];
+      nr = c;
+      nc = -r;
+      next.push([nr, nc]);
+    }
+    cur = next;
+  }
+  minR = 1e9;
+  minC = 1e9;
+  for (i = 0; i < cur.length; i++) {
+    if (cur[i][0] < minR) minR = cur[i][0];
+    if (cur[i][1] < minC) minC = cur[i][1];
+  }
+  next = [];
+  for (i = 0; i < cur.length; i++) next.push([cur[i][0] - minR, cur[i][1] - minC]);
+  return next;
+}
+
+function polyLocalCells(piece) {
+  return rotateCells(shapeCells(piece.shape), piece.rot || 0);
+}
+
+function polyCells(piece) {
+  var local = polyLocalCells(piece);
+  var out = [];
+  var i;
+  for (i = 0; i < local.length; i++) {
+    out.push({ r: local[i][0] + piece.r, c: local[i][1] + piece.c });
+  }
+  return out;
+}
+
+/** Occupied cell nearest the piece centroid. Stickers sit on this cell's center. */
+function polyHostCell(cells) {
+  if (!cells || !cells.length) return null;
+  var sr = 0, sc = 0, i, d, best, bestD;
+  for (i = 0; i < cells.length; i++) { sr += cells[i].r; sc += cells[i].c; }
+  sr /= cells.length;
+  sc /= cells.length;
+  best = cells[0];
+  bestD = 1e9;
+  for (i = 0; i < cells.length; i++) {
+    d = (cells[i].r - sr) * (cells[i].r - sr) + (cells[i].c - sc) * (cells[i].c - sc);
+    if (d < bestD - 1e-9 || (Math.abs(d - bestD) < 1e-9 && (cells[i].r < best.r || (cells[i].r === best.r && cells[i].c < best.c)))) {
+      bestD = d;
+      best = cells[i];
+    }
+  }
+  return { r: best.r, c: best.c };
+}
+
+function cellKey(r, c) { return r + ',' + c; }
+
+function polyFindAt(placed, r, c) {
+  var key = cellKey(r, c);
+  var i, j, cells;
+  for (i = (placed ? placed.length : 0) - 1; i >= 0; i--) {
+    cells = polyCells(placed[i]);
+    for (j = 0; j < cells.length; j++) {
+      if (cellKey(cells[j].r, cells[j].c) === key) return i;
+    }
+  }
+  return -1;
+}
+
+function occupiedMap(placed) {
+  var map = {};
+  var i, j, cells;
+  for (i = 0; i < placed.length; i++) {
+    cells = polyCells(placed[i]);
+    for (j = 0; j < cells.length; j++) map[cellKey(cells[j].r, cells[j].c)] = true;
+  }
+  return map;
+}
+
+/**
+ * Placement check for one polyomino.
+ * `piece` is { shape, rot, r, c } with (r, c) the anchor of the normalized rotation.
+ */
+function polyValidate(level, piece, placed) {
+  if (!level || !piece || !SHAPES[piece.shape]) return { ok: false, reason: '放不下' };
+  var cells = polyCells(piece);
+  var n = cells.length;
+  var i, cell, v, clues = 0, clueVal = null;
+  var occ = occupiedMap(placed || []);
+  for (i = 0; i < n; i++) {
+    cell = cells[i];
+    if (cell.r < 0 || cell.c < 0 || cell.r >= level.rows || cell.c >= level.cols) {
+      return { ok: false, reason: '放不下' };
+    }
+    if (occ[cellKey(cell.r, cell.c)]) return { ok: false, reason: '放不下' };
+    v = level.clues[cell.r][cell.c];
+    if (v != null) {
+      clues++;
+      clueVal = v;
+    }
+  }
+  if (clues === 0) return { ok: false, reason: '要盖住一个数字' };
+  if (clues > 1) return { ok: false, reason: '只能盖一个数字' };
+  if (clueVal !== n) return { ok: false, reason: '数字要等于格数' };
+  return { ok: true };
+}
+
+function polyIsSolved(level, placed) {
+  if (!level || level.rule !== 'poly') return false;
+  var total = level.rows * level.cols;
+  var seen = {};
+  var count = 0;
+  var i, j, cells, key, others;
+  if (!placed || !placed.length) return false;
+  for (i = 0; i < placed.length; i++) {
+    others = [];
+    for (j = 0; j < placed.length; j++) if (j !== i) others.push(placed[j]);
+    if (!polyValidate(level, placed[i], others).ok) return false;
+    cells = polyCells(placed[i]);
+    for (j = 0; j < cells.length; j++) {
+      key = cellKey(cells[j].r, cells[j].c);
+      if (seen[key]) return false;
+      seen[key] = true;
+      count++;
+    }
+  }
+  if (count !== total) return false;
+  // Every authored clue must sit under some piece (already implied by full cover).
+  var r, c;
+  for (r = 0; r < level.rows; r++) {
+    for (c = 0; c < level.cols; c++) {
+      if (level.clues[r][c] != null && !seen[cellKey(r, c)]) return false;
+    }
+  }
+  return true;
+}
+
+function placementsFor(shape, rows, cols, allowedRot) {
+  var list = [];
+  var seen = {};
+  var rot, local, i, maxR, maxC, r, c, abs, sig, cells, k;
+  for (rot = 0; rot < 4; rot++) {
+    if (allowedRot && !allowedRot[rot]) continue;
+    local = rotateCells(shapeCells(shape), rot);
+    maxR = 0;
+    maxC = 0;
+    for (i = 0; i < local.length; i++) {
+      if (local[i][0] > maxR) maxR = local[i][0];
+      if (local[i][1] > maxC) maxC = local[i][1];
+    }
+    for (r = 0; r <= rows - (maxR + 1); r++) {
+      for (c = 0; c <= cols - (maxC + 1); c++) {
+        cells = [];
+        sig = [];
+        for (i = 0; i < local.length; i++) {
+          cells.push({ r: local[i][0] + r, c: local[i][1] + c });
+          sig.push((local[i][0] + r) * cols + (local[i][1] + c));
+        }
+        sig.sort(function (a, b) { return a - b; });
+        k = sig.join(',');
+        if (seen[k]) continue;
+        seen[k] = 1;
+        abs = { shape: shape, rot: rot, r: r, c: c, cells: cells, key: shape + ':' + k };
+        list.push(abs);
+      }
+    }
+  }
+  return list;
+}
+
+/**
+ * Count distinct full covers of `clues` by the multiset `pieceNames`.
+ * `onlyRot0` restricts every piece to its canonical orientation (used to prove a sample needs a turn).
+ * Returns { count, example } where example is one list of placements (capped at the first found).
+ */
+function countCovers(rows, cols, pieceNames, clues, onlyRot0) {
+  var allowed = onlyRot0 ? { 0: true } : null;
+  var cache = {};
+  function optsFor(shape) {
+    if (!cache[shape]) cache[shape] = placementsFor(shape, rows, cols, allowed);
+    return cache[shape];
+  }
+  var pieces = pieceNames.slice().sort();
+  var total = rows * cols;
+  var clueAt = {};
+  var ci;
+  for (ci = 0; ci < clues.length; ci++) clueAt[cellKey(clues[ci].r, clues[ci].c)] = ci;
+  var count = 0;
+  var example = null;
+  var stack = [];
+
+  function rec(i, occ, used) {
+    if (count > 1 && example) return;
+    if (i === pieces.length) {
+      var n = 0;
+      var kk;
+      for (kk in occ) if (occ.hasOwnProperty(kk)) n++;
+      if (n !== total) return;
+      count++;
+      if (!example) {
+        example = stack.map(function (p) {
+          return { shape: p.shape, rot: p.rot, r: p.r, c: p.c };
+        });
+      }
+      return;
+    }
+    var shape = pieces[i];
+    var opts = optsFor(shape);
+    var minK = (i > 0 && pieces[i - 1] === shape) ? (stack[i - 1]._k + 1) : 0;
+    var k, opt, j, cell, bit, clash, clueI, ck, nextOcc, nextUsed;
+    for (k = minK; k < opts.length; k++) {
+      opt = opts[k];
+      clash = false;
+      clueI = -1;
+      for (j = 0; j < opt.cells.length; j++) {
+        cell = opt.cells[j];
+        ck = cellKey(cell.r, cell.c);
+        if (occ[ck]) { clash = true; break; }
+        if (clueAt.hasOwnProperty(ck)) {
+          if (clueI >= 0) { clash = true; break; }
+          clueI = clueAt[ck];
+        }
+      }
+      if (clash || clueI < 0) continue;
+      if (used[clueI]) continue;
+      if (clues[clueI].v !== opt.cells.length) continue;
+      nextOcc = {};
+      for (bit in occ) if (occ.hasOwnProperty(bit)) nextOcc[bit] = true;
+      for (j = 0; j < opt.cells.length; j++) nextOcc[cellKey(opt.cells[j].r, opt.cells[j].c)] = true;
+      nextUsed = used.slice();
+      nextUsed[clueI] = 1;
+      opt._k = k;
+      stack[i] = opt;
+      rec(i + 1, nextOcc, nextUsed);
+      if (count > 1 && example) return;
+    }
+  }
+
+  rec(0, {}, clues.map(function () { return 0; }));
+  return { count: count, example: example };
+}
+
+function clueOnPiece(placement, rows, cols) {
+  // Top-most, then left-most cell. Stable and usually not a shared corner guess.
+  var best = placement.cells[0];
+  var i, cell;
+  for (i = 1; i < placement.cells.length; i++) {
+    cell = placement.cells[i];
+    if (cell.r < best.r || (cell.r === best.r && cell.c < best.c)) best = cell;
+  }
+  return { r: best.r, c: best.c, v: placement.cells.length, shape: placement.shape };
+}
+
+function sortedPieceCells(placement) {
+  return placement.cells.slice().sort(function (a, b) {
+    return a.r - b.r || a.c - b.c;
+  });
+}
+
+/**
+ * Search a piece multiset for one full cover whose clues make a unique solution.
+ * Clues start at each piece's top-left cell, then move one clue at a time.
+ * opts.requireTurn (default true): the cover must be impossible if rotation is forbidden.
+ * This is a dev search. Playable levels are the locked POLY_LEVELS table, not this function.
+ */
+function discoverLevel(rows, cols, pieceNames, limitTilings, opts) {
+  opts = opts || {};
+  var requireTurn = opts.requireTurn !== false;
+  var total = rows * cols;
+  var sum = 0;
+  var i;
+  for (i = 0; i < pieceNames.length; i++) sum += shapeSize(pieceNames[i]);
+  if (sum !== total) return null;
+  var pieces = pieceNames.slice().sort();
+  var cache = {};
+  function optsFor(shape) {
+    if (!cache[shape]) cache[shape] = placementsFor(shape, rows, cols, null);
+    return cache[shape];
+  }
+  var found = [];
+  var stack = [];
+  var cap = limitTilings || 24;
+
+  function rec(i, occ) {
+    if (found.length >= cap) return;
+    if (i === pieces.length) {
+      found.push(stack.map(function (p) {
+        return { shape: p.shape, rot: p.rot, r: p.r, c: p.c, cells: p.cells };
+      }));
+      return;
+    }
+    var shape = pieces[i];
+    var options = optsFor(shape);
+    var minK = (i > 0 && pieces[i - 1] === shape) ? (stack[i - 1]._k + 1) : 0;
+    var k, opt, j, clash, next, ck;
+    for (k = minK; k < options.length; k++) {
+      opt = options[k];
+      clash = false;
+      for (j = 0; j < opt.cells.length; j++) {
+        ck = cellKey(opt.cells[j].r, opt.cells[j].c);
+        if (occ[ck]) { clash = true; break; }
+      }
+      if (clash) continue;
+      next = {};
+      for (ck in occ) if (occ.hasOwnProperty(ck)) next[ck] = true;
+      for (j = 0; j < opt.cells.length; j++) next[cellKey(opt.cells[j].r, opt.cells[j].c)] = true;
+      opt._k = k;
+      stack[i] = opt;
+      rec(i + 1, next);
+      if (found.length >= cap) return;
+    }
+  }
+  rec(0, {});
+
+  function clueAt(cell, size) { return { r: cell.r, c: cell.c, v: size }; }
+
+  function accept(clues) {
+    var free = countCovers(rows, cols, pieceNames, clues, false);
+    if (free.count !== 1 || !free.example) return null;
+    if (requireTurn && countCovers(rows, cols, pieceNames, clues, true).count !== 0) return null;
+    var rank = { L3: 0, L4: 1, T4: 2 };
+    var ordered = pieceNames.slice().sort(function (a, b) { return (rank[a] - rank[b]) || (a < b ? -1 : 1); });
+    return {
+      rows: rows,
+      cols: cols,
+      pieces: ordered.map(function (s) { return { shape: s }; }),
+      solution: free.example,
+      clueCells: clues.map(function (q) { return { r: q.r, c: q.c, v: q.v }; })
+    };
+  }
+
+  var t, pi, ci;
+  for (t = 0; t < found.length; t++) {
+    var tiling = found[t];
+    var locals = tiling.map(sortedPieceCells);
+    var base = locals.map(function (cells) { return clueAt(cells[0], cells.length); });
+    var hit = accept(base);
+    if (hit) return hit;
+    if (opts.varyClues === false) continue;
+    for (pi = 0; pi < locals.length; pi++) {
+      for (ci = 1; ci < locals[pi].length; ci++) {
+        var alt = base.map(function (q) { return { r: q.r, c: q.c, v: q.v }; });
+        alt[pi] = clueAt(locals[pi][ci], locals[pi].length);
+        hit = accept(alt);
+        if (hit) return hit;
+      }
+    }
+  }
+  return null;
+}
+
+/** Dev-only: fixed, reproducible candidate list. Not used by the running game. */
+function catalogPolyLevels(maxLevels) {
+  var shapes = ['L3', 'L4', 'T4'];
+  var sets = [];
+  function rec(start, acc) {
+    if (acc.length >= 3) sets.push(acc.slice());
+    if (acc.length >= 6) return;
+    var i;
+    for (i = start; i < shapes.length; i++) {
+      acc.push(shapes[i]);
+      rec(i, acc);
+      acc.pop();
+    }
+  }
+  rec(0, []);
+  var found = [];
+  var seen = {};
+  var s, area, r, c, key, level, names;
+  for (s = 0; s < sets.length; s++) {
+    names = sets[s];
+    area = 0;
+    for (r = 0; r < names.length; r++) area += shapeSize(names[r]);
+    for (r = 3; r <= 6; r++) {
+      if (area % r) continue;
+      c = area / r;
+      if (c < 3 || c > 8 || c < r) continue;
+      key = r + 'x' + c + ':' + names.join('+');
+      if (seen[key]) continue;
+      level = discoverLevel(r, c, names, 8, { requireTurn: true });
+      if (!level) continue;
+      seen[key] = 1;
+      found.push(level);
+    }
+  }
+  found.sort(function (a, b) {
+    var ap = a.pieces.length, bp = b.pieces.length;
+    var aa = a.rows * a.cols, ba = b.rows * b.cols;
+    if (ap !== bp) return ap - bp;
+    if (aa !== ba) return aa - ba;
+    if (a.cols !== b.cols) return a.cols - b.cols;
+    return a.rows - b.rows;
+  });
+  if (maxLevels && found.length > maxLevels) found.length = maxLevels;
+  return found;
+}
+
+/**
+ * Tray geometry shared by layout and drawing so the board reserves the same band.
+ * Up to six pieces stay on one row; the slot shrinks to fit the width.
+ */
+function polyTrayMetrics(pieceCount, width) {
+  var n = Math.max(0, pieceCount | 0);
+  var pad = 16;
+  var gap = 8;
+  var inner = Math.max(160, Math.min(width || 375, 480) - pad * 2);
+  var slot = 52;
+  var cols = Math.max(1, n || 1);
+  if (n > 0) {
+    var fit = Math.floor((inner - gap * (n - 1)) / n);
+    if (fit >= 44) slot = Math.min(52, fit);
+    else if (fit >= 36) slot = fit;
+    else {
+      cols = Math.max(1, Math.floor((inner + gap) / (44 + gap)));
+      slot = 44;
+    }
+  }
+  var rows = Math.max(1, Math.ceil((n || 1) / cols));
+  return {
+    slot: slot,
+    gap: gap,
+    pad: pad,
+    cols: cols,
+    rows: rows,
+    height: 28 + rows * (slot + 18)
+  };
+}
+
+/**
+ * Locked playable list (2026-11-07). Sixteen landscape covers, easiest first.
+ * Each one is unique under the area-clue rule and impossible without a 90° turn.
+ * Built by catalog search, then frozen here so a session always plays the same boards.
+ * They live only in the 异形拼块 mode (home button → 下一题). Not in VARIANT_ORDER.
+ * Regenerate candidates with `node js/core/polyomino.js --catalog`, then re-lock and retest.
+ */
+var POLY_LEVELS = (function () {
+  try {
+    var data = require('./poly-levels-data.js');
+    if (Array.isArray(data) && data.length >= 50) return data;
+  } catch (e) {}
+  return [
+  {
+    id: 'poly-1',
+    name: '入门',
+    diff: '简单',
+    rows: 3,
+    cols: 4,
+    pieces: [
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'T4'
+      },
+      {
+        shape: 'T4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L4',
+        rot: 1,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'T4',
+        rot: 1,
+        r: 0,
+        c: 2
+      },
+      {
+        shape: 'T4',
+        rot: 2,
+        r: 1,
+        c: 0
+      }
+    ],
+    clueCells: [
+      {
+        r: 0,
+        c: 0,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 3,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 1,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-2',
+    name: '简单',
+    diff: '简单',
+    rows: 3,
+    cols: 4,
+    pieces: [
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 1,
+        c: 0
+      },
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 1,
+        c: 2
+      },
+      {
+        shape: 'L3',
+        rot: 2,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'L3',
+        rot: 2,
+        r: 0,
+        c: 2
+      }
+    ],
+    clueCells: [
+      {
+        r: 1,
+        c: 0,
+        v: 3
+      },
+      {
+        r: 1,
+        c: 2,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 0,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 2,
+        v: 3
+      }
+    ]
+  },
+  {
+    id: 'poly-3',
+    name: '简单',
+    diff: '简单',
+    rows: 3,
+    cols: 5,
+    pieces: [
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'T4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 0,
+        c: 1
+      },
+      {
+        shape: 'L4',
+        rot: 0,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'L4',
+        rot: 3,
+        r: 1,
+        c: 2
+      },
+      {
+        shape: 'T4',
+        rot: 0,
+        r: 0,
+        c: 2
+      }
+    ],
+    clueCells: [
+      {
+        r: 0,
+        c: 1,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 0,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 4,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 2,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-4',
+    name: '简单',
+    diff: '简单',
+    rows: 4,
+    cols: 4,
+    pieces: [
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L4',
+        rot: 0,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'L4',
+        rot: 1,
+        r: 0,
+        c: 1
+      },
+      {
+        shape: 'L4',
+        rot: 2,
+        r: 1,
+        c: 2
+      },
+      {
+        shape: 'L4',
+        rot: 3,
+        r: 2,
+        c: 0
+      }
+    ],
+    clueCells: [
+      {
+        r: 0,
+        c: 0,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 1,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 2,
+        v: 4
+      },
+      {
+        r: 2,
+        c: 2,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-5',
+    name: '简单',
+    diff: '简单',
+    rows: 4,
+    cols: 4,
+    pieces: [
+      {
+        shape: 'T4'
+      },
+      {
+        shape: 'T4'
+      },
+      {
+        shape: 'T4'
+      },
+      {
+        shape: 'T4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'T4',
+        rot: 0,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'T4',
+        rot: 1,
+        r: 0,
+        c: 2
+      },
+      {
+        shape: 'T4',
+        rot: 2,
+        r: 2,
+        c: 1
+      },
+      {
+        shape: 'T4',
+        rot: 3,
+        r: 1,
+        c: 0
+      }
+    ],
+    clueCells: [
+      {
+        r: 0,
+        c: 0,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 3,
+        v: 4
+      },
+      {
+        r: 2,
+        c: 2,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 0,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-6',
+    name: '中等',
+    diff: '中等',
+    rows: 4,
+    cols: 4,
+    pieces: [
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 1,
+        c: 1
+      },
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 2,
+        c: 0
+      },
+      {
+        shape: 'L3',
+        rot: 3,
+        r: 0,
+        c: 2
+      },
+      {
+        shape: 'L3',
+        rot: 3,
+        r: 2,
+        c: 2
+      },
+      {
+        shape: 'L4',
+        rot: 1,
+        r: 0,
+        c: 0
+      }
+    ],
+    clueCells: [
+      {
+        r: 1,
+        c: 1,
+        v: 3
+      },
+      {
+        r: 2,
+        c: 0,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 3,
+        v: 3
+      },
+      {
+        r: 2,
+        c: 3,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 0,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-7',
+    name: '中等',
+    diff: '中等',
+    rows: 3,
+    cols: 6,
+    pieces: [
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 0,
+        c: 1
+      },
+      {
+        shape: 'L3',
+        rot: 2,
+        r: 0,
+        c: 2
+      },
+      {
+        shape: 'L4',
+        rot: 0,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'L4',
+        rot: 2,
+        r: 0,
+        c: 4
+      },
+      {
+        shape: 'L4',
+        rot: 3,
+        r: 1,
+        c: 2
+      }
+    ],
+    clueCells: [
+      {
+        r: 0,
+        c: 1,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 2,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 0,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 4,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 4,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-8',
+    name: '中等',
+    diff: '中等',
+    rows: 3,
+    cols: 6,
+    pieces: [
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'T4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 1,
+        c: 0
+      },
+      {
+        shape: 'L3',
+        rot: 3,
+        r: 0,
+        c: 2
+      },
+      {
+        shape: 'L4',
+        rot: 2,
+        r: 0,
+        c: 4
+      },
+      {
+        shape: 'L4',
+        rot: 3,
+        r: 1,
+        c: 2
+      },
+      {
+        shape: 'T4',
+        rot: 0,
+        r: 0,
+        c: 0
+      }
+    ],
+    clueCells: [
+      {
+        r: 1,
+        c: 0,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 3,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 4,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 4,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 0,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-9',
+    name: '中等',
+    diff: '中等',
+    rows: 3,
+    cols: 6,
+    pieces: [
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'T4'
+      },
+      {
+        shape: 'T4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 0,
+        c: 2
+      },
+      {
+        shape: 'L3',
+        rot: 1,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'L4',
+        rot: 3,
+        r: 1,
+        c: 3
+      },
+      {
+        shape: 'T4',
+        rot: 0,
+        r: 0,
+        c: 3
+      },
+      {
+        shape: 'T4',
+        rot: 2,
+        r: 1,
+        c: 0
+      }
+    ],
+    clueCells: [
+      {
+        r: 0,
+        c: 2,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 0,
+        v: 3
+      },
+      {
+        r: 1,
+        c: 5,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 3,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 1,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-10',
+    name: '中等',
+    diff: '中等',
+    rows: 4,
+    cols: 5,
+    pieces: [
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'T4'
+      },
+      {
+        shape: 'T4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L4',
+        rot: 0,
+        r: 1,
+        c: 0
+      },
+      {
+        shape: 'L4',
+        rot: 0,
+        r: 1,
+        c: 2
+      },
+      {
+        shape: 'L4',
+        rot: 2,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'T4',
+        rot: 0,
+        r: 0,
+        c: 2
+      },
+      {
+        shape: 'T4',
+        rot: 1,
+        r: 1,
+        c: 3
+      }
+    ],
+    clueCells: [
+      {
+        r: 1,
+        c: 0,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 2,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 0,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 2,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 4,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-11',
+    name: '较难',
+    diff: '较难',
+    rows: 4,
+    cols: 5,
+    pieces: [
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 2,
+        c: 0
+      },
+      {
+        shape: 'L3',
+        rot: 2,
+        r: 0,
+        c: 1
+      },
+      {
+        shape: 'L3',
+        rot: 2,
+        r: 0,
+        c: 3
+      },
+      {
+        shape: 'L4',
+        rot: 3,
+        r: 1,
+        c: 1
+      },
+      {
+        shape: 'L4',
+        rot: 3,
+        r: 2,
+        c: 2
+      }
+    ],
+    clueCells: [
+      {
+        r: 0,
+        c: 0,
+        v: 3
+      },
+      {
+        r: 2,
+        c: 0,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 1,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 3,
+        v: 3
+      },
+      {
+        r: 1,
+        c: 3,
+        v: 4
+      },
+      {
+        r: 2,
+        c: 4,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-12',
+    name: '较难',
+    diff: '较难',
+    rows: 4,
+    cols: 5,
+    pieces: [
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'T4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 0,
+        c: 2
+      },
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 1,
+        c: 1
+      },
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 2,
+        c: 0
+      },
+      {
+        shape: 'L3',
+        rot: 1,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'L4',
+        rot: 2,
+        r: 0,
+        c: 3
+      },
+      {
+        shape: 'T4',
+        rot: 2,
+        r: 2,
+        c: 2
+      }
+    ],
+    clueCells: [
+      {
+        r: 0,
+        c: 2,
+        v: 3
+      },
+      {
+        r: 1,
+        c: 1,
+        v: 3
+      },
+      {
+        r: 2,
+        c: 0,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 0,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 3,
+        v: 4
+      },
+      {
+        r: 2,
+        c: 3,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-13',
+    name: '较难',
+    diff: '较难',
+    rows: 4,
+    cols: 5,
+    pieces: [
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'T4'
+      },
+      {
+        shape: 'T4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 2,
+        c: 0
+      },
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 2,
+        c: 3
+      },
+      {
+        shape: 'L3',
+        rot: 2,
+        r: 2,
+        c: 1
+      },
+      {
+        shape: 'T4',
+        rot: 0,
+        r: 0,
+        c: 1
+      },
+      {
+        shape: 'T4',
+        rot: 1,
+        r: 0,
+        c: 3
+      }
+    ],
+    clueCells: [
+      {
+        r: 0,
+        c: 0,
+        v: 3
+      },
+      {
+        r: 2,
+        c: 0,
+        v: 3
+      },
+      {
+        r: 2,
+        c: 3,
+        v: 3
+      },
+      {
+        r: 2,
+        c: 1,
+        v: 3
+      },
+      {
+        r: 0,
+        c: 1,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 4,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-14',
+    name: '较难',
+    diff: '较难',
+    rows: 3,
+    cols: 7,
+    pieces: [
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L3'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'T4'
+      },
+      {
+        shape: 'T4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 0,
+        c: 3
+      },
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 1,
+        c: 0
+      },
+      {
+        shape: 'L3',
+        rot: 0,
+        r: 1,
+        c: 2
+      },
+      {
+        shape: 'L4',
+        rot: 3,
+        r: 1,
+        c: 4
+      },
+      {
+        shape: 'T4',
+        rot: 0,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'T4',
+        rot: 0,
+        r: 0,
+        c: 4
+      }
+    ],
+    clueCells: [
+      {
+        r: 0,
+        c: 3,
+        v: 3
+      },
+      {
+        r: 1,
+        c: 0,
+        v: 3
+      },
+      {
+        r: 1,
+        c: 2,
+        v: 3
+      },
+      {
+        r: 1,
+        c: 6,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 0,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 4,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-15',
+    name: '较难',
+    diff: '较难',
+    rows: 4,
+    cols: 6,
+    pieces: [
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'T4'
+      },
+      {
+        shape: 'T4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L4',
+        rot: 0,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'L4',
+        rot: 1,
+        r: 0,
+        c: 1
+      },
+      {
+        shape: 'L4',
+        rot: 2,
+        r: 0,
+        c: 4
+      },
+      {
+        shape: 'L4',
+        rot: 3,
+        r: 2,
+        c: 0
+      },
+      {
+        shape: 'T4',
+        rot: 0,
+        r: 1,
+        c: 2
+      },
+      {
+        shape: 'T4',
+        rot: 2,
+        r: 2,
+        c: 3
+      }
+    ],
+    clueCells: [
+      {
+        r: 0,
+        c: 0,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 1,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 4,
+        v: 4
+      },
+      {
+        r: 2,
+        c: 2,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 2,
+        v: 4
+      },
+      {
+        r: 2,
+        c: 4,
+        v: 4
+      }
+    ]
+  },
+  {
+    id: 'poly-16',
+    name: '较难',
+    diff: '较难',
+    rows: 4,
+    cols: 6,
+    pieces: [
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'L4'
+      },
+      {
+        shape: 'T4'
+      },
+      {
+        shape: 'T4'
+      },
+      {
+        shape: 'T4'
+      },
+      {
+        shape: 'T4'
+      }
+    ],
+    solution: [
+      {
+        shape: 'L4',
+        rot: 0,
+        r: 1,
+        c: 0
+      },
+      {
+        shape: 'L4',
+        rot: 0,
+        r: 1,
+        c: 3
+      },
+      {
+        shape: 'T4',
+        rot: 0,
+        r: 0,
+        c: 0
+      },
+      {
+        shape: 'T4',
+        rot: 0,
+        r: 0,
+        c: 3
+      },
+      {
+        shape: 'T4',
+        rot: 1,
+        r: 1,
+        c: 1
+      },
+      {
+        shape: 'T4',
+        rot: 1,
+        r: 1,
+        c: 4
+      }
+    ],
+    clueCells: [
+      {
+        r: 1,
+        c: 0,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 3,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 0,
+        v: 4
+      },
+      {
+        r: 0,
+        c: 3,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 2,
+        v: 4
+      },
+      {
+        r: 1,
+        c: 5,
+        v: 4
+      }
+    ]
+  }
+  ];
+})();
+
+function materialize(spec) {
+  var clues = [];
+  var r, c, i;
+  for (r = 0; r < spec.rows; r++) {
+    clues[r] = [];
+    for (c = 0; c < spec.cols; c++) clues[r][c] = null;
+  }
+  var clueCells = spec.clueCells || [];
+  for (i = 0; i < clueCells.length; i++) {
+    clues[clueCells[i].r][clueCells[i].c] = clueCells[i].v;
+  }
+  return {
+    id: spec.id,
+    rule: 'poly',
+    rows: spec.rows,
+    cols: spec.cols,
+    clues: clues,
+    pieces: spec.pieces.map(function (p) { return { shape: p.shape }; }),
+    solution: (spec.solution || []).map(function (p) {
+      return { shape: p.shape, rot: p.rot, r: p.r, c: p.c };
+    }),
+    diff: spec.diff || '简单',
+    name: spec.name || '拼块',
+    // Reserved: [{ r, c, animal }] checked later. v1 win ignores this.
+    clueHooks: null
+  };
+}
+
+function polySample(index) {
+  var spec = POLY_LEVELS[(index | 0) % POLY_LEVELS.length];
+  return materialize(spec);
+}
+
+function polySampleCount() { return POLY_LEVELS.length; }
+
+function polyMakeTray(level) {
+  var pieces = (level && level.pieces) || [];
+  var out = [];
+  var i;
+  for (i = 0; i < pieces.length; i++) {
+    out.push({
+      uid: 'p' + i,
+      shape: pieces[i].shape,
+      rot: 0,
+      colorIndex: i
+    });
+  }
+  return out;
+}
+
+/** The number sitting under a placed polyomino, or null. */
+function polyCoveredClue(level, piece) {
+  if (!level || !piece) return null;
+  var cells = polyCells(piece);
+  var i, cell, v, found = null;
+  for (i = 0; i < cells.length; i++) {
+    cell = cells[i];
+    if (!level.clues[cell.r]) continue;
+    v = level.clues[cell.r][cell.c];
+    if (v != null) found = v;
+  }
+  return found;
+}
+
+/** Next solution piece not yet present on the board. The hint uses this, then the player still drags it. */
+function polyNextSolutionPiece(level, placed) {
+  if (!level || !level.solution) return null;
+  var have = {};
+  var i, cells, key;
+  for (i = 0; i < (placed || []).length; i++) {
+    cells = polyCells(placed[i]);
+    key = cells.map(function (q) { return q.r * level.cols + q.c; }).sort(function (a, b) { return a - b; }).join(',');
+    have[placed[i].shape + ':' + key] = (have[placed[i].shape + ':' + key] || 0) + 1;
+  }
+  var used = {};
+  for (i = 0; i < level.solution.length; i++) {
+    cells = polyCells(level.solution[i]);
+    key = level.solution[i].shape + ':' + cells.map(function (q) { return q.r * level.cols + q.c; }).sort(function (a, b) { return a - b; }).join(',');
+    var got = used[key] || 0;
+    if ((have[key] || 0) > got) { used[key] = got + 1; continue; }
+    return { shape: level.solution[i].shape, rot: level.solution[i].rot, r: level.solution[i].r, c: level.solution[i].c };
+  }
+  return null;
+}
+
+/**
+ * Snap a dragged piece so its cell centroid sits on the cell under (x, y).
+ * Returns the anchor { r, c } or null when the pointer is far from the board.
+ */
+function polyAnchorAt(level, drag, x, y, bl) {
+  if (!level || !drag || !bl || !bl.cell) return null;
+  var fc = (x - bl.x) / bl.cell;
+  var fr = (y - bl.y) / bl.cell;
+  if (fc < -0.75 || fr < -0.75 || fc > level.cols + 0.75 || fr > level.rows + 0.75) return null;
+  var local = rotateCells(shapeCells(drag.shape), drag.rot || 0);
+  var i, sr = 0, sc = 0;
+  for (i = 0; i < local.length; i++) { sr += local[i][0]; sc += local[i][1]; }
+  var midR = sr / local.length;
+  var midC = sc / local.length;
+  // Cell centers sit at index+0.5. Flooring (finger - centroid) keeps the
+  // piece under the finger instead of snapping one cell down-right.
+  return {
+    r: Math.floor(fr - midR),
+    c: Math.floor(fc - midC)
+  };
+}
+
+function verifySamples() {
+  var errors = [];
+  var i, level, clues, names, free, flat, s, cells, key, seen;
+  for (i = 0; i < POLY_LEVELS.length; i++) {
+    level = polySample(i);
+    if (!level.solution || !level.solution.length) {
+      errors.push(level.id + ' has no locked solution');
+      continue;
+    }
+    clues = [];
+    var r, c;
+    for (r = 0; r < level.rows; r++) {
+      for (c = 0; c < level.cols; c++) {
+        if (level.clues[r][c] != null) clues.push({ r: r, c: c, v: level.clues[r][c] });
+      }
+    }
+    names = level.pieces.map(function (p) { return p.shape; });
+    if (!polyIsSolved(level, level.solution)) errors.push(level.id + ' solution does not satisfy the rule');
+    free = countCovers(level.rows, level.cols, names, clues, false);
+    if (free.count !== 1) errors.push(level.id + ' cover count ' + free.count + ' (want 1)');
+    flat = countCovers(level.rows, level.cols, names, clues, true);
+    if (flat.count !== 0) errors.push(level.id + ' is solvable without rotating');
+    seen = {};
+    for (s = 0; s < level.solution.length; s++) {
+      cells = polyCells(level.solution[s]);
+      for (c = 0; c < cells.length; c++) {
+        key = cellKey(cells[c].r, cells[c].c);
+        if (seen[key]) errors.push(level.id + ' solution overlaps');
+        seen[key] = 1;
+      }
+    }
+  }
+  return errors;
+}
+
+function discoverAndPrint() {
+  var jobs = [
+    { rows: 4, cols: 4, pieces: ['L4', 'L4', 'T4', 'T4'], id: 'poly-1', name: '入门' },
+    { rows: 4, cols: 5, pieces: ['L3', 'L4', 'L4', 'T4', 'T4'], id: 'poly-2', name: '再来' },
+    { rows: 3, cols: 4, pieces: ['L4', 'L4', 'T4'], id: 'poly-alt', name: '窄' },
+    { rows: 5, cols: 4, pieces: ['L3', 'L3', 'L4', 'T4', 'T4'], id: 'poly-alt2', name: '高' }
+  ];
+  var j, found;
+  for (j = 0; j < jobs.length; j++) {
+    var t0 = Date.now();
+    found = discoverLevel(jobs[j].rows, jobs[j].cols, jobs[j].pieces, 30);
+    console.log('JOB', jobs[j].id, jobs[j].rows + 'x' + jobs[j].cols, found ? 'OK' : 'NONE', (Date.now() - t0) + 'ms');
+    if (found) console.log(JSON.stringify(found, null, 2));
+  }
+}
+
+if (require.main === module) {
+  if (process.argv.indexOf('--catalog') >= 0) {
+    var cat = catalogPolyLevels(24);
+    console.log(JSON.stringify(cat, null, 2));
+    console.error('catalog', cat.length);
+  } else if (process.argv.indexOf('--discover') >= 0) {
+    discoverAndPrint();
+  } else {
+    var errs = verifySamples();
+    var variants = require('./variants.js');
+    if (variants.VARIANT_ORDER.indexOf('poly') >= 0) errs.push('poly must stay out of VARIANT_ORDER');
+    if (variants.variantForIndex(12) !== 'big') errs.push('level 13 should still be the big-block rule');
+    if (!variants.VARIANT_INFO.poly) errs.push('missing poly intro copy');
+    if (errs.length) {
+      console.error(errs.join('\n'));
+      process.exit(1);
+    }
+    console.log('poly samples OK (' + POLY_LEVELS.length + ')');
+  }
+}
+
+module.exports = {
+  SHAPES: SHAPES,
+  shapeSize: shapeSize,
+  shapeFamily: shapeFamily,
+  rotateCells: rotateCells,
+  polyCells: polyCells,
+  polyHostCell: polyHostCell,
+  polyLocalCells: polyLocalCells,
+  polyFindAt: polyFindAt,
+  polyValidate: polyValidate,
+  polyIsSolved: polyIsSolved,
+  countCovers: countCovers,
+  discoverLevel: discoverLevel,
+  catalogPolyLevels: catalogPolyLevels,
+  polySample: polySample,
+  polySampleCount: polySampleCount,
+  polyMakeTray: polyMakeTray,
+  polyNextSolutionPiece: polyNextSolutionPiece,
+  polyCoveredClue: polyCoveredClue,
+  polyAnchorAt: polyAnchorAt,
+  polyTrayMetrics: polyTrayMetrics,
+  verifySamples: verifySamples,
+  POLY_LEVELS: POLY_LEVELS
+};

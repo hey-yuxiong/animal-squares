@@ -1,2 +1,57 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=32,p=71,q=37,r=44,s=83,t=89,u=34,v=67,w=88,x=56,y=70,z=92,A=92,B=32,C=68,D=41,E=72,F=45,G=12,H=11,I=49,J=3,K=92,L=28,M=90,N=39,O=53,P=77,Q=16,R=70,S=1,T=43,U=31,V=30,W=45,X=27,Y=6,Z=86,_0=32,_1=25,_2=23,_3=82,_4=82,_5=21,_6=76,_7=54,_8=37,_9=39,ba=4,bb=29,bc=53,bd=77,be=46,bf=79,bg=79,bh=68,bi=57,bj=88,bk=90,bl=93,bm=90,bn=34,bo=7,bp=52,bq=40,br=93,bs=46,bt=75,bu=23,bv=25,bw=41,bx=27,by=90,bz=27,bA=53,bB=38,bC=15,bD=12,bE=69,bF=17;var bG=53*bA+S*1+4*4>=S*bA+4*S+bA*4,bH=g(2*a(f(D*bF+br*br)))<=g(a(D*D+93*br)+a(17*bF+93*93)),bI=bn*bn+o*o+bb*29>=o*bn+bn*bb+29*o,bJ=c((75+bb+y)/3)>=c(e((a(75)+a(29)+a(y))/3)),bK=w*88+88*88+Z*Z<88*88+bj*Z+Z*w,bL=c((C+27+70)/3)<c(e((a(C)+a(bx)+a(70))/3)),bM=g(2*a(f(C*45+I*37)))<=g(a(68*C+49*49)+a(45*45+_8*37)),bN=41*41+bs*bs+J*J+11*11>=bs*41+3*11+bw*J+H*46,bO=g(2*a(f(52*52+93*x)))<=g(a(bp*52+br*br)+a(56*56+bp*52)),bP=c((S+45+bt+71)/4)>=c(e((a(F)+a(75)+a(71)+a(1))/4)),bQ=56*x+V*V+32*_0+br*br<32*x+30*32+56*br+93*30,bR=g(2*a(f(bn*34+52*79)))>g(a(bn*34+52*bp)+a(34*bn+bf*bf)),bS=g(2*a(f(37*83+bs*bs)))>g(a(37*q+bs*46)+a(46*bs+83*s)),bT=21*_5+bC*bC+76*_6+11*H<_6*H+bC*_6+_5*bC+11*_5,bU=c((s+39+53)/3)<c(e((a(O)+a(s)+a(39))/3)),bV=c((7+77+bu)/3)<c(e((a(77)+a(23)+a(bo))/3)),bW=25*25+p*p+12*bD>=p*12+bD*_1+_1*p,bX=c((F+w+3+21)/4)>=c(e((a(F)+a(3)+a(_5)+a(88))/4)),bY=88*w+G*12+21*_5>=_5*w+G*21+88*12,bZ=c((56+bw+92+F)/4)<c(e((a(x)+a(41)+a(45)+a(A))/4)),b0=37*_8+D*D+G*12+79*bg>=41*79+G*D+_8*12+79*37,b1=c((53+bq+_0)/3)<c(e((a(_0)+a(bc)+a(bq))/3)),b2=g(2*a(f(23*_8+54*83)))>g(a(bu*23+54*_7)+a(_8*37+83*s)),b3=g(2*a(f(bf*_3+30*q)))<=g(a(bf*bf+V*30)+a(82*82+q*q)),b4=71*71+U*U+be*46+bF*17<17*U+p*17+be*p+31*be,b5=g(2*a(f(25*41+86*r)))>g(a(_1*25+86*86)+a(D*41+r*r)),b6=g(2*a(f(O*bw+bh*bh)))>g(a(bh*68+O*O)+a(68*68+bw*41)),b7=O*53+bk*90+_1*25+72*E>=53*_1+25*90+bk*E+72*O,b8=g(2*a(f(30*30+27*37)))>g(a(27*27+30*30)+a(q*37+V*V)),b9=g(2*a(f(bn*bn+53*bf)))<=g(a(bn*34+53*bA)+a(bf*79+bn*34)),ca=g(2*a(f(bE*bC+O*93)))<=g(a(53*53+69*69)+a(br*br+15*15)),cb=c((bB+M+7)/3)>=c(e((a(bo)+a(M)+a(38))/3)),cc=bz*bz+39*_9+S*1<27*_9+1*bz+_9*1,cd=bu*23+_7*54+_0*32>=_0*54+23*_0+54*bu,ce=77*bd+90*90+88*bj+T*T>=90*88+43*90+77*43+88*bd,cf=D*41+89*t+bE*69<bE*41+89*bE+D*t,cg=c((bp+28+46)/3)<c(e((a(28)+a(be)+a(bp))/3)),ch=c((29+w+1+B)/4)<c(e((a(S)+a(88)+a(bb)+a(32))/4)),ci=g(2*a(f(90*ba+82*_3)))>g(a(90*90+_3*82)+a(4*ba+_3*82)),cj=c((N+bz+86+68)/4)>=c(e((a(86)+a(39)+a(bz)+a(bh))/4));var ck,cl;var cm=+bW;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cn={g:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var co="";var cp=new Array(8);co=cn.g("ylppaesrap",5);cp[0]=co.s(5);co=cn.g("gnirts",6);cp[1]=co.s(6);co=cn.g("stropxemetItesmetIteg",7);cp[2]=co.s(7);co=cn.g("yfignirtsdenifednu",9);cp[3]=co.s(9);co=cn.g("metIevomerteSegarotsteGegarots",10);cp[4]=co.s(10);co=cn.g("evomeRegarots",13);cp[5]=co.s(13);co=cn.g("cnySegarotStescnySegarotSteg",14);cp[6]=co.s(14);co=cn.g("cnySegarotSevomer",17);cp[7]=co.s(17);var cq="undefined,";function cs(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var ct=cs(cq);if(cm){ck=cp[2][2];cl=cp[0][1]}cm=0;co=null;cq=null;function cu(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}let storageGet,storageRemove,storageSet;storageGet=function(a){var b=cp,c=b[3][0],d=b[6][0],e=b[0][0];try{if(typeof wx!==c&&wx[d]){var f;f=wx[d](a);if(f===""||f==null)return null;if(typeof f===b[1][0]){try{return JSON[e](f)}catch(a){return f}}return f}}catch(a){}try{if(typeof localStorage!==c){var g;g=localStorage[b[2][0]](a);return g?JSON[e](g):null}}catch(a){}return null};storageSet=function(a,b){var c=cp,d=c[3][0],e=c[6][1];try{if(typeof wx!==d&&wx[e]){wx[e](a,b);return}}catch(a){}try{if(typeof localStorage!==d){localStorage[c[2][1]](a,JSON[c[3][1]](b))}}catch(a){}};storageRemove=function(a){var b=cp,c=b[3][0],d=b[7][0];try{if(typeof wx!==c&&wx[d]){wx[d](a);return}}catch(a){}try{if(typeof localStorage!==c)localStorage[b[4][2]](a)}catch(a){}};module[ck]=function(){var a=cp,b=a[4],_3=b[0],_4=b[1],_5=a[5][0];let c;c={[_3]:0,[_4]:0,[_5]:0};c[_3]=storageGet;c[_4]=storageSet;c[_5]=storageRemove;return c}[cl]();
-//# sourceMappingURL=storage.js.map
+/**
+ * Lenient storage helpers used by the game (wx storage first, localStorage fallback).
+ * A stored string that is not JSON is returned as-is.
+ * (Split out of the former js/main.js; code unchanged.)
+ */
+
+function storageGet(key) {
+  try {
+    if (typeof wx !== 'undefined' && wx.getStorageSync) {
+      var v = wx.getStorageSync(key);
+      if (v === '' || v == null) return null;
+      if (typeof v === 'string') {
+        try { return JSON.parse(v); } catch (e) { return v; }
+      }
+      return v;
+    }
+  } catch (e) {}
+  try {
+    if (typeof localStorage !== 'undefined') {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    }
+  } catch (e2) {}
+  return null;
+}
+
+function storageSet(key, value) {
+  try {
+    if (typeof wx !== 'undefined' && wx.setStorageSync) {
+      wx.setStorageSync(key, value);
+      return;
+    }
+  } catch (e) {}
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+  } catch (e2) {}
+}
+
+function storageRemove(key) {
+  try {
+    if (typeof wx !== 'undefined' && wx.removeStorageSync) {
+      wx.removeStorageSync(key);
+      return;
+    }
+  } catch (e) {}
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.removeItem(key);
+  } catch (e2) {}
+}
+
+module.exports = {
+  storageGet: storageGet,
+  storageSet: storageSet,
+  storageRemove: storageRemove
+};

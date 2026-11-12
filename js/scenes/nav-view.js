@@ -1,2 +1,41 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=48,p=25,q=43,r=28,s=55,t=53,u=32,v=49,w=88,x=59,y=65,z=84,A=66,B=35,C=93,D=35,E=27,H=74,I=64,J=55,K=35,L=93,M=87,N=64,O=35,P=96,Q=97,R=38,S=56,T=93,U=36,V=66,W=54,X=38,Y=20,Z=39,_0=86,_1=42,_2=80,_3=39,_4=4,_5=97,_6=55,_7=80,_8=19,_9=72,ba=49,bb=5,bc=42,bd=84,be=11,bf=79,bg=28,bh=20,bi=34,bj=37,bk=48,bl=94,bm=43,bn=23,bo=44,bp=29,bq=83,br=89,bs=72,bt=46,bu=76,bv=70,bw=96,bx=96,by=45,bz=42,bA=44,bB=22,bC=36,bD=44,bE=88,bF=21,bG=55,bH=5;var bI=g(2*a(f(bs*bs+23*48)))<=g(a(bn*23+72*bs)+a(72*72+48*o)),bJ=g(2*a(f(N*88+4*_4)))<=g(a(64*N+_4*_4)+a(w*88+_4*_4)),bK=94*bl+x*59+O*O+bE*bE>=x*35+bl*x+88*94+35*88,bL=83*bq+44*bD+86*86+v*v<v*_0+86*bD+44*83+bq*49,bM=g(2*a(f(by*55+bf*79)))<=g(a(bf*79+by*45)+a(55*55+79*bf)),bN=c((bj+5+s)/3)<c(e((a(5)+a(bj)+a(s))/3)),bO=bH*5+L*L+44*44+D*35>=44*bH+L*35+D*bA+bH*93,bP=g(2*a(f(35*Y+86*bA)))>g(a(_0*86+35*K)+a(Y*Y+bA*44)),bQ=93*93+35*35+_6*55+49*49>=K*49+_6*93+T*K+ba*_6,bR=c((bn+v+96+bj)/4)<c(e((a(bn)+a(bx)+a(37)+a(v))/4)),bS=44*44+93*93+4*_4+by*45<4*44+93*45+bD*93+by*_4,bT=c((97+5+55+55)/4)>=c(e((a(55)+a(97)+a(_6)+a(5))/4)),bU=c((D+84+X+C)/4)>=c(e((a(X)+a(C)+a(z)+a(D))/4)),bV=g(2*a(f(p*25+s*19)))<=g(a(25*p+s*s)+a(p*25+_8*19)),bW=C*C+21*21+49*ba+28*bg<bg*93+93*bF+21*ba+49*28,bX=g(2*a(f(T*93+bE*C)))<=g(a(93*93+88*bE)+a(C*93+93*T)),bY=g(2*a(f(x*bH+87*M)))>g(a(87*M+59*59)+a(5*5+87*87)),bZ=c((_7+55+v)/3)>=c(e((a(49)+a(55)+a(80))/3)),b0=g(2*a(f(_3*br+44*_0)))<=g(a(_3*39+44*44)+a(86*86+89*89)),b1=c((64+84+X)/3)<c(e((a(64)+a(X)+a(84))/3)),b2=c((bm+23+72)/3)>=c(e((a(23)+a(43)+a(_9))/3)),b3=48*o+48*bk+44*bA<48*o+o*44+44*bk,b4=38*38+72*_9+55*bG>=38*72+_9*55+55*38,b5=c((96+96+bg)/3)<c(e((a(28)+a(bw)+a(96))/3)),b6=c((32+J+43)/3)<c(e((a(bm)+a(J)+a(32))/3)),b7=c((93+bc+H+bB)/4)<c(e((a(22)+a(bc)+a(C)+a(74))/4)),b8=bo*bo+83*83+bA*44>=44*83+83*44+bo*bA,b9=c((bH+r+49)/3)<c(e((a(28)+a(v)+a(bH))/3)),ca=V*66+z*84+55*bG<bG*66+z*55+V*84,cb=c((K+42+49+93)/4)<c(e((a(ba)+a(_1)+a(K)+a(C))/4)),cc=c((bs+66+bj+36)/4)>=c(e((a(72)+a(bj)+a(V)+a(36))/4)),cd=bj*37+_7*_7+bl*bl+79*bf<37*79+bl*_7+_7*37+79*94,ce=c((44+32+36)/3)<c(e((a(bC)+a(u)+a(bo))/3)),cf=c((88+87+bg+64)/4)<c(e((a(w)+a(M)+a(64)+a(28))/4)),cg=g(2*a(f(X*94+76*28)))>g(a(38*38+76*76)+a(bl*94+r*28)),ch=g(2*a(f(89*O+bs*bC)))>g(a(bs*72+br*br)+a(35*O+36*bC)),ci=g(2*a(f(bj*D+_8*36)))<=g(a(19*_8+bj*bj)+a(D*35+36*U)),cj=g(2*a(f(bE*bE+bc*21)))<=g(a(bE*bE+bc*bc)+a(88*88+bF*bF)),ck=37*37+o*o+55*55>=55*o+o*bj+bj*bG,cl=c((42+bg+bb)/3)>=c(e((a(bz)+a(5)+a(28))/3));var cm,cn,co,cp,cq,cs,ct,cu,cv,cw,F,G;var cx=+b0;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cy={e:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cz="";var cA=new Array(15);cz=cy.e("gb",2);cA[0]=cz.s(2);cz=cy.e("van",3);cA[1]=cz.s(3);cz=cy.e("ezistxetemohdnikegap",4);cA[2]=cz.s(4);cz=cy.e("stnih",5);cA[3]=cz.s(5);cz=cy.e("regnadSROLOCredneRegnaro",6);cA[4]=cz.s(6);cz=cy.e("sj.van/.",8);cA[5]=cz.s(8);cz=cy.e("epytotorp",9);cA[6]=cz.s(9);cz=cy.e("pihc_stnihpeeDegnaro",10);cA[7]=cz.s(10);cz=cy.e("nottuBvaNteg",12);cA[8]=cz.s(12);cz=cy.e("soPnocIrenrocnottuBvaNward",13);cA[9]=cz.s(13);cz=cy.e("sj.emeht/iu/..nottuBnocIward",14);cA[10]=cz.s(14);cz=cy.e("sj.reredner/iu/..",17);cA[11]=cz.s(17);cz=cy.e("nocIkcaBtneulFwardnocIemoHtneulFward",18);cA[12]=cz.s(18);cz=cy.e("pihCstniHrenroCward",19);cA[13]=cz.s(19);cz=cy.e("nocIsulPbluBtneulFward",22);cA[14]=cz.s(22);var cB="46,A";function cC(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cD=cC(cB);if(cx){cm=cA[11][0];cn=cA[4][1];co=cA[10][1];cp=cA[4][2];cq=cA[5][0];cs=cA[8][0];ct=cA[6][0];cu=cA[9][0];cv=cA[13][0];cw="W";F="x";G="y"}cx=0;cz=null;cB=null;var Render=require(cm)[cn];var COLORS=require(co)[cp];var getNavButton=require(cq)[cs];Render[ct][cu]=function(a,b,c,d,e){var f=cA,g=f[1][0];var h=this[g]&&this[g][f[2][0]]===e?this[g]:getNavButton(e,null);this[f[10][0]](a,b,c,COLORS[f[4][0]],d,function(a,b,c){var d=cA,e=d[2],f=d[12],g=d[7][0];if(h[e[1]]===e[2])this[f[0]](a,b,c,COLORS[g]);else this[f[1]](a,b,c,COLORS[g])});return h};Render[ct][cv]=function(a,b){var c=cA,d=c[2],e=c[3][0],f=c[4][0];var g=this[c[9][1]]();var h=cD[0];var i=this[cw]-g[F]-h;var j=g[G];var k=a&&a[e]!=null?a[e]:0;var l=!(k>0);this[c[10][0]](i,j,h,COLORS[f],b||c[7][1],function(a,b,c){var d=cA;this[d[14][0]](a,b,c,COLORS[d[7][0]],COLORS[d[4][0]])},{[d[3]]:k,[c[0][0]]:l?COLORS[c[4][3]]:COLORS[f]});return{[F]:i,[G]:j,[d[4]]:h}};
-//# sourceMappingURL=nav-view.js.map
+/**
+ * The one corner home/back sticker (Render mixin). Pages call drawNavButton only;
+ * the icon comes from nav.getNavButton (depth 2 → house, depth ≥ 3 → ‹), never per-page if/else.
+ * Icon-only — no parent-page caption under the chevron.
+ *
+ * Also: drawCornerHintsChip — the ONE top-right 提示 bulb (same as home), hit id defaults to hints_chip.
+ */
+var Render = require('../ui/renderer.js').Render;
+var COLORS = require('../ui/theme.js').COLORS;
+var getNavButton = require('./nav.js').getNavButton;
+
+/**
+ * nav: { kind } from getNavButton. Falls back to the static mapping for `page`
+ * when the scene manager has not supplied render.nav (e.g. previews).
+ */
+Render.prototype.drawNavButton = function (x, y, size, id, page) {
+  var nav = (this.nav && this.nav.page === page) ? this.nav : getNavButton(page, null);
+  this.drawIconButton(x, y, size, COLORS.orange, id, function (gx, gy, gs) {
+    if (nav.kind === 'home') this.drawFluentHomeIcon(gx, gy, gs, COLORS.orangeDeep);
+    else this.drawFluentBackIcon(gx, gy, gs, COLORS.orangeDeep);
+  });
+  return nav;
+};
+
+/**
+ * Top-right 提示 inventory chip — same spot / look / tap as home.
+ * hitId: 'welcome_hints' on home; 'hints_chip' everywhere else (both → openHintsInfo).
+ * Returns { x, y, size } so callers can reserve title room.
+ */
+Render.prototype.drawCornerHintsChip = function (wallet, hitId) {
+  var iconPos = this.cornerIconPos();
+  var size = 46;
+  var x = this.W - iconPos.x - size;
+  var y = iconPos.y;
+  var hints = wallet && wallet.hints != null ? wallet.hints : 0;
+  var empty = !(hints > 0);
+  this.drawIconButton(x, y, size, COLORS.orange, hitId || 'hints_chip', function (gx, gy, gs) {
+    this.drawFluentBulbPlusIcon(gx, gy, gs, COLORS.orangeDeep, COLORS.orange);
+  }, { text: hints, bg: empty ? COLORS.danger : COLORS.orange });
+  return { x: x, y: y, size: size };
+};

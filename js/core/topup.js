@@ -1,2 +1,63 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,m=Math.PI,n=Math.SQRT1_2,o=Math.SQRT2;var p=98,q=26,r=56,s=5,t=25,u=26,v=60,w=70,x=78,y=75,z=77,A=83,B=52,C=2,D=62,E=9,F=38,G=29,H=63,I=29,J=30,K=22,L=48,M=22,N=42,O=22,P=40,Q=75,R=42,S=96,T=97,U=33,V=31,W=42,X=29,Y=85,Z=44,_0=80,_1=59,_2=79,_3=84,_4=12,_5=67,_6=93,_7=37,_8=10,_9=71,ba=28,bb=26,bc=35,bd=44,be=71,bf=20,bg=47,bh=41,bi=97,bj=90,bk=44,bl=35,bm=88,bn=62,bo=78,bp=68,bq=28,br=26,bs=54,bt=93,bu=51,bv=49,bw=92,bx=4,by=4,bz=18,bA=97,bB=19,bC=54,bD=48,bE=66,bF=75,bG=73;var bH=c((G+bu+85+bo)/4)<c(e((a(78)+a(Y)+a(G)+a(51))/4)),bI=c((r+62+29)/3)<c(e((a(62)+a(I)+a(r))/3)),bJ=c((N+_7+bj)/3)<c(e((a(42)+a(37)+a(90))/3)),bK=42*42+22*O+92*bw<bw*22+R*bw+O*R,bL=g(2*a(f(r*26+by*_1)))<=g(a(56*56+by*4)+a(26*q+59*59)),bM=bz*18+bw*bw+42*42>=bz*bw+bw*W+W*18,bN=g(2*a(f(79*22+D*be)))>g(a(D*62+79*_2)+a(M*22+71*be)),bO=g(2*a(f(bl*26+bA*33)))>g(a(bA*bA+35*bl)+a(26*u+33*U)),bP=c((38+bf+bD+bC)/4)>=c(e((a(bC)+a(bD)+a(F)+a(bf))/4)),bQ=g(2*a(f(44*bE+28*bq)))>g(a(44*44+bq*bq)+a(66*bE+28*28)),bR=41*41+75*y+71*71>=75*bh+71*y+41*71,bS=g(2*a(f(54*4+42*63)))>g(a(42*42+bs*bs)+a(63*H+4*bx)),bT=c((bd+26+bv+t)/4)>=c(e((a(bv)+a(bb)+a(bd)+a(25))/4)),bU=g(2*a(f(5*s+bi*bm)))>g(a(5*s+97*bi)+a(bm*88+5*s)),bV=18*bz+bn*bn+J*J+51*bu>=51*62+62*bz+J*bu+bz*30,bW=g(2*a(f(r*_5+bq*p)))<=g(a(bq*28+r*56)+a(98*98+67*_5)),bX=g(2*a(f(48*88+42*49)))>g(a(48*48+42*42)+a(bv*49+bm*88)),bY=62*bn+48*L+F*F>=L*38+F*bn+62*L,bZ=g(2*a(f(22*22+bk*N)))>g(a(M*M+44*bk)+a(N*N+M*M)),b0=g(2*a(f(30*54+20*bE)))<=g(a(30*J+20*bf)+a(66*bE+bC*54)),b1=c((Z+33+22)/3)>=c(e((a(22)+a(44)+a(U))/3)),b2=g(2*a(f(75*29+31*V)))<=g(a(31*V+75*bF)+a(V*31+I*I)),b3=g(2*a(f(48*L+bs*bG)))<=g(a(L*48+54*54)+a(48*48+bG*73)),b4=c((bg+48+29)/3)>=c(e((a(47)+a(I)+a(L))/3)),b5=g(2*a(f(2*2+93*bo)))<=g(a(C*C+93*_6)+a(C*C+bo*bo)),b6=c((E+44+78)/3)<c(e((a(bo)+a(bd)+a(E))/3)),b7=g(2*a(f(26*bo+71*be)))>g(a(br*26+be*be)+a(71*be+bo*78)),b8=97*97+40*P+_3*_3+44*44<bA*Z+P*84+_3*97+Z*P,b9=g(2*a(f(10*9+22*88)))>g(a(K*K+_8*10)+a(88*bm+9*E)),ca=bE*bE+22*O+_0*80+70*70>=22*w+bE*_0+_0*O+w*bE,cb=c((_6+44+90+10)/4)<c(e((a(10)+a(44)+a(bj)+a(_6))/4)),cc=73*73+_2*79+bc*35+by*4<73*bc+35*_2+by*73+_2*by,cd=bs*bs+40*40+29*29+19*19<G*bs+19*G+40*bB+bs*P,ce=c((y+51+30)/3)>=c(e((a(bu)+a(J)+a(75))/3)),cf=c((F+u+w+84)/4)>=c(e((a(u)+a(38)+a(84)+a(w))/4)),cg=79*79+40*P+93*93>=93*40+40*79+79*93,ch=g(2*a(f(G*t+44*C)))<=g(a(G*G+44*44)+a(25*25+2*C)),ci=c((y+66+bh)/3)>=c(e((a(41)+a(75)+a(bE))/3)),cj=80*_0+47*47+93*_6<93*_0+bg*93+80*bg,ck=c((47+42+31+26)/4)<c(e((a(R)+a(31)+a(bg)+a(26))/4));var l,cl,cm,cn,co;var cp=+b3;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cq={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cs="";var ct=new Array(12);cs=cq.f("nimyad",3);ct[0]=cs.s(3);cs=cq.f("llufdnikeerf",4);ct[1]=cs.s(4);cs=cq.f("oedivroolfylppastnih",5);ct[2]=cs.s(5);cs=cq.f("rebmuntcejbotnuoma",6);ct[3]=cs.s(6);cs=cq.f("stropxedemialc",7);ct[4]=cs.s(7);cs=cq.f("PAC_TNIH",8);ct[5]=cs.s(8);cs=cq.f("dniKpupot",9);ct[6]=cs.s(9);cs=cq.f("sj.stnih/.delbanEsda",10);ct[7]=cs.s(10);cs=cq.f("pupoTeerFmialcpupoTezilamron",14);ct[8]=cs.s(14);cs=cq.f("pupoToediVtnarg",15);ct[9]=cs.s(15);cs=cq.f("TNUOMA_EERF_PUPOT",17);ct[10]=cs.s(17);cs=cq.f("TNUOMA_OEDIV_PUPOTYAD_REP_EERF_PUPOT",18);ct[11]=cs.s(18);var cu="undefined,";function cv(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cw=cv(cu);if(cp){l="v";cl=ct[2][1];cm=ct[7][1];cn=ct[5][0];co=ct[4][1]}cp=0;cs=null;cu=null;function cx(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}let claimFreeTopup,topupKind,grantVideoTopup,normalizeTopup;normalizeTopup=function(a,b){var c=ct,d=c[2],e=c[3],f=c[1][0];var g;g=function(){var a=ct,bl=a[0][0],bm=a[1][0];let c;c={[l]:0,[bl]:0,[bm]:0};c[l]=1;c[bl]=b;c[bm]=0;return c}[d[1]]();if(a&&typeof a===e[1]&&a[c[0][0]]===b&&typeof a[f]===e[2]&&a[f]>=0){g[f]=Math[d[2]](a[f])}return g};topupKind=function(a,b){var c=ct,d=c[2][1];var e;e=b&&b[c[2][0]]||0;if(e>=HINT_CAP)return function(){var a=ct,bu=a[1][1],bv=a[3][0];let b;b={[bu]:0,[bv]:0};b[bu]=a[1][2];b[bv]=0;return b}[d]();if((a[c[1][0]]||0)<TOPUP_FREE_PER_DAY)return function(){var a=ct,bx=a[1][1],by=a[3][0];let b;b={[bx]:0,[by]:0};b[bx]=a[1][0];b[by]=TOPUP_FREE_AMOUNT;return b}[d]();if(b&&b[c[7][0]])return function(){var a=ct,bA=a[1][1],bB=a[3][0];let b;b={[bA]:0,[bB]:0};b[bA]=a[2][3];b[bB]=TOPUP_VIDEO_AMOUNT;return b}[d]();return function(){var a=ct,bD=a[1][1],bE=a[3][0];let b;b={[bD]:0,[bE]:0};b[bD]=a[4][0];b[bE]=0;return b}[d]()};claimFreeTopup=function(a,b){var c=ct,d=c[2][0],e=c[1][0];var f;f=b[d]||0;if(f>=HINT_CAP||(a[e]||0)>=TOPUP_FREE_PER_DAY)return 0;b[d]=Math[c[0][1]](HINT_CAP,f+TOPUP_FREE_AMOUNT);a[e]=(a[e]||0)+1;return b[d]-f};grantVideoTopup=function(a){var b=ct,c=b[2][0];var d;d=a[c]||0;a[c]=Math[b[0][1]](HINT_CAP,d+TOPUP_VIDEO_AMOUNT);return a[c]-d};var HINT_CAP=require(cm)[cn];var TOPUP_FREE_PER_DAY=1;var TOPUP_FREE_AMOUNT=1;var TOPUP_VIDEO_AMOUNT=1;module[co]=function(){var a=ct,b=a[11],c=a[8],bN=b[0],bO=a[10][0],bP=b[1],bQ=c[0],bR=a[6][0],bS=c[1],bT=a[9][0];let d;d={[bN]:0,[bO]:0,[bP]:0,[bQ]:0,[bR]:0,[bS]:0,[bT]:0};d[bN]=TOPUP_FREE_PER_DAY;d[bO]=TOPUP_FREE_AMOUNT;d[bP]=TOPUP_VIDEO_AMOUNT;d[bQ]=normalizeTopup;d[bR]=topupKind;d[bS]=claimFreeTopup;d[bT]=grantVideoTopup;return d}[cl]();
-//# sourceMappingURL=topup.js.map
+/**
+ * 提示补给（两阶段，纯逻辑，无 wx / canvas）。持久化见 js/scenes/hints.js（key HINT_TOPUP_KEY）。
+ *
+ *   阶段一（未开流量主，ads.js CONFIG.REWARDED_AD_UNIT_ID 为空）：
+ *     每个日历日可「今日免费领取」1 次（+1）；领过后显示「今日已领取，明天再来」，没有视频入口。
+ *   阶段二（填了激励视频广告位 ID）：
+ *     每天第 1 次仍免费（+1，不看广告）；之后变成「看视频领 1 次提示」，不限次数。
+ *   两个阶段都绝不超过 HINT_CAP；满了显示「提示已满」。
+ *   不与分享挂钩（微信禁止诱导分享）。
+ */
+var HINT_CAP = require('./hints.js').HINT_CAP;
+
+var TOPUP_FREE_PER_DAY = 1;   // 每天免费领取次数
+var TOPUP_FREE_AMOUNT = 1;    // 每次免费领取 +1
+var TOPUP_VIDEO_AMOUNT = 1;   // 阶段二每看完一次视频 +1
+
+/** Normalize the stored record { v: 1, day: 'YYYYMMDD', free: n } for `today` (new day → free reset). */
+function normalizeTopup(raw, today) {
+  var rec = { v: 1, day: today, free: 0 };
+  if (raw && typeof raw === 'object' && raw.day === today && typeof raw.free === 'number' && raw.free >= 0) {
+    rec.free = Math.floor(raw.free);
+  }
+  return rec;
+}
+
+/**
+ * What the top-up button should offer now.
+ * opts: { hints, adsEnabled } → { kind: 'full' | 'free' | 'claimed' | 'video', amount }
+ *   adsEnabled = 阶段二（配置了激励视频广告位）。
+ */
+function topupKind(rec, opts) {
+  var hints = (opts && opts.hints) || 0;
+  if (hints >= HINT_CAP) return { kind: 'full', amount: 0 };
+  if ((rec.free || 0) < TOPUP_FREE_PER_DAY) return { kind: 'free', amount: TOPUP_FREE_AMOUNT };
+  if (opts && opts.adsEnabled) return { kind: 'video', amount: TOPUP_VIDEO_AMOUNT };
+  return { kind: 'claimed', amount: 0 };
+}
+
+/** Claim today's free top-up in place. Returns gained (0 when not allowed / full). */
+function claimFreeTopup(rec, wallet) {
+  var before = wallet.hints || 0;
+  if (before >= HINT_CAP || (rec.free || 0) >= TOPUP_FREE_PER_DAY) return 0;
+  wallet.hints = Math.min(HINT_CAP, before + TOPUP_FREE_AMOUNT);
+  rec.free = (rec.free || 0) + 1;
+  return wallet.hints - before;
+}
+
+/** Grant a finished rewarded video (阶段二). Returns gained, never above HINT_CAP. */
+function grantVideoTopup(wallet) {
+  var before = wallet.hints || 0;
+  wallet.hints = Math.min(HINT_CAP, before + TOPUP_VIDEO_AMOUNT);
+  return wallet.hints - before;
+}
+
+module.exports = {
+  TOPUP_FREE_PER_DAY: TOPUP_FREE_PER_DAY,
+  TOPUP_FREE_AMOUNT: TOPUP_FREE_AMOUNT,
+  TOPUP_VIDEO_AMOUNT: TOPUP_VIDEO_AMOUNT,
+  normalizeTopup: normalizeTopup,
+  topupKind: topupKind,
+  claimFreeTopup: claimFreeTopup,
+  grantVideoTopup: grantVideoTopup
+};

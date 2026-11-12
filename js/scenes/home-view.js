@@ -1,2 +1,366 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=47,p=60,q=10,r=75,s=27,t=77,u=10,v=25,w=48,x=57,y=54,z=24,A=6,B=26,C=58,D=20,E=54,F=37,G=1,H=34,I=92,J=22,K=77,L=28,M=43,N=64,Q=91,R=92,S=64,T=4,U=96,V=80,W=67,X=94,Y=96,Z=10,_0=12,_1=58,_2=26,_3=33,_4=73,_5=4,_6=58,_7=83,_8=23,_9=79,ba=15,bb=11,bc=91,bd=53,be=6,bf=40,bg=51,bh=92,bi=57,bj=35,bk=62,bl=28,bm=71,bn=30,bq=22,br=28,bs=16,bt=26,bu=64,bv=56,bw=85,bx=40,by=51,bz=86,bA=5,bB=47,bC=1,bD=72,bE=12,bF=86,bG=93,bH=18,bI=18,bJ=14;var bK=c((H+16+4+M)/4)<c(e((a(4)+a(16)+a(M)+a(H))/4)),bL=c((I+14+bi)/3)>=c(e((a(57)+a(I)+a(bJ))/3)),bM=g(2*a(f(_6*bs+4*4)))<=g(a(T*4+_6*_6)+a(bs*16+T*4)),bN=c((58+58+5+40)/4)>=c(e((a(58)+a(58)+a(bx)+a(5))/4)),bO=g(2*a(f(o*bf+14*86)))<=g(a(o*47+14*bJ)+a(bf*bf+bz*86)),bP=c((51+x+86+91)/4)>=c(e((a(bc)+a(bz)+a(51)+a(57))/4)),bQ=bw*bw+_5*_5+bJ*14+be*be<bw*_5+_5*6+14*85+6*14,bR=c((bf+r+bG+26)/4)>=c(e((a(75)+a(26)+a(93)+a(40))/4)),bS=60*60+67*67+bw*bw<W*p+p*bw+bw*W,bT=c((M+V+86+27)/4)>=c(e((a(80)+a(s)+a(bz)+a(M))/4)),bU=c((bc+57+bi+37)/4)>=c(e((a(57)+a(bi)+a(F)+a(91))/4)),bV=bm*71+51*by+bf*bf+_3*_3>=33*bf+40*51+71*_3+51*bm,bW=g(2*a(f(br*br+_6*M)))>g(a(br*28+_6*58)+a(43*43+28*28)),bX=A*6+bH*18+_2*_2<_2*bH+bH*A+6*_2,bY=c((Q+_6+40)/3)>=c(e((a(91)+a(40)+a(_6))/3)),bZ=20*20+58*_6+bF*bF+o*o<47*58+86*20+_6*86+D*47,b0=c((85+q+bI)/3)<c(e((a(18)+a(q)+a(85))/3)),b1=c((D+bm+58+bw)/4)>=c(e((a(58)+a(bw)+a(D)+a(bm))/4)),b2=23*_8+53*53+4*4+D*D<T*20+20*bd+23*T+bd*_8,b3=bk*62+15*ba+12*12<12*bk+62*15+15*12,b4=bh*92+4*4+s*s+bG*bG<27*bh+T*93+bG*27+bh*4,b5=g(2*a(f(R*92+_2*bs)))>g(a(26*_2+92*R)+a(bs*16+R*92)),b6=g(2*a(f(w*R+bm*z)))>g(a(48*48+bm*71)+a(92*92+24*24)),b7=35*bj+16*bs+bF*bF+83*_7<86*_7+bj*16+_7*bj+bs*86,b8=g(2*a(f(bl*bl+64*71)))>g(a(bl*bl+64*S)+a(71*bm+bl*28)),b9=bm*71+bI*bI+40*bf+M*43>=M*18+71*M+18*40+bf*71,ca=g(2*a(f(75*28+1*G)))>g(a(G*G+75*75)+a(28*28+1*1)),cb=g(2*a(f(R*57+bd*bd)))>g(a(R*R+bd*53)+a(57*57+53*bd)),cc=bC*bC+51*51+24*24+33*33>=z*1+1*_3+33*51+51*z,cd=12*bE+bj*35+58*58>=12*bj+bj*_1+_1*12,ce=c((40+77+22+F)/4)>=c(e((a(bf)+a(37)+a(77)+a(22))/4)),cf=27*s+_5*4+71*bm>=_5*s+27*71+71*_5,cg=c((92+93+58)/3)<c(e((a(92)+a(58)+a(bG))/3)),ch=g(2*a(f(_0*G+93*V)))<=g(a(12*12+bG*93)+a(G*1+80*V)),ci=c((4+58+bf+J)/4)<c(e((a(22)+a(_6)+a(4)+a(40))/4)),cj=c((77+53+92+24)/4)>=c(e((a(bd)+a(24)+a(92)+a(77))/4)),ck=bw*bw+bC*bC+15*15<bC*85+15*1+85*15,cl=67*67+X*X+bA*5+o*o>=o*67+67*bA+94*47+bA*X,cm=47*47+_3*_3+B*B+4*T<26*T+o*33+33*B+4*47,cn=c((r+96+54+35)/4)>=c(e((a(96)+a(75)+a(bj)+a(54))/4));var co,cp,cq,cs,ct,cu,cv,cw,cx,cy,cz,cA,cB,cC,O,P;var bo,bp;var cD,cE,cF;var cG;var cH=+bY;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cI={e:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cJ="";var cK=new Array(21);cJ=cI.e("天 续继sm阶进gbdi",2);cK[0]=cJ.s(2);cJ=cI.e(" 续连战挑去yeksba玩么怎pagtod · potxtc006nim007xam",3);cK[1]=cJ.s(3);cJ=cI.e("ffidezis战挑日今evasenod关闯形异关闯始开fff#llif格方物动lluftxetwohsEPYTlaetdraceniltfeltnof",4);cK[2]=cJ.s(4);cJ=cI.e("sMtmfecilselacsegdabsratsemehteltitorcimynnuslebaldnuorhtdiw",5);cK[3]=cJ.s(5);cJ=cI.e("成完已 · mottobhtgnel权授像头击点laminaregnadgBwardstesniSROLOCredneRkaertssutatstiHddatocsamelddimretnecegnaro",6);cK[4]=cJ.s(6);cJ=cI.e("erotser · 战挑日今01E58E#70259D#3358FF#02275F#776BFF#A50AFF#5023A8#A0548B#EE6FFF#7FDFFF#dIsserpydoBkni42F3B6#abgRxeh8E0EFF#01A70B#tcapmocnoitpacFFFFFF#",7);cK[5]=cJ.s(7);cJ=cI.e("detuMknissergorptniaFkniratSwardiUslevelcepStnofeltitbustxeTllif",8);cK[6]=cJ.s(8);cJ=cI.e("lrUratavatceRdnuoretalsnarttfoSynnusepytotorpngilAtxetdnuoRllifelytSllif",9);cK[7]=cJ.s(9);cJ=cI.e("nottuBunemelacSsserppeeDtneccatfoSegnaromottoBefaspeeDegnaro",10);cK[8]=cJ.s(10);cJ=cI.e("战挑阶进 · 贴拼巧七智益松轻 · 形矩典经字数个一好恰里形矩个每htdiWekortsemocleWwardtxeTerusaem",11);cK[9]=cJ.s(11);cJ=cI.e("题同国全，题一天每 · ylop_emoclewtceRbulCemagnocIkooBwardiUnoitcellocpotSroloCddaenilesaBtxet",12);cK[10]=cJ.s(12);cJ=cI.e("nocIemalFwardcsiDkcehCwardyliad_emoclewtrats_emoclew形矩成划它把，字数有上盘棋stnih_emoclewsoPnocIrenrocsenoZtiHraelcwolGtfoStniapdraCyliaDward",13);cK[11]=cJ.s(13);cJ=cI.e("SERAUQS LAMINAratava_emoclewogoLtocsaMwardslevel_emoclewdecapStxeTllifnottuBemaGwardnottuBnocIwardsj.emeht/iu/..",14);cK[12]=cJ.s(14);cJ=cI.e("txeTrekcitSllif",15);cK[13]=cJ.s(15);cJ=cI.e("nocIradnelaCwardnocIbulCemaGwardbulcemag_emoclewsgnittes_emoclew",16);cK[14]=cJ.s(16);cJ=cI.e("sj.reredner/iu/..tceRratavAemoclew",17);cK[15]=cJ.s(17);cJ=cI.e("题谜尽无 · 格风通卡 tneulF字数个一块每 · 积面形矩 = 字数关过即满铺，）高×宽（积面 = 字数noitcelloc_emoclewnocIraeGtneulFward",18);cK[16]=cJ.s(18);cJ=cI.e(")22.0 ,0 ,0 ,0(abgrpihCstniHrenroCward",19);cK[17]=cJ.s(19);cJ=cI.e("tneidarGraeniLetaerc",20);cK[18]=cJ.s(20);cJ=cI.e(")54.0,552,552,552(abgr字数个一好恰块每，积面形矩 = 字数：玩么怎",22);cK[19]=cJ.s(22);cJ=cI.e(")50.0 ,552 ,552 ,552(abgr)84.0 ,552 ,552 ,552(abgr",25);cK[20]=cJ.s(25);var cL="11,J,Ex,j,B,T,D,{,N,d,R,B1,%,3,L,*,Bp,BL,h,9,v,p,P,A,Z,#,Bv,C,E,F,X,f,n,C@,G";function cM(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cN=cM(cL);if(cH){co=cK[15][1];cp=cK[4][7];cq=cK[12][0];cs=cK[4][8];ct=cK[13][0];cu=cK[12][3];cv=cK[6][2];cw=cK[2][5];cx=cK[5][5];cy=cK[11][1];cz=cK[7][3];cA=cK[9][1];cB="W";cC="H";O="y";P="x";bo="w";bp="h";cD=cK[2][1];cE=cK[11][0];cF="";cG=cK[5][8]}if(cH&&bP){cF="经典矩形 · 轻松益智"}if(cH&&cm){cF+=cG}if(cH&&bW){cF+=cD}cH=0;cJ=null;cL=null;var Render=require(co)[cp];var COLORS=require(cq)[cs];var fillStickerText=require(cq)[ct];var fillTextSpaced=require(cq)[cu];var fontSpec=require(cq)[cv];var TYPE=require(cq)[cw];var hexRgba=require(cq)[cx];var paintSoftGlow=require(cq)[cy];Render[cz][cA]=function(a,b,c){var d=cK,e=cN,f=d[1],g=d[4],h=d[11],i=d[8],j=d[12],k=d[14],l=d[10],m=d[16],n=d[7],o=d[5],p=d[6],q=d[2],r=d[3],s=d[0],t=d[9],u=e[0],v=e[3],w=e[5],x=e[7],y=e[8],z=e[9],A=e[13],B=e[21],C=e[22],D=e[26],E=e[27],F=e[28],G=f[0],H=f[2],I=j[1],J=g[0],K=n[1],L=i[1],M=g[3],N=r[1],Q=o[2],R=q[2],S=d[15][0],T=q[0],U=f[1],V=d[9][0],W=r[0],X=n[2],Y=g[1],Z=d[10][0],_0=g[2],_1=n[0],_2=f[5];var _3=r[4],_4=q[3],_5=o[4],_6=i[3],_7=p[0],_8=q[1],_9=q[4],ba=f[3],bb=j[2],hg=d[0][0],hh=r[5],hi=p[1],hj=r[6];var bc=this[f[4]],bd=this[cB],be=this[cC];var bf=this[g[9]];this[h[2]]();this[g[10]]();var bg=Math[G](u,bd*.06);var bh=Math[H](e[1],bd-bg*2);var bi=(bd-bh)/2;var bj=e[2];var bk=bf[i[5]];var bl=this[h[3]]();var bm=bl[O];var bn=bl[P];this[I](bn,bm,bj,COLORS[J],k[0],function(a,b,c){var d=cK;this[d[16][0]](a,b,c,COLORS[d[8][0]])});var bq=this[l[2]];this[I](bn+bj+v,bm,bj,COLORS[J],m[1],function(a,b,c){var d=cK;this[d[10][3]](a,b,c*1.02,COLORS[d[8][0]])});if(bq&&bq[f[7]]){var br=bn+bj+v+bj-7,bs=bm+6;this[K](br-6,bs-6,v,v,6,COLORS[g[11]],o[0],2)}var bt=this[p[3]];if(bt&&bt[q[6]]){this[I](bn+(bj+v)*2,bm,bj,COLORS[J],j[4],function(a,b,c){var d=cK;this[d[6][4]](a,b+c*.03,c*.5,true,COLORS[d[3][3]],COLORS[d[8][0]])},{[q[7]]:bt[r[7]]|0,[s[1]]:COLORS[J]})}var bu=bd-bn-bj-(bj+v);this[I](bu,bm,bj,COLORS[J],k[1],function(a,b,c){var d=cK;this[d[14][2]](a,b,c*.92,COLORS[d[8][0]])});this[l[4]]={[P]:bu,[O]:bm,[bo]:bj,[bp]:bj};this[d[17][0]](a,h[4]);var bv=e[4]+(bf[L]||0);var bw=bm+bj+w;var bx=be-bv-6;var by=!!(this[M]&&this[M][n[7]]);var bz=Math[N](Math[H](e[6],bd*.24));var bA=by?0:x;var bB=y+z;var bC=e[10];var bD=q[8];var bE=!!c;var bF=bE?e[11]:0;var bG=e[12];var bH=bG;var bI=10;var bJ=bE?x:0;var bK=bE?4:3;function bL(a){return bz+6+bA+bB+bC+bF+bG+bI+bH+bJ+a*bK}var bM=A;var bN=bx-bw;if(bL(bM)>bN)bM=Math[G](v,(bN-bL(0))/bK);if(bL(bM)>bN){bz=Math[N](Math[H](e[14],bz));bC=e[15];bM=Math[G](v,(bN-bL(0))/bK)}if(bL(bM)>bN){bD=Q;bC=e[16];bM=Math[G](10,(bN-bL(0))/bK)}if(bL(bM)>bN){bD=R;bC=e[17];bz=Math[N](Math[H](e[18],bz));bG=e[19];bH=bG;bM=Math[G](8,(bN-bL(0))/bK)}if(bL(bM)>bN){bG=e[20];bH=bG;bM=Math[G](6,(bN-bL(0))/bK)}var bO=Math[G](0,bN-bL(bM));var bP=bw+bO*.2;var bQ=bd/2;var bR=bP+bz/2;this[j[5]](bQ,bR,bz,this[M]&&this[M][g[12]]);var bS=bz*.24;var bT=bR+bz*.12;var bU=Math[G](4,Math[N](bz*.04));var bV=bS+bU;this[S]={[P]:bQ-bV,[O]:bT-bV,[bo]:bV*2,[bp]:bV*2};this[g[4]](j[6],this[S][P],this[S][O],this[S][bo],this[S][bp]);bP+=bz+6;if(!by){var bW=g[13];bc[T]=fontSpec(TYPE[o[1]],U);var bX=bc[V](bW)[W]+B;this[K](bd/2-bX/2,bP,bX,A,C,COLORS[i[2]]);bc[X]=Y;bc[Z]=_0;bc[_1]=COLORS[i[0]];fillTextSpaced(bc,bW,bd/2,bP+C,1.2);bP+=bA}bP+=bM*.6;bc[X]=Y;bc[Z]=_2;bc[T]=fontSpec(e[23],U);fillStickerText(bc,q[9],bd/2,bP,{[f[8]]:2.5,[t[2]]:8,[q[10]]:o[6]});bP+=y;this[K](bd/2-e[24],bP,e[25],B,D,COLORS[n[4]]);bc[_1]=o[3];bc[T]=fontSpec(TYPE[_3],U);bc[Z]=_0;fillTextSpaced(bc,j[7],bd/2,bP+D,1.5);bP+=z+bM;var bY;var bZ=[h[5],t[3],m[2]];if(bD===R){this[K](bi,bP,bh,bC,bC/2,COLORS[_4],_5,2);bc[X]=Y;bc[Z]=_0;bc[_1]=COLORS[_6];bc[T]=fontSpec(TYPE[r[2]],U);var b0=d[19][0];if(bc[V](b0)[W]>bh-z)b0=m[3];bc[_7](b0,bd/2,bP+bC/2+1)}else{var b1=bD===Q;this[K](bi,bP,bh,bC,A,COLORS[_4],_5,3);bc[_1]=COLORS[_6];bc[T]=fontSpec(E,U);bc[X]=_8;bc[Z]=_2;fillTextSpaced(bc,f[9],bi+F,bP+(b1?10:w),1.5);var b2=b1?u:B;var b3=bP+(b1?e[29]:y);var b4=b1?(bC-e[30])/3:(bC-e[31])/3;for(bY=0;bY<bZ[g[14]];bY++){var b5=b3+bY*b4;this[K](bi+F,b5,b2,b2,b1?8:10,COLORS[_9]);bc[_1]=q[11];bc[T]=fontSpec(b1?v:w,U);bc[X]=Y;bc[Z]=_0;bc[_7](String(bY+1),bi+F+b2/2,b5+b2/2+1);bc[_1]=COLORS[o[7]];bc[T]=fontSpec(b1?w:E,ba);bc[X]=_8;fillTextSpaced(bc,bZ[bY],bi+B+b2,b5+b2/2+1,.8)}}bP+=bC+bM+bJ;var b6=Math[N](Math[H](e[32],bh*.78));var b7=Math[N]((bh+b6)/2);var b8=(bd-b7)/2;if(bE){this[h[0]](b8,bP,b7,bF,c);bP+=bF+bM}this[bb](b8,bP,b7,bG,{[hg]:h[6],[hh]:q[12],[hi]:cF,[hj]:J});bP+=bG+bI;this[bb](b8,bP,b7,bH,{[hg]:l[5],[hh]:q[13],[hi]:t[5],[r[8]]:s[2],[hj]:_9});bc[_1]=COLORS[p[5]];bc[T]=fontSpec(TYPE[_3],ba);bc[X]=Y;bc[Z]=g[15];bc[_7](m[4],bd/2,be-Math[G](v,bf[L]+8))};Render[cz][cE]=function(a,b,c,d,e){var f=cK,g=cN,h=f[1],i=f[11],j=f[5],k=f[4],l=f[2],m=f[3],n=f[0],o=f[6],p=f[20],q=f[8],r=f[7],s=f[10],t=g[0],u=g[17],v=g[5],w=g[21],x=g[4],y=g[3],z=q[4],A=k[5],B=r[5],C=k[0],D=f[18][0],E=s[1],F=j[0],G=r[1],H=f[2][0],I=m[2],J=h[1],K=f[9][0],L=m[0],M=m[3],N=r[2],O=k[1],P=s[0],Q=k[2],R=r[0],S=f[6][0],T=h[0],U=q[0],V=j[1],W=h[6],X=k[6];var Y=this[h[4]];var Z=this;var _0=i[7];var _1=this[j[8]]===_0;var _2=_1?this[z]==null?.92:this[z]:1;var _3=e[A]===l[14];Y[l[15]]();if(_1&&Math[h[10]](_2-1)>.001){var _4=.985+(_2-.92)*(.03/.11);Y[B](a+c/2,b+d/2+(1-_2)*d*.04);Y[m[9]](_4,_4);Y[B](-(a+c/2),-(b+d/2))}paintSoftGlow(Y,function(a,b,c,d,e){Z[cK[7][6]](a,b,c,d,e)},a,b,c,d,t,COLORS[C],_3?.35:.7,.15);var _5=Y[D](a,b,a+c,b+d);_5[E](0,F);_5[E](1,_3?j[9]:j[10]);this[G](a,b,c,d,t,_5,hexRgba(COLORS[C],.45),2);var _6=u;var _7=a+v,_8=b+(d-_6)/2;this[G](_7,_8,_6,_6,v,COLORS[f[8][2]],hexRgba(COLORS[C],.35),2);var _9=+String(e[h[11]])[m[10]](6,8);this[f[14][3]](_7+_6/2,_8+_6/2,w,COLORS[C],_9);var ba,bb,bc;if(_3){ba=this[m[11]](e[n[3]]);bb=COLORS[f[7][4]];bc=j[3]}else if(e[A]===o[6]){ba=n[4];bb=COLORS[C];bc=F}else{ba=h[12];bb=COLORS[C];bc=F}Y[H]=fontSpec(TYPE[I],J);var bd=Y[K](ba)[L];if(_3){var be=bd+u;var bf=x;var bg=a+c-v-be;var bh=b+(d-bf)/2;this[G](bg,bh,be,bf,bf/2,bb,hexRgba(COLORS[M],.6),1.25);this[i[8]](bg+g[28],bh+bf/2,8,COLORS[M],F);Y[N]=O;Y[P]=Q;Y[R]=bc;Y[S](ba,bg+x+bd/2,bh+bf/2+1)}else{var be=Math[T](g[11],bd+w);var bf=g[29];var bg=a+c-v-be;var bh=b+(d-bf)/2;var bi=v;var bj=3;var bk=_1?2:0;var bl=bf-bj;paintSoftGlow(Y,function(a,b,c,d,e){Z[cK[7][6]](a,b,c,d,e)},bg,bh+1,be,bf,bi,COLORS[C],_1?.45:.85,.2);this[G](bg,bh+bj,be,bl,bi,j[11],j[12],1);var bm=bh+bk;var bn=Y[D](bg,bm,bg,bm+bl);bn[E](0,_1?j[13]:j[14]);bn[E](.45,_1?j[15]:j[16]);bn[E](1,_1?j[17]:j[18]);this[G](bg,bm,be,bl,bi,bn,f[19][1],1.25);var bo=Math[m[1]](bl*.4);var bp=Y[D](bg,bm+1,bg,bm+1+bo);bp[E](0,p[0]);bp[E](1,p[1]);this[G](bg+2,bm+1,be-4,bo,Math[T](4,bi-2),bp);var bq=bm+bl/2;Y[N]=O;Y[P]=Q;Y[H]=fontSpec(TYPE[I],J);Y[R]=f[17][1];Y[S](ba,bg+be/2,bq+1.2);Y[R]=F;Y[S](ba,bg+be/2,bq)}var br=_7+_6+y;var bs=bg-8-br;Y[N]=l[1];Y[R]=COLORS[U];Y[H]=fontSpec(g[33],J);var bt=j[19]+e[I];if(Y[K](bt)[L]>bs){Y[H]=fontSpec(g[27],J)}if(Y[K](bt)[L]>bs)bt=l[16];Y[S](bt,br,b+d/2-g[22]);Y[H]=fontSpec(TYPE[V],h[3]);Y[R]=COLORS[o[7]];var bu=e[l[17]]+W+e[l[18]]+(_3?k[16]:"");var bv=b+d/2+y;if(e[X]>0){var bw=g[26];var bx=h[13]+e[X]+n[5];var by=bu+W;var bz=Y[K](bx)[L]+bw+3;if(Y[K](by)[L]+bz>bs)by="";var bA=br;if(by){Y[S](by,bA,bv);bA+=Y[K](by)[L]}this[i[9]](bA+bw/2,bv-1,bw,true);Y[R]=COLORS[U];Y[H]=fontSpec(TYPE[V],J);Y[S](bx,bA+bw+3,bv)}else{var bB=bu+f[10][6];if(Y[K](bB)[L]>bs)bB=bu;Y[S](bB,br,bv)}Y[j[20]]();this[k[4]](_0,a,b,c,d)};
-//# sourceMappingURL=home-view.js.map
+/**
+ * Home (welcome) scene view + daily card (Render mixin).
+ * (Split out of the former js/render.js; code unchanged.)
+ */
+var Render = require('../ui/renderer.js').Render;
+var COLORS = require('../ui/theme.js').COLORS;
+var fillStickerText = require('../ui/theme.js').fillStickerText;
+var fillTextSpaced = require('../ui/theme.js').fillTextSpaced;
+var fontSpec = require('../ui/theme.js').fontSpec;
+var TYPE = require('../ui/theme.js').TYPE;
+var hexRgba = require('../ui/theme.js').hexRgba;
+var paintSoftGlow = require('../ui/theme.js').paintSoftGlow;
+
+Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
+  var ctx = this.ctx, W = this.W, H = this.H;
+  var insets = this.insets;
+  this.clearHitZones();
+  this.drawBg();
+
+  var pad = Math.max(20, W * 0.06);
+  var contentW = Math.min(420, W - pad * 2);
+  var cx = (W - contentW) / 2;
+
+  // ---- top icon row: below status bar AND below the WeChat capsule ----
+  var iconSize = 46;
+  var menu = insets.menuButton;
+  // Shared with the play-screen home button so both corner icons sit in the exact same spot
+  var iconPos = this.cornerIconPos();
+  var rowTop = iconPos.y;
+  var iconX = iconPos.x;
+  this.drawIconButton(iconX, rowTop, iconSize, COLORS.orange, 'welcome_settings', function (gx, gy, gs) {
+    this.drawFluentGearIcon(gx, gy, gs, COLORS.orangeDeep);
+  });
+  // 动物图鉴 entry, same corner-icon style, right of the gear
+  var col = this.collectionUi;
+  this.drawIconButton(iconX + iconSize + 12, rowTop, iconSize, COLORS.orange, 'welcome_collection', function (gx, gy, gs) {
+    this.drawBookIcon(gx, gy, gs * 1.02, COLORS.orangeDeep);
+  });
+  if (col && col.dot) {
+    var dx = iconX + iconSize + 12 + iconSize - 7, dy = rowTop + 6;
+    this.fillRound(dx - 6, dy - 6, 12, 12, 6, COLORS.danger, '#FFFFFF', 2);
+  }
+  // 选关 · 星星 entry (only once there is something to replay)
+  var lvUi = this.levelsUi;
+  if (lvUi && lvUi.show) {
+    this.drawIconButton(iconX + (iconSize + 12) * 2, rowTop, iconSize, COLORS.orange, 'welcome_levels', function (gx, gy, gs) {
+      this.drawStar(gx, gy + gs * 0.03, gs * 0.5, true, COLORS.sunny, COLORS.orangeDeep);
+    }, { text: lvUi.stars | 0, bg: COLORS.orange });
+  }
+  // 游戏圈 entry — right cluster, left of hints (native GameClubButton overlays this rect)
+  var clubX = W - iconX - iconSize - (iconSize + 12);
+  this.drawIconButton(clubX, rowTop, iconSize, COLORS.orange, 'welcome_gameclub', function (gx, gy, gs) {
+    this.drawGameClubIcon(gx, gy, gs * 0.92, COLORS.orangeDeep);
+  });
+  this.gameClubRect = { x: clubX, y: rowTop, w: iconSize, h: iconSize };
+
+  // Top-right 提示 — same helper as chapters / levels / play (hit: welcome_hints)
+  this.drawCornerHintsChip(wallet, 'welcome_hints');
+
+  // ---- main stack, vertically balanced in the remaining area ----
+  var footerH = 30 + (insets.safeBottom || 0);
+  var top = rowTop + iconSize + 14;
+  var bottom = H - footerH - 6;
+
+  var hasAvatarUrl = !!(this.mascot && this.mascot.avatarUrl);
+  var logo = Math.round(Math.min(96, W * 0.24));
+  var authLbl = hasAvatarUrl ? 0 : 24;
+  var titleBlock = 40 + 28;
+  var cardH = 154;
+  var rulesMode = 'full'; // full | compact | line
+  var showDaily = !!daily;
+  var dailyH = showDaily ? 76 : 0;
+  var btnH = 66;
+  var polyH = btnH;
+  var polyGap = 10;
+  // Extra air between「怎么玩」and「今日挑战」so the two blocks read apart
+  var rulesDailyExtra = showDaily ? 24 : 0;
+  // gaps: after logo/title, after rules, after daily (optional), before start — no hint wallet card
+  var nGaps = showDaily ? 4 : 3;
+  function total(g) {
+    return logo + 6 + authLbl + titleBlock + cardH + dailyH + btnH + polyGap + polyH + rulesDailyExtra + g * nGaps;
+  }
+  var gap = 22;
+  var avail = bottom - top;
+  // Progressive fit: shrink gaps → smaller mascot/rules → compact rules → one-line rules.
+  if (total(gap) > avail) gap = Math.max(12, (avail - total(0)) / nGaps);
+  if (total(gap) > avail) {
+    logo = Math.round(Math.min(80, logo));
+    cardH = 142;
+    gap = Math.max(12, (avail - total(0)) / nGaps);
+  }
+  if (total(gap) > avail) {
+    rulesMode = 'compact';
+    cardH = 112;
+    gap = Math.max(10, (avail - total(0)) / nGaps);
+  }
+  if (total(gap) > avail) {
+    rulesMode = 'line';
+    cardH = 44;
+    logo = Math.round(Math.min(72, logo));
+    btnH = 58;
+    polyH = btnH;
+    gap = Math.max(8, (avail - total(0)) / nGaps);
+  }
+  if (total(gap) > avail) {
+    btnH = 52;
+    polyH = btnH;
+    gap = Math.max(6, (avail - total(0)) / nGaps);
+  }
+  // Content sits upper: tighter top stack, more slack below start button
+  var slack = Math.max(0, avail - total(gap));
+  var y = top + slack * 0.20;
+
+  // mascot (body + avatar face) — native UserInfoButton overlays the face circle
+  var mascotCx = W / 2;
+  var mascotCy = y + logo / 2;
+  this.drawMascotLogo(mascotCx, mascotCy, logo, this.mascot && this.mascot.animal);
+  // Must match drawMascotLogo face: fr = 0.24*s, fy = 0.12*s
+  var faceR = logo * 0.24;
+  var faceCy = mascotCy + logo * 0.12;
+  var facePad = Math.max(4, Math.round(logo * 0.04));
+  var faceBox = faceR + facePad;
+  this.welcomeAvatarRect = {
+    x: mascotCx - faceBox,
+    y: faceCy - faceBox,
+    w: faceBox * 2,
+    h: faceBox * 2
+  };
+  this.addHit('welcome_avatar', this.welcomeAvatarRect.x, this.welcomeAvatarRect.y,
+    this.welcomeAvatarRect.w, this.welcomeAvatarRect.h);
+  y += logo + 6;
+
+  if (!hasAvatarUrl) {
+    var lbl = '点击头像授权';
+    ctx.font = fontSpec(TYPE.caption, '700');
+    var lw = ctx.measureText(lbl).width + 26;
+    this.fillRound(W / 2 - lw / 2, y, lw, 22, 11, COLORS.orangeSoft);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = COLORS.orangeDeep;
+    fillTextSpaced(ctx, lbl, W / 2, y + 11, 1.2);
+    y += authLbl;
+  }
+  y += gap * 0.6;
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.font = fontSpec(36, '700');
+  fillStickerText(ctx, '动物方格', W / 2, y, {
+    gap: 2.5,
+    strokeWidth: 8,
+    fill: '#6B3F24'
+  });
+  y += 40;
+  this.fillRound(W / 2 - 74, y, 148, 26, 13, COLORS.sunnySoft);
+  ctx.fillStyle = '#B07A10';
+  ctx.font = fontSpec(TYPE.micro, '700');
+  ctx.textBaseline = 'middle';
+  fillTextSpaced(ctx, 'ANIMAL SQUARES', W / 2, y + 13, 1.5);
+  y += 28 + gap;
+
+  // rules card
+  var i;
+  var rules = [
+    '棋盘上有数字，把它划成矩形',
+    '每个矩形里恰好一个数字',
+    '数字 = 面积（宽×高），铺满即过关'
+  ];
+  if (rulesMode === 'line') {
+    this.fillRound(cx, y, contentW, cardH, cardH / 2, COLORS.card, '#FFE0E8', 2);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = COLORS.accentDeep;
+    ctx.font = fontSpec(TYPE.label, '700');
+    var lineTxt = '怎么玩：数字 = 矩形面积，每块恰好一个数字';
+    if (ctx.measureText(lineTxt).width > contentW - 28) lineTxt = '数字 = 矩形面积 · 每块一个数字';
+    ctx.fillText(lineTxt, W / 2, y + cardH / 2 + 1);
+  } else {
+    var compact = rulesMode === 'compact';
+    this.fillRound(cx, y, contentW, cardH, 22, COLORS.card, '#FFE0E8', 3);
+    ctx.fillStyle = COLORS.accentDeep;
+    ctx.font = fontSpec(15, '700');
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    fillTextSpaced(ctx, '怎么玩', cx + 16, y + (compact ? 10 : 14), 1.5);
+    var badge = compact ? 20 : 26;
+    var firstY = y + (compact ? 34 : 40);
+    var rowStep = compact ? (cardH - 42) / 3 : (cardH - 50) / 3;
+    for (i = 0; i < rules.length; i++) {
+      var ry = firstY + i * rowStep;
+      this.fillRound(cx + 16, ry, badge, badge, compact ? 8 : 10, COLORS.teal);
+      ctx.fillStyle = '#fff';
+      ctx.font = fontSpec(compact ? 12 : 14, '700');
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(i + 1), cx + 16 + badge / 2, ry + badge / 2 + 1);
+      ctx.fillStyle = COLORS.inkBody;
+      ctx.font = fontSpec(compact ? 14 : 15, '600');
+      ctx.textAlign = 'left';
+      fillTextSpaced(ctx, rules[i], cx + 26 + badge, ry + badge / 2 + 1, 0.8);
+    }
+  }
+  y += cardH + gap + rulesDailyExtra;
+
+  // Unified width for the 3 action elements: 今日挑战, 开始闯关, 异形闯关
+  // Takes the golden midpoint between contentW and the compact button width
+  var btnW_base = Math.round(Math.min(270, contentW * 0.78));
+  var unifiedW = Math.round((contentW + btnW_base) / 2);
+  var actionX = (W - unifiedW) / 2;
+
+  // 今日挑战 card — same width as the action buttons below
+  if (showDaily) {
+    this.drawDailyCard(actionX, y, unifiedW, dailyH, daily);
+    y += dailyH + gap;
+  }
+
+  // Tactile arcade game buttons: 开始闯关 & 异形闯关 (unified width with daily challenge)
+  this.drawGameButton(actionX, y, unifiedW, btnH, {
+    id: 'welcome_start',
+    title: '开始闯关',
+    subtitle: '经典矩形 · 轻松益智',
+    theme: 'orange'
+  });
+  y += btnH + polyGap;
+  this.drawGameButton(actionX, y, unifiedW, polyH, {
+    id: 'welcome_poly',
+    title: '异形闯关',
+    subtitle: '七巧拼贴 · 进阶挑战',
+    badge: '进阶',
+    theme: 'teal'
+  });
+
+  ctx.fillStyle = COLORS.inkFaint;
+  ctx.font = fontSpec(TYPE.micro, '600');
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText('Fluent 卡通风格 · 无尽谜题', W / 2, H - Math.max(12, insets.safeBottom + 8));
+};
+
+/** Welcome「今日挑战」card: date, size/difficulty, streak, and state pill. */
+Render.prototype.drawDailyCard = function (x, y, w, h, daily) {
+  var ctx = this.ctx;
+  var self = this;
+  var id = 'welcome_daily';
+  var pressed = this.pressId === id;
+  var scale = pressed ? (this.pressScale == null ? 0.92 : this.pressScale) : 1;
+  var done = daily.status === 'done';
+  ctx.save();
+  if (pressed && Math.abs(scale - 1) > 0.001) {
+    // Softer mapped scale so large cards don't jump
+    var mapped = 0.985 + (scale - 0.92) * (0.03 / 0.11);
+    ctx.translate(x + w / 2, y + h / 2 + (1 - scale) * h * 0.04);
+    ctx.scale(mapped, mapped);
+    ctx.translate(-(x + w / 2), -(y + h / 2));
+  }
+  paintSoftGlow(ctx, function (rx, ry, rw, rh, rr) { self.roundRect(rx, ry, rw, rh, rr); },
+    x, y, w, h, 20, COLORS.orange, done ? 0.35 : 0.7, 0.15);
+  var g = ctx.createLinearGradient(x, y, x + w, y + h);
+  g.addColorStop(0, '#FFFFFF');
+  g.addColorStop(1, done ? '#FFFDF7' : '#FFF6EE');
+  this.fillRound(x, y, w, h, 20, g, hexRgba(COLORS.orange, 0.45), 2);
+  // icon tile
+  var tile = 44;
+  var tx = x + 14, ty = y + (h - tile) / 2;
+  this.fillRound(tx, ty, tile, tile, 14, COLORS.orangeSoft, hexRgba(COLORS.orange, 0.35), 2);
+  var dayNum = +String(daily.key).slice(6, 8);
+  this.drawCalendarIcon(tx + tile / 2, ty + tile / 2, 26, COLORS.orange, dayNum);
+  // right-side state pill: if not done, styled as 3D arcade game button matching「开始闯关」
+  var pillTxt, pillBg, pillFg;
+  if (done) { pillTxt = this.fmtMs(daily.ms); pillBg = COLORS.sunnySoft; pillFg = '#B07A10'; }
+  else if (daily.status === 'progress') { pillTxt = '继续'; pillBg = COLORS.orange; pillFg = '#FFFFFF'; }
+  else { pillTxt = '去挑战'; pillBg = COLORS.orange; pillFg = '#FFFFFF'; }
+
+  ctx.font = fontSpec(TYPE.label, '700');
+  var ptw = ctx.measureText(pillTxt).width;
+
+  if (done) {
+    var pw = ptw + 44;
+    var ph = 30;
+    var px = x + w - 14 - pw;
+    var py = y + (h - ph) / 2;
+    this.fillRound(px, py, pw, ph, ph / 2, pillBg, hexRgba(COLORS.sunny, 0.6), 1.25);
+    this.drawCheckDisc(px + 16, py + ph / 2, 8, COLORS.sunny, '#FFFFFF');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = pillFg;
+    ctx.fillText(pillTxt, px + 30 + ptw / 2, py + ph / 2 + 1);
+  } else {
+    // Tactile 3D arcade button matching「开始闯关」
+    var pw = Math.max(76, ptw + 26);
+    var ph = 34;
+    var px = x + w - 14 - pw;
+    var py = y + (h - ph) / 2;
+    var pr = 14;
+    var depth = 3;
+    var pushY = pressed ? 2 : 0;
+    var capH = ph - depth;
+
+    // 1. Soft bottom ambient glow
+    paintSoftGlow(ctx, function (rx, ry, rw, rh, rr) { self.roundRect(rx, ry, rw, rh, rr); },
+      px, py + 1, pw, ph, pr, COLORS.orange, pressed ? 0.45 : 0.85, 0.2);
+
+    // 2. 3D Bevel Base (bottom extrusion)
+    this.fillRound(px, py + depth, pw, capH, pr, '#B8450A', '#8A3205', 1.0);
+
+    // 3. Top Face (moves down by pushY on press)
+    var faceY = py + pushY;
+    var gp = ctx.createLinearGradient(px, faceY, px, faceY + capH);
+    gp.addColorStop(0, pressed ? '#FFA05A' : '#FFB677');
+    gp.addColorStop(0.45, pressed ? '#F57220' : '#FF8533');
+    gp.addColorStop(1, pressed ? '#D95207' : '#E85E10');
+    this.fillRound(px, faceY, pw, capH, pr, gp, 'rgba(255,255,255,0.45)', 1.25);
+
+    // 4. Glossy Specular Arc (upper highlight)
+    var specH = Math.round(capH * 0.4);
+    var specG = ctx.createLinearGradient(px, faceY + 1, px, faceY + 1 + specH);
+    specG.addColorStop(0, 'rgba(255, 255, 255, 0.48)');
+    specG.addColorStop(1, 'rgba(255, 255, 255, 0.05)');
+    this.fillRound(px + 2, faceY + 1, pw - 4, specH, Math.max(4, pr - 2), specG);
+
+    // 5. Typography with drop shadow
+    var midY = faceY + capH / 2;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = fontSpec(TYPE.label, '700');
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+    ctx.fillText(pillTxt, px + pw / 2, midY + 1.2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(pillTxt, px + pw / 2, midY);
+  }
+  // text column
+  var textX = tx + tile + 12;
+  var maxTextW = px - 8 - textX;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = COLORS.orangeDeep;
+  ctx.font = fontSpec(17, '700');
+  var title = '今日挑战 · ' + daily.label;
+  if (ctx.measureText(title).width > maxTextW) { ctx.font = fontSpec(15, '700'); }
+  if (ctx.measureText(title).width > maxTextW) title = '今日挑战';
+  ctx.fillText(title, textX, y + h / 2 - 11);
+  ctx.font = fontSpec(TYPE.caption, '600');
+  ctx.fillStyle = COLORS.inkMuted;
+  var sub = daily.size + ' · ' + daily.diff + (done ? ' · 已完成' : '');
+  var ly = y + h / 2 + 12;
+  if (daily.streak > 0) {
+    // flame + 连续 N 天 (flame is a canvas glyph, so measure text around it)
+    var fl = 13;
+    var stTxt = '连续 ' + daily.streak + ' 天';
+    var subPart = sub + ' · ';
+    var stW = ctx.measureText(stTxt).width + fl + 3;
+    if (ctx.measureText(subPart).width + stW > maxTextW) subPart = '';
+    var sx = textX;
+    if (subPart) { ctx.fillText(subPart, sx, ly); sx += ctx.measureText(subPart).width; }
+    this.drawFlameIcon(sx + fl / 2, ly - 1, fl, true);
+    ctx.fillStyle = COLORS.orangeDeep;
+    ctx.font = fontSpec(TYPE.caption, '700');
+    ctx.fillText(stTxt, sx + fl + 3, ly);
+  } else {
+    var line2 = sub + ' · 每天一题，全国同题';
+    if (ctx.measureText(line2).width > maxTextW) line2 = sub;
+    ctx.fillText(line2, textX, ly);
+  }
+  ctx.restore();
+  this.addHit(id, x, y, w, h);
+};
+

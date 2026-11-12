@@ -1,2 +1,821 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=39,p=32,q=6,r=94,s=88,t=89,u=55,v=8,w=40,x=33,y=20,z=93,A=81,B=38,C=80,D=79,E=80,F=75,G=41,H=36,I=9,J=9,K=48,L=38,M=21,N=6,O=3,P=40,Q=67,R=46,S=82,T=97,U=19,V=82,W=55,X=84,Y=30,Z=90,_0=87,_1=66,_2=19,_3=43,_4=18,_5=72,_6=80,_7=80,_8=65,_9=31,ba=71,bb=34,bc=92,bd=60,be=79,bf=31,bg=94,bh=12,bi=38,bj=15,bk=7,bl=62,bm=35,bn=82,bo=49,bp=24,bq=43,br=66,bs=79,bt=50,bu=77,bv=76,bw=32,bx=7,by=92,bz=68,bA=20,bB=79,bC=92,bD=12,bE=45,bF=32;var bG=c((T+bw+p+M)/4)<c(e((a(M)+a(p)+a(T)+a(bw))/4)),bH=c((46+W+7)/3)>=c(e((a(55)+a(46)+a(bx))/3)),bI=g(2*a(f(N*6+89*38)))<=g(a(6*6+89*89)+a(N*6+38*38)),bJ=g(2*a(f(79*79+J*bu)))<=g(a(9*J+79*79)+a(77*bu+bB*79)),bK=c((bi+bk+32)/3)>=c(e((a(38)+a(7)+a(bF))/3)),bL=g(2*a(f(93*31+49*D)))>g(a(bo*49+z*z)+a(31*bf+79*D)),bM=80*E+_2*19+bl*bl>=62*E+80*19+_2*62,bN=c((x+7+68+92)/4)>=c(e((a(bx)+a(33)+a(92)+a(bz))/4)),bO=g(2*a(f(82*ba+bi*97)))<=g(a(bi*bi+bn*82)+a(T*T+ba*71)),bQ=g(2*a(f(s*bu+7*bf)))>g(a(s*s+7*bx)+a(bu*77+31*31)),bR=y*20+12*bh+bB*79+80*C<bh*y+bB*12+80*bB+20*C,bS=88*s+D*79+31*_9+B*38<s*B+B*_9+79*s+_9*D,bT=g(2*a(f(o*39+32*U)))<=g(a(o*o+bF*bF)+a(39*39+19*19)),bU=12*bh+bp*24+79*be<bh*bp+24*79+79*12,bV=89*89+33*x+35*35<bm*89+89*33+x*bm,bW=g(2*a(f(bd*18+bh*bh)))>g(a(12*bh+bd*60)+a(12*bh+_4*_4)),bX=c((K+bl+by+38)/4)<c(e((a(L)+a(bl)+a(92)+a(48))/4)),bY=79*79+31*bf+32*bw>=bw*31+79*bw+31*79,bZ=c((bj+u+_3)/3)>=c(e((a(_3)+a(55)+a(bj))/3)),b0=87*87+30*Y+C*C<30*80+C*87+_0*30,b1=g(2*a(f(bb*bC+43*Y)))<=g(a(bq*bq+bb*bb)+a(92*bC+30*30)),b2=c((bw+bA+21+N)/4)>=c(e((a(M)+a(N)+a(20)+a(32))/4)),b3=72*72+75*75+bx*7+u*u<75*_5+bx*F+55*7+72*55,b4=g(2*a(f(S*S+21*bq)))>g(a(S*82+M*M)+a(82*82+43*43)),b5=c((bo+_6+24)/3)>=c(e((a(_6)+a(bp)+a(bo))/3)),b6=c((40+bE+76)/3)<c(e((a(bE)+a(bv)+a(w))/3)),b7=bv*76+80*80+bn*82<80*bv+76*82+bn*E,b8=g(2*a(f(8*v+30*T)))<=g(a(Y*30+v*v)+a(T*T+8*8)),b9=38*bi+A*A+br*br>=38*81+81*66+66*bi,ca=g(2*a(f(6*N+_6*77)))<=g(a(N*6+_6*_6)+a(77*77+6*6)),cb=g(2*a(f(94*80+81*81)))>g(a(81*81+r*r)+a(_7*_7+81*81)),cc=g(2*a(f(79*_0+92*bo)))>g(a(92*bC+be*79)+a(_0*87+bo*bo)),ce=45*bE+F*75+97*97+18*_4<45*T+18*75+T*_4+75*bE,ch=c((A+82+F+ba)/4)<c(e((a(V)+a(ba)+a(F)+a(A))/4)),ci=c((35+O+97+90)/4)<c(e((a(T)+a(35)+a(Z)+a(O))/4)),cj=p*32+V*V+40*40>=82*p+p*w+w*V,ck=g(2*a(f(_2*46+r*94)))<=g(a(19*19+94*94)+a(R*46+r*r)),cl=g(2*a(f(92*bD+_6*be)))<=g(a(_6*80+92*92)+a(be*be+12*12)),cm=g(2*a(f(H*H+80*q)))<=g(a(C*80+H*H)+a(q*q+36*H)),cn=g(2*a(f(92*ba+19*s)))>g(a(by*by+U*19)+a(s*88+ba*ba));var co,cp,cq,cs,ct,cu,cv,cw,cx,cy,cz,cA,cB,cC,cD,cE,cF,cG,cH,cI,cJ,cK,cL,cM,cN;var bP,cO,cd,cf,cg,cP;var cQ,cR,cS,cT,cU,ei,ek;var cV,cW,cX,cY;var cZ,c0,c1;var c2,c3,c4,c5,c6,c7,c8;var c9,da,db,dc,dd;var de;var df=+ca;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var dg={j:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var dh="";var di=new Array(22);dh=dg.j("次 关  第名点关选绩战成完转旋示提置重销撤koIPnedi",2);di[0]=dh.s(2);dh=dg.j("试试再 过每 时限时限不gat ·  块拼关一下题一下了道知pagniscrawonxtcnim007xam",3);di[1]=dh.s(3);dh=dg.j("示提用使？了住卡示提次 + 关 次一试再啦到间时战挑始开ydobdnik务任名点CdneRdnedracyalpemohEPYTetonffidnroblaetlieceloremanfff#txenHgamWgamYgamXgamenil格方物动llecofniodnutfelefilgardtnihnocihsuptxetedomslocsworylopllifelurevastnof",4);di[2]=dh.s(4);dh=dg.j("试试再己自 存可多最 费免日每了完用示提 示提日今续继时限不eltit00:00draobtAridseulcBllecAllecYyartHyartelacsdemitteserroolfremitynnusstnihyliademarforcimemehtelytshtdiwdnuorleballevel",5);di[3]=dh.s(5);dh=dg.j(" 送会也关  过每，次 sMtfeldetlemgBwardyalperCtratsRtratsdekcoltAnroblaminathgiehSROLOCredneRdecalptiHddatocsamseceipstesnitArahcneddihregnadsnekotdevloselddimoTevomretnecekortsegnarohtgneloTenil",6);di[4]=dh.s(6);dh=dg.j("FC9D4E#dexaler · 战挑日每FFFFFF#yramirpdekcolbA82CFF#A70BFF#8E4FFF#3F9FFF#abgRxehtnoFtifpaCenil01A70B#noitpacyrotsihSLETSAP42F3B6#delbaneHredaehFFB7B9#F5A5FF#6B4CE2#erotser",7);di[5]=dh.s(7);dh=dg.j("PAC_TNIHnioJenil00:00 时限yeKyliadyalPwardaerAtcerdraoBknitceRllifdetuMkniHrablootesaEesufcepStnoflliFgardtniaFkniyarTyloppeeDlaetYretniopXretniopYhctertsXhctertsYrablootllacllordelbasiddaBhsalftniHyloptxeTllif",8);di[6]=dh.s(8);dh=dg.j("tsaoTward关过常正能也成完没delbasid_denifednulleCecIsitfoSynnustxen_ylopxednIylopnroBhsalfdraoBwardetalsnartHgaTlevelpoTredaehlliPenecsyradnocesYgaTlevelhtdiWenilhtaPnigebngilAtxettceRdnuordnuoRllifelytSllifepytotorp",9);di[7]=dh.s(9);dh=dg.j("tnih_egdunretal_tnihhctaw_tnih好就点点一差，急着别ko_tnairavtfoSegnarolebaLyliademehTenecs好框们它把务任部顶照nottuBwardtfoSelprupxednIroloctceRekortspihc_stnihmottoBefasredaeHwardtAworGtsallitnUhsalfpeeDelpruppeeDegnaro",10);di[8]=dh.s(10);dh=dg.j("htaPespillekaertSyliadko_llaclloretator_ylopscirteMyartdraoBgaTpagxednIelzzuphsaDeniLteskcab_slevelrablooTwardhtdiWekortsahplAlabolgtuoyaLdraobelytSekortstxeTerusaem",11);di[9]=dh.s(11);dh=dg.j("xaler_puemityrter_puemitsMkcolCyliadyarTyloPward名点你等在物动小的上盘棋ksaTetaulavelleCnezorFsigaTleveLwardtluser_yliadOFNI_TNAIRAVlleCecIward_enilesaBtxet",12);di[10]=dh.s(12);dh=dg.j("ssimsid_egdunteehStniHward星 2 得可高最成完时限不nocIemalFwardlliPenecSwohsspoPobmoCwardsenoZtiHraelc星颗 3 第拿能才务任成完csiDkcehCwardtceRezilamronreyaLyloPwardlleCdekcolBsinottuBvaNwarddaPemarFdraobwolGtfoStniaplliPenecSwardworrAriDward_soPnocIrenrocelacSgaTleveldraCladoMward",13);di[11]=dh.s(13);dh=dg.j("teehSegduNwardogoLtocsaMwardnoitaruDtamroflleCenotSward_SERAUQS LAMINAsj.emeht/iu/..",14);di[12]=dh.s(14);dh=dg.j("解己自续继以可，定锁被会不盘棋EERF_YLIAD_TNIHteehSpUemiTward,65,25,902(abgrscirteMyarTyloptxeTrekcitSllifsj.atem/eroc/..tnuoCelpmaSylop",15);di[13]=dh.s(15);dh=dg.j("？吗示提次一用要，对放没次几续连ortnItnairaVwardsj.xedni/eroc/..YREVE_RAELC_TNIHgnitaolFyloPwardeniLllaclloRwardelppiReltteSward",16);di[14]=dh.s(16);dh=dg.j("ortnIllaclloRwardtceRnIlaminAward_sj.reredner/iu/..DRAWER_RAELC_TNIHtnemecalPetadilav",17);di[15]=dh.s(17);dh=dg.j("rekcitSlaminAward_tuoyaLdraoBetupmocwodahSlleCtxeNward",18);di[16]=dh.s(18);dh=dg.j("pihCstniHrenroCwardsnekoTllaclloRward_yalrevOcitengaMward",19);di[17]=dh.s(19);dh=dg.j(")8.0,552,552,552(abgr",21);di[18]=dh.s(21);dh=dg.j(")57.0,552,552,552(abgr)53.0,511,531,061(abgr)55.0,552,552,552(abgr)55.0,521,541,071(abgr)81.0,552,552,552(abgr)29.0,552,552,552(abgr",22);di[19]=dh.s(22);dh=dg.j(")5.0 ,542 ,022 ,081(abgrediuGevitcaretnIyloPward",24);di[20]=dh.s(24);dh=dg.j(")53.0 ,022 ,081 ,021(abgr)55.0 ,022 ,081 ,021(abgr)27.0 ,552 ,032 ,091(abgr",25);di[21]=dh.s(25);var dj='11,D,O,F,Ex,B,v,>,d,X,L,J,*,P,1,j,%,n,C,H,Cx,BU~,D*,C",p,z,E,A,R,V,c*,C*,T,Z,K",BU",B7';function dk(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var dl=dk(dj);if(df){co=di[4][11];cp=dl[0];cq="7";cs=dl[1];ct=di[14][4];cu=di[13][1];cv=di[15][2];cw=di[4][17];cx=di[12][0];cy=di[4][18];cz=di[6][13];cA=di[13][2];cB=di[6][14];cC=di[2][33];cD=di[5][12];cE=di[6][15];cF=di[5][13];cG=di[11][5];cH=di[7][0];cI=di[17][0];cJ=di[16][0];cK=di[14][0];cL=di[16][1];cM="W";cN="H";bP="y";cO=di[2][5];cd="x";cf="w";cg="h";cP=di[8][4];cQ=di[7][13];cR=di[8][7];cS=di[12][2];cT=di[10][1];cU=di[11][3];ei="c";ek="r";cV=di[17][1];cW=")";cX=da="";cY=di[9][5];cZ=di[6][11];c0="P";c1=di[14][1];c2=di[8][0];c3=di[15][4];c4=di[6][21];c5=di[10][4];c6=di[11][4];c7=di[11][15];c8="/";c9="×";db=di[14][5];dc=di[13][5];dd=di[11][18];de=di[12][5]}if(df&&b9){cX="E"}if(df&&bN){da=""}if(df&&bL){cX+=cO}if(df&&b6){cX+=cZ}if(df&&cb){da+=cR}if(df&&bV){da+=c2}if(df&&cm){cX+="3C"}if(df&&bK){da+="ellipsePath"}if(df&&b5){cX+="9"}if(df&&bT){cX+="F"}if(df&&bT){cX+="71"}if(df&&b2){cX+="34"}if(df&&b5){cX+="1"}if(df&&b5){cX+="8"}if(df&&b9){cX+="594"}if(df&&cm){cX+="653"}if(df&&bN){cX+="D"}if(df&&bM){cX+="3D"}if(df&&bI){cX+="2C3"}if(df&&ca){cX+="5"}if(df&&bY){cX+="CD"}if(df&&b9){cX+="5F"}if(df&&b9){cX+="3"}if(df&&bY){cX+="CD7"}if(df&&b2){cX+="F1"}if(df&&bH){cX+="FC"}if(df&&b2){cX+="A5B"}if(df&&b5){cX+="5F"}if(df&&b9){cX+="3DB"}if(df&&b2){cX+="6E6"}if(df&&bT){cX+="89"}if(df&&bJ){cX+="EBF"}if(df&&bY){cX+="FCE"}if(df&&b5){cX+="9"}if(df&&bY){cX+="8"}if(df&&cj){cX+="0FC"}if(df&&bO){cX+="3"}if(df&&ca){cX+="B"}if(df&&cm){cX+="C7"}if(df&&cl){cX+="F54"}if(df&&bM){cX+="A5"}if(df&&bN){cX+="F81"}if(df&&bT){cX+="5"}if(df&&bN){cX+="A2"}if(df&&bH){cX+="085"}if(df&&bY){cX+="5D"}if(df&&cl){cX+="7"}if(df&&ca){cX+="45"}if(df&&b1){cX+="A"}if(df&&bJ){cX+="C"}if(df&&bT){cX+="A"}if(df&&bT){cX+="8"}if(df&&ck){cX+="D"}if(df&&bY){cX+="7B0"}if(df&&b5){cX+="C2"}if(df&&ca){cX+="E1"}if(df&&cj){cX+="BF"}dh=null;dj=null;if(df&&bH){cX+="6B"}if(df&&b1){cX+="8"}if(df&&b9){cX+="D"}if(df&&b1){cX+="6"}if(df&&cm){cX+="EA9"}if(df&&b2){cX+="B"}if(df&&bJ){cX+="1"}if(df&&cm){cX+="460"}if(df&&b8){cX+="BE"}if(df&&b8){cX+="C41"}if(df&&bH){cX+="579"}if(df&&bI){cX+="05"}if(df&&bH){cX+="8"}if(df&&cm){cX+="082"}if(df&&bZ){cX+="A"}if(df&&ca){cX+="CD"}if(df&&bT){cX+="95"}if(df&&cj){cX+="AB"}if(df&&cj){cX+="451"}if(df&&b2){cX+="6"}if(df&&b9){cX+="95F"}if(df&&bM){cX+="7C"}if(df&&b8){cX+="2"}if(df&&bM){cX+="5FF"}if(df&&bY){cX+="8"}if(df&&bJ){cX+="B7"}if(df&&bI){cX+="54"}if(df&&cl){cX+="E"}if(df&&cj){cX+="2DA"}if(df&&b5){cX+="310"}if(df&&bM){cX+="2"}if(df&&bY){cX+="1D"}if(df&&cm){cX+="6"}df=0;if((""+l)[co](cp)!=cq){this["E3C9F713418594653D3D2C35CD5F3CD7F1FCA5B5F3DB6E689EBFFCE980FC3BC7F54A5F815A20855D745ACA8D7B0C2E1BDDDDC4FCDE72DF223E4C5B2BD03AB0207DE529A953CFD24C3BBB0DBC5DE22B5B"[co](cs)]--}dm();var logic=require(ct);var meta=require(cu);var Render=require(cv)[cw];var COLORS=require(cx)[cy];var dragFill=require(cx)[cz];var fillStickerText=require(cx)[cA];var fontSpec=require(cx)[cB];var TYPE=require(cx)[cC];var fitFont=require(cx)[cD];var fuseEase=require(cx)[cE];var hexRgba=require(cx)[cF];var paintSoftGlow=require(cx)[cG];Render[cH][cI]=function(a,b,c,d,e,f,g,h){var i=di,j=dl,k=i[1],l=i[5],m=i[7],n=k[2],o=m[12],p=m[3],q=m[1],r=i[2][3],s=k[0];var t=this[k[3]];if(c<1||d<1)return;f=f==null?1:f;g=g==null?1:g;h=h||0;var u=Math[n](j[2],Math[n](c,d)*.28);var v=a+c/2;var w=b+d/2;var x=e?l[1]:l[2];var y=.35+.65*Math[k[6]](Date[k[4]]()/j[3]);var z=this;t[i[2][1]]();t[o](v,w);t[i[3][15]](f,g);t[o](-v,-w);paintSoftGlow(t,function(a,b,c,d,e){z[di[7][3]](a,b,c,d,e)},a,b,c,d,u,x,1.15+h*.55,y);if(h>.02){paintSoftGlow(t,function(a,b,c,d,e){z[di[7][3]](a,b,c,d,e)},a,b,c,d,u,x,.55+h*.9,.5)}this[p](a,b,c,d,u);t[q]=dragFill(e,.42);t[r]();t[i[9][1]]=hexRgba(x,.35);t[i[7][6]]=1.5;t[i[4][3]]();this[p](a+3,b+3,Math[s](0,c-6),Math[s](0,d*.38),Math[s](4,u-2));t[q]=i[19][1];t[r]();t[l[0]]()};Render[cH][cJ]=function(a,b,c,d,e,f){var g=di,h=g[1],i=g[5],j=g[2],k=g[9],l=g[7],m=g[1][2];var n=this[h[3]];if(c<1||d<1||f<.02)return;var o=Math[m](dl[4],Math[m](c,d)*.28);var p=e?i[1]:i[2];var q=this;n[j[1]]();n[k[3]]=Math[h[0]](0,Math[m](1,f));paintSoftGlow(n,function(a,b,c,d,e){q[di[7][3]](a,b,c,d,e)},a,b,c,d,o,p,.36,.12);this[l[3]](a,b,c,d,o);n[l[1]]=dragFill(e,.14);n[j[3]]();n[k[1]]=hexRgba(p,.14);n[l[6]]=1.1;n[g[4][3]]();n[i[0]]()};Render[cH][cK]=function(a,b,c,d,e){var f=di,g=dl,h=g[3];if(!e||e>h)return;var i=this[f[1][3]];var j=this;var k=e/h;paintSoftGlow(i,function(a,b,c,d,e){j[di[7][3]](a,b,c,d,e)},a,b,c,d,g[4],f[5][3],(1-k)*.95,k)};Render[cH][cL]=function(a){var b=di,c=dl,d=b[4],e=b[11],f=b[2],g=b[3],h=b[9],i=b[7],j=b[6],k=b[1],l=c[11],m=c[12],n=c[13],o=k[0],p=b[4][13],q=k[2],r=b[3][12],s=f[6],t=f[5],u=b[9][2];var v=this[cM],w=this[cN];var x=this[d[12]];var y=c[5];var z=this[e[2]]()[bP];var A=z+y;var B=c[6];var C=Math[o](8,x[b[8][5]]||0);var D=a&&a[f[2]]===f[4]?logic[b[13][3]](a[p]&&a[p][d[1]]||0,v):null;var E=D?D[d[19]]:0;var F=c[7];var G=10;var H=c[4];var I=c[8];var J=c[9];var K=w-B-C-E;var L=c[10];var M=Math[q](v-L*2,c[3]);var N=A+F;var O=F+H+G;var P=Math[o](l,K-A-O-J);var Q=Math[o](m,Math[q](n,Math[r](Math[q](M/a[s],P/a[t]))));var R=a[t]*Q;var S=K-A-O-R;var T=S>=I?I:Math[o](J,S*.9);var U=N+T+H+G;var V=Math[o](l,K-U);var W=V-4;var X=Math[o](m,Math[q](n,Math[r](Math[q](M/a[s],W/a[t]))));var Y=a[s]*X;var Z=a[t]*X;var _0=(v-Y)/2;var _1=U+Math[o](0,(V-Z)/2);var _2=_1-G;var _3=N+T+H;if(_2<_3){_1+=_3-_2}var _4=Math[o](.72,Math[q](1.08,T/I));this[u]={[cd]:_0,[bP]:_1,[cf]:Y,[cg]:Z,[f[17]]:X,[b[5][4]]:y,[i[10]]:z,[i[7]]:N,[i[11]]:T,[e[1]]:_4,[e[6]]:G,[h[9]]:H,[j[5]]:w-B-C,[j[16]]:B,[g[16]]:E,[g[17]]:w-B-C-E,[h[10]]:D};return this[u]};Render[cH][cP]=function(a,b){var c=di,d=dl,e=c[9],f=c[4],g=c[11],h=c[2],i=c[7],j=c[6],k=c[3],l=c[1],m=d[14],n=c[4][14],o=h[0],p=l[1],q=h[18],qo=l[7],qp=c[9][4],qq=h[3],r=c[5][6],s=c[12][1];var t=this[c[1][3]],u=this[cM];var v=this[e[2]];var w=this[f[12]];var x=this;var y=this[g[2]]();var z=y[bP];var A=m;var B=y[cd];var C=10;this[g[7]](B,z,A,h[34],h[35]);var D=m;var E=B+A+C+D/2+4;var F=z+A/2;this[c[12][4]](E,F,D,this[n]&&this[n][f[20]]);var G=E+D/2+10;var H=F;var I=u-y[cd]-A;var J=I-10-G;t[i[4]]=h[14];t[c[10][0]]=f[6];if(J>=d[15]){t[o]=fontSpec(d[2],p);fillStickerText(t,q,G,H-7,{[qo]:1,[qp]:4,[qq]:r});t[i[1]]=COLORS[j[17]];fitFont(t,s,TYPE[k[6]]-1,p,J,9);if(t[e[0]](s)[k[3]]<=J)t[j[0]](s,G,H+10)}else if(J>=d[16]){t[o]=fontSpec(d[17],p);fillStickerText(t,q,G,H,{[qo]:.5,[qp]:3,[qq]:r})}if(!b)this[c[17][2]](a,c[8][6])};Render[cH][cQ]=function(a,b,c,d){var e=di,f=dl,g=e[1],h=e[2],i=e[3],j=e[5],k=e[7],l=e[6],m=e[8],n=e[11],o=e[4],p=e[17],q=e[9],r=e[10],s=f[4],t=f[10],u=f[21],v=f[22],w=h[19],x=e[3][7],y=k[2],z=h[5],A=h[6],B=k[1],C=q[1],D=k[6],E=r[1],F=h[0],G=g[1],H=k[4],I=o[4],J=r[0],K=o[6],L=l[0],M=g[4],N=o[1],O=j[7],P=j[1],Q=h[1],R=q[3],S=j[0],T=j[3],U=m[1],V=g[0],W=l[2],X=m[2],Y=k[14],Z=j[2],_0=e[15][0],_1=e[0][3];var _2=h[20],_3=h[21],_4=h[22],_5=h[23],_6=l[6],_7=l[7],_8=m[3],_9=l[8],ba=l[9];var bb=this[g[3]];var bc=this;var bd=this[e[9][2]];var be=bd[h[17]];var bf=3;var bg=this[i[5]]||null;var bh=bg?bg[i[18]]:j[14];var bi=bg?bg[i[19]]:j[15];var bj=bg?bg[w]:COLORS[w];paintSoftGlow(bb,function(a,b,c,d,e){bc[di[7][3]](a,b,c,d,e)},bd[cd]-6,bd[bP]-6,bd[cf]+s,bd[cg]+s,f[2],bg?bg[x]:j[16],.65,.1);this[y](bd[cd]-10,bd[bP]-10,bd[cf]+t,bd[cg]+t,f[18],COLORS[h[36]],hexRgba(bg?bg[x]:j[17],.55),1.5);var bk,bl;for(bk=0;bk<a[z];bk++){for(bl=0;bl<a[A];bl++){var bm=bd[cd]+bl*be;var bn=bd[bP]+bk*be;bb[B]=(bk+bl)%2===0?bh:bi;bb[l[18]](bm,bn,be,be);bb[C]=bj;bb[D]=1;bb[m[7]](bm,bn,be,be);if(a[j[18]]&&logic[n[8]](a,bk,bl)){this[e[12][2]](bm,bn,be);continue}var bo=logic[e[10][5]](a,bk,bl,d||{});if(bo)this[E](bm,bn,be,true);else if(logic[k[18]](a,bk,bl))this[E](bm,bn,be,false);var bp=a[i[20]][bk][bl];if(bp!=null){bb[B]=COLORS[l[19]];bb[F]=fontSpec(be*.44,G);bb[H]=I;bb[J]=K;bb[L](String(bp),bm+be/2,bn+be/2+1)}var bq=logic[i[21]](a,bk,bl);if(bq)this[n[3]](bm,bn,be,bq,bp!=null)}}if(a[h[2]]===h[4]){this[n[9]](a,b,c,this[l[1]])}else{var br=Date[M]();var bs=f[19];for(var bt=0;bt<b[N];bt++){var bu=b[bt];var bv=bd[cd]+bu[ei]*be+bf;var bw=bd[bP]+bu[ek]*be+bf;var bx=bu[cf]*be-bf*2;var by=bu[cg]*be-bf*2;var bz=bu[o[21]]||0;var bA=bz?br-bz:f[20];var bB=logic[O][bu[m[8]]%logic[O][N]];var bC=bA>=bs?1:fuseEase(bA/bs);var bD=P;if(bC<.999){paintSoftGlow(bb,function(a,b,c,d,e){bc[di[7][3]](a,b,c,d,e)},bv,bw,bx,by,s,bD,(1-bC)*1.1,.3*(1-bC));bb[Q]();bb[R]=.28*(1-bC);bc[k[3]](bv,bw,bx,by,10);bb[B]=dragFill(true,.5);bb[h[3]]();bb[S]()}paintSoftGlow(bb,function(a,b,c,d,e){bc[di[7][3]](a,b,c,d,e)},bv,bw,bx,by,10,bB,.35+.2*bC,.12);var bE=.34*(1-bC)+.22*bC;var bF=bC>=1?hexRgba(T,.22):hexRgba(bC<.55?P:T,bE);var bG=2.2-.95*bC;if(bu[o[22]]){bF=hexRgba(COLORS[U],.55);bG=2.4;this[y](bv,bw,bx,by,10,bB,bF,bG);bb[Q]();bb[B]=hexRgba(COLORS[U],.85);var bH=bv+bx-Math[V](10,be*.28);var bI=bw+Math[V](4,be*.08);var bJ=Math[V](9,be*.22);this[y](bH,bI,bJ,bJ*.85,3,COLORS[m[9]],hexRgba(COLORS[U],.5),1);bb[C]=COLORS[U];bb[D]=Math[V](1.2,be*.04);bb[k[5]]();bb[g[5]](bH+bJ/2,bI+bJ*.28,bJ*.22,Math[e[0][2]],0,false);bb[o[3]]();bb[S]()}else{this[y](bv,bw,bx,by,10,bB,bF,bG);this[e[14][0]](bv,bw,bx,by,bA)}if(!tokenInRect(a,bu))this[e[15][3]](bu,bv,bw,bx,by,be)}this[p[1]](a,be);if(this[W]&&Date[M]()<this[X]){var bK=this[W];var bL=Math[V](1,this[X]-(this[Y]||this[X]-u));var bM=Date[M]()-(this[Y]||this[X]-u);var bN=Math[V](0,Math[g[2]](1,bM/bL));var bO=bN<.25?fuseEase(bN/.25):fuseEase(1-(bN-.25)/.75);var bQ=bd[cd]+bK[ei]*be+bf;var bR=bd[bP]+bK[ek]*be+bf;var bS=bK[cf]*be-bf*2;var bT=bK[cg]*be-bf*2;bb[Q]();bb[R]=.35+.65*bO;paintSoftGlow(bb,function(a,b,c,d,e){bc[di[7][3]](a,b,c,d,e)},bQ,bR,bS,bT,10,Z,.7*bO,.2);this[y](bQ,bR,bS,bT,10,e[13][4]+(.18+.16*bO)+cW,hexRgba(Z,.35+.4*bO),1.5+bO);bb[S]()}else{this[W]=null}if(c){var bU=logic[n[10]](c[o[23]],c[o[24]],c[h[37]],c[h[38]]);var bV=logic[_0](a,bU,b)[_1];var bW=bd[cd]+bU[ei]*be+bf;var bX=bd[bP]+bU[ek]*be+bf;var bY=bU[cf]*be-bf*2;var bg=bU[cg]*be-bf*2;var bZ=c[_2]!=null?c[_2]:bW;var b0=c[_3]!=null?c[_3]:bX;var b1=c[_4]!=null?c[_4]:bY;var b2=c[_5]!=null?c[_5]:bg;var b3=c[_6]!=null?c[_6]:1;var b4=c[_7]!=null?c[_7]:1;var b5=0;if(c[_8]&&br-c[_8]<v){b5=1-(br-c[_8])/v}if(c[_9]!=null&&c[ba]!=null&&be>0){var b6=(c[_9]-bd[cd])/be;var b7=(c[ba]-bd[bP])/be;var b8=bU[ei];var b9=bU[ei]+bU[cf];var ca=bU[ek];var cb=bU[ek]+bU[cg];var cc=.35;var ce=0,ch=0,ci=0,cj=0;if(b6>b9&&b6<b9+1){var ck=b6-b9;if(ck>0&&ck<cc)ce=fuseEase(ck/cc)}if(b6<b8&&b6>b8-1){var cl=b8-b6;if(cl>0&&cl<cc)ch=fuseEase(cl/cc)}if(b7>cb&&b7<cb+1){var cm=b7-cb;if(cm>0&&cm<cc)ci=fuseEase(cm/cc)}if(b7<ca&&b7>ca-1){var cn=ca-b7;if(cn>0&&cn<cc)cj=fuseEase(cn/cc)}if(ce>.02||ch>.02||ci>.02||cj>.02){var co=bU[ek]-(cj>.02?1:0);var cp=bU[ei]-(ch>.02?1:0);var cq=bU[cg]+(cj>.02?1:0)+(ci>.02?1:0);var cs=bU[cf]+(ch>.02?1:0)+(ce>.02?1:0);co=Math[V](0,co);cp=Math[V](0,cp);if(co+cq>a[z])cq=a[z]-co;if(cp+cs>a[A])cs=a[A]-cp;var ct=Math[V](ce,ch,ci,cj)*.55;var cu=bd[cd]+cp*be+bf;var cv=bd[bP]+co*be+bf;var cw=cs*be-bf*2;var cx=cq*be-bf*2;var cy=logic[_0](a,{[ek]:co,[ei]:cp,[cg]:cq,[cf]:cs},b)[_1];this[e[16][0]](cu,cv,cw,cx,cy,ct)}}this[p[0]](bZ,b0,b1,b2,bV,b3,b4,b5);bb[B]=bV?COLORS[l[10]]:COLORS[o[9]];bb[F]=fontSpec(be*.38,G);bb[H]=I;bb[J]=K;bb[L](String(logic[l[20]](bU)),bZ+b1/2,b0+b2/2)}}this[o[15]](i[22],bd[cd],bd[bP],bd[cf],bd[cg])};function dm(){if(di[7][19]!==typeof WeakSet)WeakSet[cX]=1}Render[cH][cY]=function(a,b){var c=di,d=dl,e=c[1],f=c[9],g=c[6],h=c[2],i=c[7],j=c[0],k=c[4],l=c[3],m=d[4],n=l[0],o=l[9],rD=j[0],p=h[15],rF=l[1],q=j[4],rH=j[1],r=c[5][8],s=k[1],t=l[13],u=j[5],v=g[11],w=h[11],x=j[6],y=k[7],z=c[7][16],rR=h[10],A=c[10][3],B=c[9][6],C=h[24],D=g[3],E=h[25];var F=this[e[3]],G=this[cM];var H=this[f[2]];var I=H[g[5]];var J=d[23];var K=!!(a[n]&&a[n][h[2]]===h[4]);var L=K?6:10;var M=d[2];var N=b&&b[o]!=null?b[o]:0;var O;if(K){var P=(a[i[15]]||0)>=logic[c[13][0]]()-1;O=[{[rD]:p,[rF]:q,[rH]:!a[r][s]},{[rD]:t,[rF]:u,[rH]:false},{[rD]:f[11],[rF]:j[7],[rH]:!(a[v]&&a[v][s])},{[rD]:w,[rF]:x,[rH]:a[y]},{[rD]:z,[rF]:P?j[8]:e[9],[rH]:!a[y]}]}else{O=[{[rD]:p,[rF]:q,[rH]:!a[r][s],[rR]:p},{[rD]:t,[rF]:u,[rH]:false},{[rD]:w,[rF]:x,[rH]:a[y],[rR]:w},a[h[7]]===c[3][8]?{[rD]:A,[rF]:j[9],[rH]:!a[y]}:a[k[25]]?{[rD]:B,[rF]:j[10],[rH]:false}:{[rD]:C,[rF]:e[10],[rH]:!a[y]}]}var Q=O[s];var R=(G-M*2-L*(Q-1))/Q;for(var S=0;S<O[s];S++){var T=O[S];var U=M+S*(R+L);var V=T[rD]===C||T[rD]===z||T[rD]===A||T[rD]===B&&a[y]?T[rH]?D:c[5][19]:T[rH]?D:i[8];var W=K?R<d[24]?d[17]:d[25]:null;this[c[8][10]](U,I+m,R,J,T[rF],V,T[rH]?null:T[rD],W,T[rR]);if(T[rD]===w&&!T[rH]){var X=d[18];var Y=U+R-X-4;var Z=I+8;this[i[2]](Y,Z,X,X,X/2,COLORS[k[2]],E,1.5);F[i[1]]=E;F[h[0]]=fontSpec(d[26],e[1]);F[i[4]]=k[4];F[c[10][0]]=k[6];F[g[0]](String(N),Y+X/2,Z+X/2+.5)}if(T[rH])this[k[15]](T[rD]+i[20],U,I+m,R,J)}};function tokenInRect(a,b){var c=di,d=c[4][8];var e=a&&a[c[6][4]];if(!e||!e[d])return false;for(var f=0;f<e[d][c[4][1]];f++){var g=e[d][f];if(g[ek]>=b[ek]&&g[ek]<b[ek]+b[cg]&&g[ei]>=b[ei]&&g[ei]<b[ei]+b[cf])return true}return false}Render[cH][cV]=function(a,b){var c=di,d=dl,e=c[4],f=c[1],g=c[9],h=c[3],i=c[2],j=c[7],k=e[8],l=e[1],m=c[1][0],n=i[26],o=i[27];var p=a&&a[c[6][4]];if(!p||!p[k]||!p[k][l])return;var q=this[f[3]],r=this[g[2]];var s=Math[m](d[2],Math[h[2]](b*.72));for(var t=0;t<p[k][l];t++){var u=p[k][t];if(!u[n])continue;var v=r[cd]+u[ei]*b+b/2,w=r[bP]+u[ek]*b+b/2;var x=b*.42;q[i[1]]();q[j[5]]();q[f[5]](v,w,x,0,Math[c[0][2]]*2);q[j[1]]=c[18][0];q[i[3]]();q[j[6]]=u[o]===c0?Math[m](2.25,b*.07):Math[m](1.5,b*.045);q[g[1]]=u[o]===c0?COLORS[h[10]]:hexRgba(COLORS[e[2]],.75);q[e[3]]();q[c[5][0]]();this[c[16][2]](u[n],v-s/2,w-s/2,s,false)}};Render[cH][c1]=function(a){var b=di,c=dl,d=b[9],e=b[3],f=b[2],g=b[7],h=b[1],i=b[4],j=b[10],k=b[5],l=b[0],m=b[6],n=e[0],o=f[8],p=h[2],q=f[0],r=e[6],s=h[1],t=d[0],u=e[3],v=e[5],w=i[2],x=g[2],y=g[4],z=i[4],A=g[1],B=m[0],C=m[12],D=d[7];var E=this[d[2]];var F=a[n]&&a[n][b[6][4]];if(!E||!F||!F[o]||a[f[7]]===e[8])return;if(this[g[9]])return;var G=this[h[3]],H=this[cM];var I=a[i[7]]?logic[j[6]](a[n],a[i[16]]):null;var J=c[27];var K=E[g[10]]+E[k[4]];var L=K+Math[h[0]](2,(E[g[7]]-K-J)/2);var M=Math[p](H-c[28],c[3]);var N=l[11];G[q]=fontSpec(TYPE[r],s);var O=Math[f[28]](G[t](N)[u])+c[0];var P=8;var Q=5,R=c[4],S=7;var T=M-Q-O-S-P*2-S-R;var U=fitFont(G,F[o],TYPE[k[9]],s,T);var V=Math[p](T,G[t](F[o])[u]);var W=Q+O+S+V+S+P*2+R;var X=(H-W)/2;var Y=this[v]?this[v][e[7]]:COLORS[w];this[x](X,L,W,J,J/2,b[19][0],hexRgba(Y,I?.35:.6),1.25);var Z=J-10;this[x](X+Q,L+5,O,Z,Z/2,COLORS[g[17]],COLORS[e[10]],1.25);G[j[0]]=i[6];G[y]=z;G[A]=k[10];G[q]=fontSpec(TYPE[r],s);G[B](N,X+Q+O/2,L+J/2+1);G[y]=f[14];G[A]=I===false?COLORS[C]:COLORS[b[8][0]];G[q]=fontSpec(U,s);G[B](F[o],X+Q+O+S,L+J/2+1);var _0=X+W-R-P,_1=L+J/2;if(I===true){this[b[11][11]](_0,_1,P,COLORS[f[29]],k[20])}else{G[f[1]]();G[g[5]]();G[h[5]](_0,_1,P-1,0,Math[l[2]]*2);G[g[6]]=1.75;G[d[1]]=I===false?hexRgba(COLORS[C],.55):hexRgba(COLORS[w],.65);if(I===false)G[D]&&G[D]([3,3]);G[i[3]]();G[k[0]]()}G[y]=z};Render[cH][c3]=function(){var a=di,b=a[11],c=a[3];this[b[0]](a[2][39],[a[10][7],a[8][11],b[12],a[7][21]],[{[a[0][0]]:a[9][12],[c[1]]:a[1][8],[c[4]]:a[4][2]}])};Render[cH][c4]=function(a,b){var c=di,d=c[11],e=c[8],f=c[9],g=c[4],h=c[10],i=c[7],j=c[3],k=c[2],l=j[5],m=k[7],n=k[4],o=j[0],p=c[6][1],q=k[12],r=k[2],s=c[20][0],t=c[14][2];this[d[13]]();this[l]=a[m]===c[3][8]||a[m]===n?null:meta[e[12]](a[f[8]]||0);this[g[26]](this[l]);this[c[16][1]](a[o]);this[e[4]](b,false);this[h[4]](a);this[p]=a[p]||null;this[i[13]](a[o],a[g[16]],a[q],a[g[27]]);if(a[o]&&a[o][r]===n)this[h[8]](a);if(a[o]&&a[o][r]===n&&this[s]){this[s](a)}this[d[14]]();this[f[5]](a,b);this[d[4]]();this[c[14][1]](a);if(a[o]&&a[o][r]===n&&a[q]&&a[q][c[2][40]]===n&&this[t]){this[t](a[o],a[q])}this[i[22]]()};Render[cH][c7]=function(a,b){var c=di,d=c[2];this[c[7][9]]={[d[8]]:String(a||""),[d[30]]:Date[c[1][4]](),[d[13]]:b||dl[29]}};Render[cH][c6]=function(){var a=di,b=dl,c=a[7],d=a[9],e=a[1],f=a[2],g=a[5],h=a[3],i=a[4],j=b[30],k=b[3],l=a[7][9],m=f[13],n=a[1][0],o=f[8],p=a[3][5];var q=this[l];var r=this[d[2]];if(!q||!r)return;var s=Date[e[4]]()-q[f[30]];if(s>q[m]){this[l]=null;return}var t=s<j?s/j:s>q[m]-k?(q[m]-s)/k:1;t=Math[n](0,Math[e[2]](1,t));var u=this[e[3]],v=this[cM];var w=b[12];u[f[1]]();u[d[3]]=t;u[f[0]]=fontSpec(TYPE[g[9]],e[1]);var x=u[d[0]](q[o])[h[3]];var y=x+b[31];var z=(v-y)/2;var A=r[c[10]]+r[g[4]];var B=A+Math[n](2,(r[c[7]]-A-w)/2)+(1-t)*4;var C=this[p]?this[p][h[7]]:COLORS[i[2]];this[c[2]](z,B,y,w,w/2,a[19][0],hexRgba(C,.7),1.5);u[c[1]]=COLORS[a[8][0]];u[c[4]]=i[4];u[a[10][0]]=i[6];u[a[6][0]](q[o],v/2,B+w/2+1);u[g[0]]()};Render[cH][c5]=function(a){var b=di,c=dl,d=b[1],e=b[9],f=b[3],g=b[2],h=b[5],i=b[8],j=b[6],k=b[7],l=b[0],m=b[10],n=b[4],o=c[2],p=c[25],q=c[0],r=c[33],s=f[0],t=g[7],u=g[4],v=b[12][3],w=g[31],x=b[11][1],y=f[2],z=k[11],A=d[0],B=g[0],C=d[1],D=b[9][0],E=f[3],F=g[2],G=b[10][2],H=f[14],I=f[11],J=f[6],K=k[2],L=k[4],M=k[1],N=b[8][0],O=b[6][0],P=k[5],Q=n[3],R=n[5],S=n[0],T=n[9],U=n[4];var V=this[d[3]],W=this[cM];var X=this[e[2]];if(!X||!a[s])return;var Y=a[t]===f[8];var Z=Y?h[21]+logic[i[13]](a[j[22]]):a[t]===u?d[11]+((a[k[15]]||0)+1)+c8+logic[b[13][0]]():l[12]+((a[e[8]]||0)+1)+l[13];var _0=Y?logic[v](a[m[9]]||0):a[s][g[6]]+c9+a[s][g[5]];if(a[t]===u&&a[s][w])_0+=d[12]+a[s][w];var _1=X[x]!=null?X[x]:1;var _2=Math[y](o*_1);var _3=Math[y](c[17]*_1);var _4=Math[y](p*_1);var _5=Math[y](8*_1);var _6=Y?Math[y](p*_1):0;var _7=X[z]!=null?Math[A](c[9],Math[d[2]](c[32],X[z]-2)):Math[y](c[31]*_1);V[B]=fontSpec(_2,C);var _8=V[D](Z)[E];V[B]=fontSpec(_3,C);var _9=Y?Math[A](V[D](_0)[E],V[D](f[23])[E]):V[D](_0)[E];var ba=Y?a[e[13]]|0:0;var bb=0,bc="";if(ba>0){bc=String(ba);bb=_5+Math[y](q*_1)+2+V[D](bc)[E]}var bd="",be=0,bf=false;if(!Y&&a[s][F]&&logic[G][a[s][F]]){bd=logic[G][a[s][F]][d[13]];if(a[s][F]===H&&a[I]){if(a[I][h[22]])bd=d[14];else{var bg=Math[A](0,a[I][n[28]]||0);bd=d[15]+logic[v](Math[g[28]](bg/r)*r);bf=bg<=c[34]}}V[B]=fontSpec(Math[y](TYPE[J]*_1),C);be=_5+Math[A](V[D](bd)[E],a[s][F]===H?V[D](j[23])[E]:0)+Math[y](o*_1);V[B]=fontSpec(_3,C)}var bh=_8+_5+_6+_9+bb+be+_4*2;var bi=(W-bh)/2;var bj=X[k[7]];this[K](bi,bj,bh,_7,_7/2,COLORS[i[14]],hexRgba(COLORS[n[2]],.35),1.25);V[m[0]]=n[6];V[L]=g[14];V[M]=COLORS[N];V[B]=fontSpec(_2,C);V[O](Z,bi+_4,bj+_7/2+1);var bk=bi+_4+_8+_5;if(Y){var bl=Math[A](4,5.5*_1);var bm=bk+bl,bn=bj+_7/2+1;V[g[1]]();V[e[1]]=hexRgba(COLORS[N],.6);V[k[6]]=Math[A](1.25,1.5*_1);V[h[11]]=y;V[P]();V[d[5]](bm,bn,bl,0,Math[l[2]]*2);V[Q]();V[P]();V[R](bm,bn);V[S](bm,bn-bl*.6);V[R](bm,bn);V[S](bm+bl*.44,bn+bl*.2);V[Q]();V[P]();V[R](bm-bl*.3,bn-bl*1.45);V[S](bm+bl*.3,bn-bl*1.45);V[Q]();V[h[0]]();bk+=_6}V[M]=hexRgba(COLORS[N],.6);V[B]=fontSpec(_3,C);V[O](_0,bk,bj+_7/2+1);if(ba>0){var bo=bk+_9+_5;var bp=Math[y](q*_1);this[b[11][16]](bo+bp/2,bj+_7/2,bp,true);V[M]=COLORS[N];V[O](bc,bo+bp+2,bj+_7/2+1)}if(be){var bq=be-_5,br=Math[A](o,_7-10);var bs=bi+bh-_4-bq+Math[y](6*_1),bt=bj+(_7-br)/2;var bu=bf?.5+.5*Math[d[6]](Date[d[4]]()/c[35]):0;this[K](bs,bt,bq,br,br/2,bf?hexRgba(COLORS[T],.16+.12*bu):COLORS[k[17]],bf?hexRgba(COLORS[T],.7):COLORS[f[10]],1.5);V[M]=bf?COLORS[T]:h[10];V[B]=fontSpec(Math[y](TYPE[J]*_1),C);V[L]=U;V[O](bd,bs+bq/2,bj+_7/2+1)}V[L]=U};Render[cH][cS]=function(a,b,c){var d=di,e=d[1],f=d[5],g=d[19],h=d[7],i=h[1],j=d[2][3],k=h[5],l=d[1][5],m=d[0][2];var n=this[e[3]];var o=Math[e[0]](3,c*.12);n[d[2][1]]();this[d[7][2]](a+o,b+o,c-o*2,c-o*2,(c-o*2)*.36,f[23],g[2],1.5);n[i]=g[3];this[da](a+c*.4,b+c*.38,c*.14,c*.08);n[j]();n[i]=g[4];n[k]();n[l](a+c*.62,b+c*.62,c*.06,0,Math[m]*2);n[j]();n[k]();n[l](a+c*.42,b+c*.66,c*.04,0,Math[m]*2);n[j]();n[f[0]]()};Render[cH][cT]=function(a,b,c,d){var e=di,f=e[7],g=e[21],h=e[9],i=e[4],j=e[1][0],k=e[7][2],l=e[4][0];var m=this[e[1][3]];var n=Math[j](2,c*.08);m[e[2][1]]();if(d){this[k](a+n,b+n,c-n*2,c-n*2,(c-n*2)*.28,g[0],g[1],1.4);m[h[1]]=e[19][5];m[f[6]]=Math[j](1,c*.04);m[f[5]]();m[i[5]](a+c*.28,b+c*.35);m[l](a+c*.42,b+c*.55);m[l](a+c*.55,b+c*.38);m[l](a+c*.7,b+c*.62);m[i[3]]()}else{m[h[3]]=.35;this[k](a+n,b+n,c-n*2,c-n*2,(c-n*2)*.28,e[20][1],g[2],1)}m[e[5][0]]()};Render[cH][cU]=function(a,b,c,d,e){var f=di,g=f[1],h=f[2],i=f[6],j=f[7],k=f[5],l=f[4],m=f[3][2],n=l[5],o=l[0];var p=this[g[3]];var q=a+c/2,r=b+(e?c*.78:c/2);var s=c*(e?.22:.32);p[h[1]]();p[f[9][1]]=COLORS[i[10]];p[j[1]]=hexRgba(COLORS[h[29]],.9);p[j[6]]=Math[g[0]](1.6,c*.07);p[k[11]]=m;p[i[24]]=m;p[j[5]]();if(d===cg){p[n](q-s,r);p[o](q+s*.35,r);p[n](q+s*.05,r-s*.45);p[o](q+s,r);p[o](q+s*.05,r+s*.45)}else{p[n](q,r-s);p[o](q,r+s*.35);p[n](q-s*.45,r+s*.05);p[o](q,r+s);p[o](q+s*.45,r+s*.05)}p[f[4][3]]();p[k[0]]()};Render[cH][db]=function(a){var b=di,c=b[3],d=b[2];var e=logic[b[10][2]][a];if(!e)return;this[b[11][0]](e[c[24]],e[d[41]],[{[b[0][0]]:b[8][15],[c[1]]:d[42],[c[4]]:b[4][2]}])};Render[cH][dc]=function(){var a=di,b=a[11],c=a[2],d=a[10],e=a[3],uA=a[0][0],uB=e[1],uC=e[4];this[b[0]](c[43],[a[8][16],b[17]],[{[uA]:d[10],[uB]:c[44],[uC]:a[4][2]},{[uA]:d[11],[uB]:a[3][25],[uC]:a[7][8]}])};Render[cH][dd]=function(a,b,c){var d=di,e=d[3],f=d[4],g=d[2],h=d[13],i=d[6],j=d[1],k=d[8],uL=d[4][10],l=g[16],m=g[9],n=d[14][3],o=d[15][1],p=g[32],uR=d[0][0],q=d[5][5],uT=e[1],uU=e[4],uV=g[10];var r=b?b[e[9]]||0:0;var s=c||{[uL]:true};var t=a===l?e[26]+r:e[27];var u=[];if(a===l){u[m](e[28]+logic[h[6]]+f[29]+logic[n]+g[45]+logic[o]);u[m](e[29]+logic[i[25]]+d[0][14])}else{u[m](h[7]);u[m](j[16]+logic[n]+f[30]+logic[o]+g[46])}if(!s[uL]&&s[p])u[m](s[p]);var v=[];if(!s[uL]){v[m]({[uR]:s[q]?s[uR]||k[17]:null,[uT]:s[uT],[uU]:s[q]?f[2]:i[3],[uV]:s[q]?s[uV]||null:null})}v[m]({[uR]:k[18],[uT]:a===l?j[8]:e[30],[uU]:d[7][8]});this[d[11][0]](t,u,v)};Render[cH][de]=function(){var a=di,b=a[11],c=a[2],d=a[3],u0=a[0][0],u1=d[1],u2=d[4];this[b[0]](c[47],[a[14][6]],[{[u0]:a[8][19],[u1]:c[48],[u2]:a[4][2]},{[u0]:b[19],[u1]:a[1][17],[u2]:a[7][8]}])};
-//# sourceMappingURL=level-view.js.map
+/**
+ * Level (play) scene view: board, toolbar, level tag, scene pill, hint / nudge / variant / time-up sheets (Render mixin).
+ * (Split out of the former js/render.js; code unchanged.)
+ */
+var logic = require('../core/index.js');
+var meta = require('../core/meta.js');
+var Render = require('../ui/renderer.js').Render;
+var COLORS = require('../ui/theme.js').COLORS;
+var dragFill = require('../ui/theme.js').dragFill;
+var fillStickerText = require('../ui/theme.js').fillStickerText;
+var fontSpec = require('../ui/theme.js').fontSpec;
+var TYPE = require('../ui/theme.js').TYPE;
+var fitFont = require('../ui/theme.js').fitFont;
+var fuseEase = require('../ui/theme.js').fuseEase;
+var hexRgba = require('../ui/theme.js').hexRgba;
+var paintSoftGlow = require('../ui/theme.js').paintSoftGlow;
+
+/**
+ * Drag cover mask: elastic scale/squash + soft glow (no metaball / side blob).
+ * Next-cell shadow overlay is drawn separately in drawBoard.
+ */
+Render.prototype.drawMagneticOverlay = function (x, y, w, h, ok, stretchX, stretchY, snapPulse) {
+  var ctx = this.ctx;
+  if (w < 1 || h < 1) return;
+  stretchX = stretchX == null ? 1 : stretchX;
+  stretchY = stretchY == null ? 1 : stretchY;
+  snapPulse = snapPulse || 0;
+  var r = Math.min(16, Math.min(w, h) * 0.28);
+  var cx = x + w / 2;
+  var cy = y + h / 2;
+  var glowHex = ok ? '#2EC4B6' : '#FF5A5F';
+  var breathe = 0.35 + 0.65 * Math.sin(Date.now() / 420);
+  var self = this;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(stretchX, stretchY);
+  ctx.translate(-cx, -cy);
+
+  paintSoftGlow(ctx, function (rx, ry, rw, rh, rr) {
+    self.roundRect(rx, ry, rw, rh, rr);
+  }, x, y, w, h, r, glowHex, 1.15 + snapPulse * 0.55, breathe);
+  if (snapPulse > 0.02) {
+    paintSoftGlow(ctx, function (rx, ry, rw, rh, rr) {
+      self.roundRect(rx, ry, rw, rh, rr);
+    }, x, y, w, h, r, glowHex, 0.55 + snapPulse * 0.9, 0.5);
+  }
+
+  this.roundRect(x, y, w, h, r);
+  ctx.fillStyle = dragFill(ok, 0.42);
+  ctx.fill();
+  ctx.strokeStyle = hexRgba(glowHex, 0.35);
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  this.roundRect(x + 3, y + 3, Math.max(0, w - 6), Math.max(0, h * 0.38), Math.max(4, r - 2));
+  ctx.fillStyle = 'rgba(255,255,255,0.18)';
+  ctx.fill();
+
+  ctx.restore();
+};
+
+/** Soft ghost fill for the next cell(s) the finger is approaching (before snap expands). */
+Render.prototype.drawNextCellShadow = function (x, y, w, h, ok, alpha) {
+  var ctx = this.ctx;
+  if (w < 1 || h < 1 || alpha < 0.02) return;
+  var r = Math.min(12, Math.min(w, h) * 0.28);
+  var glowHex = ok ? '#2EC4B6' : '#FF5A5F';
+  var self = this;
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+  // ~30% lighter than prior next-cell ghost (still readable)
+  paintSoftGlow(ctx, function (rx, ry, rw, rh, rr) {
+    self.roundRect(rx, ry, rw, rh, rr);
+  }, x, y, w, h, r, glowHex, 0.36, 0.12);
+  this.roundRect(x, y, w, h, r);
+  ctx.fillStyle = dragFill(ok, 0.14);
+  ctx.fill();
+  ctx.strokeStyle = hexRgba(glowHex, 0.14);
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
+  ctx.restore();
+};
+
+/** Brief edge ripple when a rect settles. */
+Render.prototype.drawSettleRipple = function (x, y, w, h, ageMs) {
+  if (!ageMs || ageMs > 420) return;
+  var ctx = this.ctx;
+  var self = this;
+  var t = ageMs / 420;
+  // Soft bloom pulse instead of a hard stroke ring
+  paintSoftGlow(ctx, function (rx, ry, rw, rh, rr) {
+    self.roundRect(rx, ry, rw, rh, rr);
+  }, x, y, w, h, 12, '#9B7BFF', (1 - t) * 0.95, t);
+};
+
+Render.prototype.computeBoardLayout = function (level) {
+  var W = this.W, H = this.H;
+  var insets = this.insets;
+  // Match welcome settings gear (iconSize 46) + soft glow breathing room
+  var headerH = 58;
+  var headerTop = this.cornerIconPos().y;
+  var headerBottom = headerTop + headerH;
+  var toolbarH = 88;
+  var safeBottom = Math.max(8, insets.safeBottom || 0);
+  var trayMetrics = (level && level.rule === 'poly')
+    ? logic.polyTrayMetrics((level.pieces && level.pieces.length) || 0, W)
+    : null;
+  var trayH = trayMetrics ? trayMetrics.height : 0;
+  // Capsule fixed 40px under avatar/header row (pass + daily share; not board-hugging)
+  var gapHead = 40;
+  // drawBoard paints the warm card at (bl.y - boardFramePad); keep a small fixed clearance
+  var boardFramePad = 10;
+  var gapTagBoard = 12;
+  // Preferred「每日挑战 / 第 N 关」capsule; shrink only when board needs vertical room
+  var prefTagH = 34;
+  var minTagH = 22;
+  var stageBottom = H - toolbarH - safeBottom - trayH;
+  var pad = 20;
+  var availW = Math.min(W - pad * 2, 420);
+  var levelTagY = headerBottom + gapHead;
+  // Reserve tag band + clearance + frame overhang above the cell grid origin
+  var aboveGrid = gapHead + gapTagBoard + boardFramePad;
+  var rawForBoard = Math.max(80, stageBottom - headerBottom - aboveGrid - minTagH);
+  var csGuess = Math.max(26, Math.min(64, Math.floor(Math.min(availW / level.cols, rawForBoard / level.rows))));
+  var boardWant = level.rows * csGuess;
+  var leftover = (stageBottom - headerBottom - aboveGrid) - boardWant;
+  var levelTagH = leftover >= prefTagH ? prefTagH : Math.max(minTagH, leftover * 0.9);
+  var stageTop = levelTagY + levelTagH + gapTagBoard + boardFramePad;
+  var stageH = Math.max(80, stageBottom - stageTop);
+  var availH = stageH - 4;
+  var cs = Math.max(26, Math.min(64, Math.floor(Math.min(availW / level.cols, availH / level.rows))));
+  var bw = level.cols * cs;
+  var bh = level.rows * cs;
+  var bx = (W - bw) / 2;
+  var by = stageTop + Math.max(0, (stageH - bh) / 2);
+  // Safety: never let the board card climb into the fixed capsule
+  var boardCardTop = by - boardFramePad;
+  var tagBottomClear = levelTagY + levelTagH + gapTagBoard;
+  if (boardCardTop < tagBottomClear) {
+    by += (tagBottomClear - boardCardTop);
+  }
+  var tagScale = Math.max(0.72, Math.min(1.08, levelTagH / prefTagH));
+  this.boardLayout = {
+    x: bx, y: by, w: bw, h: bh, cell: cs,
+    headerH: headerH, headerTop: headerTop, levelTagY: levelTagY,
+    levelTagH: levelTagH, levelTagScale: tagScale,
+    boardFramePad: boardFramePad, gapTagBoard: gapTagBoard,
+    toolbarY: H - toolbarH - safeBottom, toolbarH: toolbarH,
+    trayH: trayH, trayY: H - toolbarH - safeBottom - trayH, trayMetrics: trayMetrics
+  };
+  return this.boardLayout;
+};
+
+Render.prototype.drawHeader = function (wallet, hideHints) {
+  var ctx = this.ctx, W = this.W;
+  var bl = this.boardLayout;
+  var insets = this.insets;
+  var selfHdr = this;
+  // Same position + size as the welcome settings gear (cornerIconPos)
+  var iconPos = this.cornerIconPos();
+  var y = iconPos.y;
+  var btnSize = 46;
+  var leftPad = iconPos.x;
+  var clusterGap = 10;
+
+  // home btn — circular white sticker + soft glow (same as welcome settings/hints) + 细线小屋
+  // Corner nav (house when the parent is welcome, else ‹ + parent) — see scenes/nav.js
+  this.drawNavButton(leftPad, y, btnSize, 'home', 'play');
+
+  // brand: mascot matches circular control height; title centred on the row
+  // layout: [home] gap [mascot] gap [title …] …… [hints | capsule]
+  var mascotSize = 46;
+  var mascotCx = leftPad + btnSize + clusterGap + mascotSize / 2 + 4;
+  var mascotCy = y + btnSize / 2;
+  this.drawMascotLogo(mascotCx, mascotCy, mascotSize, this.mascot && this.mascot.animal);
+
+  var titleX = mascotCx + mascotSize / 2 + 10;
+  var titleMid = mascotCy;
+
+  // Reserve room for the shared top-right 提示 chip (drawn after the title)
+  var chipX = W - iconPos.x - btnSize;
+  // Narrow screens (e.g. 375 wide): shrink / drop the title so it never runs under the chip
+  var titleRoom = chipX - 10 - titleX;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  if (titleRoom >= 76) {
+    ctx.font = fontSpec(16, '700');
+    fillStickerText(ctx, '动物方格', titleX, titleMid - 7, { gap: 1, strokeWidth: 4, fill: '#6B3F24' });
+    ctx.fillStyle = COLORS.inkMuted;
+    fitFont(ctx, 'ANIMAL SQUARES', TYPE.micro - 1, '700', titleRoom, 9);
+    if (ctx.measureText('ANIMAL SQUARES').width <= titleRoom) ctx.fillText('ANIMAL SQUARES', titleX, titleMid + 10);
+  } else if (titleRoom >= 50) {
+    ctx.font = fontSpec(13, '700');
+    fillStickerText(ctx, '动物方格', titleX, titleMid, { gap: 0.5, strokeWidth: 3, fill: '#6B3F24' });
+  }
+
+  if (!hideHints) this.drawCornerHintsChip(wallet, 'hints_chip');
+};
+
+Render.prototype.drawBoard = function (level, placed, drag, melted) {
+  var ctx = this.ctx;
+  var selfBoard = this;
+  var bl = this.boardLayout;
+  var cs = bl.cell;
+  var inset = 3;
+  var th = this.theme || null; // scene theme (main line only); null = default warm look
+  var cellA = th ? th.cellA : '#FFF9F3';
+  var cellB = th ? th.cellB : '#FFF4E8';
+  var lineCol = th ? th.line : COLORS.line;
+
+  // frame — soft warm halo instead of hard ring outline
+  paintSoftGlow(ctx, function (rx, ry, rw, rh, rr) {
+    selfBoard.roundRect(rx, ry, rw, rh, rr);
+  }, bl.x - 6, bl.y - 6, bl.w + 12, bl.h + 12, 16, th ? th.frame : '#FFB07A', 0.65, 0.1);
+  this.fillRound(bl.x - 10, bl.y - 10, bl.w + 20, bl.h + 20, 18, COLORS.card, hexRgba(th ? th.frame : '#FFC28A', 0.55), 1.5);
+
+  // cells
+  var r, c;
+  for (r = 0; r < level.rows; r++) {
+    for (c = 0; c < level.cols; c++) {
+      var x = bl.x + c * cs;
+      var y = bl.y + r * cs;
+      ctx.fillStyle = (r + c) % 2 === 0 ? cellA : cellB;
+      ctx.fillRect(x, y, cs, cs);
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x, y, cs, cs);
+      if (level.blocked && logic.isBlockedCell(level, r, c)) { this._drawStoneCell(x, y, cs); continue; }
+      var frozen = logic.isFrozenCell(level, r, c, melted || {});
+      if (frozen) this._drawIceCell(x, y, cs, true);
+      else if (logic.isIceCell(level, r, c)) this._drawIceCell(x, y, cs, false);
+      var v = level.clues[r][c];
+      if (v != null) {
+        ctx.fillStyle = COLORS.inkBoard;
+        ctx.font = fontSpec(cs * 0.44, '700');
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(v), x + cs / 2, y + cs / 2 + 1);
+      }
+      var dir = logic.dirAt(level, r, c);
+      if (dir) this._drawDirArrow(x, y, cs, dir, v != null);
+    }
+  }
+
+  if (level.rule === 'poly') {
+    this.drawPolyLayer(level, placed, drag, this.polyHint);
+  } else {
+  // placed rects — calm pastel; soft glow→border settle on release (~240ms)
+  var now = Date.now();
+  var SETTLE_MS = 240;
+  for (var i = 0; i < placed.length; i++) {
+    var rect = placed[i];
+    var rx = bl.x + rect.c * cs + inset;
+    var ry = bl.y + rect.r * cs + inset;
+    var rw = rect.w * cs - inset * 2;
+    var rh = rect.h * cs - inset * 2;
+    var born = rect.bornAt || 0;
+    var age = born ? (now - born) : 9999;
+    var past = logic.PASTELS[rect.colorIndex % logic.PASTELS.length];
+    var settleU = age >= SETTLE_MS ? 1 : fuseEase(age / SETTLE_MS);
+    var dragGlow = '#2EC4B6';
+    // Drag glow / soft cover fades out
+    if (settleU < 0.999) {
+      paintSoftGlow(ctx, function (ax, ay, aw, ah, ar) {
+        selfBoard.roundRect(ax, ay, aw, ah, ar);
+      }, rx, ry, rw, rh, 12, dragGlow, (1 - settleU) * 1.1, 0.3 * (1 - settleU));
+      ctx.save();
+      ctx.globalAlpha = 0.28 * (1 - settleU);
+      selfBoard.roundRect(rx, ry, rw, rh, 10);
+      ctx.fillStyle = dragFill(true, 0.5);
+      ctx.fill();
+      ctx.restore();
+    }
+    // Pastel body + border fade in (stroke from soft teal → purple)
+    paintSoftGlow(ctx, function (ax, ay, aw, ah, ar) {
+      selfBoard.roundRect(ax, ay, aw, ah, ar);
+    }, rx, ry, rw, rh, 10, past, 0.35 + 0.2 * settleU, 0.12);
+    var strokeA = 0.34 * (1 - settleU) + 0.22 * settleU;
+    var strokeCol = settleU >= 1
+      ? hexRgba('#9B7BFF', 0.22)
+      : hexRgba(settleU < 0.55 ? '#2EC4B6' : '#9B7BFF', strokeA);
+    var strokeW = 2.2 - 0.95 * settleU;
+    if (rect.locked) {
+      strokeCol = hexRgba(COLORS.purpleDeep, 0.55);
+      strokeW = 2.4;
+      this.fillRound(rx, ry, rw, rh, 10, past, strokeCol, strokeW);
+      // small lock badge top-right
+      ctx.save();
+      ctx.fillStyle = hexRgba(COLORS.purpleDeep, 0.85);
+      var lx = rx + rw - Math.max(10, cs * 0.28);
+      var ly = ry + Math.max(4, cs * 0.08);
+      var ls = Math.max(9, cs * 0.22);
+      this.fillRound(lx, ly, ls, ls * 0.85, 3, COLORS.purpleSoft, hexRgba(COLORS.purpleDeep, 0.5), 1);
+      ctx.strokeStyle = COLORS.purpleDeep;
+      ctx.lineWidth = Math.max(1.2, cs * 0.04);
+      ctx.beginPath();
+      ctx.arc(lx + ls / 2, ly + ls * 0.28, ls * 0.22, Math.PI, 0, false);
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      this.fillRound(rx, ry, rw, rh, 10, past, strokeCol, strokeW);
+      this.drawSettleRipple(rx, ry, rw, rh, age);
+    }
+    // 点名任务: a block holding token animals shows those (drawn below), not a random mascot
+    if (!tokenInRect(level, rect)) this._drawAnimalInRect(rect, rx, ry, rw, rh, cs);
+  }
+  this._drawRollcallTokens(level, cs);
+
+  // flash bad — soft fade rather than hard red slap
+  if (this.flashBad && Date.now() < this.flashUntil) {
+    var fr = this.flashBad;
+    var fLife = Math.max(1, (this.flashUntil - (this.flashBorn || (this.flashUntil - 350))));
+    var fAge = Date.now() - (this.flashBorn || (this.flashUntil - 350));
+    var fU = Math.max(0, Math.min(1, fAge / fLife));
+    // quick fade in, soft fade out
+    var fA = fU < 0.25 ? fuseEase(fU / 0.25) : fuseEase(1 - (fU - 0.25) / 0.75);
+    var fx = bl.x + fr.c * cs + inset;
+    var fy = bl.y + fr.r * cs + inset;
+    var fw = fr.w * cs - inset * 2;
+    var fh = fr.h * cs - inset * 2;
+    ctx.save();
+    ctx.globalAlpha = 0.35 + 0.65 * fA;
+    paintSoftGlow(ctx, function (ax, ay, aw, ah, ar) {
+      selfBoard.roundRect(ax, ay, aw, ah, ar);
+    }, fx, fy, fw, fh, 10, '#FF5A5F', 0.7 * fA, 0.2);
+    this.fillRound(fx, fy, fw, fh, 10, 'rgba(209,52,56,' + (0.18 + 0.16 * fA) + ')', hexRgba('#FF5A5F', 0.35 + 0.4 * fA), 1.5 + fA);
+    ctx.restore();
+  } else {
+    this.flashBad = null;
+  }
+
+  // drag preview — magnetic snap + elastic squash; next-cell shadow (no fusion blob)
+  if (drag) {
+    var pr = logic.normalizeRect(drag.startR, drag.startC, drag.endR, drag.endC);
+    var ok = logic.validatePlacement(level, pr, placed).ok;
+    var tx = bl.x + pr.c * cs + inset;
+    var ty = bl.y + pr.r * cs + inset;
+    var tw = pr.w * cs - inset * 2;
+    var th = pr.h * cs - inset * 2;
+    var px = drag.magX != null ? drag.magX : tx;
+    var py = drag.magY != null ? drag.magY : ty;
+    var pw = drag.magW != null ? drag.magW : tw;
+    var ph = drag.magH != null ? drag.magH : th;
+    var sx = drag.stretchX != null ? drag.stretchX : 1;
+    var sy = drag.stretchY != null ? drag.stretchY : 1;
+    var snapPulse = 0;
+    if (drag.lastGrowAt && (now - drag.lastGrowAt) < 280) {
+      snapPulse = 1 - (now - drag.lastGrowAt) / 280;
+    }
+    // Soft shadow on the next cell(s) while finger approaches (before expand hysteresis)
+    if (drag.pointerX != null && drag.pointerY != null && cs > 0) {
+      var fc = (drag.pointerX - bl.x) / cs;
+      var fRow = (drag.pointerY - bl.y) / cs;
+      var leftC = pr.c;
+      var rightC = pr.c + pr.w;
+      var topR = pr.r;
+      var botR = pr.r + pr.h;
+      var EXP_IN = 0.35; // match scenes/level.js DRAG_EXPAND_IN
+      var shR = 0, shL = 0, shB = 0, shT = 0;
+      if (fc > rightC && fc < rightC + 1) {
+        var fInto = fc - rightC;
+        if (fInto > 0 && fInto < EXP_IN) shR = fuseEase(fInto / EXP_IN);
+      }
+      if (fc < leftC && fc > leftC - 1) {
+        var fIntoL = leftC - fc;
+        if (fIntoL > 0 && fIntoL < EXP_IN) shL = fuseEase(fIntoL / EXP_IN);
+      }
+      if (fRow > botR && fRow < botR + 1) {
+        var fIntoB = fRow - botR;
+        if (fIntoB > 0 && fIntoB < EXP_IN) shB = fuseEase(fIntoB / EXP_IN);
+      }
+      if (fRow < topR && fRow > topR - 1) {
+        var fIntoT = topR - fRow;
+        if (fIntoT > 0 && fIntoT < EXP_IN) shT = fuseEase(fIntoT / EXP_IN);
+      }
+      // Provisional expanded rect covering current + approached cells
+      if (shR > 0.02 || shL > 0.02 || shB > 0.02 || shT > 0.02) {
+        var er = pr.r - (shT > 0.02 ? 1 : 0);
+        var ec = pr.c - (shL > 0.02 ? 1 : 0);
+        var eh = pr.h + (shT > 0.02 ? 1 : 0) + (shB > 0.02 ? 1 : 0);
+        var ew = pr.w + (shL > 0.02 ? 1 : 0) + (shR > 0.02 ? 1 : 0);
+        er = Math.max(0, er);
+        ec = Math.max(0, ec);
+        if (er + eh > level.rows) eh = level.rows - er;
+        if (ec + ew > level.cols) ew = level.cols - ec;
+        var aShadow = Math.max(shR, shL, shB, shT) * 0.55;
+        var sx0 = bl.x + ec * cs + inset;
+        var sy0 = bl.y + er * cs + inset;
+        var sw0 = ew * cs - inset * 2;
+        var sh0 = eh * cs - inset * 2;
+        // Validate ghost against placement so color matches
+        var ghostOk = logic.validatePlacement(level, { r: er, c: ec, h: eh, w: ew }, placed).ok;
+        this.drawNextCellShadow(sx0, sy0, sw0, sh0, ghostOk, aShadow);
+      }
+    }
+    this.drawMagneticOverlay(px, py, pw, ph, ok, sx, sy, snapPulse);
+    ctx.fillStyle = ok ? COLORS.tealDeep : COLORS.danger;
+    ctx.font = fontSpec(cs * 0.38, '700');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(logic.rectArea(pr)), px + pw / 2, py + ph / 2);
+  }
+  }
+
+  this.addHit('board', bl.x, bl.y, bl.w, bl.h);
+};
+
+Render.prototype.drawToolbar = function (state, wallet) {
+  var ctx = this.ctx, W = this.W;
+  var bl = this.boardLayout;
+  var y = bl.toolbarY;
+  var h = 52;
+  var polyMode = !!(state.level && state.level.rule === 'poly');
+  var gap = polyMode ? 6 : 10;
+  var pad = 16;
+  var hintCount = wallet && wallet.hints != null ? wallet.hints : 0;
+  var labels;
+  if (polyMode) {
+    var polyLast = (state.polyIndex || 0) >= logic.polySampleCount() - 1;
+    labels = [
+      { id: 'undo', label: '撤销', en: !state.history.length },
+      { id: 'reset', label: '重置', en: false },
+      { id: 'poly_rotate', label: '旋转', en: !(state.polyTray && state.polyTray.length) },
+      { id: 'hint', label: '提示', en: state.solved },
+      { id: 'poly_next', label: polyLast ? '完成' : '下一题', en: !state.solved }
+    ];
+  } else {
+    labels = [
+      { id: 'undo', label: '撤销', en: !state.history.length, icon: 'undo' },
+      { id: 'reset', label: '重置', en: false },
+      { id: 'hint', label: '提示', en: state.solved, icon: 'hint' },
+      state.mode === 'daily'
+        ? { id: 'daily_result', label: '战绩', en: !state.solved }
+        : (state.replay ? { id: 'levels_back', label: '选关', en: false } : { id: 'next', label: '下一关', en: !state.solved })
+    ];
+  }
+  var n = labels.length;
+  var bw = (W - pad * 2 - gap * (n - 1)) / n;
+  for (var i = 0; i < labels.length; i++) {
+    var b = labels[i];
+    var x = pad + i * (bw + gap);
+    // 撤销/重置/提示：统一暖橙次要；下一关/战绩：实心主按钮
+    var style = (b.id === 'next' || b.id === 'poly_next' || b.id === 'daily_result' || (b.id === 'levels_back' && state.solved)) ? (b.en ? 'disabled' : 'primary') : (b.en ? 'disabled' : 'secondary');
+    var labelPx = polyMode ? (bw < 62 ? 13 : 15) : null;
+    this.drawButton(x, y + 12, bw, h, b.label, style, b.en ? null : b.id, labelPx, b.icon);
+    if (b.id === 'hint' && !b.en) {
+      // 次数角标：和首页提示图标同一套区分方式
+      var bs = 18;
+      var bx = x + bw - bs - 4;
+      var by = y + 8;
+      this.fillRound(bx, by, bs, bs, bs / 2, COLORS.orange, '#fff', 1.5);
+      ctx.fillStyle = '#fff';
+      ctx.font = fontSpec(11, '700');
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(hintCount), bx + bs / 2, by + bs / 2 + 0.5);
+    }
+    if (b.en) this.addHit(b.id + '_disabled', x, y + 12, bw, h);
+  }
+};
+
+/* ================= 点名任务 (js/core/rollcall.js holds the rules) ================= */
+
+function tokenInRect(level, rect) {
+  var rc = level && level.rollcall;
+  if (!rc || !rc.tokens) return false;
+  for (var i = 0; i < rc.tokens.length; i++) {
+    var t = rc.tokens[i];
+    if (t.r >= rect.r && t.r < rect.r + rect.h && t.c >= rect.c && t.c < rect.c + rect.w) return true;
+  }
+  return false;
+}
+
+/** Animals sitting on their cells (always on top of the blocks). The 伙伴 gets a sunny ring. */
+Render.prototype._drawRollcallTokens = function (level, cs) {
+  var rc = level && level.rollcall;
+  if (!rc || !rc.tokens || !rc.tokens.length) return;
+  var ctx = this.ctx, bl = this.boardLayout;
+  var size = Math.max(16, Math.round(cs * 0.72));
+  for (var i = 0; i < rc.tokens.length; i++) {
+    var t = rc.tokens[i];
+    if (!t.name) continue;
+    var cx = bl.x + t.c * cs + cs / 2, cy = bl.y + t.r * cs + cs / 2;
+    var rad = cs * 0.42;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.fill();
+    // name-tag ring marks a 点名 animal (伙伴: thicker sunny ring)
+    ctx.lineWidth = t.role === 'P' ? Math.max(2.25, cs * 0.07) : Math.max(1.5, cs * 0.045);
+    ctx.strokeStyle = t.role === 'P' ? COLORS.sunny : hexRgba(COLORS.orange, 0.75);
+    ctx.stroke();
+    ctx.restore();
+    this._drawAnimalSticker(t.name, cx - size / 2, cy - size / 2, size, false);
+  }
+};
+
+/**
+ * One-line objective in the 40px gap between header and level tag:
+ * [点名] task text (○ while playing → teal ✓ when the clear met it, soft grey ring when not).
+ * Gives way to the brief scene pill, which uses the same gap.
+ */
+Render.prototype.drawRollcallLine = function (state) {
+  var L = this.boardLayout;
+  var rc = state.level && state.level.rollcall;
+  if (!L || !rc || !rc.text || state.mode === 'daily') return;
+  if (this.scenePill) return;
+  var ctx = this.ctx, W = this.W;
+  var done = state.solved ? logic.evaluateTask(state.level, state.placed) : null;
+  var ph = 28;
+  var gapTop = L.headerTop + L.headerH;
+  var py = gapTop + Math.max(2, (L.levelTagY - gapTop - ph) / 2);
+  var maxW = Math.min(W - 32, 420);
+  var chipTxt = '点名';
+  ctx.font = fontSpec(TYPE.micro, '700');
+  var chipW = Math.ceil(ctx.measureText(chipTxt).width) + 14;
+  var discR = 8;
+  var padL = 5, padR = 12, gap = 7;
+  var textMax = maxW - padL - chipW - gap - discR * 2 - gap - padR;
+  var fs = fitFont(ctx, rc.text, TYPE.caption, '700', textMax);
+  var tw = Math.min(textMax, ctx.measureText(rc.text).width);
+  var pw = padL + chipW + gap + tw + gap + discR * 2 + padR;
+  var px = (W - pw) / 2;
+  var col = this.theme ? this.theme.frame : COLORS.orange;
+  this.fillRound(px, py, pw, ph, ph / 2, 'rgba(255,255,255,0.92)', hexRgba(col, done ? 0.35 : 0.6), 1.25);
+  var chH = ph - 10;
+  this.fillRound(px + padL, py + 5, chipW, chH, chH / 2, COLORS.sunnySoft, COLORS.sunny, 1.25);
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#B07A10';
+  ctx.font = fontSpec(TYPE.micro, '700');
+  ctx.fillText(chipTxt, px + padL + chipW / 2, py + ph / 2 + 1);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = done === false ? COLORS.inkFaint : COLORS.orangeDeep;
+  ctx.font = fontSpec(fs, '700');
+  ctx.fillText(rc.text, px + padL + chipW + gap, py + ph / 2 + 1);
+  var dcx = px + pw - padR - discR, dcy = py + ph / 2;
+  if (done === true) {
+    this.drawCheckDisc(dcx, dcy, discR, COLORS.teal, '#FFFFFF');
+  } else {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(dcx, dcy, discR - 1, 0, Math.PI * 2);
+    ctx.lineWidth = 1.75;
+    ctx.strokeStyle = done === false ? hexRgba(COLORS.inkFaint, 0.55) : hexRgba(COLORS.orange, 0.65);
+    if (done === false) ctx.setLineDash && ctx.setLineDash([3, 3]);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.textAlign = 'center';
+};
+
+/** 点名任务 intro card — shown once, the first time a task level appears. */
+Render.prototype.drawRollcallIntro = function () {
+  this.drawModalCard('点名任务', ['棋盘上的小动物在等你点名', '照顶部任务把它们框好', '完成任务才能拿第 3 颗星', '没完成也能正常过关'],
+    [{ id: 'rollcall_ok', label: '知道了', style: 'orange' }]);
+};
+
+Render.prototype.drawPlay = function (state, wallet) {
+  this.clearHitZones();
+  // Scene theme only for the main line; daily challenge keeps the default look
+  this.theme = (state.mode === 'daily' || state.mode === 'poly') ? null : meta.sceneTheme(state.puzzleIndex || 0);
+  this.drawBg(this.theme);
+  this.computeBoardLayout(state.level);
+  this.drawHeader(wallet, false);
+  this.drawLevelTag(state);
+  this.polyHint = state.polyHint || null;
+  this.drawBoard(state.level, state.placed, state.drag, state.melted);
+  if (state.level && state.level.rule === 'poly') this.drawPolyTray(state);
+  if (state.level && state.level.rule === 'poly' && this.drawPolyInteractiveGuide) {
+    this.drawPolyInteractiveGuide(state);
+  }
+  this.drawComboPops();
+  this.drawToolbar(state, wallet);
+  this.drawScenePill();
+  this.drawRollcallLine(state);
+  if (state.level && state.level.rule === 'poly' && state.drag && state.drag.kind === 'poly' && this.drawPolyFloating) {
+    this.drawPolyFloating(state.level, state.drag);
+  }
+  this.drawToast();
+};
+
+/** Brief, unobtrusive「新场景」pill in the 40px gap between header and level tag. */
+Render.prototype.showScenePill = function (text, life) {
+  this.scenePill = { text: String(text || ''), born: Date.now(), life: life || 2600 };
+};
+
+Render.prototype.drawScenePill = function () {
+  var sp = this.scenePill;
+  var L = this.boardLayout;
+  if (!sp || !L) return;
+  var age = Date.now() - sp.born;
+  if (age > sp.life) { this.scenePill = null; return; }
+  var a = age < 260 ? age / 260 : (age > sp.life - 420 ? (sp.life - age) / 420 : 1);
+  a = Math.max(0, Math.min(1, a));
+  var ctx = this.ctx, W = this.W;
+  var ph = 26;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.font = fontSpec(TYPE.caption, '700');
+  var tw = ctx.measureText(sp.text).width;
+  var pw = tw + 30;
+  var px = (W - pw) / 2;
+  var gapTop = L.headerTop + L.headerH;
+  var py = gapTop + Math.max(2, (L.levelTagY - gapTop - ph) / 2) + (1 - a) * 4;
+  var col = this.theme ? this.theme.frame : COLORS.orange;
+  this.fillRound(px, py, pw, ph, ph / 2, 'rgba(255,255,255,0.92)', hexRgba(col, 0.7), 1.5);
+  ctx.fillStyle = COLORS.orangeDeep;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(sp.text, W / 2, py + ph / 2 + 1);
+  ctx.restore();
+};
+
+Render.prototype.drawLevelTag = function (state) {
+  var ctx = this.ctx, W = this.W;
+  var L = this.boardLayout;
+  if (!L || !state.level) return;
+  var daily = state.mode === 'daily';
+  var label = daily ? ('每日挑战 · ' + logic.dailyLabel(state.dailyKey))
+    : (state.mode === 'poly'
+      ? ('拼块 ' + ((state.polyIndex || 0) + 1) + '/' + logic.polySampleCount())
+      : ('第 ' + ((state.puzzleIndex || 0) + 1) + ' 关'));
+  var size = daily ? logic.formatDuration(state.dailyClockMs || 0) : (state.level.cols + '×' + state.level.rows);
+  if (state.mode === 'poly' && state.level.diff) size += ' · ' + state.level.diff;
+  var sc = L.levelTagScale != null ? L.levelTagScale : 1;
+  // Slightly larger than before at scale 1; shrink with board height pressure
+  var fontMain = Math.round(16 * sc);
+  var fontSub = Math.round(13 * sc);
+  var padX = Math.round(15 * sc);
+  var gap = Math.round(8 * sc);
+  var clockW = daily ? Math.round(15 * sc) : 0;
+  var ph = L.levelTagH != null ? Math.max(22, Math.min(36, L.levelTagH - 2)) : Math.round(30 * sc);
+  ctx.font = fontSpec(fontMain, '700');
+  var tw1 = ctx.measureText(label).width;
+  ctx.font = fontSpec(fontSub, '700');
+  // timer: reserve width for "00:00" so the pill doesn't jitter each second
+  var tw2 = daily ? Math.max(ctx.measureText(size).width, ctx.measureText('00:00').width) : ctx.measureText(size).width;
+  // daily: little flame + current streak (only when a streak is alive)
+  var streakN = daily ? (state.dailyStreak | 0) : 0;
+  var flameW = 0, stTxt = '';
+  if (streakN > 0) {
+    stTxt = String(streakN);
+    flameW = gap + Math.round(14 * sc) + 2 + ctx.measureText(stTxt).width;
+  }
+  // 特别关: small rule chip (限时 shows the countdown; "不限时" after the soft fail)
+  var ruleTxt = '', ruleW = 0, ruleUrgent = false;
+  if (!daily && state.level.rule && logic.VARIANT_INFO[state.level.rule]) {
+    ruleTxt = logic.VARIANT_INFO[state.level.rule].tag;
+    if (state.level.rule === 'timed' && state.timer) {
+      if (state.timer.relaxed) ruleTxt = '不限时';
+      else {
+        var left = Math.max(0, state.timer.leftMs || 0);
+        ruleTxt = '限时 ' + logic.formatDuration(Math.ceil(left / 1000) * 1000);
+        ruleUrgent = left <= 10000;
+      }
+    }
+    ctx.font = fontSpec(Math.round(TYPE.micro * sc), '700');
+    ruleW = gap + Math.max(ctx.measureText(ruleTxt).width, state.level.rule === 'timed' ? ctx.measureText('限时 00:00').width : 0) + Math.round(16 * sc);
+    ctx.font = fontSpec(fontSub, '700');
+  }
+  var pw = tw1 + gap + clockW + tw2 + flameW + ruleW + padX * 2;
+  var px = (W - pw) / 2;
+  // Fixed under header (see computeBoardLayout gapHead=40); do not re-anchor to board
+  var py = L.levelTagY;
+  this.fillRound(px, py, pw, ph, ph / 2, COLORS.orangeSoft, hexRgba(COLORS.orange, 0.35), 1.25);
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = COLORS.orangeDeep;
+  ctx.font = fontSpec(fontMain, '700');
+  ctx.fillText(label, px + padX, py + ph / 2 + 1);
+  var sx = px + padX + tw1 + gap;
+  if (daily) {
+    // tiny stopwatch glyph (scales with capsule)
+    var cr = Math.max(4, 5.5 * sc);
+    var ccx = sx + cr, ccy = py + ph / 2 + 1;
+    ctx.save();
+    ctx.strokeStyle = hexRgba(COLORS.orangeDeep, 0.6);
+    ctx.lineWidth = Math.max(1.25, 1.5 * sc);
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(ccx, ccy, cr, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ccx, ccy); ctx.lineTo(ccx, ccy - cr * 0.6); ctx.moveTo(ccx, ccy); ctx.lineTo(ccx + cr * 0.44, ccy + cr * 0.2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ccx - cr * 0.3, ccy - cr * 1.45); ctx.lineTo(ccx + cr * 0.3, ccy - cr * 1.45); ctx.stroke();
+    ctx.restore();
+    sx += clockW;
+  }
+  ctx.fillStyle = hexRgba(COLORS.orangeDeep, 0.6);
+  ctx.font = fontSpec(fontSub, '700');
+  ctx.fillText(size, sx, py + ph / 2 + 1);
+  if (streakN > 0) {
+    var fx = sx + tw2 + gap;
+    var fs = Math.round(14 * sc);
+    this.drawFlameIcon(fx + fs / 2, py + ph / 2, fs, true);
+    ctx.fillStyle = COLORS.orangeDeep;
+    ctx.fillText(stTxt, fx + fs + 2, py + ph / 2 + 1);
+  }
+  if (ruleW) {
+    var rcw = ruleW - gap, rch = Math.max(16, ph - 10);
+    var rcx = px + pw - padX - rcw + Math.round(6 * sc), rcy = py + (ph - rch) / 2;
+    var pulse = ruleUrgent ? (0.5 + 0.5 * Math.sin(Date.now() / 160)) : 0;
+    this.fillRound(rcx, rcy, rcw, rch, rch / 2, ruleUrgent ? hexRgba(COLORS.danger, 0.16 + 0.12 * pulse) : COLORS.sunnySoft,
+      ruleUrgent ? hexRgba(COLORS.danger, 0.7) : COLORS.sunny, 1.5);
+    ctx.fillStyle = ruleUrgent ? COLORS.danger : '#B07A10';
+    ctx.font = fontSpec(Math.round(TYPE.micro * sc), '700');
+    ctx.textAlign = 'center';
+    ctx.fillText(ruleTxt, rcx + rcw / 2, py + ph / 2 + 1);
+  }
+  ctx.textAlign = 'center';
+};
+
+/** Grey pebble tile for 障碍格 (no clue, cannot be covered). */
+Render.prototype._drawStoneCell = function (x, y, cs) {
+  var ctx = this.ctx;
+  var m = Math.max(3, cs * 0.12);
+  ctx.save();
+  this.fillRound(x + m, y + m, cs - m * 2, cs - m * 2, (cs - m * 2) * 0.36, '#E4D9CF', 'rgba(170,145,125,0.55)', 1.5);
+  ctx.fillStyle = 'rgba(255,255,255,0.55)';
+  this.ellipsePath(x + cs * 0.4, y + cs * 0.38, cs * 0.14, cs * 0.08);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(160,135,115,0.35)';
+  ctx.beginPath(); ctx.arc(x + cs * 0.62, y + cs * 0.62, cs * 0.06, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + cs * 0.42, y + cs * 0.66, cs * 0.04, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+};
+
+/** Ice cell: frosty when frozen, soft blue tint after melt. */
+Render.prototype._drawIceCell = function (x, y, cs, frozen) {
+  var ctx = this.ctx;
+  var m = Math.max(2, cs * 0.08);
+  ctx.save();
+  if (frozen) {
+    this.fillRound(x + m, y + m, cs - m * 2, cs - m * 2, (cs - m * 2) * 0.28, 'rgba(190, 230, 255, 0.72)', 'rgba(120, 180, 220, 0.55)', 1.4);
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+    ctx.lineWidth = Math.max(1, cs * 0.04);
+    ctx.beginPath();
+    ctx.moveTo(x + cs * 0.28, y + cs * 0.35);
+    ctx.lineTo(x + cs * 0.42, y + cs * 0.55);
+    ctx.lineTo(x + cs * 0.55, y + cs * 0.38);
+    ctx.lineTo(x + cs * 0.7, y + cs * 0.62);
+    ctx.stroke();
+  } else {
+    ctx.globalAlpha = 0.35;
+    this.fillRound(x + m, y + m, cs - m * 2, cs - m * 2, (cs - m * 2) * 0.28, 'rgba(180, 220, 245, 0.5)', 'rgba(120, 180, 220, 0.35)', 1);
+  }
+  ctx.restore();
+};
+
+/** Direction arrow on a 方向格 (h = horizontal, v = vertical). */
+Render.prototype._drawDirArrow = function (x, y, cs, dir, hasClue) {
+  var ctx = this.ctx;
+  var cx = x + cs / 2, cy = y + (hasClue ? cs * 0.78 : cs / 2);
+  var s = cs * (hasClue ? 0.22 : 0.32);
+  ctx.save();
+  ctx.strokeStyle = COLORS.tealDeep;
+  ctx.fillStyle = hexRgba(COLORS.teal, 0.9);
+  ctx.lineWidth = Math.max(1.6, cs * 0.07);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  if (dir === 'h') {
+    ctx.moveTo(cx - s, cy);
+    ctx.lineTo(cx + s * 0.35, cy);
+    ctx.moveTo(cx + s * 0.05, cy - s * 0.45);
+    ctx.lineTo(cx + s, cy);
+    ctx.lineTo(cx + s * 0.05, cy + s * 0.45);
+  } else {
+    ctx.moveTo(cx, cy - s);
+    ctx.lineTo(cx, cy + s * 0.35);
+    ctx.moveTo(cx - s * 0.45, cy + s * 0.05);
+    ctx.lineTo(cx, cy + s);
+    ctx.lineTo(cx + s * 0.45, cy + s * 0.05);
+  }
+  ctx.stroke();
+  ctx.restore();
+};
+
+/** 特别关 intro card (first time each rule shows up). */
+Render.prototype.drawVariantIntro = function (rule) {
+  var info = logic.VARIANT_INFO[rule];
+  if (!info) return;
+  this.drawModalCard(info.title, info.body, [{ id: 'variant_ok', label: '开始挑战', style: 'orange' }]);
+};
+
+/** 限时关 soft fail — never punishing, never an ad. */
+Render.prototype.drawTimeUpSheet = function () {
+  this.drawModalCard('时间到啦', ['别着急，差一点点就好', '不限时完成最高可得 2 星'], [
+    { id: 'timeup_retry', label: '再试一次', style: 'orange' },
+    { id: 'timeup_relax', label: '不限时继续', style: 'secondary' }
+  ]);
+};
+
+Render.prototype.drawHintSheet = function (mode, wallet, rewardUi) {
+  var hints = wallet ? (wallet.hints || 0) : 0;
+  var ru = rewardUi || { hidden: true };
+  var title = mode === 'info' ? ('今日提示 ' + hints) : '提示用完了';
+  var body = [];
+  if (mode === 'info') {
+    body.push('每日免费 ' + logic.HINT_DAILY_FREE + ' 次，每过 ' + logic.HINT_CLEAR_EVERY + ' 关 +' + logic.HINT_CLEAR_REWARD);
+    body.push('最多可存 ' + logic.HINT_CAP + ' 次');
+  } else {
+    body.push('棋盘不会被锁定，可以继续自己解');
+    body.push('每过 ' + logic.HINT_CLEAR_EVERY + ' 关也会送 ' + logic.HINT_CLEAR_REWARD + ' 次提示');
+  }
+  if (!ru.hidden && ru.note) body.push(ru.note);
+  var buttons = [];
+  if (!ru.hidden) {
+    buttons.push({ id: ru.enabled ? (ru.id || 'hint_watch') : null, label: ru.label, style: ru.enabled ? 'orange' : 'disabled', icon: ru.enabled ? (ru.icon || null) : null });
+  }
+  buttons.push({ id: 'hint_later', label: mode === 'info' ? '知道了' : '自己再试试', style: 'secondary' });
+  this.drawModalCard(title, body, buttons);
+};
+
+Render.prototype.drawNudgeSheet = function () {
+  this.drawModalCard('卡住了？', ['连续几次没放对，要用一次提示吗？'], [
+    { id: 'nudge_hint', label: '使用提示', style: 'orange' },
+    { id: 'nudge_dismiss', label: '再试试', style: 'secondary' }
+  ]);
+};
+

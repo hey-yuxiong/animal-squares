@@ -1,2 +1,288 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=76,p=48,q=78,r=19,s=34,t=19,u=63,v=69,w=95,x=53,y=65,z=45,A=6,B=34,C=32,D=76,E=83,F=53,G=74,H=34,I=56,J=18,K=8,L=2,M=52,N=2,O=69,P=56,Q=48,R=74,S=11,T=8,U=99,V=48,W=18,X=79,Y=94,Z=14,_0=41,_1=9,_2=10,_3=60,_4=83,_5=62,_6=97,_7=79,_8=91,_9=86,ba=79,bb=54,bc=44,bd=15,be=74,bf=59,bg=57,bh=95,bi=76,bj=56,bk=41,bl=48,bm=53,bp=43,bq=50,br=65,bs=81,bt=1,bu=1,bv=10,bw=97,bx=10,by=78,bz=26,bA=5,bB=93,bC=56,bD=98,bE=9,bF=42,bG=23,bH=67;var bI=c((59+62+bB)/3)<c(e((a(_5)+a(93)+a(bf))/3)),bJ=bD*98+95*w+U*U+L*L<w*98+99*2+2*w+bD*U,bK=c((y+74+19+79)/4)>=c(e((a(be)+a(79)+a(y)+a(19))/4)),bL=c((bF+D+8+X)/4)<c(e((a(D)+a(79)+a(42)+a(T))/4)),bM=11*11+91*_8+98*98<S*bD+_8*S+98*_8,bN=g(2*a(f(_4*99+26*43)))>g(a(bz*bz+83*83)+a(99*U+bp*bp)),bO=c((53+X+19)/3)<c(e((a(79)+a(t)+a(x))/3)),bP=c((43+bj+69)/3)>=c(e((a(43)+a(bj)+a(v))/3)),bQ=K*8+o*76+56*56+P*56>=8*bj+bj*56+o*8+56*o,bR=97*97+G*74+ba*79>=97*79+74*97+ba*74,bS=bA*bA+34*s+41*_0+V*V>=34*48+48*5+_0*34+5*_0,bT=g(2*a(f(56*G+53*y)))>g(a(53*53+P*P)+a(y*y+G*74)),bU=g(2*a(f(bv*69+41*R)))<=g(a(10*10+41*_0)+a(69*69+74*R)),bV=bE*bE+bD*bD+1*1>=bE*1+bD*9+1*bD,bW=bp*43+1*bu+23*bG+C*C>=bu*bp+23*32+bp*bG+32*1,bX=69*O+26*26+48*48+86*_9>=bz*p+86*69+69*bz+p*_9,bY=bw*bw+79*79+41*_0<_7*97+97*_0+_0*_7,bZ=c((s+69+Y)/3)>=c(e((a(O)+a(s)+a(94))/3)),b0=c((98+I+y)/3)>=c(e((a(I)+a(65)+a(bD))/3)),b1=g(2*a(f(D*D+79*C)))<=g(a(79*79+D*D)+a(D*D+32*32)),b2=c((by+91+E)/3)<c(e((a(83)+a(by)+a(91))/3)),b3=s*s+34*B+79*_7<79*34+s*79+B*34,b4=g(2*a(f(Z*bE+2*_4)))>g(a(2*2+14*Z)+a(_4*83+9*9)),b5=c((_5+bB+bD)/3)<c(e((a(_5)+a(bD)+a(93))/3)),b6=G*G+48*48+60*60<60*bl+bl*G+G*60,b7=19*19+u*63+34*34+48*p>=48*r+19*34+63*p+34*63,b8=c((56+Z+76+_6)/4)>=c(e((a(97)+a(bj)+a(14)+a(76))/4)),b9=10*10+60*60+1*bt>=60*10+10*1+bt*_3,ca=c((bF+V+U)/3)>=c(e((a(U)+a(42)+a(48))/3)),cb=g(2*a(f(53*5+95*95)))<=g(a(53*x+95*95)+a(95*95+5*bA)),cc=c((65+Q+86)/3)<c(e((a(_9)+a(Q)+a(y))/3)),cd=g(2*a(f(76*bv+74*5)))<=g(a(74*74+o*76)+a(bA*bA+bv*bv)),ce=g(2*a(f(86*X+43*bi)))>g(a(43*43+_9*86)+a(X*79+76*bi)),cf=_4*83+9*9+23*23<9*23+_4*9+bG*83,cg=60*_3+53*53+bi*76+83*_4>=53*bi+_4*53+76*60+60*_4,ch=41*41+q*q+S*11<q*S+S*41+_0*78,ci=g(2*a(f(54*5+u*63)))>g(a(u*u+bb*54)+a(bA*bA+u*63)),cj=bt*bt+J*18+79*79<18*X+1*J+79*bt,ck=by*78+65*y+43*bp+bm*bm>=bm*by+by*y+65*bp+43*53,cl=Y*Y+bq*bq+bp*43+69*v<v*bp+bp*50+94*69+50*Y;var cm,cn,co,cp,cq,cs,ct,cu,cv,cw,cx,cy,cz;var cA,bn,bo,cB;var cC,cD;var cE,cF,gv,gw;var cG=+bV;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cH={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cI="";var cJ=new Array(19);cI=cH.f("d2续继IP次 示提时用smdi",2);cJ[0]=cI.s(2);cI=cH.f("gnpxof了道知nimcra页首回006续连天pag · potxtc007",3);cJ[1]=cI.s(3);cI=cH.f("evas战挑日今 时用已战挑续继ydobEPYT战挑始开战挑日每dnik绩战享分tseb成完战挑ffidezislliftnof",4);cJ[2]=cI.s(4);cI=cH.f("ydaer题一同国全otwohteehs · 天  续连长最玩玩便随先roolfstnihhtdiwelytsynnusdnuorlebal",5);cJ[3]=cI.s(5);cI=cH.f("lamina 日今 · ？吗了好备准emuserSROLOCredneRthgiehtxeTsmelddimretneckaertsegnaro",6);cJ[4]=cI.s(6);cI=cH.f("erotserFFFFFF#CC3EFF#8E4FFF#题一同国全天今 · 战挑日今ydoBkni成完已战挑日今abgRxehtnoFtif · 战挑日每01A70B#noitpac",7);cJ[5]=cI.s(7);cI=cH.f("epyTeliftceRllif题一同国全 · cepStnofssergorpdetuMkninoitcnuftxeTlaogtxeTllif",8);cJ[6]=cI.s(8);cI=cH.f("htdiWtsedtceRraelcdenifednutceRdnuor计再后续继点 · 题新上点 0 天明xtCerahs_htaPnigebmircSwardyradnocestfoSynnusngilAtxetepytotorpdnuoRllifelytSllif",9);cJ[7]=cI.s(9);cI=cH.f("thgieHtsedtxetnoCteghtdiWpupoptxeTdrawernoitisnartnottuBwardtfoSegnaropeeDegnaro",10);cJ[8]=cI.s(10);cI=cH.f("emoh_ortnidesolc_yliaderahs_yliadhtdiWekortstxeTerusaem",11);cJ[9]=cI.s(11);cI=cH.f("mrofsnarTtesthgirBegnaro计再后续继点，停暂已时用ittefnoCward题新上点 0 天明 · savnaCetaercpotSroloCddatrats_ortnidsavnaCerahs_enilesaBtxet",12);cJ[10]=cI.s(12);cI=cH.f("draCladoMward时计始开才后 战挑始开 点关过即满铺，积面 = 字数形矩成划它把，字数有上盘棋emoh_niwyliadnocIemalFwardwolGtfoStniapdraCpupoPward",13);cJ[11]=cI.s(13);cI=cH.f("快更谁比比来，题一同国全天今 · 战挑日每 · 格方物动ogoLtocsaMward题一的新有会点 0，来再天明erahs_niwyliadnoitaruDtamrofsj.emeht/iu/..",14);cJ[12]=cI.s(14);cI=cH.f("txeTrekcitSllifecitcarp_ortnidstatSyliaDward_",15);cJ[13]=cI.s(15);cI=cH.f("sj.xedni/eroc/..",16);cJ[14]=cI.s(16);cI=cH.f("sj.reredner/iu/..",17);cJ[15]=cI.s(17);cI=cH.f("cnyShtaPeliFpmeTotdraCerahSyliaDward",18);cJ[16]=cI.s(18);cI=cH.f("egamIerahSyliaDekamteehSortnIyliaDwardyalrevOniWyliaDward",19);cJ[17]=cI.s(19);cI=cH.f("tneidarGraeniLetaerc时用看只绩成，时计始开才后 战挑始开 点teehStluseRyliaDward",20);cJ[18]=cI.s(20);var cK='13,5,D,F,H,C,M,N,l,R,P,n,J,j,D",V,#,BF,b,3,B_,A,CG,X,B",Cd,L,v,h,D>,1,_,B@,CX,Fl,x,.,BH,E,B1,B},<,z,B,Eb';function cL(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cM=cL(cK);if(cG){cm=cJ[14][0];cn=cJ[15][0];co=cJ[4][6];cp=cJ[12][0];cq=cJ[4][7];cs=cJ[13][2];ct=cJ[6][5];cu=cJ[2][10];cv=cJ[5][3];cw=cJ[5][4];cx=cJ[11][1];cy=cJ[7][2];cz=cJ[13][0];cA=cJ[17][0];bn="W";bo="H";cB=7;cC=cJ[18][0];cD=cJ[17][1];cE=cJ[16][0];cF=cJ[17][2];gv="x";gw="y"}if(cG&&bZ){cB=24}if(cG&&bO){cB+=6}if(cG&&ch){cB+=1}cG=0;cI=null;cK=null;var logic=require(cm);var Render=require(cn)[co];var COLORS=require(cp)[cq];var fillStickerText=require(cp)[cs];var fontSpec=require(cp)[ct];var TYPE=require(cp)[cu];var fitFont=require(cp)[cv];var hexRgba=require(cp)[cw];var paintSoftGlow=require(cp)[cx];Render[cy][cz]=function(a,b,c,d){var e=cJ,f=cM,g=e[1],h=e[3],i=e[4],j=e[0],k=e[7],l=e[8],m=e[5],n=f[1],o=f[2],p=k[1],q=l[1],r=i[0],s=k[3],t=i[2],u=k[0],v=l[0],w=e[2][0],x=e[1][0],y=e[6][0],z=m[0],A=m[1];var B=this[g[1]];var C=8;var D=Math[h[6]]((c-C*2)*.22);var E=c-C*2-D*2;var F=f[0];var G=d[i[1]]||0;var H=d[h[5]]||0;var I=logic[e[12][1]](d[j[1]]);var J=a;var K=a+D+C;var L=K+E+C;this[p](J,b,D,F,n,COLORS[q],hexRgba(COLORS[r],.3),1.5);this[p](K,b,E,F,o,COLORS[e[7][4]],hexRgba(COLORS[h[2]],.75),2);this[p](L,b,D,F,n,COLORS[q],hexRgba(COLORS[r],.3),1.5);B[s]=t;B[e[10][0]]=i[3];B[u]=COLORS[v];B[w]=fontSpec(f[3],x);var M=B[e[9][0]](String(G))[h[4]];var N=f[4];this[e[11][2]](J+D/2-(M+N+2)/2+N/2,b+f[5],N,G>0);B[u]=COLORS[v];B[s]=t;B[y](String(G),J+D/2+(N+2)/2,b+f[6]);B[u]=hexRgba(COLORS[v],.72);B[w]=fontSpec(TYPE[z],x);B[y](g[5],J+D/2,b+f[7]);B[u]=A;B[w]=fontSpec(f[8],x);B[y](I,K+E/2,b+f[9]);B[u]=hexRgba(A,.72);B[w]=fontSpec(TYPE[z],x);B[y](j[2],K+E/2,b+f[10]);B[u]=COLORS[v];B[w]=fontSpec(TYPE[z],x);B[y](j[3],L+D/2,b+f[11]);B[w]=fontSpec(o,x);B[y](String(H)+j[4],L+D/2,b+f[12]);return F};Render[cy][cA]=function(a){var b=cJ,c=cM,d=b[1],e=b[3],f=b[4],g=b[7],h=b[8],i=b[11],j=b[10],k=b[2],l=b[5],m=b[6],n=c[6],o=c[17],p=c[25],q=c[12],hb=b[4][1],hc=e[0],r=e[2],s=b[10][0],t=d[2],u=k[0],v=d[0],w=h[0],x=b[7][0],y=m[0],z=k[2],A=b[5][0],B=h[4],C=b[9][0],D=e[4],E=k[5],F=m[1],G=h[2];var H=this[d[1]],I=this[bn],J=this[bo];a=a||{[b[0][1]]:0,[e[5]]:0,[hb]:1,[hc]:""};this[g[6]](1);var K=this[h[5]]();var L=c[13];var M=(I-K)/2;var N=(J-L)/2;this[i[0]](M,N,K,L,n,COLORS[r]);H[g[3]]=f[2];H[s]=t;H[u]=fontSpec(c[14],v);fillStickerText(H,k[4],I/2,N+n,{[d[4]]:3,[b[9][1]]:8,[k[1]]:COLORS[w]});H[x]=hexRgba(COLORS[w],.75);H[u]=fontSpec(TYPE[hc],v);H[y](l[2]+a[hc]+(a[z]?d[3]+a[z]:""),I/2,N+c[15]);this[b[13][0]](M+c[3],N+c[16],K-o,a);H[s]=t;H[x]=COLORS[b[6][3]];H[u]=fontSpec(TYPE[A],d[6]);if(a[B]){fitFont(H,a[B],TYPE[A],v,K-c[18]);var O=a[B];var P=Math[d[9]](K-o,H[C](O)[D]+c[9]);this[g[1]]((I-P)/2,N+c[19],P,n,c[20],COLORS[g[4]],hexRgba(COLORS[r],.9),1.5);H[x]=l[1];H[s]=f[3];H[y](O,I/2,N+c[21]+1);H[s]=t}else{var Q=(a[E]>a[hb]?e[8]+a[E]+e[9]:"")+g[9];if(a[F]){var R=a[F]+j[5];Q=H[C](R)[D]<=K-c[22]?R:a[F]}H[y](Q,I/2,N+c[23])}var S=N+c[24];this[G](M+p,S,K-q,q,k[6],f[0],b[12][2]);this[G](M+p,S+c[26],K-q,c[27],d[7],h[1],i[3]);this[j[6]]()};Render[cy][cC]=function(a){var b=cJ,c=cM,d=b[1],e=b[8],f=b[2],g=b[3],h=b[7],i=b[4],j=b[5],k=b[9],l=b[6],m=c[25],n=c[12],o=e[3],p=l[4],hF=b[3][0],q=b[4][0],r=b[10][0],s=d[2],t=f[0],u=d[0],v=e[0],w=b[7][0],x=l[0],y=f[2],z=d[3],A=f[3],B=e[2];var C=this[d[1]],D=this[bn],E=this[bo];var F=1;if(this[o]&&this[o][f[7]]===g[10]){F=this[o][p]!=null?this[o][p]:1}this[h[6]](F);a=a||{[b[0][1]]:0,[g[5]]:0,[i[1]]:0,[hF]:""};var G=this[e[5]]();var H=c[28];var I=(D-G)/2;var J=(E-H)/2+(1-F)*c[9];this[b[11][0]](I,J,G,H,m,COLORS[q]);C[h[3]]=i[2];C[r]=s;C[t]=fontSpec(c[11],u);fillStickerText(C,j[5],D/2,J+c[6],{[d[4]]:1.5,[k[1]]:6,[f[1]]:COLORS[v]});C[w]=hexRgba(COLORS[v],.75);C[t]=fontSpec(TYPE[hF],u);C[x](a[hF]+(a[y]?z+a[y]:"")+(a[A]?z+a[A]:""),D/2,J+c[29]);this[b[13][0]](I+c[3],J+c[30],G-c[17],a);C[r]=s;C[w]=COLORS[j[6]];C[t]=fontSpec(TYPE[f[11]],d[6]);C[x](b[12][3],D/2,J+c[31]);var K=J+c[32];this[B](I+m,K,G-n,n,f[6],q,k[2]);this[B](I+m,K+c[26],G-n,c[27],d[10],e[1],k[3])};Render[cy][cD]=function(a){var b=cJ,c=b[2],d=b[3],e=b[1],f=b[4],g=b[5],h=b[11],i=c[3],h0=d[0],j=c[8],k=f[4],h3=b[0][0],l=b[10][2],h5=d[3],m=f[0],n=b[7][5],o=c[9],p=b[13][1],q=d[7];a=a||{};var r=a[c[7]]||d[11];var s,t,u;var v=(a[c[2]]||"")+(a[i]?e[3]+a[i]:"");var w=a[h0]||"";if(r===f[8]){s=c[12];t=[w?g[2]+w:j,v||d[12],a[k]?c[13]+a[k]+b[7][10]:b[10][7]];u=[{[h3]:l,[h0]:b[0][6],[h5]:m},{[h3]:b[9][4],[h0]:e[7],[h5]:n}]}else if(r===d[13]){s=f[9];t=[w?g[7]+w:c[14],v?v+b[6][6]:g[8],b[18][1]];u=[{[h3]:l,[h0]:o,[h5]:m},{[h3]:p,[h0]:q,[h5]:n}]}else{s=j;t=[h[4],h[5],h[6]+(v?f[10]+v:"")];u=[{[h3]:l,[h0]:o,[h5]:m},{[h3]:p,[h0]:q,[h5]:n}]}this[h[7]](s,t,u)};Render[cy][cE]=function(a,b,c,d,e){var f=cJ,g=cM,h=f[1],i=f[5],j=f[7],k=f[6],l=f[3],m=f[0],n=f[4],o=f[12],p=f[10],q=f[2],r=f[8],s=g[9],t=g[8],u=g[14],v=g[3],w=g[2],x=g[22],y=g[4],z=g[25],ip=h[1],A=p[3],B=j[0],C=l[2],D=j[7],E=h[8],F=f[0][5],iw=q[1],G=n[0],H=j[1],I=p[0],J=q[0],K=l[1],L=h[0],M=r[0],N=f[6][0],O=r[1],P=n[3],Q=f[5][1];var R={[ip]:this[ip],[bn]:this[bn],[bo]:this[bo]};this[ip]=a;this[bn]=b;this[bo]=c;var S=a;try{var T=S[f[18][2]](0,0,b,c);T[A](0,i[9]);T[A](1,i[10]);S[B]=T;S[k[7]](0,0,b,c);S[B]=hexRgba(COLORS[C],.25);S[D]();S[E](b*.9,c*.1,c*.28,0,Math[F]*2);S[iw]();S[B]=hexRgba(COLORS[f[10][8]],.18);S[D]();S[E](b*.05,c*.95,c*.3,0,Math[F]*2);S[iw]();var U=b/g[33];var V=s*U;var W=this;paintSoftGlow(S,function(a,b,c,d,e){W[cJ[7][11]](a,b,c,d,e)},V,V,b-V*2,c-V*2,t*U,COLORS[G],.8,.1);this[H](V,V,b-V*2,c-V*2,t*U,i[11],hexRgba(COLORS[C],.6),3*U);this[o[4]](b/2,V+g[34]*U,g[35]*U,e&&e[n[11]]||h[11]);S[j[3]]=n[2];S[I]=h[2];S[J]=fontSpec(Math[K](u*U),L);fillStickerText(S,f[2][4],b/2,V+g[36]*U,{[h[4]]:3*U,[f[9][1]]:8*U,[iw]:COLORS[M]});S[B]=hexRgba(COLORS[M],.8);S[J]=fontSpec(Math[K](g[37]*U),L);S[N](o[5]+(d[l[0]]||""),b/2,V+g[38]*U);var X=8*U;var Y=b-V*2-g[17]*U;var Z=Math[l[6]]((Y-X*2)*.22);var _0=Y-X*2-Z*2;var _1=V+g[39]*U;var _2=g[40]*U;var _3=V+v*U;var _4=_3+Z+X;var _5=_4+_0+X;var _6=d[n[1]]||1;var _7=d[l[5]]||0;this[H](_3,_1,Z,_2,w*U,COLORS[O],hexRgba(COLORS[G],.3),2*U);this[H](_4,_1,_0,_2,v*U,COLORS[j[4]],hexRgba(COLORS[C],.75),2*U);this[H](_5,_1,Z,_2,w*U,COLORS[O],hexRgba(COLORS[G],.3),2*U);S[I]=P;S[B]=COLORS[M];S[J]=fontSpec(Math[K](g[6]*U),L);S[N](String(_6),_3+Z/2,_1+u*U);S[B]=hexRgba(COLORS[M],.7);S[J]=fontSpec(Math[K](g[20]*U),L);S[N](h[5],_3+Z/2,_1+g[41]*U);S[B]=Q;S[J]=fontSpec(Math[K](x*U),L);S[N](logic[o[1]](d[m[1]]),_4+_0/2,_1+x*U);S[B]=hexRgba(Q,.7);S[J]=fontSpec(Math[K](g[42]*U),L);S[N](m[2],_4+_0/2,_1+g[18]*U);S[B]=COLORS[M];S[J]=fontSpec(Math[K](y*U),L);S[N](m[3],_5+Z/2,_1+s*U);S[J]=fontSpec(Math[K](z*U),L);S[N](String(_7)+m[4],_5+Z/2,_1+g[26]*U);S[B]=COLORS[k[3]];S[J]=fontSpec(Math[K](y*U),L);S[I]=P;S[N](o[6],b/2,c-V-z*U)}finally{this[ip]=R[ip];this[bn]=R[bn];this[bo]=R[bo]}};Render[cy][cF]=function(a,b){var c=cJ,d=cM,e=c[7],f=c[10],g=f[4],h=c[6][2],i=f[1],j=c[8][6],iP=c[3][4],iQ=c[4][5],k=c[7][8],l=c[16][1];if(typeof wx===e[12]||typeof wx[g]!==h)return null;var m=d[33],n=d[43];if(!this[i]){var o=wx[g]();if(!o||typeof o[j]!==h)return null;o[iP]=m;o[iQ]=n;this[i]=o;this[k]=o[j](c[0][7])}var p=this[k];if(!p)return null;try{p[c[10][9]](1,0,0,1,0,0)}catch(a){}p[e[13]](0,0,m,n);p[c[2][15]]();try{this[c[16][0]](p,m,n,a||{},b)}finally{p[c[5][12]]()}if(typeof this[i][l]===h){return this[i][l]({[gv]:0,[gw]:0,[iP]:m,[iQ]:n,[e[14]]:m,[c[8][7]]:n,[c[6][8]]:c[1][12]})}return null};
-//# sourceMappingURL=daily-view.js.map
+/**
+ * Daily challenge win / result / share-card views (Render mixin).
+ * (Split out of the former js/render.js; code unchanged.)
+ */
+var logic = require('../core/index.js');
+var Render = require('../ui/renderer.js').Render;
+var COLORS = require('../ui/theme.js').COLORS;
+var fillStickerText = require('../ui/theme.js').fillStickerText;
+var fontSpec = require('../ui/theme.js').fontSpec;
+var TYPE = require('../ui/theme.js').TYPE;
+var fitFont = require('../ui/theme.js').fitFont;
+var hexRgba = require('../ui/theme.js').hexRgba;
+var paintSoftGlow = require('../ui/theme.js').paintSoftGlow;
+
+/** Stat tiles: sides small (streak / hints), center large time to spark challenge desire. */
+Render.prototype._drawDailyStats = function (x, y, w, result) {
+  var ctx = this.ctx;
+  var gap = 8;
+  var sideW = Math.floor((w - gap * 2) * 0.22);
+  var midW = w - gap * 2 - sideW * 2;
+  var th = 70;
+  var streak = result.streak || 0;
+  var hints = result.hints || 0;
+  var timeStr = logic.formatDuration(result.ms);
+  var lx = x;
+  var mx = x + sideW + gap;
+  var rx = mx + midW + gap;
+
+  this.fillRound(lx, y, sideW, th, 16, COLORS.orangeSoft, hexRgba(COLORS.orange, 0.3), 1.5);
+  this.fillRound(mx, y, midW, th, 18, COLORS.sunnySoft, hexRgba(COLORS.sunny, 0.75), 2);
+  this.fillRound(rx, y, sideW, th, 16, COLORS.orangeSoft, hexRgba(COLORS.orange, 0.3), 1.5);
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  // Left — 「N 天连续」
+  ctx.fillStyle = COLORS.orangeDeep;
+  ctx.font = fontSpec(20, '700');
+  var snW = ctx.measureText(String(streak)).width;
+  var fsz = 15;
+  this.drawFlameIcon(lx + sideW / 2 - (snW + fsz + 2) / 2 + fsz / 2, y + 25, fsz, streak > 0);
+  ctx.fillStyle = COLORS.orangeDeep;
+  ctx.textAlign = 'center';
+  ctx.fillText(String(streak), lx + sideW / 2 + (fsz + 2) / 2, y + 26);
+  ctx.fillStyle = hexRgba(COLORS.orangeDeep, 0.72);
+  ctx.font = fontSpec(TYPE.caption, '700');
+  ctx.fillText('天连续', lx + sideW / 2, y + 50);
+
+  // Center — 用时 (hero, larger)
+  ctx.fillStyle = '#B07A10';
+  ctx.font = fontSpec(30, '700');
+  ctx.fillText(timeStr, mx + midW / 2, y + 28);
+  ctx.fillStyle = hexRgba('#B07A10', 0.72);
+  ctx.font = fontSpec(TYPE.caption, '700');
+  ctx.fillText('用时', mx + midW / 2, y + 52);
+
+  // Right — 「提示 N 次」
+  ctx.fillStyle = COLORS.orangeDeep;
+  ctx.font = fontSpec(TYPE.caption, '700');
+  ctx.fillText('提示', rx + sideW / 2, y + 22);
+  ctx.font = fontSpec(18, '700');
+  ctx.fillText(String(hints) + ' 次', rx + sideW / 2, y + 48);
+
+  return th;
+};
+
+/** 每日挑战 完成弹窗（在棋盘上方）。 */
+Render.prototype.drawDailyWinOverlay = function (result) {
+  var ctx = this.ctx, W = this.W, H = this.H;
+  result = result || { ms: 0, hints: 0, streak: 1, label: '' };
+  this.drawScrim(1);
+  var cw = this.popupWidth();
+  var ch = 372;
+  var cx = (W - cw) / 2;
+  var cy = (H - ch) / 2;
+  this.drawPopupCard(cx, cy, cw, ch, 26, COLORS.sunny);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.font = fontSpec(34, '700');
+  fillStickerText(ctx, '挑战完成', W / 2, cy + 26, { gap: 3, strokeWidth: 8, fill: COLORS.orangeDeep });
+  ctx.fillStyle = hexRgba(COLORS.orangeDeep, 0.75);
+  ctx.font = fontSpec(TYPE.label, '700');
+  ctx.fillText('每日挑战 · ' + result.label + (result.size ? ' · ' + result.size : ''), W / 2, cy + 76);
+  this._drawDailyStats(cx + 20, cy + 108, cw - 40, result);
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = COLORS.inkMuted;
+  ctx.font = fontSpec(TYPE.caption, '600');
+  if (result.rewardText) {
+    // streak reward (+1 hint) — soft sunny pill
+    fitFont(ctx, result.rewardText, TYPE.caption, '700', cw - 68);
+    var rt = result.rewardText;
+    var rw = Math.min(cw - 40, ctx.measureText(rt).width + 28);
+    this.fillRound((W - rw) / 2, cy + 186, rw, 26, 13, COLORS.sunnySoft, hexRgba(COLORS.sunny, 0.9), 1.5);
+    ctx.fillStyle = '#B07A10';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(rt, W / 2, cy + 199 + 1);
+    ctx.textBaseline = 'top';
+  } else {
+    var note = (result.best > result.streak ? ('最长连续 ' + result.best + ' 天 · ') : '') + '明天 0 点上新题';
+    if (result.goalText) {
+      var withGoal = result.goalText + ' · 明天 0 点上新题';
+      note = ctx.measureText(withGoal).width <= cw - 36 ? withGoal : result.goalText;
+    }
+    ctx.fillText(note, W / 2, cy + 192);
+  }
+  var by = cy + 222;
+  this.drawButton(cx + 24, by, cw - 48, 48, '分享战绩', 'orange', 'dailywin_share');
+  this.drawButton(cx + 24, by + 60, cw - 48, 46, '回首页', 'orangeSoft', 'dailywin_home');
+  this.drawConfetti();
+};
+
+/** 首页点开已完成的今日挑战 → 结果卡片 + 轻提示「明天再来」。 */
+Render.prototype.drawDailyResultSheet = function (result) {
+  var ctx = this.ctx, W = this.W, H = this.H;
+  var p = 1;
+  if (this.transition && this.transition.kind === 'sheet') {
+    p = this.transition.progress != null ? this.transition.progress : 1;
+  }
+  this.drawScrim(p);
+  result = result || { ms: 0, hints: 0, streak: 0, label: '' };
+  var cw = this.popupWidth();
+  var ch = 360;
+  var cx = (W - cw) / 2;
+  var cy = (H - ch) / 2 + (1 - p) * 28;
+  this.drawPopupCard(cx, cy, cw, ch, 24, COLORS.orange);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.font = fontSpec(22, '700');
+  fillStickerText(ctx, '今日挑战已完成', W / 2, cy + 26, { gap: 1.5, strokeWidth: 6, fill: COLORS.orangeDeep });
+  ctx.fillStyle = hexRgba(COLORS.orangeDeep, 0.75);
+  ctx.font = fontSpec(TYPE.label, '700');
+  ctx.fillText(result.label + (result.size ? ' · ' + result.size : '') + (result.diff ? ' · ' + result.diff : ''), W / 2, cy + 66);
+  this._drawDailyStats(cx + 20, cy + 96, cw - 40, result);
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = COLORS.inkBody;
+  ctx.font = fontSpec(TYPE.body, '600');
+  ctx.fillText('明天再来，0 点会有新的一题', W / 2, cy + 182);
+  var by = cy + 216;
+  this.drawButton(cx + 24, by, cw - 48, 48, '分享战绩', 'orange', 'daily_share');
+  this.drawButton(cx + 24, by + 60, cw - 48, 46, '知道了', 'orangeSoft', 'daily_close');
+};
+
+/** Onboarding / ready / resume card before the daily stopwatch starts. */
+Render.prototype.drawDailyIntroSheet = function (info) {
+  info = info || {};
+  var kind = info.kind || 'howto';
+  var title, body, buttons;
+  var sizeLine = (info.size || '') + (info.diff ? (' · ' + info.diff) : '');
+  var label = info.label || '';
+  if (kind === 'resume') {
+    title = '继续挑战';
+    body = [
+      label ? ('每日挑战 · ' + label) : '每日挑战',
+      sizeLine || '全国同一题',
+      info.msText ? ('已用时 ' + info.msText + ' · 点继续后再计') : '用时已暂停，点继续后再计'
+    ];
+    buttons = [
+      { id: 'dintro_start', label: '继续', style: 'orange' },
+      { id: 'dintro_home', label: '回首页', style: 'secondary' }
+    ];
+  } else if (kind === 'ready') {
+    title = '准备好了吗？';
+    body = [
+      label ? ('今日挑战 · ' + label) : '今日挑战',
+      sizeLine ? (sizeLine + ' · 全国同一题') : '今天全国同一题',
+      '点 开始挑战 后才开始计时，成绩只看用时'
+    ];
+    buttons = [
+      { id: 'dintro_start', label: '开始挑战', style: 'orange' },
+      { id: 'dintro_practice', label: '先随便玩玩', style: 'secondary' }
+    ];
+  } else {
+    // howto — first-time / share-card newcomers (elapsed clock only; no deadline)
+    title = '每日挑战';
+    body = [
+      '棋盘上有数字，把它划成矩形',
+      '数字 = 面积，铺满即过关',
+      '点 开始挑战 后才开始计时' + (sizeLine ? (' · 今日 ' + sizeLine) : '')
+    ];
+    buttons = [
+      { id: 'dintro_start', label: '开始挑战', style: 'orange' },
+      { id: 'dintro_practice', label: '先随便玩玩', style: 'secondary' }
+    ];
+  }
+  this.drawModalCard(title, body, buttons);
+};
+
+/** Draw the 5:4 share card onto any 2D context (used for the offscreen share image). */
+Render.prototype.drawDailyShareCard = function (ctx2, w, h, result, mascot) {
+  var saved = { ctx: this.ctx, W: this.W, H: this.H };
+  this.ctx = ctx2; this.W = w; this.H = h;
+  var ctx = ctx2;
+  try {
+    var bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#FFF4E8');
+    bg.addColorStop(1, '#FFE3CC');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+    // soft blobs
+    ctx.fillStyle = hexRgba(COLORS.sunny, 0.25);
+    ctx.beginPath(); ctx.arc(w * 0.9, h * 0.1, h * 0.28, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = hexRgba(COLORS.orangeBright, 0.18);
+    ctx.beginPath(); ctx.arc(w * 0.05, h * 0.95, h * 0.3, 0, Math.PI * 2); ctx.fill();
+    var k = w / 500;
+    var pad = 28 * k;
+    var self = this;
+    paintSoftGlow(ctx, function (rx, ry, rw, rh, rr) { self.roundRect(rx, ry, rw, rh, rr); },
+      pad, pad, w - pad * 2, h - pad * 2, 30 * k, COLORS.orange, 0.8, 0.1);
+    this.fillRound(pad, pad, w - pad * 2, h - pad * 2, 30 * k, '#FFFFFF', hexRgba(COLORS.sunny, 0.6), 3 * k);
+    this.drawMascotLogo(w / 2, pad + 62 * k, 84 * k, (mascot && mascot.animal) || 'fox');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.font = fontSpec(Math.round(34 * k), '700');
+    fillStickerText(ctx, '挑战完成', w / 2, pad + 110 * k, { gap: 3 * k, strokeWidth: 8 * k, fill: COLORS.orangeDeep });
+    ctx.fillStyle = hexRgba(COLORS.orangeDeep, 0.8);
+    ctx.font = fontSpec(Math.round(17 * k), '700');
+    ctx.fillText('动物方格 · 每日挑战 · ' + (result.label || ''), w / 2, pad + 156 * k);
+    // stats row — sides small, center time hero (same story as in-game)
+    var gapS = 8 * k;
+    var innerW = w - pad * 2 - 40 * k;
+    var sideW = Math.floor((innerW - gapS * 2) * 0.22);
+    var midW = innerW - gapS * 2 - sideW * 2;
+    var sy = pad + 190 * k;
+    var sh = 88 * k;
+    var lx = pad + 20 * k;
+    var mx = lx + sideW + gapS;
+    var rx = mx + midW + gapS;
+    var streak = result.streak || 1;
+    var hintsN = result.hints || 0;
+    this.fillRound(lx, sy, sideW, sh, 18 * k, COLORS.orangeSoft, hexRgba(COLORS.orange, 0.3), 2 * k);
+    this.fillRound(mx, sy, midW, sh, 20 * k, COLORS.sunnySoft, hexRgba(COLORS.sunny, 0.75), 2 * k);
+    this.fillRound(rx, sy, sideW, sh, 18 * k, COLORS.orangeSoft, hexRgba(COLORS.orange, 0.3), 2 * k);
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = COLORS.orangeDeep;
+    ctx.font = fontSpec(Math.round(26 * k), '700');
+    ctx.fillText(String(streak), lx + sideW / 2, sy + 34 * k);
+    ctx.fillStyle = hexRgba(COLORS.orangeDeep, 0.7);
+    ctx.font = fontSpec(Math.round(13 * k), '700');
+    ctx.fillText('天连续', lx + sideW / 2, sy + 64 * k);
+    ctx.fillStyle = '#B07A10';
+    ctx.font = fontSpec(Math.round(36 * k), '700');
+    ctx.fillText(logic.formatDuration(result.ms), mx + midW / 2, sy + 36 * k);
+    ctx.fillStyle = hexRgba('#B07A10', 0.7);
+    ctx.font = fontSpec(Math.round(14 * k), '700');
+    ctx.fillText('用时', mx + midW / 2, sy + 68 * k);
+    ctx.fillStyle = COLORS.orangeDeep;
+    ctx.font = fontSpec(Math.round(15 * k), '700');
+    ctx.fillText('提示', rx + sideW / 2, sy + 28 * k);
+    ctx.font = fontSpec(Math.round(24 * k), '700');
+    ctx.fillText(String(hintsN) + ' 次', rx + sideW / 2, sy + 60 * k);
+    ctx.fillStyle = COLORS.inkMuted;
+    ctx.font = fontSpec(Math.round(15 * k), '700');
+    ctx.textBaseline = 'middle';
+    ctx.fillText('今天全国同一题，来比比谁更快', w / 2, h - pad - 24 * k);
+  } finally {
+    this.ctx = saved.ctx; this.W = saved.W; this.H = saved.H;
+  }
+};
+
+/** Offscreen 500×400 share image → temp file path (or null when unsupported).
+ *  One offscreen canvas is created lazily and reused for every share. */
+Render.prototype.makeDailyShareImage = function (result, mascot) {
+  if (typeof wx === 'undefined' || typeof wx.createCanvas !== 'function') return null;
+  var w = 500, h = 400;
+  if (!this._shareCanvas) {
+    var off = wx.createCanvas();
+    if (!off || typeof off.getContext !== 'function') return null;
+    off.width = w;
+    off.height = h;
+    this._shareCanvas = off;
+    this._shareCtx = off.getContext('2d');
+  }
+  var c2 = this._shareCtx;
+  if (!c2) return null;
+  try { c2.setTransform(1, 0, 0, 1, 0, 0); } catch (e) {}
+  c2.clearRect(0, 0, w, h);
+  c2.save();
+  try {
+    this.drawDailyShareCard(c2, w, h, result || {}, mascot);
+  } finally {
+    c2.restore();
+  }
+  if (typeof this._shareCanvas.toTempFilePathSync === 'function') {
+    return this._shareCanvas.toTempFilePathSync({ x: 0, y: 0, width: w, height: h, destWidth: w, destHeight: h, fileType: 'png' });
+  }
+  return null;
+};
+

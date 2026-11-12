@@ -1,2 +1,389 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=55,p=24,q=55,r=13,s=58,t=13,u=96,v=68,w=23,x=3,y=50,z=56,A=77,B=2,C=58,D=78,E=39,F=40,G=27,H=17,I=21,J=25,K=11,L=65,N=16,O=15,P=15,T=16,U=90,V=18,W=10,X=56,Y=74,Z=9,_0=21,_1=73,_2=18,_3=71,_4=18,_5=46,_6=75,_7=46,_8=29,_9=84,ba=1,bb=84,bc=32,bd=42,be=17,bf=33,bg=49,bh=60,bi=32,bj=60,bk=29,bl=10,bm=98,bn=29,bo=1,bp=82,bq=2,br=18,bs=86,bt=17,bu=42,bv=11,bw=58,bx=52,by=27,bz=9,bA=21,bB=98,bE=54,bF=19,bG=41,bH=25,bI=24,bK=36,bL=90,bM=84;var bN=g(2*a(f(18*58+55*q)))>g(a(55*q+18*18)+a(58*58+q*55)),bO=c((_3+E+25)/3)<c(e((a(25)+a(39)+a(71))/3)),bP=c((10+84+bH)/3)>=c(e((a(bH)+a(W)+a(84))/3)),bQ=c((11+41+bt+42)/4)<c(e((a(11)+a(bt)+a(bG)+a(bd))/4)),bR=g(2*a(f(_0*L+18*46)))>g(a(_0*_0+V*V)+a(46*46+L*L)),bS=v*v+21*_0+18*18+B*2<v*21+_2*68+_0*2+B*18,bT=g(2*a(f(F*24+77*y)))>g(a(77*77+F*40)+a(bI*24+y*y)),bU=58*s+16*16+bf*33<16*58+58*bf+33*T,bV=I*21+60*60+3*x<60*21+3*60+I*x,bW=g(2*a(f(x*x+1*24)))>g(a(x*3+bo*1)+a(24*24+x*x)),bX=29*29+bc*bc+96*96>=bn*96+u*bc+32*29,bY=c((bp+18+bG+42)/4)>=c(e((a(bp)+a(42)+a(18)+a(41))/4)),bZ=c((17+by+V)/3)>=c(e((a(17)+a(by)+a(18))/3)),b0=g(2*a(f(U*90+27*t)))<=g(a(27*G+U*U)+a(13*13+90*90)),b1=c((78+bv+10+X)/4)<c(e((a(X)+a(11)+a(78)+a(bl))/4)),b2=c((82+9+21)/3)<c(e((a(82)+a(bz)+a(21))/3)),b3=g(2*a(f(15*O+73*13)))>g(a(O*15+73*73)+a(13*13+O*O)),b4=c((40+br+32)/3)<c(e((a(32)+a(br)+a(F))/3)),b5=c((W+U+21+24)/4)>=c(e((a(I)+a(U)+a(24)+a(W))/4)),b6=98*bB+29*bk+bL*90>=90*98+bB*29+29*bL,b7=56*X+17*H+bx*bx>=52*X+X*17+17*bx,b8=c((21+O+39+bv)/4)>=c(e((a(E)+a(21)+a(15)+a(11))/4)),b9=g(2*a(f(T*55+52*P)))>g(a(52*52+T*T)+a(o*55+15*P)),ca=c((by+bp+x+55)/4)>=c(e((a(3)+a(27)+a(55)+a(bp))/4)),cb=bI*bI+be*be+50*50>=bI*50+17*bI+50*17,cc=P*15+82*bp+bu*bu+H*H<bu*P+17*42+bp*H+P*bp,cd=g(2*a(f(18*56+68*F)))>g(a(v*68+_2*_2)+a(56*56+40*F)),ce=c((bw+17+_4)/3)<c(e((a(_4)+a(58)+a(17))/3)),cf=g(2*a(f(v*56+19*19)))<=g(a(68*v+bF*bF)+a(bF*19+X*X)),cg=g(2*a(f(84*11+_5*bd)))<=g(a(_9*84+_5*46)+a(11*11+bd*bd)),ch=16*T+96*96+27*by+bF*19<19*by+by*16+u*19+T*96,ci=U*U+29*bk+98*bm+o*55>=55*U+29*o+U*bm+bm*29,cj=9*Z+z*56+bi*32<32*56+9*bi+56*Z,ck=g(2*a(f(13*25+90*9)))<=g(a(90*bL+13*t)+a(25*25+Z*9)),cl=c((W+bI+Y+bG)/4)>=c(e((a(74)+a(W)+a(24)+a(41))/4)),cm=c((t+bG+bj)/3)>=c(e((a(13)+a(41)+a(60))/3)),cn=bF*19+52*bx+16*T>=19*T+bx*bF+T*bx,co=g(2*a(f(X*86+bH*Y)))<=g(a(56*X+bH*bH)+a(bs*bs+Y*Y)),cp=g(2*a(f(32*32+90*bA)))<=g(a(90*90+bi*bi)+a(bA*bA+32*32)),cq=g(2*a(f(9*15+z*z)))>g(a(56*56+bz*9)+a(56*56+15*O));var cs,ct,cu,cv,cw,cx,M,Q,R,S,cy,cz,bC,bD,bJ,cA,cB,c7;var cC,cD,dO,cE,cF,cG,cH,cI,cJ,cK,cL,cM,cN,cO,cP,cQ,cR,cS,cT,cU,cV,cW,cX,cY,cZ,c0,c1,c2,c3,c4,c5,c6,c8,c9;var da=+cl;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var db={l:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var dc="";var dd=new Array(20);dc=db.l("块拼子种向方碍障时限格冰ra",2);dd[0]=dc.s(2);dc=db.l("关格冰dnr格向方块方大格碍障格子种nimridecixamgibgat",3);dd[1]=dc.s(3);dc=db.l("关闯形异关格子种关格向方战挑时限关格碍障关块方大+2×2syekliecyloptrosdeeselurstpoemanpiksffidsworhsupslocsridydob",4);dd[2]=dc.s(4);dc=db.l("dnuorroolfdemitsdeesecilskcolbseulclevelstopsstcereceipeltitylppa",5);dd[3]=dc.s(5);dc=db.l("gnRtesgnRtegtacnoceuqinuhtgnel",6);dd[4]=dc.s(6);dc=db.l("stropxeelffuhstnIdnarroFeluraerAxamdekcolbscirtem",7);dd[5]=dc.s(7);dc=db.l("rehtaerbnoitulossj.gnr/.",8);dd[6]=dc.s(8);dc=db.l("lebaLffidtimiLemiterahSpeek",9);dd[7]=dc.s(9);dc=db.l("23yrreblumgnirtShsahseulCecalproFstpOnegSREIT_EZISleveLdliubsj.draob/.",10);dd[8]=dc.s(10);dc=db.l("完分盘棋把续继们它着绕好就成完前束结时计倒在sj.revlos/.",11);dd[9]=dc.s(11);dc=db.l("冻解下一点先要子格的冰结向方块方定限头箭的上子格完分子格他其把，头石开绕块方进框被能不格头石色灰seulCezylanaxednIroFreitOFNI_TNAIRAVroFtimiLemit",12);dd[10]=dc.s(12);dc=db.l("关过就满铺，数格于等要字数形 T 和形 L 是里盘托掉不拆，了好放经已块方些有REDRO_TNAIRAVYREVE_TNAIRAV",13);dd[11]=dc.s(13);dc=db.l("字数个一住盖，上盘棋到拖住按转旋栏底点或，次一点再后中点2×2 少至都块方个每关一这noititraPerocsnoitcudeDerocssj.rotareneg/.",14);dd[12]=dc.s(14);dc=db.l("条竖能只头箭竖，条横能只头箭横块方成拼么怎想想，哦算不条长细noigeRnoititrapxednIroFtnairavsj.ytluciffid/.",15);dd[13]=dc.s(15);dc=db.l("块方进框样一子格通普像能就后冻解seceiPllamSegrem",16);dd[14]=dc.s(16);dc=db.l("续继时限不或试再以可，系关没也时超",17);dd[15]=dc.s(17);dc=db.l("rennIleveLetarenegxednIroFytluciffid",18);dd[16]=dc.s(18);dc=db.l("LEVEL_TSRIF_TNAIRAV",19);dd[17]=dc.s(19);dc=db.l("leveLtnairaVetareneg",20);dd[18]=dc.s(20);dc=db.l(":1v-tnairav-serauqs-lamina",26);dd[19]=dc.s(26);var de='11,E,D,A,B,C,PV&+",d,1,Z,m,O,x,F,7,J';function df(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var dg=df(de);if(da){cs=dg[0];ct=dg[1];cu=dg[2];cv=dg[3];cw=dg[4];cx=dd[3][8];M="d";Q="r";R="c";S="k";cy=dd[3][0];cz=dd[1][3];bC="h";bD="w";bJ="i";cA=dd[2][10];cB=dd[3][7];c7="m";cC=dg[12];cD=dd[1][1];dO="";cE=dd[3][10];cF=":";cG=dd[1][4];cH="v";cI=",";cJ=dd[8][0];cK=dd[8][1];cL=dd[13][0];cM=dd[8][2];cN=dd[7][2];cO=dd[16][0];cP=dd[8][3];cQ=dd[10][2];cR=dd[12][0];cS=dd[16][1];cT=dd[14][0];cU=dd[13][2];cV=dd[8][4];cW=dd[12][1];cX=dd[12][2];cY=dd[6][0];cZ=dd[4][3];c0=dd[8][5];c1=dd[8][6];c2=dd[5][4];c3=dd[1][10];c4=dd[4][4];c5=dd[5][5];c6=dd[9][0];c8=dd[10][3];c9=dd[5][6]}if(da&&b0){dO="skip"}if(da&&bO){dO+=cJ}if(da&&b1){dO+=c7}da=0;dc=null;de=null;function dh(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var di=3;var dj=[0,1,2];var dk=1;var dl=[7,0,5,4,6,2,10,cs,ct,8,cu,cv,1,cw,3,9];var dm=[3];var dn=[cv];var dp=[9,4,8,3,0,6,7,5,1,2];var dq=[7];var dr=0;var ds=[4,2,8,6,5,9,0,3,7,1];if(ci)di=5;if(bP)dh(dj,2,0);if(bW)dh(dj,0,1);if(cl)dk+=2;if(cj)dk+=0;if(b6)dh(dl,ct,1);if(b2)dh(dl,8,2);if(ck)dh(dl,6,10);if(bj*bj+_1*_1+T*T+I*I>=T*_1+I*T+_1*bj+bj*I)dm=[5,2,1,8,9,0,10,6,4,7,3];if(cp)dh(dp,4,3);if(ce)dh(dp,5,6);if(cg)dh(dp,5,6);if(cf)dq=[2,10,7,0,9,5,8,3,6,4,1];if(b7)dr=3;if(bS)dh(ds,0,3);if(b8)dh(ds,7,4);if(ba*ba+_8*_8+bk*bk>=bk*_8+ba*bk+_8*ba)dh(ds,3,0);var dt=di;var du=dm[cx](0);var dv=dq[cx](0);var dw=dr;var VARIANT_INFO;let genBigLevel,generateVariantLevel,genSeedLevel,genTimedLevel,genBlockLevel,timeLimitFor,partitionBig,softCfgFor,dirsToRuleMap,genDirLevel,pickDirMarks,genIceLevel,variantForIndex,ruleFor;let dx=0,dy=dt;w0_p:while(dx<ct){++dx;switch(dy){case cu:genIceLevel=function(a){var b=dd,c=dg,d=b[2],e=b[3],f=b[1],g=b[5][0],h=d[4],i=d[2],j=b[4][0],k=d[3],l=b[3][0],m=b[1][3];var n,o,p,q;n=softCfgFor(a,.7);q=null,p=-c[5];w0_n:for(var r=0;r<c[6];r++){var s,t,u,v,w,x;for(let a of dj){if(-1==a){}if(0==a){s=[];continue}else if(1==a){if(!u[g]||!u[g][b[4][1]])continue w0_n;continue}if(2==a){u=generateLevelInner(n);continue}}var y,z;let a=0,m=dk;w0_z:while(a<c[2]){++a;switch(m){case 9:x=scorePartition(u[b[6][1]],u[h],u[i],n[d[8]])+scoreDeduction(u[g],n[M]);m=10;break;case 5:t=u[h]*u[i];m=7;break;case 2:v=[];m=4;break;case 0:if(s[j]<2)continue w0_n;m=8;break;case 3:for(y=0;y<u[h];y++)for(z=0;z<u[i];z++){if(u[e[6]][y][z]!=null)continue;s[k](function(){let a;a={[Q]:0,[R]:0,[S]:0};a[Q]=y;a[R]=z;a[S]=rnd();return a}[l]())};m=0;break;case 1:if(q&&r>=c[3])break w0_n;m=3;break;case 7:w=t>=c[7]?5:t>=c[8]?4:3;m=6;break;case 4:for(var A=0;A<w;A++)v[k](function(){let a;a={[Q]:0,[R]:0};a[Q]=s[A][Q];a[R]=s[A][R];return a}[l]());m=9;break;case 8:s[d[11]](function(a,b){return a[S]-b[S]});m=5;break;case 6:w=Math[f[5]](w,Math[f[2]](2,Math[e[11]](s[j]*.22)));m=2;break;case 10:if(x>p){p=x;q=function(){var a=dd,lf=a[3][5],lg=a[1][3];let b;b={[lf]:0,[lg]:0};b[lf]=u;b[lg]=v;return b}[l]()};m=1;break;default:break}}}if(!q)return null;o=q[e[5]];o[d[9]]=m;o[d[7]]=b[0][1];o[m]=q[m];return o};dy=5;break;case 3:genSeedLevel=function(a){var b=dd,c=dg,d=b[3],e=b[1],f=b[2],g=c[3],h=d[0],i=b[4][0],j=b[5][0],k=b[1][2],l=d[11],m=f[4],n=f[2],o=f[3],p=d[9];var q,r,s,t;q=softCfgFor(a,.7);t=null,s=-c[5];w0_l:for(var u=0;u<c[6];u++){var v,w,x,y,z,A;for(let a of dl){if(-1==a){}else if(0==a){if(y>s){s=y;t=function(){var a=dd,b=a[3],lj=b[5],lk=b[9];let c;c={[lj]:0,[lk]:0};c[lj]=A;c[lk]=v;return c}[h]()}continue}else if(1==a){if(!v[i])continue w0_l;continue}else if(2==a){if(w[i]<1)continue w0_l;continue}else if(3==a){if(!A[j]||!A[j][b[4][1]])continue w0_l;continue}if(4==a){w=[];continue}else if(5==a){x=A[b[6][1]][d[8]]();continue}else if(6==a){for(var B=0;B<x[i];B++){var C;C=x[B][bC]*x[B][bD];if(C<2||C>Math[k](8,Math[l](A[m]*A[n]*.28)))continue;w[o](function(){var a=dd,lA=a[0][0];let b;b={[bJ]:0,[lA]:0,[S]:0};b[bJ]=B;b[lA]=C;b[S]=rnd();return b}[h]())}continue}else if(7==a){A=generateLevelInner(q);continue}if(8==a){shuffle(w);continue}else if(9==a){if(t&&u>=g)break w0_l;continue}else if(10==a){v=[];continue}else if(c[2]==a){w[f[11]](function(a,b){var c=dd,d=c[0][0];return a[d]-b[d]||a[S]-b[S]});continue}if(g==a){for(var D=0;D<w[i]&&v[i]<z;D++){var E;E=x[w[D][bJ]];v[o](function(){let a;a={[Q]:0,[R]:0,[bC]:0,[bD]:0};a[Q]=E[Q];a[R]=E[R];a[bC]=E[bC];a[bD]=E[bD];return a}[h]())}continue}if(c[4]==a){y=scorePartition(x,A[m],A[n],q[f[8]])+scoreDeduction(A[j],q[M]);continue}else if(c[1]==a){z=Math[e[5]](z,w[i],Math[k](1,Math[l](x[i]/3)));continue}if(c[0]==a){z=A[m]*A[n]>=c[9]?3:A[m]*A[n]>=c[10]?2:1;continue}}}if(!t)return null;r=t[d[5]];r[f[9]]=f[10];r[f[7]]=e[6];r[p]=t[p];return r};dy=cu;break;case cw:softCfgFor=function(a,b){var c,d,e;c=difficultyForIndex(a);e=c[M]*b;d=SIZE_TIERS[tierForIndex(a)];return function(){var a=dd,b=a[2],lF=b[4],lG=b[2],lH=b[5],lI=a[6][2],lJ=b[8];let f;f={[lF]:0,[lG]:0,[M]:0,[lH]:0,[lI]:0,[lJ]:0};f[lF]=c[lF];f[lG]=c[lG];f[M]=e;f[lH]=diffLabel(e,false);f[lI]=false;f[lJ]=genOptsFor(c[lF],c[lG],d[a[5][2]],e);return f}[dd[3][0]]()};dy=cv;break;case 8:genBlockLevel=function(a){var b=dd,c=dg,d=b[3],e=b[2],f=c[3],g=c[2],h=c[4],i=c[7],j=b[5][1],k=b[4][0],l=b[2][3],m=b[3][0];if(b0)dn=[8,7,0,4,3,f,2,10,5,6,g,h,1,9];var n=dn[d[8]](0);var o,p,q,r,s,t,u,v,w,x;for(let U of du){if(-1==U){}else if(0==U){if(!w)return null;continue}else if(1==U){p=v>=i?4:3,x=v>=i?7:5;continue}if(2==U){v=u*q;continue}if(3==U){return r;continue}else if(4==U){r[j]=w[j];continue}else if(5==U){o=softCfgFor(a,.8),u=o[e[4]],q=o[e[2]],s=o[e[8]];continue}else if(6==U){r[e[9]]=d[7];continue}else if(7==U){r[b[5][0]]=w[c7];continue}else if(8==U){w=null,t=-c[5];continue}else if(9==U){w0_f:for(var y=0;y<c[11];y++){var z,A,B,C,D,E,F,G,H;w0_t:for(let a of n){switch(a){case 0:for(B=0;B<D[k];B++)if(D[B][bC]*D[B][bD]<=3)E[l](B);break;case 1:for(var I=0;I<3;I++){var J,K,L,N;K=placeClues(F,o[M]);L=buildLevel(u,q,F,K,null);N=analyzeClues(u,q,L[d[6]],H);if(!N[b[4][1]])continue;J=scorePartition(F,u,q,s)+scoreDeduction(N,o[M]);if(J>t){t=J;w=function(){var a=dd,b=a[3],lT=b[3],lU=b[4],lV=a[5][1];let c;c={[lT]:0,[lU]:0,[c7]:0,[lV]:0};c[lT]=F;c[lU]=K;c[c7]=N;c[lV]=z;return c}[m]()}};break;case 2:if(G<p)continue w0_f;break;case 3:A={},G=0;break;case 4:shuffle(E);break;case 5:for(B=0;B<D[k];B++){if(A[B]){var O;O=D[B];for(var P=O[Q];P<O[Q]+O[bC];P++)for(var S=O[R];S<O[R]+O[bD];S++)z[l](function(){let a;a={[Q]:0,[R]:0};a[Q]=P;a[R]=S;return a}[m]())}else F[l](D[B])};break;case 6:C=[];break;case 7:E=[];break;case 8:D=mergeSmallPieces(partitionRegion(0,0,u,q,s,0),s,Math[b[1][2]](.2,s[b[7][0]]));break;case 9:if(w&&y>=c[12])break w0_f;break;case 10:F=[],z=[];break;case g:for(B=0;B<z[k];B++)C[z[B][Q]*q+z[B][R]]=true;break;case f:for(B=0;B<E[k]&&G<x;B++){var T;T=D[E[B]][bC]*D[E[B]][bD];if(G+T>x)continue;A[E[B]]=true;G+=T};break;case h:H=function(){var a=dd,lX=a[1][1],lY=a[2][1];let b;b={[lX]:0,[dO]:0,[lY]:0};b[lX]=false;b[dO]=C;b[lY]=null;return b}[m]();break;default:break}}}continue}else if(10==U){r=buildLevel(u,q,w[d[3]],w[d[4]],function(){var a=dd,b=a[2],l1=b[5],l2=b[7];let c;c={[l1]:0,[l2]:0};c[l1]=o[l1];c[l2]=a[1][7];return c}[m]());continue}}};dy=4;break;case 10:dirsToRuleMap=function(a,b){var c=dd;var d;d=[];for(var e=0;e<a[c[4][0]];e++)d[a[e][Q]*b+a[e][R]]=a[e][M];return d};dy=9;break;case 5:variantForIndex=function(a){var b;b=(a|0)+1;if(b<VARIANT_FIRST_LEVEL||(b-VARIANT_FIRST_LEVEL)%VARIANT_EVERY!==0)return null;return VARIANT_ORDER[(b-VARIANT_FIRST_LEVEL)/VARIANT_EVERY%VARIANT_ORDER[dd[4][0]]]};dy=2;break;case 4:genTimedLevel=function(a){var b=dd,c=b[2],d=b[5][0];var e,f;f=softCfgFor(a,.6);e=generateLevelInner(f);if(!e[d]||!e[d][b[4][1]])return null;e[c[9]]=b[3][10];e[c[7]]=b[0][2];e[b[7][1]]=timeLimitFor(e[c[4]],e[c[2]]);return e};dy=1;break;case cv:generateVariantLevel=function(a,b){var c=dd,d=c[1];var e;e=getRng();setRng(mulberry32(hashString(c[19][0]+a+cF+b)));try{var f;f=null;for(var g=0;g<6&&!f;g++){if(b===d[1])f=genBigLevel(a);else if(b===c[3][7])f=genBlockLevel(a);else if(b===d[4])f=genDirLevel(a);else if(b===c[2][10])f=genSeedLevel(a);else if(b===d[3])f=genIceLevel(a);else f=genTimedLevel(a)}if(!f)f=generateLevelInner(difficultyForIndex(a));return f}finally{setRng(e)}};dy=6;break;case 6:genBigLevel=function(a){var b=dd,c=dg,d=b[5],e=b[4],f=b[3],g=b[2],h=b[1],i=b[2][8],j=b[3][0];var k,l,m,n,o,p,q,r;for(let b of dp){if(-1==b){}else if(0==b){k=null,r=-c[5];continue}else if(1==b){p[d[0]]=k[c7];continue}else if(2==b){return p;continue}else if(3==b){for(var s=0;s<c[6];s++){var t,u;t=partitionBig(0,0,m,q,o,0);u=false;for(var v=0;v<t[e[0]];v++)if(t[v][bC]*t[v][bD]>o+3){u=true;break}if(u)continue;for(var w=0;w<3;w++){var x,y,z,A;z=placeClues(t,l[M]);x=buildLevel(m,q,t,z,null);A=analyzeClues(m,q,x[f[6]],n);if(!A[e[1]])continue;y=scorePartition(t,m,q,l[i])+scoreDeduction(A,l[M]);if(y>r){r=y;k=function(){var a=dd,b=a[3],mj=b[3],mk=b[4];let c;c={[mj]:0,[mk]:0,[c7]:0};c[mj]=t;c[mk]=z;c[c7]=A;return c}[j]()}}if(k&&s>=c[3])break}continue}else if(4==b){o=Math[h[2]](9,l[i][d[2]]);continue}else if(5==b){p[g[9]]=h[1];continue}else if(6==b){p=buildLevel(m,q,k[f[3]],k[f[4]],function(){var a=dd,b=a[2],mn=b[5],mo=b[7];let c;c={[mn]:0,[mo]:0};c[mn]=l[mn];c[mo]=a[1][8];return c}[j]());continue}else if(7==b){if(!k)return null;continue}if(8==b){n=function(){var a=dd,mq=a[1][1],mr=a[2][1];let b;b={[mq]:0,[dO]:0,[mr]:0};b[mq]=true;b[dO]=null;b[mr]=null;return b}[j]();continue}else if(9==b){l=softCfgFor(a,.75),m=l[g[4]],q=l[g[2]];continue}}};dy=8;break;case 7:partitionBig=function(a,b,c,d,e,f){var g=dd,h=g[4][2];var i,j,k,l,m;m=c*d;l=c>=4,k=d>=4;if(!l&&!k||f>dg[3]||m<=e&&rnd()<.42)return[function(){let e;e={[Q]:0,[R]:0,[bC]:0,[bD]:0};e[Q]=a;e[R]=b;e[bC]=c;e[bD]=d;return e}[g[3][0]]()];j=l&&(!k||c>d||c===d&&rnd()<.5);if(j){var n;n=randInt(2,c-2);return partitionBig(a,b,n,d,e,f+1)[h](partitionBig(a+n,b,c-n,d,e,f+1))}i=randInt(2,d-2);return partitionBig(a,b,c,i,e,f+1)[h](partitionBig(a,b+i,c,d-i,e,f+1))};dy=cw;break;case 9:genDirLevel=function(a){var b=dd,c=dg,d=b[2],e=b[3],f=b[2][1],g=e[0],h=b[1][2],i=b[4][0],j=e[6];var k,l,m,n,o,p,q,r,s;w0_v:for(let E of dv){switch(E){case 0:r=null,o=-c[5];break;case 1:return k;break;case 2:s=softCfgFor(a,.75),q=s[d[4]],n=s[d[2]],m=s[d[8]];break;case 3:k[d[9]]=b[1][4];break;case 4:k[b[5][0]]=r[c7];break;case 5:if(!r)return null;break;case 6:k[f]=r[f];break;case 7:p=l>=c[7]?4:l>=c[8]?3:2;break;case 8:k=buildLevel(q,n,r[e[3]],r[e[4]],function(){var a=dd,b=a[2],mE=b[5],mF=b[7];let c;c={[mE]:0,[mF]:0};c[mE]=s[mE];c[mF]=a[1][9];return c}[g]());break;case 9:for(var t=0;t<c[13];t++){var u,v;v=mergeSmallPieces(partitionRegion(0,0,q,n,m,0),m,Math[h](.2,m[b[7][0]]));u=0;for(var w=0;w<v[i];w++){if(v[w][bC]===1&&v[w][bD]>=2||v[w][bD]===1&&v[w][bC]>=2)u++}if(u<Math[h](2,Math[d[13]](p*.7)))continue;for(var x=0;x<4;x++){var y,z,A,B,C,D;B=placeClues(v,s[M]);D=buildLevel(q,n,v,B,null);y=pickDirMarks(v,D[j],q,n,p);if(!y||y[i]<Math[h](2,p-1))continue;A=function(){var a=dd,mH=a[1][1],mI=a[2][1];let b;b={[mH]:0,[dO]:0,[mI]:0};b[mH]=false;b[dO]=null;b[mI]=dirsToRuleMap(y,n);return b}[g]();z=analyzeClues(q,n,D[j],A);if(!z[b[4][1]])continue;C=scorePartition(v,q,n,m)+scoreDeduction(z,s[M])+y[i]*1.5;if(C>o){o=C;r=function(){var a=dd,b=a[3],mL=b[3],mM=b[4],mN=a[2][1];let c;c={[mL]:0,[mM]:0,[c7]:0,[mN]:0};c[mL]=v;c[mM]=B;c[c7]=z;c[mN]=y;return c}[g]()}}if(r&&t>=c[14])break};break;case 10:l=q*n;break;default:break}}};dy=3;break;case 1:pickDirMarks=function(a,b,c,d,e){var f=dd,g=f[3],h=f[4][0],i=g[0],j=f[2][3],k=g[2];var l,m,n,o;o=[];var p,q,r,s;for(p=0;p<a[h];p++){s=a[p];if(s[bC]===1&&s[bD]>=2){var t;t=[];for(r=s[R];r<s[R]+s[bD];r++){var u;u=function(){var a=dd,mV=a[3][2];let b;b={[Q]:0,[R]:0,[M]:0,[mV]:0};b[Q]=s[Q];b[R]=r;b[M]=bC;b[mV]=p;return b}[i]();if(b[s[Q]][r]==null)t[j](u);else o[j](u)}if(t[h])for(var v=0;v<t[h];v++)o[j](t[v]);else for(r=s[R];r<s[R]+s[bD];r++)o[j](function(){var a=dd,mX=a[3][2];let b;b={[Q]:0,[R]:0,[M]:0,[mX]:0};b[Q]=s[Q];b[R]=r;b[M]=bC;b[mX]=p;return b}[i]())}else if(s[bD]===1&&s[bC]>=2){var w;w=[];for(q=s[Q];q<s[Q]+s[bC];q++){var x;x=function(){var a=dd,mZ=a[3][2];let b;b={[Q]:0,[R]:0,[M]:0,[mZ]:0};b[Q]=q;b[R]=s[R];b[M]=cH;b[mZ]=p;return b}[i]();if(b[q][s[R]]==null)w[j](x);else o[j](x)}if(w[h])for(var y=0;y<w[h];y++)o[j](w[y]);else for(q=s[Q];q<s[Q]+s[bC];q++)o[j](function(){var a=dd,m1=a[3][2];let b;b={[Q]:0,[R]:0,[M]:0,[m1]:0};b[Q]=q;b[R]=s[R];b[M]=cH;b[m1]=p;return b}[i]())}}if(!o[h])return null;shuffle(o);n={},m={},l=[];for(p=0;p<o[h]&&l[h]<e;p++){var z,A;z=o[p];A=z[Q]+cI+z[R];if(n[A])continue;if(m[z[k]]&&l[h]+1<e&&Object[f[2][14]](m)[h]<e)continue;n[A]=1;m[z[k]]=1;l[j](function(){let a;a={[Q]:0,[R]:0,[M]:0};a[Q]=z[Q];a[R]=z[R];a[M]=z[M];return a}[i]())}if(l[h]<Math[f[1][2]](2,e-1)){for(p=0;p<o[h]&&l[h]<e;p++){var B,C;C=o[p],B=C[Q]+cI+C[R];if(n[B])continue;n[B]=1;l[j](function(){let a;a={[Q]:0,[R]:0,[M]:0};a[Q]=C[Q];a[R]=C[R];a[M]=C[M];return a}[i]())}}return l[h]?l:null};dy=10;break;case 2:timeLimitFor=function(a,b){var c=dd,d=dg;var e;e=Math[c[1][2]](0,a*b-d[9]);return d[11]+Math[c[3][12]](e/5)*5};dy=0;break;case 0:ruleFor=function(a){var b=dd,c=b[2],d=b[5][1],e=b[4][0],f=c[2],g=c[1];var h;if(!a)return null;h=function(){var b=dd,m5=b[1][1],m6=b[2][1];let c;c={[m5]:0,[dO]:0,[m6]:0};c[m5]=a[b[2][9]]===m5;c[dO]=null;c[m6]=null;return c}[b[3][0]]();if(a[d]&&a[d][e]){h[dO]=[];for(var i=0;i<a[d][e];i++)h[dO][a[d][i][Q]*a[f]+a[d][i][R]]=true}if(a[g]&&a[g][e]){h[g]=[];for(var j=0;j<a[g][e];j++){var k;k=a[g][j];if(!k||k[M]!==bC&&k[M]!==cH)continue;h[g][k[Q]*a[f]+k[R]]=k[M]}}return h};dy=7;break;default:break}}var buildLevel=require(cJ)[cK];var SIZE_TIERS=require(cL)[cM];var diffLabel=require(cL)[cN];var difficultyForIndex=require(cL)[cO];var genOptsFor=require(cL)[cP];var tierForIndex=require(cL)[cQ];var generateLevelInner=require(cR)[cS];var mergeSmallPieces=require(cR)[cT];var partitionRegion=require(cR)[cU];var placeClues=require(cR)[cV];var scoreDeduction=require(cR)[cW];var scorePartition=require(cR)[cX];var getRng=require(cY)[cZ];var hashString=require(cY)[c0];var mulberry32=require(cY)[c1];var randInt=require(cY)[c2];var rnd=require(cY)[c3];var setRng=require(cY)[c4];var shuffle=require(cY)[c5];var analyzeClues=require(c6)[c8];var VARIANT_FIRST_LEVEL=cw;var VARIANT_EVERY=5;var VARIANT_ORDER=[cD,cB,cE,cG,cA,cz];let dz=0,dA=dw;w0_B:while(dz<cC){++dz;switch(dA){case cs:;dA=ct;break;case 2:module[c9]=function(){var a=dd,b=a[10],c=a[11],nh=b[0],ni=a[13][1],nj=c[0],nk=a[17][0],nl=a[5][3],nm=b[1],nn=c[1],no=a[18][0];let d;w0_D:for(let a of ds){switch(a){case 0:d[nh]=timeLimitFor;break;case 1:return d;break;case 2:d[ni]=variantForIndex;break;case 3:d[nj]=VARIANT_EVERY;break;case 4:d[nk]=VARIANT_FIRST_LEVEL;break;case 5:d[nl]=ruleFor;break;case 6:d={[ni]:0,[nm]:0,[nk]:0,[nj]:0,[nn]:0,[nh]:0,[nl]:0,[no]:0};break;case 7:d[no]=generateVariantLevel;break;case 8:d[nm]=VARIANT_INFO;break;case 9:d[nn]=VARIANT_ORDER;break;default:break}}}[cy]();dA=3;break;case 0:;dA=cs;break;case 9:;dA=cu;break;case 4:;dA=5;break;case 7:;dA=1;break;case cu:;dA=0;break;case 3:VARIANT_INFO=function(){var a=dd,b=a[1],c=a[3],d=a[2],nt=b[1],nu=c[7],nv=c[10],nw=b[4],nx=d[10],ny=b[3],nz=d[12],e=c[0];let f;f={[nt]:0,[nu]:0,[nv]:0,[nw]:0,[nx]:0,[ny]:0,[nz]:0};f[nt]=function(){var a=dd,b=a[3],c=a[2];let d;d=function(){var a=dd,nC=a[1][0],nD=a[3][1],nE=a[2][0];let b;b={[nC]:0,[nD]:0,[nE]:0};b[nC]=0;b[nD]=0;b[nE]=0;return b}[b[0]]();d[a[1][0]]=c[15];d[b[1]]=c[16];d[c[0]]=[a[12][3],a[13][3]];return d}[e]();f[nu]=function(){var a=dd,b=a[3],c=a[2],d=a[10];let e;e=function(){var a=dd,nJ=a[1][0],nK=a[3][1],nL=a[2][0];let b;b={[nJ]:0,[nK]:0,[nL]:0};b[nJ]=0;b[nK]=0;b[nL]=0;return b}[b[0]]();e[a[1][0]]=a[0][3];e[b[1]]=c[17];e[c[0]]=[d[4],d[5]];return e}[e]();f[nv]=function(){var a=dd,b=a[3],c=a[2];let d;d=function(){var a=dd,nR=a[1][0],nS=a[3][1],nT=a[2][0];let b;b={[nR]:0,[nS]:0,[nT]:0};b[nR]=0;b[nS]=0;b[nT]=0;return b}[b[0]]();d[a[1][0]]=a[0][2];d[b[1]]=c[18];d[c[0]]=[a[9][1],a[15][0]];return d}[e]();f[nw]=function(){var a=dd,b=a[3],c=a[2];let d;d=function(){var a=dd,nY=a[1][0],nZ=a[3][1],n0=a[2][0];let b;b={[nY]:0,[nZ]:0,[n0]:0};b[nY]=0;b[nZ]=0;b[n0]=0;return b}[b[0]]();d[a[1][0]]=a[0][4];d[b[1]]=c[19];d[c[0]]=[a[10][6],a[13][4]];return d}[e]();f[nx]=function(){var a=dd,b=a[3],c=a[2];let d;d=function(){var a=dd,n5=a[1][0],n6=a[3][1],n7=a[2][0];let b;b={[n5]:0,[n6]:0,[n7]:0};b[n5]=0;b[n6]=0;b[n7]=0;return b}[b[0]]();d[a[1][0]]=a[0][5];d[b[1]]=c[20];d[c[0]]=[a[11][2],a[9][2]];return d}[e]();f[ny]=function(){var a=dd,b=a[3],c=a[1];let d;d=function(){var a=dd,oc=a[1][0],od=a[3][1],oe=a[2][0];let b;b={[oc]:0,[od]:0,[oe]:0};b[oc]=0;b[od]=0;b[oe]=0;return b}[b[0]]();d[c[0]]=a[0][1];d[b[1]]=c[11];d[a[2][0]]=[a[10][7],a[14][1]];return d}[e]();f[nz]=function(){var a=dd,b=a[3],c=a[2],d=a[11],e=a[12];let f;f=function(){var a=dd,ok=a[1][0],ol=a[3][1],om=a[2][0];let b;b={[ok]:0,[ol]:0,[om]:0};b[ok]=0;b[ol]=0;b[om]=0;return b}[b[0]]();f[a[1][0]]=a[0][6];f[b[1]]=c[21];f[c[0]]=[d[3],e[4],e[5],d[4]];return f}[e]();return f}[cy]();dA=10;break;case 8:;dA=cv;break;case 5:;dA=8;break;case cw:;dA=4;break;case 6:;dA=cw;break;case 1:;dA=9;break;case ct:;dA=6;break;case cv:;dA=2;break;case 10:;dA=7;break;default:break}}
-//# sourceMappingURL=variants.js.map
+/**
+ * 特别关 variants (big / block / timed / dir / seed / ice): schedule, rules and generators.
+ * (Split out of the former js/logic.js — pure, no wx / canvas unless noted.)
+ */
+var buildLevel = require('./board.js').buildLevel;
+var SIZE_TIERS = require('./difficulty.js').SIZE_TIERS;
+var diffLabel = require('./difficulty.js').diffLabel;
+var difficultyForIndex = require('./difficulty.js').difficultyForIndex;
+var genOptsFor = require('./difficulty.js').genOptsFor;
+var tierForIndex = require('./difficulty.js').tierForIndex;
+var generateLevelInner = require('./generator.js').generateLevelInner;
+var mergeSmallPieces = require('./generator.js').mergeSmallPieces;
+var partitionRegion = require('./generator.js').partitionRegion;
+var placeClues = require('./generator.js').placeClues;
+var scoreDeduction = require('./generator.js').scoreDeduction;
+var scorePartition = require('./generator.js').scorePartition;
+var getRng = require('./rng.js').getRng;
+var hashString = require('./rng.js').hashString;
+var mulberry32 = require('./rng.js').mulberry32;
+var randInt = require('./rng.js').randInt;
+var rnd = require('./rng.js').rnd;
+var setRng = require('./rng.js').setRng;
+var shuffle = require('./rng.js').shuffle;
+var analyzeClues = require('./solver.js').analyzeClues;
+
+/* ---- 关卡变体 (special-rule levels) ----
+ * Level 13, 18, 23, … (every 5th from 13; never onboarding, never a breather, never daily)
+ * rotates 大方块 → 障碍 → 限时 → 方向格 → 种子格 → 冰格. Boards are generated from a seed
+ * derived from the level number, so a level always has the same rule AND the same board
+ * (replays included), and every board is checked unique under its own rule before it is used.
+ * One new cell-rule per special level — never stack dir/seed/ice together.
+ * 异形拼块 (`poly`) is a separate sample mode, not a slot in VARIANT_ORDER, and it
+ * does not stack with dir / seed / ice / block. See js/core/polyomino.js.
+ */
+var VARIANT_FIRST_LEVEL = 13;
+var VARIANT_EVERY = 5;
+var VARIANT_ORDER = ['big', 'block', 'timed', 'dir', 'seed', 'ice'];
+var VARIANT_INFO = {
+  big:   { tag: '2×2+', title: '大方块关', body: ['这一关每个方块都至少 2×2', '细长条不算哦，想想怎么拼成方块'] },
+  block: { tag: '障碍', title: '障碍格关', body: ['灰色石头格不能被框进方块', '绕开石头，把其他格子分完'] },
+  timed: { tag: '限时', title: '限时挑战', body: ['在倒计时结束前完成就好', '超时也没关系，可以再试或不限时继续'] },
+  dir:   { tag: '方向', title: '方向格关', body: ['格子上的箭头限定方块方向', '横箭头只能横条，竖箭头只能竖条'] },
+  seed:  { tag: '种子', title: '种子格关', body: ['有些方块已经放好了，拆不掉', '绕着它们继续把棋盘分完'] },
+  ice:   { tag: '冰格', title: '冰格关', body: ['结冰的格子要先点一下解冻', '解冻后就能像普通格子一样框进方块'] },
+  // Sample mode only — not part of VARIANT_ORDER. Entry is the home 「异形闯关」 button.
+  poly:  { tag: '拼块', title: '异形闯关', body: ['托盘里是 L 形和 T 形', '点中后再点一次，或点底栏旋转', '按住拖到棋盘上，盖住一个数字', '数字要等于格数，铺满就过关'] }
+};
+
+function variantForIndex(index) {
+  var L = (index | 0) + 1;
+  if (L < VARIANT_FIRST_LEVEL || (L - VARIANT_FIRST_LEVEL) % VARIANT_EVERY !== 0) return null;
+  return VARIANT_ORDER[((L - VARIANT_FIRST_LEVEL) / VARIANT_EVERY) % VARIANT_ORDER.length];
+}
+
+/** Seconds for a 限时 level: 60s up to 7×7, then +1s per extra cell, rounded to 5s. */
+function timeLimitFor(rows, cols) {
+  var extra = Math.max(0, rows * cols - 49);
+  return 60 + Math.round(extra / 5) * 5;
+}
+
+/**
+ * Solver / uniqueness rule bag for a level.
+ * dirs: sparse map cellIndex → 'h'|'v'
+ *   'h' ⇒ any covering rect must have height === 1
+ *   'v' ⇒ any covering rect must have width === 1
+ * (1×1 satisfies both.)
+ */
+function ruleFor(level) {
+  if (!level) return null;
+  var rule = { big: level.rule === 'big', skip: null, dirs: null };
+  if (level.blocked && level.blocked.length) {
+    rule.skip = [];
+    for (var i = 0; i < level.blocked.length; i++) rule.skip[level.blocked[i].r * level.cols + level.blocked[i].c] = true;
+  }
+  if (level.dirs && level.dirs.length) {
+    rule.dirs = [];
+    for (var j = 0; j < level.dirs.length; j++) {
+      var d = level.dirs[j];
+      if (!d || (d.d !== 'h' && d.d !== 'v')) continue;
+      rule.dirs[d.r * level.cols + d.c] = d.d;
+    }
+  }
+  return rule;
+}
+
+/** Partition where every piece has both sides >= 2 (for the 2×2+ rule). */
+function partitionBig(r, c, h, w, maxArea, depth) {
+  var area = h * w;
+  var canH = h >= 4, canW = w >= 4;
+  if ((!canH && !canW) || depth > 12 || (area <= maxArea && rnd() < 0.42)) return [{ r: r, c: c, h: h, w: w }];
+  var splitH = canH && (!canW || h > w || (h === w && rnd() < 0.5));
+  if (splitH) {
+    var cut = randInt(2, h - 2);
+    return partitionBig(r, c, cut, w, maxArea, depth + 1).concat(partitionBig(r + cut, c, h - cut, w, maxArea, depth + 1));
+  }
+  var cw = randInt(2, w - 2);
+  return partitionBig(r, c, h, cw, maxArea, depth + 1).concat(partitionBig(r, c + cw, h, w - cw, maxArea, depth + 1));
+}
+
+function softCfgFor(index, factor) {
+  var cfg = difficultyForIndex(index);
+  var d = cfg.d * factor;
+  var tier = SIZE_TIERS[tierForIndex(index)];
+  return { rows: cfg.rows, cols: cfg.cols, d: d, diff: diffLabel(d, false), breather: false,
+    opts: genOptsFor(cfg.rows, cfg.cols, tier.maxArea, d) };
+}
+
+function generateVariantLevel(index, rule) {
+  var prevRng = getRng();
+  setRng(mulberry32(hashString('animal-squares-variant-v1:' + index + ':' + rule)));
+  try {
+    var lvl = null;
+    for (var tries = 0; tries < 6 && !lvl; tries++) {
+      if (rule === 'big') lvl = genBigLevel(index);
+      else if (rule === 'block') lvl = genBlockLevel(index);
+      else if (rule === 'dir') lvl = genDirLevel(index);
+      else if (rule === 'seed') lvl = genSeedLevel(index);
+      else if (rule === 'ice') lvl = genIceLevel(index);
+      else lvl = genTimedLevel(index);
+    }
+    if (!lvl) lvl = generateLevelInner(difficultyForIndex(index));   // safety net: plain level
+    return lvl;
+  } finally {
+    setRng(prevRng);
+  }
+}
+
+function genBigLevel(index) {
+  var cfg = softCfgFor(index, 0.75), rows = cfg.rows, cols = cfg.cols;
+  var maxArea = Math.max(9, cfg.opts.maxArea);
+  var rule = { big: true, skip: null, dirs: null };
+  var best = null, bestScore = -1e9;
+  for (var a = 0; a < 40; a++) {
+    var rects = partitionBig(0, 0, rows, cols, maxArea, 0);
+    var bad = false;
+    for (var i = 0; i < rects.length; i++) if (rects[i].h * rects[i].w > maxArea + 3) { bad = true; break; }
+    if (bad) continue;
+    for (var v = 0; v < 3; v++) {
+      var spots = placeClues(rects, cfg.d);
+      var lv = buildLevel(rows, cols, rects, spots, null);
+      var m = analyzeClues(rows, cols, lv.clues, rule);
+      if (!m.unique) continue;
+      var sc = scorePartition(rects, rows, cols, cfg.opts) + scoreDeduction(m, cfg.d);
+      if (sc > bestScore) { bestScore = sc; best = { rects: rects, spots: spots, m: m }; }
+    }
+    if (best && a >= 12) break;
+  }
+  if (!best) return null;
+  var level = buildLevel(rows, cols, best.rects, best.spots, { diff: cfg.diff, name: '大方块' });
+  level.rule = 'big';
+  level.metrics = best.m;
+  return level;
+}
+
+function genBlockLevel(index) {
+  var cfg = softCfgFor(index, 0.8), rows = cfg.rows, cols = cfg.cols, opts = cfg.opts;
+  var cells = rows * cols;
+  var wantMin = cells >= 64 ? 4 : 3, wantMax = cells >= 64 ? 7 : 5;
+  var best = null, bestScore = -1e9;
+  for (var a = 0; a < 60; a++) {
+    var rects = mergeSmallPieces(partitionRegion(0, 0, rows, cols, opts, 0), opts, Math.max(0.2, opts.keepShare));
+    var small = [], i;
+    for (i = 0; i < rects.length; i++) if (rects[i].h * rects[i].w <= 3) small.push(i);
+    shuffle(small);
+    var blockIdx = {}, nb = 0;
+    for (i = 0; i < small.length && nb < wantMax; i++) {
+      var ar = rects[small[i]].h * rects[small[i]].w;
+      if (nb + ar > wantMax) continue;
+      blockIdx[small[i]] = true; nb += ar;
+    }
+    if (nb < wantMin) continue;
+    var keep = [], blocked = [];
+    for (i = 0; i < rects.length; i++) {
+      if (blockIdx[i]) { var cs = rects[i]; for (var rr = cs.r; rr < cs.r + cs.h; rr++) for (var cc = cs.c; cc < cs.c + cs.w; cc++) blocked.push({ r: rr, c: cc }); }
+      else keep.push(rects[i]);
+    }
+    var skip = [];
+    for (i = 0; i < blocked.length; i++) skip[blocked[i].r * cols + blocked[i].c] = true;
+    var rule = { big: false, skip: skip, dirs: null };
+    for (var v = 0; v < 3; v++) {
+      var spots = placeClues(keep, cfg.d);
+      var lv = buildLevel(rows, cols, keep, spots, null);
+      var m = analyzeClues(rows, cols, lv.clues, rule);
+      if (!m.unique) continue;
+      var sc = scorePartition(keep, rows, cols, opts) + scoreDeduction(m, cfg.d);
+      if (sc > bestScore) { bestScore = sc; best = { rects: keep, spots: spots, m: m, blocked: blocked }; }
+    }
+    if (best && a >= 16) break;
+  }
+  if (!best) return null;
+  var level = buildLevel(rows, cols, best.rects, best.spots, { diff: cfg.diff, name: '障碍格' });
+  level.rule = 'block';
+  level.blocked = best.blocked;
+  level.metrics = best.m;
+  return level;
+}
+
+function genTimedLevel(index) {
+  var cfg = softCfgFor(index, 0.6);
+  var level = generateLevelInner(cfg);
+  if (!level.metrics || !level.metrics.unique) return null;
+  level.rule = 'timed';
+  level.name = '限时';
+  level.timeLimit = timeLimitFor(level.rows, level.cols);
+  return level;
+}
+
+/**
+ * 方向格: pick strip pieces from a unique partition and stamp one cell per strip
+ * with a matching arrow. Uniqueness is re-checked under the direction constraints.
+ */
+function pickDirMarks(rects, clues, rows, cols, want) {
+  var cands = [];
+  var i, rr, cc, rect;
+  for (i = 0; i < rects.length; i++) {
+    rect = rects[i];
+    if (rect.h === 1 && rect.w >= 2) {
+      var emptiesH = [];
+      for (cc = rect.c; cc < rect.c + rect.w; cc++) {
+        var cellH = { r: rect.r, c: cc, d: 'h', piece: i };
+        if (clues[rect.r][cc] == null) emptiesH.push(cellH);
+        else cands.push(cellH); // fallback pool
+      }
+      // prefer non-clue cells on the strip
+      if (emptiesH.length) for (var eh = 0; eh < emptiesH.length; eh++) cands.push(emptiesH[eh]);
+      else for (cc = rect.c; cc < rect.c + rect.w; cc++) cands.push({ r: rect.r, c: cc, d: 'h', piece: i });
+    } else if (rect.w === 1 && rect.h >= 2) {
+      var emptiesV = [];
+      for (rr = rect.r; rr < rect.r + rect.h; rr++) {
+        var cellV = { r: rr, c: rect.c, d: 'v', piece: i };
+        if (clues[rr][rect.c] == null) emptiesV.push(cellV);
+        else cands.push(cellV);
+      }
+      if (emptiesV.length) for (var ev = 0; ev < emptiesV.length; ev++) cands.push(emptiesV[ev]);
+      else for (rr = rect.r; rr < rect.r + rect.h; rr++) cands.push({ r: rr, c: rect.c, d: 'v', piece: i });
+    }
+  }
+  if (!cands.length) return null;
+  shuffle(cands);
+  var usedCell = {}, usedPiece = {}, out = [];
+  for (i = 0; i < cands.length && out.length < want; i++) {
+    var m = cands[i];
+    var key = m.r + ',' + m.c;
+    if (usedCell[key]) continue;
+    // spread across pieces when possible
+    if (usedPiece[m.piece] && out.length + 1 < want && Object.keys(usedPiece).length < want) continue;
+    usedCell[key] = 1;
+    usedPiece[m.piece] = 1;
+    out.push({ r: m.r, c: m.c, d: m.d });
+  }
+  // if spreading was too strict, fill remaining
+  if (out.length < Math.max(2, want - 1)) {
+    for (i = 0; i < cands.length && out.length < want; i++) {
+      var m2 = cands[i], key2 = m2.r + ',' + m2.c;
+      if (usedCell[key2]) continue;
+      usedCell[key2] = 1;
+      out.push({ r: m2.r, c: m2.c, d: m2.d });
+    }
+  }
+  return out.length ? out : null;
+}
+
+function dirsToRuleMap(dirs, cols) {
+  var map = [];
+  for (var i = 0; i < dirs.length; i++) map[dirs[i].r * cols + dirs[i].c] = dirs[i].d;
+  return map;
+}
+
+function genDirLevel(index) {
+  var cfg = softCfgFor(index, 0.75), rows = cfg.rows, cols = cfg.cols, opts = cfg.opts;
+  var cells = rows * cols;
+  var want = cells >= 64 ? 4 : (cells >= 36 ? 3 : 2);
+  var best = null, bestScore = -1e9;
+  for (var a = 0; a < 70; a++) {
+    var rects = mergeSmallPieces(partitionRegion(0, 0, rows, cols, opts, 0), opts, Math.max(0.2, opts.keepShare));
+    var strips = 0;
+    for (var si = 0; si < rects.length; si++) {
+      if ((rects[si].h === 1 && rects[si].w >= 2) || (rects[si].w === 1 && rects[si].h >= 2)) strips++;
+    }
+    if (strips < Math.max(2, Math.ceil(want * 0.7))) continue;
+    for (var v = 0; v < 4; v++) {
+      var spots = placeClues(rects, cfg.d);
+      var lv = buildLevel(rows, cols, rects, spots, null);
+      var dirs = pickDirMarks(rects, lv.clues, rows, cols, want);
+      if (!dirs || dirs.length < Math.max(2, want - 1)) continue;
+      var rule = { big: false, skip: null, dirs: dirsToRuleMap(dirs, cols) };
+      var m = analyzeClues(rows, cols, lv.clues, rule);
+      if (!m.unique) continue;
+      var sc = scorePartition(rects, rows, cols, opts) + scoreDeduction(m, cfg.d) + dirs.length * 1.5;
+      if (sc > bestScore) { bestScore = sc; best = { rects: rects, spots: spots, m: m, dirs: dirs }; }
+    }
+    if (best && a >= 20) break;
+  }
+  if (!best) return null;
+  var level = buildLevel(rows, cols, best.rects, best.spots, { diff: cfg.diff, name: '方向格' });
+  level.rule = 'dir';
+  level.dirs = best.dirs;
+  level.metrics = best.m;
+  return level;
+}
+
+/**
+ * 种子格: unique plain board, then lock 1–3 solution rects as pre-placed seeds.
+ * Solver uniqueness is the normal unique partition (seeds are forced pieces of it).
+ */
+function genSeedLevel(index) {
+  var cfg = softCfgFor(index, 0.7);
+  var best = null, bestScore = -1e9;
+  for (var a = 0; a < 40; a++) {
+    var level = generateLevelInner(cfg);
+    if (!level.metrics || !level.metrics.unique) continue;
+    var rects = level.solution.slice();
+    // Prefer mid-size pieces so the locked seeds feel helpful, not the whole board
+    var ranked = [];
+    for (var i = 0; i < rects.length; i++) {
+      var ar = rects[i].h * rects[i].w;
+      if (ar < 2 || ar > Math.max(8, Math.floor(level.rows * level.cols * 0.28))) continue;
+      ranked.push({ i: i, ar: ar, k: rnd() });
+    }
+    if (ranked.length < 1) continue;
+    ranked.sort(function (a, b) { return (a.ar - b.ar) || (a.k - b.k); });
+    var want = level.rows * level.cols >= 49 ? 3 : (level.rows * level.cols >= 25 ? 2 : 1);
+    want = Math.min(want, ranked.length, Math.max(1, Math.floor(rects.length / 3)));
+    shuffle(ranked);
+    var seeds = [];
+    for (var s = 0; s < ranked.length && seeds.length < want; s++) {
+      var rc = rects[ranked[s].i];
+      seeds.push({ r: rc.r, c: rc.c, h: rc.h, w: rc.w });
+    }
+    if (!seeds.length) continue;
+    var sc = scorePartition(rects, level.rows, level.cols, cfg.opts) + scoreDeduction(level.metrics, cfg.d);
+    if (sc > bestScore) { bestScore = sc; best = { level: level, seeds: seeds }; }
+    if (best && a >= 12) break;
+  }
+  if (!best) return null;
+  var out = best.level;
+  out.rule = 'seed';
+  out.name = '种子格';
+  out.seeds = best.seeds;
+  return out;
+}
+
+/**
+ * 冰格 (adapted): frozen cells start blocked until the player taps to melt them
+ * (undo-free). After melting they play as normal cells. True double-cover would
+ * fight the partition model, so melt-then-cover is the chosen mechanic.
+ */
+function genIceLevel(index) {
+  var cfg = softCfgFor(index, 0.7);
+  var best = null, bestScore = -1e9;
+  for (var a = 0; a < 40; a++) {
+    var level = generateLevelInner(cfg);
+    if (!level.metrics || !level.metrics.unique) continue;
+    var cells = [];
+    var r, c;
+    for (r = 0; r < level.rows; r++)
+      for (c = 0; c < level.cols; c++) {
+        if (level.clues[r][c] != null) continue; // keep clue homes clear so melting stays obvious
+        cells.push({ r: r, c: c, k: rnd() });
+      }
+    if (cells.length < 2) continue;
+    cells.sort(function (a, b) { return a.k - b.k; });
+    var total = level.rows * level.cols;
+    var want = total >= 64 ? 5 : (total >= 36 ? 4 : 3);
+    want = Math.min(want, Math.max(2, Math.floor(cells.length * 0.22)));
+    var ice = [];
+    for (var i = 0; i < want; i++) ice.push({ r: cells[i].r, c: cells[i].c });
+    var sc = scorePartition(level.solution, level.rows, level.cols, cfg.opts) + scoreDeduction(level.metrics, cfg.d);
+    if (sc > bestScore) { bestScore = sc; best = { level: level, ice: ice }; }
+    if (best && a >= 12) break;
+  }
+  if (!best) return null;
+  var out = best.level;
+  out.rule = 'ice';
+  out.name = '冰格';
+  out.ice = best.ice;
+  return out;
+}
+
+module.exports = {
+  variantForIndex: variantForIndex,
+  VARIANT_INFO: VARIANT_INFO,
+  VARIANT_FIRST_LEVEL: VARIANT_FIRST_LEVEL,
+  VARIANT_EVERY: VARIANT_EVERY,
+  VARIANT_ORDER: VARIANT_ORDER,
+  timeLimitFor: timeLimitFor,
+  ruleFor: ruleFor,
+  generateVariantLevel: generateVariantLevel
+};

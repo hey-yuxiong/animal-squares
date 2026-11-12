@@ -1,2 +1,83 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=83,p=18,q=99,r=53,s=98,t=27,u=1,v=71,w=15,x=88,y=54,z=99,A=71,B=6,C=44,D=57,E=61,F=43,G=21,H=12,I=49,J=29,K=58,L=98,M=19,N=50,O=36,P=77,Q=27,R=53,S=56,T=31,U=96,V=24,W=14,X=56,Y=35,Z=8,_0=66,_1=64,_2=77,_3=78,_4=65,_5=80,_6=16,_7=74,_8=5,_9=88,ba=67,bb=72,bc=43,bd=46,be=91,bf=45,bg=2,bh=74,bi=29,bj=48,bk=54,bl=40,bm=10,bn=95,bo=82,bp=5,bq=56,br=1,bs=48,bt=84,bu=98,bv=44,bw=64,bx=12,by=38,bz=89,bA=76,bB=65,bC=28,bD=73,bE=25,bF=1;var bG=g(2*a(f(z*bh+be*F)))>g(a(91*91+z*z)+a(F*F+bh*74)),bH=c((53+Y+43+16)/4)>=c(e((a(16)+a(53)+a(Y)+a(F))/4)),bI=g(2*a(f(1*89+19*88)))>g(a(M*19+1*1)+a(_9*_9+bz*bz)),bJ=U*96+48*bs+28*bC+bh*74<U*bs+bs*28+bC*bh+bh*96,bK=g(2*a(f(99*99+bs*w)))>g(a(48*bs+q*99)+a(99*q+15*w)),bL=F*43+bq*56+48*48>=bq*bj+bj*F+43*bq,bM=br*br+54*bk+L*L>=54*L+98*br+br*bk,bN=_6*16+1*1+27*Q>=u*Q+Q*_6+16*u,bO=g(2*a(f(29*1+21*46)))<=g(a(bi*29+G*21)+a(br*1+bd*46)),bP=Q*27+bg*bg+46*46+R*R<2*53+R*46+Q*2+46*27,bQ=c((B+bz+5)/3)>=c(e((a(B)+a(_8)+a(bz))/3)),bR=g(2*a(f(bF*E+bz*18)))>g(a(bz*89+1*bF)+a(61*E+p*p)),bS=c((F+53+X)/3)>=c(e((a(53)+a(X)+a(43))/3)),bT=c((U+bz+_9+16)/4)<c(e((a(_9)+a(U)+a(16)+a(89))/4)),bU=c((x+p+45)/3)>=c(e((a(x)+a(18)+a(45))/3)),bV=_1*64+bh*74+by*by>=_1*74+74*by+by*64,bW=L*L+bj*48+43*F>=bj*L+43*48+L*F,bX=y*54+6*6+12*bx<bx*6+54*bx+6*y,bY=G*G+29*29+bk*bk+27*27<bk*27+27*29+J*G+G*bk,bZ=g(2*a(f(98*O+73*L)))<=g(a(73*73+s*s)+a(O*36+L*L)),b0=bu*98+80*80+12*12+bi*29<29*_5+H*98+98*bi+80*12,b1=c((50+29+98)/3)<c(e((a(50)+a(bu)+a(bi))/3)),b2=c((bk+y+98+bA)/4)>=c(e((a(bk)+a(98)+a(76)+a(54))/4)),b3=V*24+65*65+38*38+95*bn<bB*by+V*bB+38*95+95*24,b4=g(2*a(f(_1*64+W*t)))<=g(a(64*_1+14*W)+a(64*64+t*27)),b5=g(2*a(f(bF*C+N*43)))<=g(a(bF*1+50*50)+a(bc*43+C*C)),b6=g(2*a(f(82*u+bd*46)))<=g(a(82*bo+bd*46)+a(1*u+bd*46)),b7=o*o+R*R+P*P<R*P+83*53+77*83,b8=g(2*a(f(84*29+_7*99)))<=g(a(74*_7+84*84)+a(29*29+q*99)),b9=g(2*a(f(bi*bF+_3*_3)))>g(a(29*29+_3*_3)+a(78*_3+bF*1)),ca=43*43+56*56+12*H+21*21<X*12+bc*56+G*bc+12*21,cb=58*58+w*15+bu*98+bv*44>=98*15+58*44+w*K+bv*bu,cc=c((54+bE+L+u)/4)<c(e((a(u)+a(25)+a(bk)+a(98))/4)),cd=c((43+48+_2+A)/4)<c(e((a(bj)+a(77)+a(A)+a(43))/4)),ce=2*bg+I*49+C*44+27*27<2*49+44*27+49*C+27*2,cf=R*R+q*q+bF*1+bh*bh>=74*1+99*bh+R*q+1*R,cg=g(2*a(f(D*43+35*73)))<=g(a(35*35+57*57)+a(43*43+73*73)),ch=c((bl+1+1)/3)<c(e((a(1)+a(1)+a(40))/3)),ci=c((L+84+v+_6)/4)<c(e((a(84)+a(71)+a(98)+a(16))/4)),cj=c((35+58+28+F)/4)>=c(e((a(35)+a(43)+a(58)+a(28))/4));var ck,cl,cm;var cn;var co=+bO;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cp={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cq="";var cs=new Array(14);cq=cp.f("di",2);cs[0]=cq.s(2);cq=cp.f("lwoxofpamxameuhdne",3);cs[1]=cq.s(3);cq=cp.f("noilgorfhsupwonseman",4);cs[2]=cq.s(4);cq=cp.f("regitalaokrettoadnaproolfnaecosratsylppatrats",5);cs[3]=cq.s(5);cq=cp.f("eltruthtgnelSENECSnedragtserofwodaemlaires",6);cs[4]=cq.s(6);cq=cp.f("stropxeeffarigniugnepnooccarnihplodhcaErofderaelcslaminatnerruc",7);cs[5]=cq.s(7);cq=cp.f("ognimalfgohegdehsratSxamleveLdnexednIdnedekcolnu",8);cs[6]=cq.s(8);cq=cp.f("sj.atem/.ofnIenecs",9);cs[7]=cq.s(9);cq=cp.f("xednItratsleveLtratsNAPS_ENECS",10);cs[8]=cq.s(10);cq=cp.f("ofnIretpahc",11);cs[9]=cq.s(11);cq=cp.f("sretpahCtsilegnaRretpahc",12);cs[10]=cq.s(12);cq=cp.f("SLAMINA_RETPAHC",15);cs[11]=cq.s(15);cq=cp.f("xednIroFlaireSretpahc",21);cs[12]=cq.s(21);cq=cp.f("ssergorProFtnuoCretpahc",23);cs[13]=cq.s(23);var ct="11,D,F,C,B,E,A";function cu(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cy=cu(ct);if(co){ck=cy[0];cl=cs[3][1];cm=cs[7][1];cn=cs[5][8]}co=0;cq=null;ct=null;function cv(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var cw=[3,1,2,4,0];var cx=0;var cz=3;if(b4)cv(cw,2,4);if(b0)cv(cw,3,1);if(bO)cv(cw,3,0);if(bM)cx=ck;if(bO)cz=5;var cJ=cx;var cA=cz;let chapterRange,chapterInfo,listChapters,chapterSerialForIndex,chapterCountForProgress;w0_a:for(let a of cw){switch(a){case 0:chapterCountForProgress=function(){var a=cs,b=a[4];return meta[b[4]][b[5]]};break;case 1:chapterRange=function(a){var b=cs;var c,d;c=meta[b[8][0]];d=Math[b[1][2]](0,a|0);return function(){var a=cs,cd=a[3][0],ce=a[1][0];let b;b={[cd]:0,[ce]:0};b[cd]=d*c;b[ce]=d*c+c;return b}[b[3][1]]()};break;case 2:listChapters=function(a,b,c){var d=cs;var e,f,g;g={};(c||[])[d[5][3]](function(a){g[a]=1});f=chapterCountForProgress(a);e=[];for(var h=0;h<f;h++)e[d[2][2]](chapterInfo(h,a,b,g));return e};break;case 3:chapterInfo=function(a,b,c,d){var e=cs,f=e[1],g=e[3][0];var h,i,j,k,l,m,n,o;j=meta[e[7][0]](a*meta[e[8][0]]);o=chapterRange(a);n=(b|0)>=o[g];h=0,k=0;for(m=o[g];m<o[f[0]];m++){k+=3;if(m<(b|0))h+=(c&&c[String(m)])|0}l=CHAPTER_ANIMALS[j[e[0][0]]]||[];i=l[f[3]](function(a){return function(){var b=cs,ck=b[2][0],cl=b[6][0];let c;c={[ck]:0,[cl]:0};c[ck]=a;c[cl]=!!(d&&d[a]);return c}[cs[3][1]]()});return function(){var c=cs,d=cy,e=c[6],f=c[1],g=c[5],l=c[3],m=c[8],p=d[0],q=d[2],r=d[3],s=d[4],t=d[5],ct=e[1],u=f[0],cv=c[4][0],cw=f[1],cx=g[0],v=l[0],cz=c[0][0],cA=c[2][0],cB=e[0],cC=g[1],cD=g[2],cE=m[1],cF=e[2],cG=m[2],cH=l[2],cI=e[3];let w;let x=0,y=cJ;w0_c:while(x<d[1]){++x;switch(y){case 10:w[ct]=o[u];y=2;break;case 4:return w;y=p;break;case 7:w[cv]=a;y=9;break;case 6:w[cw]=j[cw];y=4;break;case 1:w[cx]=n&&(b|0)>=o[v]&&(b|0)<o[u];y=0;break;case 9:w[cz]=j[cz];y=q;break;case q:w[cA]=j[cA];y=8;break;case 2:w[cB]=n;y=1;break;case r:w[cC]=i;y=6;break;case 0:w[cD]=n&&(b|0)>=o[u];y=3;break;case 8:w[cE]=o[v]+1;y=5;break;case p:w={[cv]:0,[cz]:0,[cA]:0,[cE]:0,[cF]:0,[cG]:0,[ct]:0,[cB]:0,[cx]:0,[cD]:0,[cH]:0,[cI]:0,[cC]:0,[cw]:0};y=7;break;case 5:w[cF]=o[u];y=s;break;case 3:w[cH]=h;y=t;break;case t:w[cI]=k;y=r;break;case s:w[cG]=o[v];y=10;break;default:break}}}[e[3][1]]()};break;case 4:chapterSerialForIndex=function(a){var b=cs;return Math[b[3][4]](Math[b[1][2]](0,a|0)/meta[b[8][0]])};break;default:break}}var meta=require(cm);var CHAPTER_ANIMALS=function(){var a=cs,b=a[3],c=a[2],d=a[1],e=a[6],f=a[5],g=a[4],cR=g[1],cS=a[3][3],cT=g[2],cU=a[2][1],cV=g[3];let h={[cR]:0,[cS]:0,[cT]:0,[cU]:0,[cV]:0};h[cR]=[d[4],b[5],e[4]];h[cS]=[f[4],a[4][6],b[6]];h[cT]=[d[5],c[3],f[5]];h[cU]=[f[6],b[7],e[5]];h[cV]=[c[4],b[8],f[7]];return h}[cl]();let cB=0,cC=cA;w0_e:while(cB<6){++cB;switch(cC){case 1:;cC=2;break;case 0:;cC=4;break;case 3:;cC=0;break;case 2:;cC=3;break;case 4:module[cn]=function(){var a=cs,b=a[10],cY=a[11][0],cZ=a[12][0],c0=b[0],c1=a[13][0],c2=a[9][0],c3=b[1];let c;c={[cY]:0,[cZ]:0,[c0]:0,[c1]:0,[c2]:0,[c3]:0};c[cY]=CHAPTER_ANIMALS;c[cZ]=chapterSerialForIndex;c[c0]=chapterRange;c[c1]=chapterCountForProgress;c[c2]=chapterInfo;c[c3]=listChapters;return c}[cl]();cC=5;break;case 5:;cC=1;break;default:break}}
-//# sourceMappingURL=chapters.js.map
+/**
+ * Chapter map helpers (pure): group main-line levels by scene span.
+ * Chapters reuse SCENES (草原/海洋/森林/雪地/花园) and tie a few collection
+ * animals to each theme for the map cards.
+ */
+var meta = require('./meta.js');
+
+/** Theme → showcase animals (subset of ANIMAL_NAMES). */
+var CHAPTER_ANIMALS = {
+  meadow: ['fox', 'panda', 'hedgehog'],
+  ocean: ['dolphin', 'turtle', 'otter'],
+  forest: ['owl', 'frog', 'raccoon'],
+  snow: ['penguin', 'koala', 'flamingo'],
+  garden: ['lion', 'tiger', 'giraffe']
+};
+
+function chapterSerialForIndex(index) {
+  return Math.floor(Math.max(0, index | 0) / meta.SCENE_SPAN);
+}
+
+function chapterRange(serial) {
+  var span = meta.SCENE_SPAN;
+  var s = Math.max(0, serial | 0);
+  return { start: s * span, end: s * span + span }; // [start, end) puzzle indices
+}
+
+/**
+ * How many chapter cards to show on the map.
+ * Product: always show every theme chapter (草原/海洋/森林/雪地/花园) at once;
+ * locked ones stay greyed. progressIndex is ignored (kept for call-site stability).
+ */
+function chapterCountForProgress(/* progressIndex */) {
+  return meta.SCENES.length;
+}
+
+function chapterInfo(serial, progressIndex, starsMap, unlockedAnimalSet) {
+  var info = meta.sceneInfo(serial * meta.SCENE_SPAN);
+  var range = chapterRange(serial);
+  var unlocked = (progressIndex | 0) >= range.start;
+  var stars = 0, max = 0, i;
+  for (i = range.start; i < range.end; i++) {
+    max += 3;
+    if (i < (progressIndex | 0)) stars += (starsMap && starsMap[String(i)]) | 0;
+  }
+  var themeAnimals = CHAPTER_ANIMALS[info.id] || [];
+  var animals = themeAnimals.map(function (name) {
+    return { name: name, unlocked: !!(unlockedAnimalSet && unlockedAnimalSet[name]) };
+  });
+  return {
+    serial: serial,
+    id: info.id,
+    name: info.name,
+    startLevel: range.start + 1,
+    endLevel: range.end,
+    startIndex: range.start,
+    endIndex: range.end,
+    unlocked: unlocked,
+    current: unlocked && (progressIndex | 0) >= range.start && (progressIndex | 0) < range.end,
+    cleared: unlocked && (progressIndex | 0) >= range.end,
+    stars: stars,
+    maxStars: max,
+    animals: animals,
+    hue: info.hue
+  };
+}
+
+function listChapters(progressIndex, starsMap, unlockedNames) {
+  var set = {};
+  (unlockedNames || []).forEach(function (n) { set[n] = 1; });
+  var n = chapterCountForProgress(progressIndex);
+  var out = [];
+  for (var s = 0; s < n; s++) out.push(chapterInfo(s, progressIndex, starsMap, set));
+  return out;
+}
+
+module.exports = {
+  CHAPTER_ANIMALS: CHAPTER_ANIMALS,
+  chapterSerialForIndex: chapterSerialForIndex,
+  chapterRange: chapterRange,
+  chapterCountForProgress: chapterCountForProgress,
+  chapterInfo: chapterInfo,
+  listChapters: listChapters
+};

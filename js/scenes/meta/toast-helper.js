@@ -1,2 +1,45 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=17,p=18,q=51,r=23,s=27,t=57,u=46,v=68,w=19,x=81,y=26,z=15,A=93,C=3,D=18,E=11,F=89,G=18,H=66,I=29,J=46,K=53,L=92,M=96,N=38,O=2,P=69,Q=14,R=49,S=55,T=31,U=91,V=65,W=47,X=71,Y=65,Z=94,_0=64,_1=78,_2=87,_3=62,_4=21,_5=69,_6=21,_7=23,_8=40,_9=52,ba=26,bb=40,bc=66,bd=70,be=26,bf=83,bg=90,bh=37,bi=65,bj=8,bk=96,bl=81,bm=16,bn=10,bo=79,bp=95,bq=24,br=81,bs=18,bt=82,bu=53,bv=34,bw=37,bx=54,by=97,bz=91,bA=73,bB=29,bC=8,bD=57,bE=17,bF=10,bG=51;var bH=29*bB+40*bb+95*95<29*bp+bb*bB+95*40,bI=S*55+bc*66+94*94+57*t<bc*t+S*Z+94*bc+t*S,bJ=bh*bh+21*21+18*18+78*_1>=_6*37+bh*78+78*18+18*21,bK=g(2*a(f(49*bk+87*E)))<=g(a(49*R+_2*_2)+a(11*11+bk*bk)),bL=bb*40+D*D+C*C+E*E>=18*3+E*40+3*E+bb*18,bM=c((27+bq+38+34)/4)>=c(e((a(27)+a(bv)+a(24)+a(38))/4)),bN=bl*81+40*_8+49*R<_8*49+81*40+49*bl,bO=by*by+65*V+bg*90<by*bg+90*65+V*by,bP=u*46+15*15+bv*34<34*46+u*15+15*bv,bQ=c((24+16+M+D)/4)<c(e((a(24)+a(bm)+a(18)+a(96))/4)),bR=g(2*a(f(3*C+81*18)))>g(a(C*C+x*x)+a(18*18+C*C)),bS=c((bC+_9+_6)/3)>=c(e((a(_6)+a(8)+a(_9))/3)),bT=ba*ba+81*bl+31*T+65*V<V*bl+81*31+ba*V+31*26,bU=c((bu+65+bs+br)/4)<c(e((a(bi)+a(53)+a(18)+a(81))/4)),bV=c((K+_6+_4)/3)>=c(e((a(_6)+a(_4)+a(K))/3)),bW=bF*10+94*94+26*be<bF*26+26*94+Z*bF,bX=g(2*a(f(bx*96+x*x)))<=g(a(x*x+54*54)+a(96*96+81*81)),bY=g(2*a(f(17*P+R*W)))>g(a(R*R+17*17)+a(47*47+69*P)),bZ=c((A+8+27+17)/4)>=c(e((a(A)+a(17)+a(s)+a(8))/4)),b0=21*_4+bl*bl+Z*Z+bw*37>=Z*_4+81*94+bw*bl+21*37,b1=c((P+51+18)/3)>=c(e((a(bG)+a(P)+a(p))/3)),b2=34*34+29*29+_9*_9>=34*bB+_9*bv+29*52,b3=93*A+82*bt+_6*21>=93*_6+82*93+21*bt,b4=g(2*a(f(bd*bw+X*96)))<=g(a(70*70+71*71)+a(96*M+37*bw)),b5=c((78+bc+bv)/3)<c(e((a(_1)+a(34)+a(66))/3)),b6=bk*96+26*ba+66*bc<bc*96+ba*66+96*ba,b7=18*G+bC*bC+11*E<bC*G+18*E+E*8,b8=g(2*a(f(bt*bt+18*N)))>g(a(82*82+G*G)+a(bt*82+38*N)),b9=c((29+J+37)/3)<c(e((a(bw)+a(46)+a(29))/3)),ca=be*26+R*R+17*17+bu*53>=R*26+26*bE+bE*53+bu*49,cb=c((R+78+_0)/3)>=c(e((a(64)+a(_1)+a(R))/3)),cc=65*Y+bC*bC+49*49+Q*Q>=R*8+bC*65+Q*R+Y*Q,cd=g(2*a(f(D*H+68*65)))<=g(a(v*68+D*D)+a(Y*Y+H*H)),ce=g(2*a(f(_9*_9+17*J)))<=g(a(52*_9+bE*17)+a(46*46+52*52)),cf=c((23+66+x+27)/4)<c(e((a(bc)+a(x)+a(_7)+a(s))/4)),cg=c((10+62+95)/3)<c(e((a(62)+a(10)+a(bp))/3)),ch=c((16+bt+55+X)/4)<c(e((a(bt)+a(55)+a(X)+a(bm))/4)),ci=bf*bf+W*47+X*X+bE*17>=71*bE+47*83+17*47+83*71,cj=c((bj+78+by+bq)/4)>=c(e((a(97)+a(78)+a(bq)+a(bj))/4)),ck=23*23+81*81+N*N+91*91<U*23+N*91+81*N+r*br;var cl,B;var cm=+cd;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cn={g:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var co="";var cp=new Array(5);co=cn.g("redner",6);cp[0]=co.s(6);co=cn.g("stropxe",7);cp[1]=co.s(7);co=cn.g("rerednernoitcnuf",8);cp[2]=co.s(8);co=cn.g("tsaoTwohs",9);cp[3]=co.s(9);co=cn.g("tsaoTemaGwohs",13);cp[4]=co.s(13);var cq="2000,A";function cs(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var ct=cs(cq);if(cm){cl=cp[1][0];B=cp[4][0]}cm=0;co=null;cq=null;function showGameToast(a,b,c,d){var e=cp,f=e[2],g=e[0][0],h=e[3][0],i=f[0],j=f[1];if(!b)return false;var k=c!==false;var l=d||ct[0];var m=null;if(a&&a[g]&&typeof a[g][h]===i){m=a[g]}else if(a&&a[j]&&typeof a[j][h]===i){m=a[j]}if(m&&typeof m[h]===i){try{m[h](b,k,l);if(typeof a[g]===i){try{a[g]()}catch(a){}}return true}catch(a){}}if(a&&typeof a[h]===i){try{a[h](b,k,l);if(typeof a[g]===i){try{a[g]()}catch(a){}}return true}catch(a){}}return false}module[cl]={[B]:showGameToast};
-//# sourceMappingURL=toast-helper.js.map
+/**
+ * 统一自绘软气泡 Toast 助手 (Game Soft Toast Helper)
+ * 铁律规范：严禁使用微信原生 wx.showToast 黑色大方块弹窗！
+ * 所有轻提示必须使用游戏自绘 Canvas 软气泡（默认紫色药丸胶囊 soft=true）。
+ */
+
+function showGameToast(G, title, isSoft, duration) {
+  if (!title) return false;
+  var soft = (isSoft !== false); // 默认均为软气泡风格
+  var d = duration || 2000;
+
+  var r = null;
+  if (G && G.render && typeof G.render.showToast === 'function') {
+    r = G.render;
+  } else if (G && G.renderer && typeof G.renderer.showToast === 'function') {
+    r = G.renderer;
+  }
+
+  if (r && typeof r.showToast === 'function') {
+    try {
+      r.showToast(title, soft, d);
+      if (typeof G.render === 'function') {
+        try { G.render(); } catch (e) {}
+      }
+      return true;
+    } catch (e) {}
+  }
+
+  if (G && typeof G.showToast === 'function') {
+    try {
+      G.showToast(title, soft, d);
+      if (typeof G.render === 'function') {
+        try { G.render(); } catch (e) {}
+      }
+      return true;
+    } catch (e) {}
+  }
+
+  // 严禁调用原生 wx.showToast
+  return false;
+}
+
+module.exports = {
+  showGameToast: showGameToast
+};

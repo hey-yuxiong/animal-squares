@@ -1,2 +1,82 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=11,p=20,q=95,r=15,s=88,t=83,u=35,v=55,w=48,x=14,y=65,z=82,A=5,B=24,C=73,D=53,E=17,F=83,G=61,H=17,I=60,J=45,K=5,L=16,M=22,N=59,O=70,P=2,Q=89,R=76,S=14,T=84,U=65,V=66,W=92,X=71,Y=17,Z=13,_0=27,_1=85,_2=45,_3=41,_4=36,_5=43,_6=89,_7=49,_8=42,_9=66,ba=11,bb=95,bc=2,bd=63,be=51,bf=36,bg=4,bh=65,bi=95,bj=32,bk=52,bl=28,bm=39,bn=88,bo=63,bp=10,bq=50,br=84,bs=43,bt=7,bu=31,bv=67,bw=28,bx=81,by=82,bz=12,bA=82,bB=86,bC=39,bD=64,bE=1,bF=50;var bG=16*16+49*_7+y*y+bh*bh>=49*65+L*_7+y*bh+bh*L,bH=c((5+89+bu)/3)<c(e((a(89)+a(5)+a(31))/3)),bI=c((bt+59+B)/3)>=c(e((a(7)+a(24)+a(59))/3)),bJ=c((66+39+u)/3)<c(e((a(35)+a(66)+a(bC))/3)),bK=g(2*a(f(4*F+bo*5)))<=g(a(4*bg+63*63)+a(83*F+K*K)),bL=c((J+16+by+89)/4)<c(e((a(45)+a(Q)+a(L)+a(by))/4)),bM=H*H+41*41+bB*86+85*85<17*41+_1*86+41*_1+86*17,bN=c((82+bz+bd+_6)/4)<c(e((a(12)+a(82)+a(63)+a(_6))/4)),bO=c((11+bF+bD)/3)>=c(e((a(64)+a(50)+a(11))/3)),bP=bp*10+bj*bj+39*bC+I*I>=60*bp+bC*60+32*39+10*32,bQ=53*53+t*t+84*84+35*35>=D*35+T*53+35*t+83*84,bR=c((bt+1+T)/3)<c(e((a(1)+a(bt)+a(T))/3)),bS=g(2*a(f(R*12+u*95)))>g(a(R*76+35*u)+a(95*95+12*bz)),bT=51*51+_7*_7+_5*_5>=_5*_7+be*_5+_7*51,bU=c((bl+95+73)/3)<c(e((a(C)+a(bb)+a(28))/3)),bV=g(2*a(f(bo*48+_8*_4)))>g(a(_8*42+63*63)+a(_4*36+48*48)),bW=bu*31+71*71+24*24+y*y>=31*24+65*bu+71*y+B*X,bX=F*83+76*76+_9*_9>=66*F+76*66+83*76,bY=g(2*a(f(53*82+20*bx)))<=g(a(D*53+p*20)+a(82*by+81*bx)),bZ=g(2*a(f(39*82+K*K)))>g(a(39*bm+5*K)+a(82*bA+5*K)),b0=32*bj+bo*63+17*E>=bo*32+17*bo+bj*17,b1=c((bf+7+60+11)/4)<c(e((a(36)+a(11)+a(bt)+a(60))/4)),b2=64*bD+be*be+53*D+S*S>=be*D+53*64+bD*14+S*51,b3=R*R+L*L+36*36>=bf*76+R*L+L*36,b4=g(2*a(f(bz*14+w*48)))<=g(a(12*12+w*48)+a(S*14+w*48)),b5=c((V+2+7+r)/4)>=c(e((a(bt)+a(15)+a(V)+a(bc))/4)),b6=c((A+o+S)/3)<c(e((a(o)+a(S)+a(A))/3)),b7=S*14+bt*7+by*82+A*A>=5*7+bt*14+by*A+S*by,b8=c((bA+bn+84)/3)>=c(e((a(bA)+a(84)+a(88))/3)),b9=C*C+S*14+bw*28<S*bw+bw*73+C*S,ca=c((bB+_4+p+bf)/4)<c(e((a(p)+a(bf)+a(_4)+a(86))/4)),cb=g(2*a(f(bx*bm+28*28)))>g(a(bx*81+28*28)+a(bm*39+bl*bl)),cc=W*92+w*w+45*45<J*w+W*J+w*W,cd=Z*13+88*s+82*82+bD*bD>=13*88+64*13+by*64+s*82,ce=g(2*a(f(ba*bt+53*D)))>g(a(ba*11+D*D)+a(7*7+53*53)),cf=c((_7+83+70)/3)<c(e((a(49)+a(F)+a(70))/3)),cg=24*B+42*42+2*2>=2*24+_8*bc+B*_8,ch=g(2*a(f(27*p+N*N)))<=g(a(59*N+27*27)+a(59*N+p*p)),ci=c((36+92+83)/3)<c(e((a(W)+a(t)+a(36))/3)),cj=82*z+K*K+88*88<K*82+82*88+bn*K;var ck,cl,cm,cn,co,cp,cq,cs,ct;var cu=+bK,cv=+bK;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cw={e:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cx="";var cy=new Array(19);cx=cw.e("niw",3);cy[0]=cx.s(3);cx=cw.e("emohgardedommorfedafdnikyalp",4);cy[1]=cx.s(4);cx=cw.e("ladomyliadetatsylppa",5);cy[2]=cx.s(5);cx=cw.e("slevelrednerdevlosneercs",6);cy[3]=cx.s(6);cx=cw.e("detratsstropxeemoclew",7);cy[4]=cx.s(7);cx=cw.e("sgnittesmgBtrats",8);cy[5]=cx.s(8);cx=cw.e("yalPevaelemaGtratsladoMnepo",9);cy[6]=cx.s(9);cx=cw.e("pUetagivanyliaDtratssleveLwohselzzuPdaoledaraPpotsnruteRyalp",10);cy[7]=cx.s(10);cx=cw.e("emocleWwohssreldnaHtihoiduAerusnexednIelzzup",11);cy[8]=cx.s(11);cx=cw.e("sretpahCwohs",12);cy[9]=cx.s(12);cx=cw.e("dedraweRhctawhctaw_emoclewofnIstniHnepostnih_emoclewyliad_emoclewtrats_emoclewxednIssergorpnooSknaBhsulf",13);cy[10]=cx.s(13);cx=cw.e("ratava_emoclewslevel_emoclewnoitcelloCwohs",14);cy[11]=cx.s(14);cx=cw.e("draoBerotseRyrtkcolCyliaDesuaptsaoTenecSebyamnoitisnarTnigeb",15);cy[12]=cx.s(15);cx=cw.e("sgnittes_emoclewsj.xedni/eroc/..",16);cy[13]=cx.s(16);cx=cw.e("ssergorPdraoBevas",17);cy[14]=cx.s(17);cx=cw.e("noitcelloc_emoclewntBofnIresUyortsed",18);cy[15]=cx.s(18);cx=cw.e("sj.oidua/mroftalp/..",20);cy[16]=cx.s(20);cx=cw.e("xednIroFlaireSretpahc",21);cy[17]=cx.s(21);cx=cw.e("ezirohtuAratavAtseuqer",22);cy[18]=cx.s(22);var cz="undefined,";function cA(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cB=cA(cz);if(cu){ck=cy[16][0];cl=cy[13][0];cm=cy[4][1];cn=cy[15][0];co=cy[14][0];cp=cq="";cs=cy[7][4];ct=cy[6][0]}if(cu&&b6){cq+=cn}if(cu&&bY){cp="playReturn"}if(cu&&cb){cp+=ct}if(cu&&cc){cp+=co}cu=0;cx=null;cz=null;var audio=require(ck);var logic=require(cl);module[cm]=function a(a){if(cv&&bI){cq="screen"}if(cv&&bZ){cq+=cs}cv=0;var b=cy,c=b[12],d=b[15],e=b[10],f=b[8],g=b[11],h=b[6];var i=a[c[0]],j=a[d[0]],k=a[e[0]],l=a[b[7][2]],m=a[c[1]],n=a[c[2]],o=a[e[1]],p=a[b[3][2]],q=a[b[14][0]],r=a[b[2][1]],s=a[c[3]];function t(a){var b=cy,c=b[1],d=b[4];r[cp]=a&&a[c[3]]||d[0];r[d[2]]=true;audio[b[8][1]]();audio[b[5][0]]();j();i({[c[1]]:c[2],[b[2][0]]:function(){if(!s())l(o());r[cq]=cy[1][0];m()}})}function u(){var a=cy,b=a[1],c=a[2];if((r[cq]===b[0]||r[cq]===a[0][0])&&!r[a[3][1]]){if(r[b[4]]===c[2])n();q()}p[a[7][1]]();i({[b[1]]:b[2],[c[0]]:function(){var a=cy,b=a[4][0];r[cq]=b;r[a[2][3]]=null;r[a[1][5]]=null;r[cp]=b;k()}})}function v(b){var c=cy,d=c[3],e=c[7],f=c[1][0],g=c[8][0];if(b===d[3]){if((r[cq]===f||r[cq]===c[0][0])&&!r[d[1]]){q()}p[e[1]]();var h=r[g]!=null?r[g]:0;a[e[3]](f,logic[c[17][0]](h));k();return}u()}var w=a[f[2]];w[e[2]]=function(){t()};w[e[3]]=function(){a[cy[7][4]]()};w[e[4]]=function(){a[cy[10][5]]()};w[e[6]]=function(){a[cy[10][7]]()};w[b[13][1]]=function(){var b=cy;a[b[6][0]](b[5][1])};w[d[1]]=function(){var b=cy;a[b[11][0]](b[4][0])};w[g[1]]=function(){var b=cy;a[b[9][0]](b[4][0])};w[g[2]]=function(){a[cy[18][0]]()};w[b[1][6]]=function(){a[cy[7][5]]()};a[f[3]]=u;a[h[1]]=t;a[h[2]]=v};
-//# sourceMappingURL=home.js.map
+/**
+ * Home (welcome) scene: start game, return home.
+ * (Split out of the former js/main.js createGame closure; code unchanged.)
+ */
+var audio = require('../platform/audio.js');
+var logic = require('../core/index.js');
+
+module.exports = function install(G) {
+  var beginTransition = G.beginTransition, destroyUserInfoBtn = G.destroyUserInfoBtn,
+      flushBankSoon = G.flushBankSoon, loadPuzzle = G.loadPuzzle,
+      maybeSceneToast = G.maybeSceneToast, pauseDailyClock = G.pauseDailyClock,
+      progressIndex = G.progressIndex, render = G.render, saveBoardProgress = G.saveBoardProgress,
+      state = G.state, tryRestoreBoard = G.tryRestoreBoard;
+
+  function startGame(opts) {
+    // opts.from: 'welcome' (default) | 'levels' — drives layered back from the play home button
+    state.playReturn = (opts && opts.from) || 'welcome';
+    state.started = true;
+    audio.ensureAudio();
+    audio.startBgm();
+    destroyUserInfoBtn();
+    beginTransition({
+      kind: 'fade',
+      apply: function () {
+        if (!tryRestoreBoard()) loadPuzzle(progressIndex());
+        state.screen = 'play';
+        maybeSceneToast();
+      }
+    });
+  }
+
+  function showWelcome() {
+    if ((state.screen === 'play' || state.screen === 'win') && !state.solved) {
+      if (state.mode === 'daily') pauseDailyClock();
+      saveBoardProgress();
+    }
+    render.stopParade();
+    beginTransition({
+      kind: 'fade',
+      apply: function () {
+        state.screen = 'welcome';
+        state.modal = null;
+        state.drag = null;
+        state.playReturn = 'welcome';
+        // Auth button synced in draw loop over mascot only
+        flushBankSoon();
+      }
+    });
+  }
+
+  /** Leave the play / win page toward `target` from scenes/nav.js ('levels' | 'welcome'). */
+  function leavePlay(target) {
+    if (target === 'levels') {
+      if ((state.screen === 'play' || state.screen === 'win') && !state.solved) {
+        saveBoardProgress();
+      }
+      render.stopParade();
+      var idx = state.puzzleIndex != null ? state.puzzleIndex : 0;
+      G.showLevels('play', logic.chapterSerialForIndex(idx));
+      flushBankSoon();
+      return;
+    }
+    showWelcome();
+  }
+
+  /* ---- taps: home ---- */
+  var on = G.hitHandlers;
+  on.welcome_start = function () { startGame(); };
+  on.welcome_daily = function () { G.startDaily(); };
+  on.welcome_hints = function () { G.openHintsInfo(); };
+  on.welcome_watch = function () { G.watchRewarded(); };
+  on.welcome_settings = function () { G.openModal('settings'); };
+  on.welcome_collection = function () { G.showCollection('welcome'); };
+  on.welcome_levels = function () { G.showChapters('welcome'); };
+  on.welcome_avatar = function () { G.requestAvatarAuthorize(); };
+  on.home = function () { G.navigateUp(); };
+
+
+  G.showWelcome = showWelcome;
+  G.startGame = startGame;
+  G.leavePlay = leavePlay;
+};

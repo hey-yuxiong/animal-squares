@@ -1,2 +1,32 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=15,p=5,q=73,r=92,s=21,t=70,u=47,v=67,w=5,x=63,A=97,C=74,D=18,E=8,F=18,G=53,H=82,I=26,J=41,K=6,L=45,M=48,N=29,O=16,P=69,Q=98,R=90,S=79,T=43,U=81,V=31,W=93,X=81,Y=66,Z=67,_0=84,_1=54,_2=98,_3=59,_4=17,_5=75,_6=98,_7=80,_8=55,_9=43,ba=13,bb=94,bc=69,bd=98,be=87,bf=31,bg=55,bh=40,bi=19,bj=80,bk=32,bl=98,bm=78,bn=46,bo=8,bp=47,bq=38,br=5,bs=19,bt=87,bu=66,bv=70,bw=5,bx=52,by=34,bz=73,bA=87,bB=11,bC=34,bD=54,bE=8,bF=55,bG=45,bH=41,bI=37;var bJ=c((_7+_2+bE)/3)<c(e((a(_2)+a(bE)+a(80))/3)),bK=g(2*a(f(45*84+o*bm)))<=g(a(45*L+15*o)+a(84*84+78*78)),bL=c((13+w+_6+J)/4)<c(e((a(13)+a(41)+a(98)+a(w))/4)),bM=g(2*a(f(_8*_8+5*75)))<=g(a(55*_8+5*br)+a(55*_8+_5*75)),bN=c((X+21+48)/3)>=c(e((a(M)+a(21)+a(81))/3)),bO=g(2*a(f(x*66+bl*21)))>g(a(x*x+98*98)+a(21*21+66*66)),bP=c((bm+L+69+45)/4)>=c(e((a(L)+a(78)+a(P)+a(bG))/4)),bQ=g(2*a(f(X*45+98*bq)))<=g(a(_6*_6+81*X)+a(bG*45+38*bq)),bR=c((52+M+66+A)/4)<c(e((a(66)+a(52)+a(48)+a(97))/4)),bS=40*bh+78*bm+37*bI>=37*40+bm*37+bh*bm,bT=c((80+15+_4)/3)<c(e((a(15)+a(17)+a(_7))/3)),bU=70*70+34*34+6*K<K*70+t*by+by*6,bV=G*53+bw*bw+70*70>=53*70+bw*G+70*bw,bW=c((_4+bc+bu+bx)/4)>=c(e((a(66)+a(17)+a(bx)+a(69))/4)),bX=97*97+_2*98+I*26+43*43>=A*T+98*I+I*97+43*98,bY=66*66+16*O+94*94+34*by<16*Y+34*16+Y*94+bb*34,bZ=c((Q+92+bz)/3)<c(e((a(bz)+a(r)+a(Q))/3)),b0=c((8+_7+t+19)/4)<c(e((a(_7)+a(bs)+a(bo)+a(t))/4)),b1=bC*bC+41*41+U*81>=U*bC+34*bH+41*U,b2=c((bC+47+41+80)/4)>=c(e((a(34)+a(41)+a(80)+a(47))/4)),b3=bp*bp+87*87+X*81+M*48<87*81+48*bp+bp*be+X*M,b4=c((93+55+H+5)/4)>=c(e((a(_8)+a(H)+a(93)+a(bw))/4)),b5=g(2*a(f(98*90+15*87)))>g(a(15*15+98*bd)+a(90*R+bA*bA)),b6=8*8+_0*_0+98*_2+18*F>=18*_2+_0*E+E*18+_2*84,b7=8*8+Y*Y+bx*bx+67*67>=Y*8+67*Y+bx*67+8*52,b8=c((D+v+73+u)/4)>=c(e((a(18)+a(u)+a(67)+a(73))/4)),b9=73*73+32*32+K*6+78*bm>=bk*K+K*73+73*bm+78*bk,ca=g(2*a(f(47*bw+bt*73)))<=g(a(47*bp+bt*87)+a(q*q+5*bw)),cb=I*I+98*bl+bF*55<55*26+I*98+bl*bF,cc=5*5+41*bH+13*ba+bf*31<bf*13+p*41+13*5+bH*bf,cd=41*41+bB*11+be*be+bt*bt<87*bH+87*bt+11*87+bH*bB,ce=g(2*a(f(66*bG+_5*16)))<=g(a(_5*_5+Y*66)+a(bG*45+16*16)),cf=29*N+38*38+19*bi<29*38+19*29+bq*bi,cg=g(2*a(f(bm*78+18*26)))>g(a(bm*bm+18*F)+a(26*I+bm*bm)),ch=16*16+34*34+I*I<26*34+O*26+by*16,ci=g(2*a(f(bh*40+ba*q)))<=g(a(40*bh+ba*ba)+a(73*73+40*bh)),cj=g(2*a(f(5*Y+o*o)))>g(a(br*5+15*15)+a(66*66+o*15)),ck=_2*_2+5*5+_5*_5<bw*_2+_2*_5+_5*5,cl=c((A+bh+_5)/3)<c(e((a(97)+a(bh)+a(_5))/3)),cm=c((_0+x+8+br)/4)>=c(e((a(84)+a(bo)+a(br)+a(x))/4));var cn,co,cp,cq,cs,ct,cu,y,z,B;var cv=+b9;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cw={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cx="";var cy=new Array(11);cx=cw.f("etats",5);cy[0]=cx.s(5);cx=cw.f("stropxe",7);cy[1]=cx.s(7);cx=cw.f("retnEyalPnosreldnaHtih",11);cy[2]=cx.s(11);cx=cw.f("stiarTnoinapmoc",15);cy[3]=cx.s(15);cx=cw.f("eceiPyloPecalPotua",18);cy[4]=cx.s(18);cx=cw.f("sreldnaHtniHretsiger",20);cy[5]=cx.s(20);cx=cw.f("sreldnaHtsehCretsigersj.stiart-noinapmoc/.",21);cy[6]=cx.s(21);cx=cw.f("sreldnaHeucseRretsigersreldnaHcitpaHretsigersreldnaHeviveRretsiger",22);cy[7]=cx.s(22);cx=cw.f("sj.reldnah-tnih/sreldnah/.",26);cy[8]=cx.s(26);cx=cw.f("sj.sreldnah-tsehc/sreldnah/.",28);cy[9]=cx.s(28);cx=cw.f("sj.ecalp-otua-ylop/sreldnah/.sj.sreldnah-citpah/sreldnah/.sj.sreldnah-eviver/sreldnah/.",29);cy[10]=cx.s(29);var cz="undefined,";function cA(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cB=cA(cz);if(cv){cn=cy[9][0];co=cy[8][0];cp=cy[10][0];cq=cy[10][1];cs=cy[10][2];ct=cy[6][0];cu=cy[1][0];y=cy[7][2];z=cy[4][0];B=cy[3][0]}cv=0;cx=null;cz=null;var chestHandlers=require(cn);var hintHandlers=require(co);var reviveHandlers=require(cp);var hapticHandlers=require(cq);var polyAutoPlace=require(cs);var companionTraits=require(ct);function registerRescueHandlers(a){var b=cy,c=b[2],d=b[7],e=b[0][0];if(!a||!a[c[0]])return;chestHandlers[b[6][1]](a);hintHandlers[b[5][0]](a);reviveHandlers[d[0]](a);hapticHandlers[d[1]](a);if(a[e]){try{companionTraits[c[1]](a,a[e])}catch(a){}}}module[cu]={[y]:registerRescueHandlers,[z]:polyAutoPlace[z],[B]:companionTraits};
-//# sourceMappingURL=rescue-handlers.js.map
+/**
+ * 局内挽救与功能整合 Facade 门面层
+ * 职责：组装各单一职责原子处理器，保持 100% 接口向下兼容
+ */
+
+var chestHandlers = require('./handlers/chest-handlers.js');
+var hintHandlers = require('./handlers/hint-handler.js');
+var reviveHandlers = require('./handlers/revive-handlers.js');
+var hapticHandlers = require('./handlers/haptic-handlers.js');
+var polyAutoPlace = require('./handlers/poly-auto-place.js');
+var companionTraits = require('./companion-traits.js');
+
+function registerRescueHandlers(G) {
+  if (!G || !G.hitHandlers) return;
+  chestHandlers.registerChestHandlers(G);
+  hintHandlers.registerHintHandlers(G);
+  reviveHandlers.registerReviveHandlers(G);
+  hapticHandlers.registerHapticHandlers(G);
+
+  // 挂载伙伴特质钩子
+  if (G.state) {
+    try {
+      companionTraits.onPlayEnter(G, G.state);
+    } catch (e) {}
+  }
+}
+
+module.exports = {
+  registerRescueHandlers: registerRescueHandlers,
+  autoPlacePolyPiece: polyAutoPlace.autoPlacePolyPiece,
+  companionTraits: companionTraits
+};

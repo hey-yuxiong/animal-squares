@@ -1,2 +1,287 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=71,p=65,q=75,r=62,s=99,t=51,u=44,v=63,w=42,x=22,y=51,z=40,A=72,B=73,C=91,D=69,E=51,F=62,G=82,H=89,I=91,J=93,K=23,L=94,M=88,N=58,O=50,P=34,Q=11,R=15,S=83,T=98,U=9,V=66,W=78,X=82,Y=39,Z=57,_0=66,_1=78,_2=65,_3=15,_4=3,_5=24,_6=1,_7=26,_8=2,_9=29,ba=69,bb=87,bc=32,bd=81,be=9,bf=79,bg=32,bh=39,bi=97,bj=79,bk=46,bl=46,bm=13,bn=45,bo=29,bp=74,bq=42,br=34,bs=36,bt=57,bu=73,bv=9,bw=40,bx=11,by=22,bz=13,bA=8,bB=95,bC=45,bD=99,bE=5,bF=2;var bG=bA*bA+34*br+T*T>=br*8+8*T+T*34,bH=s*s+45*bn+65*65+bi*97>=bi*s+65*97+45*p+s*bn,bI=24*_5+bb*bb+32*bg>=32*_5+bb*32+24*87,bJ=8*8+q*q+5*bE+63*63<63*75+bE*8+bA*v+q*bE,bK=50*50+U*9+X*X>=X*O+50*9+U*82,bL=bs*36+bn*bn+p*p<36*p+45*36+65*bn,bM=c((be+o+W+11)/4)>=c(e((a(W)+a(bx)+a(9)+a(71))/4)),bN=c((13+29+81+57)/4)<c(e((a(bz)+a(_9)+a(bd)+a(Z))/4)),bO=99*bD+65*p+79*bj<bD*bj+p*99+79*65,bP=c((9+15+_5)/3)<c(e((a(be)+a(24)+a(15))/3)),bQ=R*15+X*X+t*51>=t*X+15*t+82*15,bR=bf*bf+45*45+bm*13+32*32>=bm*bf+45*13+79*bc+32*45,bS=D*69+_5*_5+29*_9+39*Y<Y*69+69*_9+24*39+29*24,bT=g(2*a(f(J*v+69*69)))<=g(a(69*ba+J*J)+a(69*ba+v*63)),bU=39*39+P*P+97*97<P*Y+bi*P+Y*97,bV=_4*3+97*bi+bt*bt+Q*11<3*57+Q*97+bt*Q+97*3,bW=V*66+78*_1+bt*bt<66*bt+bt*78+78*V,bX=c((y+bb+34)/3)<c(e((a(51)+a(34)+a(87))/3)),bY=c((71+22+45)/3)<c(e((a(71)+a(bn)+a(x))/3)),bZ=79*bf+15*15+X*X<X*R+R*bf+79*X,b0=g(2*a(f(bj*R+11*W)))<=g(a(11*Q+bj*bj)+a(78*W+R*15)),b1=g(2*a(f(65*34+_0*o)))<=g(a(65*65+_0*66)+a(71*o+P*34)),b2=bq*bq+13*bz+73*bu+V*66>=73*bq+42*bz+bz*66+66*73,b3=g(2*a(f(L*45+Z*y)))>g(a(57*57+L*L)+a(51*y+bn*bn)),b4=c((94+bz+X+q)/4)>=c(e((a(X)+a(94)+a(q)+a(13))/4)),b5=c((89+bf+40)/3)<c(e((a(bf)+a(89)+a(z))/3)),b6=c((51+_4+bt)/3)>=c(e((a(bt)+a(t)+a(_4))/3)),b7=w*42+5*bE+bA*8+N*N>=42*58+N*bA+bA*bE+bE*42,b8=bx*bx+p*65+J*93+s*s>=11*J+s*bx+J*65+p*s,b9=Y*Y+45*45+66*66>=66*Y+Y*bC+bC*V,ca=c((X+_2+bd+bo)/4)>=c(e((a(bo)+a(bd)+a(X)+a(_2))/4)),cb=bd*bd+bs*36+95*bB<81*bs+95*bd+36*95,cc=g(2*a(f(_4*69+46*46)))>g(a(bk*bk+3*3)+a(46*bk+69*69)),cd=c((br+51+p)/3)>=c(e((a(34)+a(t)+a(p))/3)),ce=15*_3+65*65+ba*69+x*x<69*15+_3*22+_2*ba+22*_2,cf=bl*bl+_5*24+15*15<46*15+15*24+_5*46,cg=c((H+82+73+62)/4)>=c(e((a(73)+a(H)+a(G)+a(62))/4)),ch=51*51+Q*11+I*I>=91*11+11*51+E*91,ci=g(2*a(f(bh*bh+_5*89)))>g(a(39*39+24*24)+a(39*bh+H*H)),cj=c((91+24+_3)/3)<c(e((a(C)+a(24)+a(_3))/3));var ck,cl,cm,cn,co,cp,cq,cs,ct,cu,cv,cw,cx,cy,cz,cA;var cB,cC;var cD;var dS,dU,cE,cF,cG;var cH;var cI=+!bS;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cJ={j:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cK="";var cL=new Array(18);cK=cJ.j("smIP星 ta关过yaxaxvyv",2);cL[0]=cK.s(2);cK=cJ.j("玩续继006 · 时限不 时用 误失cra关一下 /  存库 过再sbaxampagnimxtcpot007",3);cL[1]=cK.s(3);cK=cJ.j("ydob!了棒太ngisnioj示提了用× 击连tfellaet+ 关 + 示提关选回返次一玩再tsebdnikEPYT 过连已evasllifdaelemanhsupksattnof",4);cL[2]=cK.s(4);cK=cJ.j("关一下续继stnih 满已示提 绩成佳最teehsynihshtdiwynnuselacsecilssrats",5);cL[3]=cK.s(5);cK=cJ.j("tacnocgBwarddetnihekorts成完务任名点deppacyalperSROLOCredneRXhsaelretlifelddimegnaroretnecmodnarhsauqshtgnel",6);cL[4]=cK.s(6);cK=cJ.j("yramirptAsratsA6A48E#elffuhsdexalerFFFFFF#01A70B#deraelcabgRxehtnoFtiffOxednierotsernoitpac",7);cL[5]=cK.s(7);cK=cJ.j("ittefnocsekatsim示提次 2 领再devorpmicepStnofobmoCxamtniaFknitxen_niwwoNstnihpeeDlaetPAC_TNIHdetuMknissergorpremiTpohtxeTllif",8);cL[6]=cK.s(8);cK=cJ.j("etalsnartdneirFwenhtdiWenilhtaPnigebtfoSynnusdnuoRllifyrter_niwyradnoces啦多更星星！录纪新elbuoDnacmircSwarddoirePpohleVhsauqselytSllifngilAtxetepytotorp",9);cL[7]=cK.s(9);cK=cJ.j("nworCward_sgmIlaminaelaniFwardedaraPpotstfoSegnaroelbuod_niwslevel_niwhtdiWpupopdeniaGtnihpeeDegnaronoitisnartnottuBward",10);cL[8]=cK.s(10);cK=cJ.j("edaraPtratselytSekortstxeTerusaemwoRratSwardhtdiWekorts",11);cL[9]=cK.s(11);cK=cJ.j("ittefnoCwardedaraPetadpu！啦家安都们物动，了棒太SEMAN_LAMINAeniLstatSniwseidoBedarapenilesaBtxet",12);cL[10]=cK.s(12);cK=cJ.j("fires-snas xp啦祝庆来们物动小 · 关 伴伙新下收玩续继 · 关 senoZtiHraelccsiDkcehCwarddraCpupoPwarddemialCelbuodgninnuRedarap",13);cL[11]=cK.s(13);cK=cJ.j("noitaruDtamrofyalrevOniWwardsj.emeht/iu/..",14);cL[12]=cK.s(14);cK=cJ.j("eunitnoc_elaniftxeTrekcitSllifSLAMINA_CISSALCeniLksaTniWward",15);cL[13]=cK.s(15);cK=cJ.j("YREVE_RAELC_TNIHsj.xedni/eroc/..",16);cL[14]=cK.s(16);cK=cJ.j("DRAWER_RAELC_TNIHsj.reredner/iu/..",17);cL[15]=cK.s(17);cK=cJ.j("rekcitSlaminAward_",18);cL[16]=cK.s(18);cK=cJ.j("星 3 第拿可玩重 · 成完未务任名点",19);cL[17]=cK.s(19);var cM="12,M,!,S,C0,Dq,C[,O,c,K,|,H,BY,B4,E,s,k,A,`,CI,?,I,G,BI,Bq,B),q,i,e,B;,Q,Cc,K),C),),Y,R6,C,r,W,g,[,F,BU,4,o";function cN(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cO=cN(cM);if(cI){ck=cL[14][0];cl=cL[15][0];cm=cL[4][8];cn=cL[12][0];co=cL[10][3];cp=cL[13][1];cq=cL[4][9];cs=cL[13][2];ct=cL[6][10];cu=cL[2][8];cv=cL[5][3];cw=cL[5][4];cx=cL[7][0];cy=cL[12][1];cz="W";cA="H";cB=cL[10][2];cC=cL[13][0];cD=cL[9][4];dS="x";dU="y";cE=cL[8][8];cF=cL[10][5];cG=cL[8][9];cH="🐾"}cI=0;cK=null;cM=null;var logic=require(ck);var Render=require(cl)[cm];var ANIMAL_NAMES=require(cn)[co];var CLASSIC_ANIMALS=require(cn)[cp];var COLORS=require(cn)[cq];var fillStickerText=require(cn)[cs];var fontSpec=require(cn)[ct];var TYPE=require(cn)[cu];var fitFont=require(cn)[cv];var hexRgba=require(cn)[cw];Render[cx][cy]=function(a,b){var c=cL,d=cO,e=c[1],f=c[8],g=c[2],h=c[3],i=c[6],j=c[7],k=c[4],l=c[11],m=c[0],n=c[9],o=c[5],p=c[10],q=d[0],r=d[7],s=d[8],t=d[13],u=d[15],v=d[16],w=d[21],x=f[1],y=i[2],z=e[3],A=h[0],B=g[1],C=h[3],D=j[1],E=k[3],F=p[0],G=e[1],H=g[0],I=e[0],J=f[2],K=j[2],L=p[2],M=c[5][0],N=i[0],O=f[0],P=k[4],Q=f[3],R=i[4],S=i[6],T=i[7];var U=this[e[2]],V=this[cz],W=this[cA];a=a||{};b=b||{};var X=0;var Y=.42;if(this[x]&&this[x][g[9]]===h[6]){var Z=this[x][y]!=null?this[x][y]:1;X=(1-Z)*q;Y=.42*Z}this[j[5]](Math[z](1,Y/.42));var _0=!!a[k[10]];var _1=!_0&&!!a[j[6]]&&!a[l[1]];var _2=a[A]!=null;var _3=_2&&(a[B]===true||a[B]===false);var _4=_2?d[1]+(_3?d[2]:0):0;var _5=this[f[4]]();var _6=(_0?d[3]:_1?d[4]:d[5])+_4;var _7=(V-_5)/2;var _8=(W-_6)/2+X;this[l[2]](_7,_8,_5,_6,d[6],COLORS[C]);U[D]=E;U[F]=G;U[H]=fontSpec(r,I);fillStickerText(U,m[4],V/2,_8+s,{[e[4]]:4,[n[0]]:9,[g[5]]:COLORS[J]});var _9=_8+s;if(_2){this[n[1]](V/2,_8+d[9],a[A],d[10],a[m[5]]||0);U[D]=E;U[F]=G;U[K]=COLORS[i[3]];fitFont(U,this[L](a),TYPE[M],I,_5-r);U[N](this[L](a),V/2,_8+d[11]);if(_3)this[c[13][0]](a[B],V/2,_8+d[12],_5-r);_9+=_4}var ba=_0?a[i[11]]?j[7]:h[7]+(a[g[10]]|0)+m[6]:c[10][4];U[K]=COLORS[J];U[H]=fontSpec(t,I);U[F]=G;U[N](ba,V/2,_9+d[14]);if(_0){var bb=(_5-u-v)/2;var bc=_9+d[17];this[O](_7+q,bc,bb,u,g[11],j[8],j[9]);this[O](_7+q+bb+v,bc,bb,u,g[12],P,f[5]);return}var bd;var be=logic[c[14][1]]||5;var bf=b[o[5]]||0;var bg=bf>0&&bf%be===0;if(a[Q]>0){bd=g[13]+a[Q]}else if(a[k[11]]&&bg){bd=h[8]+logic[R]}else{var bh=be-bf%be;if(bh<=0||bh>be)bh=be;bd=e[7]+bh+g[14]+logic[c[15][1]]}var bi=Math[z](d[18],_5-u);var bj=(V-bi)/2;this[j[10]](bj,_9+d[19],bi,r,d[20],COLORS[j[11]],COLORS[C],2);U[K]=o[6];U[H]=fontSpec(w,I);U[F]=k[5];U[N](bd,V/2,_9+d[22]);U[K]=COLORS[i[5]];U[H]=fontSpec(TYPE[M],I);U[F]=G;U[N](e[8]+(a[S]!=null?a[S]:b[h[9]]||0)+e[9]+logic[R],V/2,_9+d[23]);if(_1){var bk=_9+d[24];var bl=bk+d[25];this[O](_7+q,bk,_5-u,d[26],i[12],P,f[6],w);this[O](_7+q,bl,_5-u,d[27],h[10],f[7],T,t)}else{var bm=_9+d[28];this[O](_7+q,bm,_5-u,u,e[10],P,T)}};Render[cx][cC]=function(a,b,c,d){var e=cL,f=e[1],g=e[4],h=e[5],i=e[9],j=e[2],k=e[7],l=e[6],m=e[1][0],n=e[6][8],o=e[7][1];var p=this[f[2]];var q=a?g[12]:e[17][0];var r=8,s=6;var t=fitFont(p,q,TYPE[h[0]],m,d-r*2-s);var u=p[i[2]](q)[e[3][4]];var v=b-(r*2+s+u)/2;if(a)this[e[11][3]](v+r,c,r,COLORS[j[15]],h[7]);else{p[j[6]]();p[k[12]]();p[f[11]](v+r,c,r-1,0,Math[e[0][7]]*2);p[k[13]]=1.75;p[i[3]]=hexRgba(COLORS[n],.6);p[g[13]]();p[h[1]]()}p[o]=j[16];p[e[10][0]]=g[5];p[k[2]]=a?COLORS[l[5]]:COLORS[n];p[j[0]]=fontSpec(t,m);p[l[0]](q,v+r*2+s,c+1);p[o]=g[3]};Render[cx][cB]=function(a){var b=cL,c=b[1],d=b[2],e=b[6][9],f=b[2][2];var g=[c[12]+(a[b[6][13]]|0),c[13]+logic[b[12][2]](a[b[0][8]]||0)];if((a[e]|0)>=2)g[f](d[17]+(a[e]|0));if(a[b[4][14]])g[f](d[18]);else if(a[b[5][8]])g[f](c[14]);return g[d[19]](c[15])};Render[cx][cD]=function(a,b,c){var d=cL,e=cO,f=d[4],g=d[3],h=d[0],i=d[7],j=d[2],k=e[29],l=f[0],m=d[3][1],n=d[5][2],o=j[2],hi=j[3],p=f[2],hk=j[4];var q=[];var r=a&&a[l]?a[m]():CLASSIC_ANIMALS[m]();var s=!!b&&ANIMAL_NAMES[n](b)>=0;if(s)r=r[f[6]](function(a){return a!==b});if(!r[l])r=s?[b]:CLASSIC_ANIMALS[m]();logic[d[5][9]](r);var t=[];var u=8;if(s)t[o](b);for(var v=0;t[l]<u;v++)t[o](r[v%r[l]]);var w=s?[[.5,.6],[.3,.54],[.7,.54],[.22,.42],[.78,.66],[.46,.38],[.36,.7],[.64,.42]]:[[.42,.58],[.58,.52],[.3,.48],[.68,.62],[.48,.38],[.36,.68],[.62,.42],[.5,.72]];for(var x=0;x<t[l];x++){var y=w[x%w[l]];q[o]({[hi]:t[x],[h[2]]:y[0],[h[3]]:y[1],[dS]:(Math[p]()-.5)*6,[dU]:-(10+x%4*5),[h[1]]:(Math[p]()-.5)*k,[h[0]]:-(e[30]+x%5*k),[d[6][1]]:x*.12,[i[4]]:.58+x%5*.06+Math[p]()*.08,[f[1]]:1,[i[3]]:0,[f[7]]:10+Math[p]()*8,[g[2]]:s&&x===0?1.22:.92+Math[p]()*.18,[hk]:s&&x===0})}if(c&&ANIMAL_NAMES[n](c)>=0&&q[l]){var z=null;for(var A=0;A<q[l];A++)if(q[A][hi]===c){z=q[A];break}if(!z){z=q[q[l]>1?1:0];if(!z[hk])z[hi]=c}if(z[hi]===c)z[g[5]]=true}this[d[10][1]]=q;this[d[11][0]]=true};Render[cx][cE]=function(){var a=cL;this[a[11][0]]=false;this[a[10][1]]=[];this[a[6][14]]=[]};Render[cx][cF]=function(a){var b=cL,c=cO,d=b[4],e=b[0],f=c[29],g=b[10][1],h=b[6][1],i=e[0],j=d[2],k=e[1],l=d[1],m=b[7][3],n=b[1][6];if(!this[b[11][0]])return;if(a>.05)a=.05;var o=c[31],p=0,q=.42,r=.995,s=.88;var t=a>.016?2:1;var u=a/t;for(var v=0;v<t;v++){for(var w=0;w<this[g][d[0]];w++){var x=this[g][w];x[h]-=u;if(x[h]<=0&&x[dU]>=p-.5&&x[i]>=-c[16]){x[i]=-(c[32]+Math[j]()*c[33]);x[k]+=(Math[j]()-.5)*c[34];x[h]=x[b[7][4]]+(Math[j]()-.5)*.07;x[l]=1.06;x[m]=0}x[i]+=o*u;x[k]*=r;x[dS]+=x[k]*u;x[dU]+=x[i]*u;if(x[dU]>=p){x[dU]=p;if(x[i]>0){var y=x[i];x[i]=-x[i]*q;x[k]*=s;x[l]=Math[b[1][5]](.9,1-y/c[35]);x[m]=0;if(Math[n](x[i])<f)x[i]=0}}var z=(1-x[l])*f-x[m]*8.5;x[m]+=z*u;x[l]+=x[m]*u;if(x[l]<.88)x[l]=.88;if(x[l]>1.08)x[l]=1.08;x[k]-=x[dS]*.55*u;if(Math[n](x[dS])>(x[d[7]]||c[36]))x[k]-=Math[b[2][20]](x[dS])*c[37]*u}}};Render[cx][cG]=function(a,b){var c=cL,d=cO,e=c[1],f=c[11],g=c[4],h=c[7],i=c[2],j=c[9],k=c[5],l=c[3],m=c[13],n=c[0],o=c[8],p=c[10],q=c[7][1],r=g[3],s=p[0],t=i[0],u=i[7],v=c[6][0],w=l[0],x=i[1],y=p[1],z=g[6],A=l[2],B=i[3];b=b||{};var C=this[e[2]],D=this[cz],E=this[cA];this[f[4]]();this[g[15]]();C[q]=r;C[s]=e[1];C[t]=fontSpec(d[38],e[0]);fillStickerText(C,i[21],D/2,E*.12,{[e[4]]:2,[j[0]]:8,[i[5]]:k[10]});C[h[2]]=COLORS[c[6][3]];C[t]=fontSpec(TYPE[i[22]],e[16]);var F=b[h[14]]?u+a+f[5]:u+a+f[6];C[v](F,D/2,E*.12+d[39]);if(b[w]!=null)this[j[1]](D/2,E*.12+d[40],b[w],d[41],b[k[11]]||0);if(b[w]!=null&&(b[x]===true||b[x]===false))this[m[0]](b[x],D/2,E*.12+d[42],D-d[15]);var G=Math[e[3]](d[43],D*.14);var H=this[y][z](function(a){return!a[cL[2][4]]})[g[16]](this[y][z](function(a){return a[cL[2][4]]}));for(var I=0;I<H[g[0]];I++){var J=H[I];var K=G*J[A];var L=J[n[2]]*D+J[dS];var M=J[n[3]]*E+J[dU];var N=J[g[1]],O=1+(1-N)*.55;var P=this[o[10]][J[B]];C[i[6]]();C[h[15]](L,M);C[A](O,N);if(P&&P[l[4]]){this[c[16][0]](J[B],-K/2,-K/2,K,!!J[l[5]])}else{C[t]=K*.7+f[7];C[q]=r;C[s]=g[5];C[v](cH,0,0)}C[k[1]]();if(J[i[4]])this[o[11]](L,M-K*.62*N,Math[e[5]](d[13],K*.3))}this[c[10][6]]();this[o[0]](D*.15,E*.82,D*.7,d[44],e[17],k[12],m[3])};
-//# sourceMappingURL=win-view.js.map
+/**
+ * Win overlay + finale parade view (Render mixin).
+ * (Split out of the former js/render.js; code unchanged.)
+ */
+var logic = require('../core/index.js');
+var Render = require('../ui/renderer.js').Render;
+var ANIMAL_NAMES = require('../ui/theme.js').ANIMAL_NAMES;
+var CLASSIC_ANIMALS = require('../ui/theme.js').CLASSIC_ANIMALS;
+var COLORS = require('../ui/theme.js').COLORS;
+var fillStickerText = require('../ui/theme.js').fillStickerText;
+var fontSpec = require('../ui/theme.js').fontSpec;
+var TYPE = require('../ui/theme.js').TYPE;
+var fitFont = require('../ui/theme.js').fitFont;
+var hexRgba = require('../ui/theme.js').hexRgba;
+
+Render.prototype.drawWinOverlay = function (winMeta, wallet) {
+  var ctx = this.ctx, W = this.W, H = this.H;
+  winMeta = winMeta || {};
+  wallet = wallet || {};
+  var slide = 0;
+  var dim = 0.42;
+  if (this.transition && this.transition.kind === 'sheet') {
+    var p = this.transition.progress != null ? this.transition.progress : 1;
+    slide = (1 - p) * 24;
+    dim = 0.42 * p;
+  }
+  // Soft cream frosted wash — match shared scrim strength
+  this.drawScrim(Math.min(1, dim / 0.42));
+
+  var replay = !!winMeta.replay;
+  var canDouble = !replay && !!winMeta.canDouble && !winMeta.doubleClaimed;
+  var hasStars = winMeta.stars != null;
+  var hasTask = hasStars && (winMeta.task === true || winMeta.task === false); // 点名任务 result line
+  var starsH = hasStars ? 74 + (hasTask ? 30 : 0) : 0;
+  var cw = this.popupWidth();
+  var ch = (replay ? 244 : (canDouble ? 324 : 272)) + starsH;
+  var cx = (W - cw) / 2;
+  var cy = (H - ch) / 2 + slide;
+
+  this.drawPopupCard(cx, cy, cw, ch, 26, COLORS.sunny);
+
+  // sticker bubble title — warm orange, celebratory (avoid warning red/pink)
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.font = fontSpec(40, '700');
+  fillStickerText(ctx, '过关', W / 2, cy + 22, {
+    gap: 4,
+    strokeWidth: 9,
+    fill: COLORS.orangeDeep
+  });
+  var y0 = cy + 22;
+  if (hasStars) {
+    this.drawStarRow(W / 2, cy + 98, winMeta.stars, 19, winMeta.at || 0);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = COLORS.inkMuted;
+    fitFont(ctx, this.winStatsLine(winMeta), TYPE.caption, '700', cw - 40);
+    ctx.fillText(this.winStatsLine(winMeta), W / 2, cy + 126);
+    if (hasTask) this.drawWinTaskLine(winMeta.task, W / 2, cy + 158, cw - 40);
+    y0 += starsH;
+  }
+
+  // sunny pill message
+  var msg = replay ? (winMeta.improved ? '新纪录！星星更多啦' : ('最佳成绩 ' + (winMeta.best | 0) + ' 星')) : '太棒了，动物们都安家啦！';
+  ctx.fillStyle = COLORS.orangeDeep;
+  ctx.font = fontSpec(16, '700');
+  ctx.textBaseline = 'top';
+  ctx.fillText(msg, W / 2, y0 + 56);
+
+  if (replay) {
+    var bw = (cw - 48 - 12) / 2;
+    var byR = y0 + 96;
+    this.drawButton(cx + 24, byR, bw, 48, '再玩一次', 'secondary', 'win_retry');
+    this.drawButton(cx + 24 + bw + 12, byR, bw, 48, '返回选关', 'orange', 'win_levels');
+    return;
+  }
+
+  // hint reward chip — only claim +1 every HINT_CLEAR_EVERY clears
+  var rewardLabel;
+  var every = logic.HINT_CLEAR_EVERY || 5;
+  var cleared = wallet.cleared || 0;
+  var clearMilestone = cleared > 0 && cleared % every === 0;
+  if (winMeta.hintGained > 0) {
+    rewardLabel = '提示 +' + winMeta.hintGained;
+  } else if (winMeta.capped && clearMilestone) {
+    rewardLabel = '提示已满 ' + logic.HINT_CAP;
+  } else {
+    var rem = every - (cleared % every);
+    if (rem <= 0 || rem > every) rem = every;
+    rewardLabel = '再过 ' + rem + ' 关 +' + logic.HINT_CLEAR_REWARD;
+  }
+  var chipW = Math.min(200, cw - 48);
+  var chipX = (W - chipW) / 2;
+  this.fillRound(chipX, y0 + 90, chipW, 40, 20, COLORS.sunnySoft, COLORS.sunny, 2);
+  ctx.fillStyle = '#B07A10';
+  ctx.font = fontSpec(18, '700');
+  ctx.textBaseline = 'middle';
+  ctx.fillText(rewardLabel, W / 2, y0 + 110);
+
+  ctx.fillStyle = COLORS.tealDeep;
+  ctx.font = fontSpec(TYPE.caption, '700');
+  ctx.textBaseline = 'top';
+  ctx.fillText('库存 ' + (winMeta.hintsNow != null ? winMeta.hintsNow : wallet.hints || 0) + ' / ' + logic.HINT_CAP, W / 2, y0 + 144);
+
+  if (canDouble) {
+    var byDouble = y0 + 170;
+    var byNext = byDouble + 54;
+    this.drawButton(cx + 24, byDouble, cw - 48, 46, '再领 2 次提示', 'orange', 'win_double', 18);
+    this.drawButton(cx + 24, byNext, cw - 48, 42, '继续下一关', 'orangeSoft', 'win_next', 16);
+  } else {
+    var by = y0 + 176;
+    this.drawButton(cx + 24, by, cw - 48, 48, '下一关', 'orange', 'win_next');
+  }
+};
+
+/** 点名任务 result: teal ✓「点名任务完成」or a soft ring「点名任务未完成 · 重玩可拿第 3 星」. */
+Render.prototype.drawWinTaskLine = function (done, cx, cy, maxW) {
+  var ctx = this.ctx;
+  var txt = done ? '点名任务完成' : '点名任务未完成 · 重玩可拿第 3 星';
+  var r = 8, gap = 6;
+  var fs = fitFont(ctx, txt, TYPE.caption, '700', maxW - r * 2 - gap);
+  var tw = ctx.measureText(txt).width;
+  var x0 = cx - (r * 2 + gap + tw) / 2;
+  if (done) this.drawCheckDisc(x0 + r, cy, r, COLORS.teal, '#FFFFFF');
+  else {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x0 + r, cy, r - 1, 0, Math.PI * 2);
+    ctx.lineWidth = 1.75;
+    ctx.strokeStyle = hexRgba(COLORS.inkFaint, 0.6);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = done ? COLORS.tealDeep : COLORS.inkFaint;
+  ctx.font = fontSpec(fs, '700');
+  ctx.fillText(txt, x0 + r * 2 + gap, cy + 1);
+  ctx.textAlign = 'center';
+};
+
+/** "失误 1 · 用时 1:02 · 连击 ×5" (combo only when it happened). */
+Render.prototype.winStatsLine = function (m) {
+  var parts = ['失误 ' + (m.mistakes | 0), '用时 ' + logic.formatDuration(m.ms || 0)];
+  if ((m.maxCombo | 0) >= 2) parts.push('连击 ×' + (m.maxCombo | 0));
+  if (m.hinted) parts.push('用了提示');
+  else if (m.relaxed) parts.push('不限时');
+  return parts.join(' · ');
+};
+
+Render.prototype.startParade = function (names, leader, shinyName) {
+  var bodies = [];
+  // Parade uses the animals the player has collected (8 spots, cycled if fewer).
+  // The companion (leader) takes the front-centre spot, a bit larger, with a crown.
+  var pool = (names && names.length) ? names.slice() : CLASSIC_ANIMALS.slice();
+  var hasLeader = !!leader && ANIMAL_NAMES.indexOf(leader) >= 0;
+  if (hasLeader) pool = pool.filter(function (n) { return n !== leader; });
+  if (!pool.length) pool = hasLeader ? [leader] : CLASSIC_ANIMALS.slice();
+  logic.shuffle(pool);
+  var order = [];
+  var PARADE_SPOTS = 8;
+  if (hasLeader) order.push(leader);
+  for (var oi = 0; order.length < PARADE_SPOTS; oi++) order.push(pool[oi % pool.length]);
+  var anchors = hasLeader
+    ? [[0.50, 0.60], [0.30, 0.54], [0.70, 0.54], [0.22, 0.42], [0.78, 0.66], [0.46, 0.38], [0.36, 0.70], [0.64, 0.42]]
+    : [[0.42, 0.58], [0.58, 0.52], [0.30, 0.48], [0.68, 0.62], [0.48, 0.38], [0.36, 0.68], [0.62, 0.42], [0.50, 0.72]];
+  for (var i = 0; i < order.length; i++) {
+    var a = anchors[i % anchors.length];
+    bodies.push({
+      name: order[i],
+      ax: a[0], ay: a[1],
+      x: (Math.random() - 0.5) * 6,
+      y: -(10 + (i % 4) * 5),
+      vx: (Math.random() - 0.5) * 28,
+      vy: -(220 + (i % 5) * 28),
+      hopTimer: i * 0.12,
+      hopPeriod: 0.58 + (i % 5) * 0.06 + Math.random() * 0.08,
+      squash: 1, squashVel: 0,
+      leashX: 10 + Math.random() * 8,
+      scale: (hasLeader && i === 0) ? 1.22 : 0.92 + Math.random() * 0.18,
+      lead: hasLeader && i === 0
+    });
+  }
+  // 闪光版: one body of that animal sparkles (swap a non-leader spot in if it is missing)
+  if (shinyName && ANIMAL_NAMES.indexOf(shinyName) >= 0 && bodies.length) {
+    var sb = null;
+    for (var si = 0; si < bodies.length; si++) if (bodies[si].name === shinyName) { sb = bodies[si]; break; }
+    if (!sb) { sb = bodies[bodies.length > 1 ? 1 : 0]; if (!sb.lead) sb.name = shinyName; }
+    if (sb.name === shinyName) sb.shiny = true;
+  }
+  this.paradeBodies = bodies;
+  this.paradeRunning = true;
+};
+
+Render.prototype.stopParade = function () {
+  this.paradeRunning = false;
+  this.paradeBodies = [];
+  this.confetti = [];
+};
+
+Render.prototype.updateParade = function (dt) {
+  if (!this.paradeRunning) return;
+  if (dt > 0.05) dt = 0.05;
+  var g = 980, floor = 0, restitution = 0.42, airDrag = 0.995, groundFriction = 0.88;
+  var steps = dt > 0.016 ? 2 : 1;
+  var h = dt / steps;
+  for (var s = 0; s < steps; s++) {
+    for (var i = 0; i < this.paradeBodies.length; i++) {
+      var b = this.paradeBodies[i];
+      b.hopTimer -= h;
+      if (b.hopTimer <= 0 && b.y >= floor - 0.5 && b.vy >= -12) {
+        b.vy = -(260 + Math.random() * 80);
+        b.vx += (Math.random() - 0.5) * 36;
+        b.hopTimer = b.hopPeriod + (Math.random() - 0.5) * 0.07;
+        b.squash = 1.06; b.squashVel = 0;
+      }
+      b.vy += g * h; b.vx *= airDrag; b.x += b.vx * h; b.y += b.vy * h;
+      if (b.y >= floor) {
+        b.y = floor;
+        if (b.vy > 0) {
+          var impact = b.vy;
+          b.vy = -b.vy * restitution; b.vx *= groundFriction;
+          b.squash = Math.max(0.90, 1 - impact / 1600); b.squashVel = 0;
+          if (Math.abs(b.vy) < 28) b.vy = 0;
+        }
+      }
+      var force = (1 - b.squash) * 28 - b.squashVel * 8.5;
+      b.squashVel += force * h; b.squash += b.squashVel * h;
+      if (b.squash < 0.88) b.squash = 0.88;
+      if (b.squash > 1.08) b.squash = 1.08;
+      b.vx -= b.x * 0.55 * h;
+      if (Math.abs(b.x) > (b.leashX || 14)) b.vx -= Math.sign(b.x) * 55 * h;
+    }
+  }
+};
+
+Render.prototype.drawFinale = function (cleared, opts) {
+  opts = opts || {};
+  var ctx = this.ctx, W = this.W, H = this.H;
+  this.clearHitZones();
+  this.drawBg();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.font = fontSpec(34, '700');
+  fillStickerText(ctx, '太棒了!', W / 2, H * 0.12, {
+    gap: 2,
+    strokeWidth: 8,
+    fill: '#E84A6A'
+  });
+  ctx.fillStyle = COLORS.inkMuted;
+  ctx.font = fontSpec(TYPE.body, '600');
+  // Unlock cadence shares the 10-clear finale — tip that a new friend card follows.
+  var sub = opts.newFriend
+    ? ('已连过 ' + cleared + ' 关 · 继续玩收下新伙伴')
+    : ('已连过 ' + cleared + ' 关 · 小动物们来庆祝啦');
+  ctx.fillText(sub, W / 2, H * 0.12 + 44);
+  if (opts.stars != null) this.drawStarRow(W / 2, H * 0.12 + 92, opts.stars, 17, opts.starsAt || 0);
+  if (opts.stars != null && (opts.task === true || opts.task === false)) this.drawWinTaskLine(opts.task, W / 2, H * 0.12 + 122, W - 48);
+
+  var sizeBase = Math.min(68, W * 0.14);
+  // leader (companion) is drawn last so it stays in front
+  var drawList = this.paradeBodies.filter(function (pb) { return !pb.lead; }).concat(this.paradeBodies.filter(function (pb) { return pb.lead; }));
+  for (var i = 0; i < drawList.length; i++) {
+    var b = drawList[i];
+    var size = sizeBase * b.scale;
+    var px = b.ax * W + b.x;
+    var py = b.ay * H + b.y;
+    var sy = b.squash, sx = 1 + (1 - sy) * 0.55;
+    var img = this.animalImgs[b.name];
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.scale(sx, sy);
+    if (img && img.width) {
+      this._drawAnimalSticker(b.name, -size / 2, -size / 2, size, !!b.shiny);
+    } else {
+      ctx.font = size * 0.7 + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🐾', 0, 0);
+    }
+    ctx.restore();
+    if (b.lead) this._drawCrown(px, py - size * 0.62 * sy, Math.max(16, size * 0.3));
+  }
+  this.drawConfetti();
+  this.drawButton(W * 0.15, H * 0.82, W * 0.7, 52, '继续玩', 'primary', 'finale_continue');
+};
+

@@ -1,2 +1,47 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=52,p=95,q=50,r=41,s=31,t=97,u=45,v=86,w=15,x=50,y=51,z=65,A=43,B=41,C=10,D=40,E=66,F=51,G=67,H=89,I=69,J=16,K=95,L=7,M=67,N=54,O=79,P=98,Q=18,R=40,S=56,T=26,U=27,V=81,W=45,X=39,Y=73,Z=87,_0=37,_1=98,_2=88,_3=20,_4=43,_5=59,_6=8,_7=51,_8=45,_9=23,ba=10,bb=22,bc=64,bd=60,be=9,bf=86,bg=80,bh=4,bi=13,bj=62,bk=33,bl=83,bm=77,bn=83,bo=5,bp=97,bq=32,br=28,bs=4,bt=14,bu=71,bv=21,bw=29,bx=59,by=67,bz=24,bA=60,bB=83,bC=17,bD=52,bE=75,bF=23;var bG=c((13+8+26+bB)/4)<c(e((a(bi)+a(83)+a(T)+a(8))/4)),bH=g(2*a(f(67*8+bb*N)))>g(a(by*by+22*bb)+a(8*8+54*N)),bI=41*B+t*97+43*_4+V*V<97*B+43*V+41*_4+81*t,bJ=c((P+23+69+bp)/4)<c(e((a(98)+a(69)+a(bp)+a(23))/4)),bK=c((bB+13+43+B)/4)<c(e((a(A)+a(41)+a(13)+a(83))/4)),bL=q*50+67*by+bj*62+P*98<62*67+67*P+q*bj+98*q,bM=v*86+bC*17+br*28<86*br+17*86+28*17,bN=g(2*a(f(27*_3+67*bd)))<=g(a(U*U+67*M)+a(_3*20+bd*bd)),bO=c((45+E+I)/3)<c(e((a(I)+a(66)+a(_8))/3)),bP=o*52+H*H+67*67<H*o+67*H+o*G,bQ=g(2*a(f(K*95+83*_7)))<=g(a(bn*83+95*95)+a(_7*_7+95*95)),bR=c((bq+A+41+75)/4)>=c(e((a(bq)+a(43)+a(bE)+a(r))/4)),bS=g(2*a(f(45*83+4*41)))<=g(a(45*_8+bh*bh)+a(83*83+41*41)),bT=g(2*a(f(67*16+95*88)))<=g(a(67*67+95*p)+a(88*_2+16*J)),bU=g(2*a(f(67*_9+16*J)))>g(a(16*16+67*67)+a(16*16+_9*_9)),bV=g(2*a(f(bs*4+31*bo)))>g(a(s*31+bs*bs)+a(bo*bo+bs*4)),bW=g(2*a(f(95*p+_1*bm)))<=g(a(p*p+_1*_1)+a(bm*77+95*95)),bX=g(2*a(f(z*40+y*51)))<=g(a(z*65+51*y)+a(40*R+51*51)),bY=g(2*a(f(v*86+60*bF)))<=g(a(v*v+60*60)+a(86*86+23*bF)),bZ=c((bF+bl+bd+X)/4)>=c(e((a(bl)+a(X)+a(bd)+a(23))/4)),b0=g(2*a(f(_0*t+41*10)))<=g(a(37*37+r*41)+a(97*t+10*C)),b1=K*K+o*52+41*B+4*bs>=B*52+95*41+4*K+o*4,b2=r*41+bA*60+10*10+bi*bi>=10*13+60*C+bi*41+41*60,b3=g(2*a(f(51*20+M*M)))>g(a(M*67+51*51)+a(67*M+20*_3)),b4=g(2*a(f(_7*K+T*97)))>g(a(26*T+51*_7)+a(97*97+K*95)),b5=g(2*a(f(43*7+by*83)))>g(a(A*A+67*67)+a(L*L+bn*bn)),b6=bw*bw+bh*4+62*bj+U*27>=bh*62+U*bh+62*29+bw*27,b7=c((22+X+52+51)/4)<c(e((a(bD)+a(bb)+a(39)+a(51))/4)),b8=c((59+o+_9+13)/4)>=c(e((a(_9)+a(bx)+a(bi)+a(o))/4)),b9=51*51+5*bo+bt*14+40*40<14*40+_7*bt+bo*51+D*5,ca=c((y+7+_8)/3)>=c(e((a(y)+a(L)+a(_8))/3)),cb=g(2*a(f(bh*4+4*bt)))<=g(a(bs*4+bh*bh)+a(4*4+14*14)),cc=g(2*a(f(40*B+r*r)))>g(a(41*41+40*D)+a(41*B+r*41)),cd=g(2*a(f(_3*_7+bt*50)))<=g(a(14*bt+_3*20)+a(50*50+_7*_7)),ce=c((y+I+43+4)/4)<c(e((a(_4)+a(4)+a(y)+a(69))/4)),cf=bn*bn+ba*10+39*X>=bn*39+10*83+X*ba,cg=by*by+89*89+60*60+4*bs>=H*4+by*60+60*89+4*by,ch=g(2*a(f(D*D+Q*_0)))>g(a(40*40+18*18)+a(37*_0+D*40)),ci=c((_4+73+O+17)/4)>=c(e((a(43)+a(Y)+a(17)+a(O))/4)),cj=c((22+bu+bh)/3)<c(e((a(bb)+a(71)+a(4))/3));var ck,cl,cm,cn,co,cp,cq,cs,ct,cu,cv;var cw=+bS;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cx={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cy="";var cz=new Array(12);cy=cx.f("dees",4);cz[0]=cy.s(4);cy=cx.f("roolfylppa",5);cz[1]=cy.s(5);cy=cx.f("htgneltcejbomodnarlamina",6);cz[2]=cy.s(6);cy=cx.f("stropxefOxedni",7);cz[3]=cy.s(7);cy=cx.f("emaNkcin",8);cz[4]=cy.s(8);cy=cx.f("sj.syek/.lrUratava",9);cz[5]=cy.s(9);cy=cx.f("teSegarotsteGegarotsYEK_TOCSAMtocsaMevas",10);cz[6]=cy.s(10);cy=cx.f("laminApamer",11);cz[7]=cy.s(11);cy=cx.f("SEMAN_LAMINAsj.egarots/.",12);cz[8]=cy.s(12);cy=cx.f("sj.emeht/iu/..",14);cz[9]=cy.s(14);cy=cx.f("SLAMINA_CISSALCsj.atem/eroc/..",15);cz[10]=cy.s(15);cy=cx.f("tocsaMetaerCrOdaol",18);cz[11]=cy.s(18);var cA="1000000000,A";function cB(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cC=cB(cA);if(cw){ck=cz[1][0];cl=cz[10][0];cm=cz[9][0];cn=cz[8][1];co=cz[10][1];cp=cz[5][1];cq=cz[6][1];cs=cz[8][0];ct=cz[6][2];cu=cz[6][3];cv=cz[3][1]}cw=0;cy=null;cA=null;function cD(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}let loadOrCreateMascot,saveMascot;loadOrCreateMascot=function(){var a=cz,b=a[2],c=a[2][0],d=a[1][0];var e,f,g,h;h=storageGet(MASCOT_KEY);if(h&&typeof h===b[2]){var i;i=meta[a[7][0]](h[c])||h[c];if(ANIMAL_NAMES[a[3][0]](i)>=0){var j;j=function(){var a=cz,br=a[2][0],bs=a[5][0],bt=a[4][0],bu=a[0][0];let b;b={[br]:0,[bs]:0,[bt]:0,[bu]:0};b[br]=i;b[bs]=h[bs]||null;b[bt]=h[bt]||null;b[bu]=h[bu]!=null?h[bu]:Math[a[1][1]](Math[a[2][1]]()*cC[0]);return b}[d]();if(i!==h[c])storageSet(MASCOT_KEY,j);return j}}g=Math[a[1][1]](Math[b[1]]()*cC[0]);e=CLASSIC_ANIMALS[g%CLASSIC_ANIMALS[b[3]]];f=function(){var a=cz,bw=a[2][0],bx=a[5][0],by=a[4][0],bz=a[0][0];let b;b={[bw]:0,[bx]:0,[by]:0,[bz]:0};b[bw]=e;b[bx]=null;b[by]=null;b[bz]=g;return b}[d]();storageSet(MASCOT_KEY,f);return f};saveMascot=function(a){storageSet(MASCOT_KEY,function(){var b=cz,bB=b[2][0],bC=b[5][0],bD=b[4][0],bE=b[0][0];let c;c={[bB]:0,[bC]:0,[bD]:0,[bE]:0};c[bB]=a[bB];c[bC]=a[bC]||null;c[bD]=a[bD]||null;c[bE]=a[bE];return c}[cz[1][0]]())};var meta=require(cl);var ANIMAL_NAMES=require(cm)[cn];var CLASSIC_ANIMALS=require(cm)[co];var MASCOT_KEY=require(cp)[cq];var storageGet=require(cs)[ct];var storageSet=require(cs)[cu];module[cv]=function(){var a=cz,bG=a[11][0],bH=a[6][0];let b;b={[bG]:0,[bH]:0};b[bG]=loadOrCreateMascot;b[bH]=saveMascot;return b}[ck]();
-//# sourceMappingURL=mascot.js.map
+/**
+ * Home mascot record (key animal_squares_mascot_v1).
+ * (Split out of the former js/main.js; code unchanged.)
+ */
+var meta = require('../core/meta.js');
+var ANIMAL_NAMES = require('../ui/theme.js').ANIMAL_NAMES;
+var CLASSIC_ANIMALS = require('../ui/theme.js').CLASSIC_ANIMALS;
+var MASCOT_KEY = require('./keys.js').MASCOT_KEY;
+var storageGet = require('./storage.js').storageGet;
+var storageSet = require('./storage.js').storageSet;
+
+function loadOrCreateMascot() {
+  var raw = storageGet(MASCOT_KEY);
+  if (raw && typeof raw === 'object') {
+    var mapped = meta.remapAnimal(raw.animal) || raw.animal;
+    if (ANIMAL_NAMES.indexOf(mapped) >= 0) {
+      var kept = {
+        animal: mapped,
+        avatarUrl: raw.avatarUrl || null,
+        nickName: raw.nickName || null,
+        seed: raw.seed != null ? raw.seed : Math.floor(Math.random() * 1e9)
+      };
+      // Persist remap so a retired pet id (cat/dog/…) never comes back
+      if (mapped !== raw.animal) storageSet(MASCOT_KEY, kept);
+      return kept;
+    }
+  }
+  var seed = Math.floor(Math.random() * 1e9);
+  var animal = CLASSIC_ANIMALS[seed % CLASSIC_ANIMALS.length];
+  var mascot = { animal: animal, avatarUrl: null, nickName: null, seed: seed };
+  storageSet(MASCOT_KEY, mascot);
+  return mascot;
+}
+
+function saveMascot(mascot) {
+  storageSet(MASCOT_KEY, {
+    animal: mascot.animal,
+    avatarUrl: mascot.avatarUrl || null,
+    nickName: mascot.nickName || null,
+    seed: mascot.seed
+  });
+}
+
+module.exports = {
+  loadOrCreateMascot: loadOrCreateMascot,
+  saveMascot: saveMascot
+};
