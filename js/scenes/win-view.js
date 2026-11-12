@@ -39,6 +39,22 @@ Render.prototype.drawWinOverlay = function (winMeta, wallet) {
 
   this.drawPopupCard(cx, cy, cw, ch, 26, COLORS.sunny);
 
+  // 游戏圈高光打卡入口 (右上角精致胶囊贴纸，与原生 GameClubButton 叠层)
+  if (!replay) {
+    var clubW = 72, clubH = 28;
+    var clubX = cx + cw - clubW - 14, clubY = cy + 16;
+    this.fillRound(clubX, clubY, clubW, clubH, clubH / 2, COLORS.orangeSoft, hexRgba(COLORS.orange, 0.45), 1.5);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = fontSpec(12, '700');
+    ctx.fillStyle = COLORS.orangeDeep;
+    ctx.fillText('🐾 圈子打卡', clubX + clubW / 2, clubY + clubH / 2 + 0.5);
+    this.addHitZone('win_gameclub', clubX, clubY, clubW, clubH);
+    this.winClubRect = { x: clubX, y: clubY, w: clubW, h: clubH };
+  } else {
+    this.winClubRect = null;
+  }
+
   // sticker bubble title — warm orange, celebratory (avoid warning red/pink)
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';

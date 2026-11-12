@@ -32,6 +32,19 @@ Render.prototype.drawCollection = function (data) {
   fillStickerText(ctx, '动物图鉴', titleX, iconPos.y + btn / 2, { gap: 1.5, strokeWidth: 6, fill: COLORS.orangeDeep, align: 'left' });
   this.drawCornerHintsChip(data.wallet, 'hints_chip');
 
+  // 游戏圈图鉴攻略专属入口 (与原生 GameClubButton openlink 叠层)
+  var clubW = 78, clubH = 32;
+  var clubX = W - iconPos.x - btn - clubW - 10;
+  var clubY = iconPos.y + (btn - clubH) / 2;
+  this.fillRound(clubX, clubY, clubW, clubH, clubH / 2, COLORS.orangeSoft, hexRgba(COLORS.orange, 0.45), 1.5);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = fontSpec(12, '700');
+  ctx.fillStyle = COLORS.orangeDeep;
+  ctx.fillText('🐾 图鉴攻略', clubX + clubW / 2, clubY + clubH / 2 + 0.5);
+  this.addHitZone('collection_gameclub', clubX, clubY, clubW, clubH);
+  this.collClubRect = { x: clubX, y: clubY, w: clubW, h: clubH };
+
   var total = data.total, n = data.unlocked;
   var pad = Math.max(20, W * 0.06);
   var y = iconPos.y + btn + 22;

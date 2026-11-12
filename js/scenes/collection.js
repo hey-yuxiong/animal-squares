@@ -230,7 +230,10 @@ module.exports = function install(G) {
 
   /* ---- taps: 图鉴 / animal sheet / unlock card ---- */
   var on = G.hitHandlers;
-  on.coll_home = function () { G.navigateUp(); };
+  on.coll_home = function () {
+    render.collClubRect = null;
+    G.navigateUp();
+  };
   on.animal_set = function () { if (state.animalSheet) setCompanion(state.animalSheet.name); G.closeModal(); };
   on.animal_shiny = function () { if (state.animalSheet) { state.animalSheet.shinyView = !state.animalSheet.shinyView; audio.playClickSound(); } };
   on.animal_close = on.animal_backdrop = function () { G.closeModal(); };

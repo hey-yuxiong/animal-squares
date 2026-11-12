@@ -20,6 +20,7 @@ module.exports = function install(G) {
     if (!logic.isSolved(state.level, state.placed)) return;
     if (state.mode === 'daily') { checkDailyWin(); return; }
     state.solved = true;
+    state.winClubClaimed = false;
     audio.playWinSound();
     var starInfo = rateStars();
     if (state.replay) { finishReplayWin(starInfo); return; }
@@ -136,6 +137,7 @@ module.exports = function install(G) {
   }
 
   function doGoNext() {
+    render.winClubRect = null;
     beginTransition({
       kind: 'fade',
       apply: function () {
