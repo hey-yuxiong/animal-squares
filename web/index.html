@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#FFF4E8" />
+<title>动物方格 · Animal Squares</title>
+<style>
+  :root {
+    --bg: #FFF4E8;
+    --bg-soft: #FFE8D2;
+    --ink: #2B2140;
+    --ink-muted: #6B5F7A;
+    --ink-faint: #9A8FA8;
+    --line: #FFD9B8;
+    --line-strong: #FFC28A;
+    --card: rgba(255, 255, 255, 0.92);
+    --card-solid: #FFFFFF;
+    --acrylic: blur(18px) saturate(1.55);
+    --accent: #FF6B8A;
+    --accent-bright: #FF8FA6;
+    --accent-deep: #E84A6A;
+    --accent-soft: #FFE0E8;
+    --accent-glow: rgba(255, 107, 138, 0.38);
+    --teal: #2EC4B6;
+    --teal-bright: #5EE0D4;
+    --teal-deep: #1A9E92;
+    --teal-soft: #D6F7F3;
+    --purple: #9B7BFF;
+    --purple-soft: #EEE8FF;
+    --sunny: #FFC857;
+    --sunny-soft: #FFF3D6;
+    --mint: #7BD389;
+    --danger: #FF5A5F;
+    --danger-soft: #FFE3E4;
+    --shadow-sm: 0 2px 0 rgba(43,33,64,0.06), 0 4px 12px rgba(255,107,138,0.12);
+    --shadow: 0 4px 0 rgba(43,33,64,0.05), 0 10px 28px rgba(255,107,138,0.16), 0 0 0 2px rgba(255,255,255,0.7);
+    --shadow-lg: 0 8px 0 rgba(43,33,64,0.06), 0 18px 48px rgba(155,123,255,0.22);
+    --radius: 18px;
+    --radius-lg: 24px;
+    --btn-radius: 999px;
+    --toolbar-h: 92px;
+    --header-h: 60px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --font: "Segoe UI", "SF Pro Rounded", "SF Pro Text", "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(255,200,87,0.35) 0%, transparent 42%),
+      radial-gradient(ellipse at 88% 8%, rgba(155,123,255,0.22) 0%, transparent 44%),
+      radial-gradient(ellipse at 50% 100%, rgba(46,196,182,0.16) 0%, transparent 48%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .screen {
+    position: fixed; inset: 0; max-width: 480px; margin: 0 auto;
+    display: none; flex-direction: column; z-index: 1;
+  }
+  .screen.show { display: flex; }
+
+  #welcomePage {
+    z-index: 40;
+    padding: 28px 24px calc(24px + var(--safe-bottom));
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(255,143,166,0.35) 0%, transparent 50%),
+      radial-gradient(ellipse at 100% 10%, rgba(155,123,255,0.28) 0%, transparent 48%),
+      radial-gradient(ellipse at 50% 90%, rgba(46,196,182,0.18) 0%, transparent 45%),
+      var(--bg);
+  }
+  .welcome-hero {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    min-height: 0; gap: 20px;
+  }
+  .welcome-brand { text-align: center; }
+  .welcome-logo {
+    width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 28px;
+    background: linear-gradient(145deg, #FF8FA6 0%, #FF6B8A 45%, #FFC857 120%);
+    box-shadow: 0 6px 0 #E84A6A, 0 14px 32px var(--accent-glow);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 38px; font-weight: 800; letter-spacing: 0.02em;
+    border: 3px solid rgba(255,255,255,0.85);
+    transform: rotate(-3deg);
+  }
+  .welcome-brand h1 {
+    margin: 0; font-size: 34px; font-weight: 800; letter-spacing: 0.04em;
+    background: linear-gradient(90deg, #E84A6A, #9B7BFF 55%, #2EC4B6);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .welcome-brand .tag {
+    margin-top: 8px; font-size: 12px; color: var(--ink-muted);
+    letter-spacing: 0.08em; font-weight: 700;
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    background: var(--sunny-soft); color: #B07A10;
+  }
+  .welcome-card {
+    background: var(--card);
+    backdrop-filter: var(--acrylic); -webkit-backdrop-filter: var(--acrylic);
+    border-radius: var(--radius-lg); padding: 18px 18px 14px;
+    box-shadow: var(--shadow), 0 0 0 3px #FFE0E8, 0 0 0 6px rgba(155,123,255,0.18);
+    border: 2px solid #fff;
+    position: relative;
+  }
+  .welcome-card h3 {
+    margin: 0 0 12px; font-size: 14px; font-weight: 750;
+    color: var(--accent-deep); letter-spacing: 0.04em;
+  }
+  .rule-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .rule-list li {
+    display: flex; gap: 12px; align-items: flex-start;
+    font-size: 14px; line-height: 1.45; color: var(--ink);
+  }
+  .rule-num {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 12px;
+    background: linear-gradient(145deg, var(--teal-bright), var(--teal));
+    color: #fff; font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 0 var(--teal-deep);
+  }
+  .hint-wallet {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px;
+  }
+  .hint-wallet .left { display: flex; align-items: center; gap: 10px; }
+  .hint-badge-lg {
+    width: 44px; height: 44px; border-radius: 16px;
+    background: linear-gradient(145deg, #EEE8FF, #FFD6E0);
+    color: var(--purple);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+    box-shadow: 0 3px 0 rgba(155,123,255,0.35); border: 2px solid #fff;
+  }
+  .hint-wallet .meta strong { display: block; font-size: 18px; font-weight: 700; }
+  .hint-wallet .meta span { font-size: 12px; color: var(--ink-muted); }
+  .welcome-actions { display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; padding-top: 8px; }
+  .welcome-foot { text-align: center; font-size: 11px; color: var(--ink-faint); margin-top: 4px; }
+
+  .btn {
+    appearance: none; border: none; font-family: inherit;
+    font-size: 15px; font-weight: 750; border-radius: var(--btn-radius);
+    padding: 12px 22px; min-height: 48px; cursor: pointer;
+    transition: background 0.12s ease, transform 0.1s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    letter-spacing: 0.02em;
+  }
+  .btn:active:not(:disabled) { transform: translateY(2px) scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn-primary {
+    background: linear-gradient(180deg, #FF9BB0 0%, var(--accent) 55%, var(--accent-deep) 100%);
+    color: #fff; box-shadow: 0 5px 0 var(--accent-deep), 0 10px 22px var(--accent-glow);
+    border: 2px solid rgba(255,255,255,0.55);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.04); }
+  .btn-primary:active:not(:disabled) {
+    box-shadow: 0 2px 0 var(--accent-deep), 0 4px 10px var(--accent-glow);
+  }
+  .btn-secondary {
+    background: var(--card-solid); color: var(--ink);
+    border: 2px solid var(--line); box-shadow: 0 4px 0 #FFC28A;
+  }
+  .btn-secondary:hover:not(:disabled) { background: #FFF9F3; }
+  .btn-secondary:active:not(:disabled) { box-shadow: 0 2px 0 #FFC28A; }
+  .btn-ghost {
+    background: transparent; color: var(--accent-deep); border: none;
+    min-height: 36px; font-size: 13px; font-weight: 700;
+  }
+  .btn-ghost:hover:not(:disabled) { background: var(--accent-soft); }
+  .btn-purple {
+    background: linear-gradient(180deg, #B59BFF 0%, var(--purple) 100%);
+    color: #fff; box-shadow: 0 5px 0 #7A5AD6, 0 10px 22px rgba(155,123,255,0.35);
+    border: 2px solid rgba(255,255,255,0.5);
+  }
+  .btn-block { width: 100%; }
+  .btn-lg { min-height: 56px; font-size: 17px; border-radius: 999px; }
+
+  #app { z-index: 2; }
+  header.game-header {
+    height: var(--header-h); display: flex; align-items: center;
+    justify-content: space-between; padding: 10px 16px 0; flex-shrink: 0;
+  }
+  .brand-row { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 14px;
+    background: linear-gradient(145deg, #FF8FA6, #FF6B8A);
+    color: #fff; font-size: 15px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 0 #E84A6A, 0 6px 14px var(--accent-glow);
+    border: 2px solid rgba(255,255,255,0.8);
+  }
+  .brand-text h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.1; color: var(--ink); }
+  .brand-text .sub { font-size: 10px; color: var(--ink-muted); letter-spacing: 0.06em; font-weight: 700; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .hints-chip {
+    appearance: none; border: 2px solid #E8DEFF; background: linear-gradient(180deg,#fff,#F6F1FF);
+    border-radius: 999px; padding: 6px 12px 6px 8px;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 800; color: var(--ink);
+    box-shadow: 0 3px 0 rgba(155,123,255,0.25); cursor: pointer; font-family: inherit;
+    transition: transform 0.1s ease, background 0.12s ease;
+  }
+  .hints-chip:active { transform: translateY(2px) scale(0.96); box-shadow: 0 1px 0 rgba(155,123,255,0.25); background: var(--purple-soft); }
+  .hints-chip.empty { color: var(--danger); border-color: #FFC0C3; background: var(--danger-soft); box-shadow: 0 3px 0 #FF9A9E; }
+  .icon-btn {
+    appearance: none; border: 2px solid var(--line); background: var(--card-solid);
+    width: 38px; height: 38px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; box-shadow: 0 3px 0 #FFC28A; color: var(--ink-muted);
+    transition: background 0.12s, transform 0.1s, box-shadow 0.1s;
+  }
+  .icon-btn:active { transform: translateY(2px) scale(0.94); box-shadow: 0 1px 0 #FFC28A; background: var(--bg-soft); }
+
+  .board-stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 8px 16px 4px; min-height: 0; position: relative;
+  }
+  .board-frame {
+    background: var(--card);
+    backdrop-filter: var(--acrylic); -webkit-backdrop-filter: var(--acrylic);
+    border-radius: var(--radius-lg); padding: 12px;
+    box-shadow: var(--shadow); border: 3px solid #fff;
+    max-width: 100%; max-height: 100%; touch-action: none; position: relative;
+  }
+  #board {
+    display: grid; position: relative; background: #FFF9F3;
+    border-radius: 16px; overflow: hidden; border: 2px solid var(--line-strong);
+  }
+  .cell {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    font-weight: 650; font-size: clamp(14px, 4.2vw, 20px); color: var(--ink);
+    z-index: 2; pointer-events: none;
+  }
+  .cell.clue { color: #1B1A19; }
+  .cell.empty { color: transparent; }
+  .rects-layer, .preview-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .rect-block {
+    position: absolute; border-radius: 14px; border: 2px solid rgba(43,33,64,0.08);
+    transition: transform 0.15s ease, opacity 0.2s ease;
+    cursor: pointer; pointer-events: auto; overflow: hidden;
+  }
+  .rect-block:active { transform: scale(0.98); }
+  .rect-block.flash-bad { animation: shakeBad 0.35s ease; }
+  .preview-block {
+    position: absolute; border-radius: 12px;
+    border: 2px dashed rgba(255,107,138,0.65); background: rgba(255,107,138,0.16);
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none; z-index: 3;
+  }
+  .preview-block.invalid { background: rgba(209,52,56,0.12); border-color: rgba(209,52,56,0.55); }
+  .preview-block .preview-area { font-size: 20px; font-weight: 700; color: var(--ink); opacity: 0.8; }
+  .preview-block.invalid .preview-area { color: var(--danger); }
+  @keyframes shakeBad {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+  }
+  .toast {
+    position: absolute; left: 50%; top: 14%;
+    transform: translateX(-50%) translateY(-6px);
+    background: rgba(36,36,36,0.88); color: #fff;
+    padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 750;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+    z-index: 20; white-space: nowrap; box-shadow: var(--shadow);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.soft { background: rgba(255,107,138,0.94); }
+  .win-overlay {
+    position: absolute; inset: 0; background: rgba(255,244,232,0.78);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    z-index: 30; border-radius: var(--radius-lg);
+  }
+  .win-overlay.show { opacity: 1; pointer-events: auto; }
+  .win-card {
+    background: var(--card-solid); border-radius: 28px;
+    padding: 26px 28px; text-align: center; box-shadow: var(--shadow-lg);
+    border: 3px solid #fff; transform: scale(0.94);
+    transition: transform 0.3s cubic-bezier(.2,.9,.3,1.15);
+    max-width: 280px; width: 100%;
+    background-image: linear-gradient(180deg, #fff 0%, #FFF7EE 100%);
+  }
+  .win-overlay.show .win-card { transform: scale(1); }
+  .win-card .emoji { font-size: 36px; margin-bottom: 6px; }
+  .win-card h2 { margin: 0 0 6px; font-size: 24px; font-weight: 750; letter-spacing: 0.04em; }
+  .win-card p { margin: 0 0 16px; color: var(--ink-muted); font-size: 13px; }
+  .win-card .btn { width: 100%; }
+
+  .toolbar {
+    height: calc(var(--toolbar-h) + var(--safe-bottom));
+    padding: 8px 14px calc(12px + var(--safe-bottom));
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; flex-shrink: 0;
+  }
+  .tool-btn {
+    appearance: none; border: 2px solid #fff; background: linear-gradient(180deg,#fff,#FFF7EE);
+    border-radius: 20px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px; padding: 10px 4px;
+    cursor: pointer; font-family: inherit; color: var(--ink);
+    box-shadow: 0 4px 0 #FFC28A, 0 8px 18px rgba(255,107,138,0.12);
+    transition: background 0.12s, transform 0.1s, box-shadow 0.12s, opacity 0.15s;
+    min-height: 66px; position: relative;
+  }
+  .tool-btn:hover:not(:disabled) { background: #FFF9F3; }
+  .tool-btn:active:not(:disabled) { transform: translateY(2px) scale(0.97); box-shadow: 0 2px 0 #FFC28A; }
+  .tool-btn:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
+  .tool-btn .icon { font-size: 20px; line-height: 1; }
+  .tool-btn .label { font-size: 11px; font-weight: 750; color: var(--ink-muted); }
+  .tool-btn.primary {
+    background: linear-gradient(180deg, #FFE0E8, #FFD0DC);
+    border-color: #fff; box-shadow: 0 4px 0 #E84A6A, 0 8px 18px var(--accent-glow);
+  }
+  .tool-btn.primary .icon, .tool-btn.primary .label { color: var(--accent-deep); font-weight: 800; }
+  .tool-btn.primary:active:not(:disabled) { box-shadow: 0 2px 0 #E84A6A; }
+  .tool-btn .hint-count {
+    position: absolute; top: 6px; right: 8px; min-width: 18px; height: 18px;
+    padding: 0 5px; border-radius: 999px; background: var(--purple); color: #fff;
+    font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 0 #7A5AD6;
+  }
+  .tool-btn .hint-count.zero { background: var(--danger); }
+  .animal-mark {
+    position: absolute; pointer-events: none; z-index: 1; opacity: 0.95;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.12));
+  }
+  .animal-mark.pop { animation: animalPop 0.22s cubic-bezier(.2,.9,.3,1.35) both; }
+  .animal-mark svg, .animal-mark img.animal-face {
+    width: 100%; height: 100%; display: block; object-fit: contain;
+    pointer-events: none; user-select: none; -webkit-user-drag: none;
+  }
+  @keyframes animalPop {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    70% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0.95; }
+  }
+  #finalePage {
+    z-index: 50;
+    background:
+      radial-gradient(ellipse at 50% 10%, rgba(255,143,166,0.32) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(155,123,255,0.22) 0%, transparent 50%),
+      radial-gradient(ellipse at 10% 70%, rgba(46,196,182,0.18) 0%, transparent 45%),
+      var(--bg);
+  }
+  .finale-main {
+    position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px 20px 12px;
+    min-height: 0; text-align: center;
+  }
+  .finale-title { margin: 0 0 6px; font-size: clamp(26px, 7vw, 36px); font-weight: 750; letter-spacing: 0.04em; }
+  .finale-sub { margin: 0 0 22px; font-size: 14px; color: var(--ink-muted); }
+  .finale-parade {
+    position: relative; width: min(340px, 88vw); height: min(280px, 40vh);
+    margin: 0 auto; flex-shrink: 0;
+  }
+  .parade-animal {
+    position: absolute; width: clamp(44px, 12vw, 68px); height: clamp(44px, 12vw, 68px);
+    transform-origin: 50% 100%; will-change: transform;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.16)); pointer-events: none;
+  }
+  .parade-animal img.animal-face { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .finale-footer {
+    position: relative; z-index: 3; flex-shrink: 0;
+    padding: 12px 24px calc(20px + var(--safe-bottom));
+    display: flex; justify-content: center;
+  }
+  .finale-footer .btn { width: min(300px, 100%); }
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.38);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    display: none; align-items: flex-end; justify-content: center;
+    padding: 16px; padding-bottom: calc(16px + var(--safe-bottom));
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-backdrop.center { align-items: center; }
+  .sheet, .modal-card {
+    background: linear-gradient(180deg,#fff 0%, #FFF7EE 100%); border-radius: 28px 28px 22px 22px;
+    box-shadow: var(--shadow-lg); width: min(400px, 100%); padding: 22px 20px 18px;
+    animation: sheetUp 0.28s cubic-bezier(.2,.9,.3,1.1);
+    border: 3px solid #fff;
+  }
+  .modal-backdrop.center .modal-card { border-radius: 28px; animation: popIn 0.25s cubic-bezier(.2,.9,.3,1.15); }
+  @keyframes sheetUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .sheet h3, .modal-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+  .sheet p, .modal-card p { margin: 0 0 16px; font-size: 14px; color: var(--ink-muted); line-height: 1.5; }
+  .sheet-actions, .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+  .ad-mock {
+    background: #1B1A19; color: #fff; border-radius: 12px; padding: 28px 20px;
+    text-align: center; margin-bottom: 14px; min-height: 160px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  }
+  .ad-mock .ad-label { font-size: 11px; letter-spacing: 0.14em; opacity: 0.55; font-weight: 600; }
+  .ad-mock .ad-title { font-size: 18px; font-weight: 700; }
+  .ad-progress {
+    width: 80%; height: 4px; border-radius: 999px;
+    background: rgba(255,255,255,0.15); overflow: hidden; margin-top: 8px;
+  }
+  .ad-progress > i {
+    display: block; height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent-bright), var(--purple));
+    border-radius: 999px; transition: width 0.1s linear;
+  }
+  .settings-stub .row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px;
+  }
+  .settings-stub .row:last-child { border-bottom: none; }
+  .settings-stub .soon {
+    font-size: 11px; color: var(--ink-faint); background: var(--bg-soft);
+    padding: 3px 8px; border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+
+<div id="welcomePage" class="screen show" aria-label="欢迎">
+  <div class="welcome-hero">
+    <div class="welcome-brand">
+      <div class="welcome-logo">方</div>
+      <h1>动物方格</h1>
+      <div class="tag">Animal Squares · SHIKAKU</div>
+    </div>
+    <div class="welcome-card">
+      <h3>怎么玩 · 三条就够</h3>
+      <ul class="rule-list">
+        <li><span class="rule-num">1</span><span>按住一格拖到对角，框出矩形</span></li>
+        <li><span class="rule-num">2</span><span>每个矩形里只能有 <strong>1</strong> 个数字，且等于面积</span></li>
+        <li><span class="rule-num">3</span><span>铺满全盘、不重叠 —— 过关</span></li>
+      </ul>
+    </div>
+    <div class="welcome-card hint-wallet">
+      <div class="left">
+        <div class="hint-badge-lg">💡</div>
+        <div class="meta">
+          <strong id="welcomeHints">3</strong>
+          <span>今日可用提示</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-ghost" id="welcomeGetHints">获取更多</button>
+    </div>
+  </div>
+  <div class="welcome-actions">
+    <button type="button" class="btn btn-primary btn-lg btn-block" id="btnStart">开始</button>
+    <button type="button" class="btn btn-ghost btn-block" id="btnWelcomeSettings">设置（即将开放）</button>
+    <div class="welcome-foot">无限关卡 · 轻松节奏 · 提示可选</div>
+  </div>
+</div>
+
+<div id="app" class="screen" aria-label="游戏">
+  <header class="game-header">
+    <div class="brand-row">
+      <div class="brand-mark">方</div>
+      <div class="brand-text">
+        <h1>动物方格</h1>
+        <div class="sub">Animal Squares</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="hints-chip" id="hintsChip" title="提示余额">
+        <span class="ico-bulb">💡</span>
+        <span id="hintsChipNum">3</span>
+      </button>
+      <button type="button" class="icon-btn" id="btnHome" title="回欢迎页" aria-label="回欢迎页">⌂</button>
+    </div>
+  </header>
+  <div class="board-stage">
+    <div class="board-frame" id="boardFrame">
+      <div id="board">
+        <div class="rects-layer" id="rectsLayer"></div>
+        <div class="preview-layer" id="previewLayer"></div>
+      </div>
+      <div class="toast" id="toast"></div>
+      <div class="win-overlay" id="winOverlay">
+        <div class="win-card">
+          <div class="emoji" id="winEmoji">✨</div>
+          <h2 id="winTitle">完成!</h2>
+          <p id="winMsg">漂亮，继续下一题</p>
+          <button type="button" class="btn btn-primary" id="winNextBtn">下一关</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button class="tool-btn" id="btnUndo" type="button" title="撤销">
+      <span class="icon" aria-hidden="true">↩</span><span class="label">撤销</span>
+    </button>
+    <button class="tool-btn" id="btnReset" type="button" title="重置">
+      <span class="icon" aria-hidden="true">↺</span><span class="label">重置</span>
+    </button>
+    <button class="tool-btn" id="btnHint" type="button" title="提示">
+      <span class="hint-count" id="hintBadge">3</span>
+      <span class="icon" aria-hidden="true">💡</span><span class="label">提示</span>
+    </button>
+    <button class="tool-btn primary" id="btnNext" type="button" title="下一关" disabled>
+      <span class="icon" aria-hidden="true">→</span><span class="label">下一关</span>
+    </button>
+  </div>
+</div>
+
+<div id="finalePage" class="screen" aria-hidden="true">
+  <div class="finale-main">
+    <h2 class="finale-title" id="finaleTitle">太棒了!</h2>
+    <p class="finale-sub" id="finaleSub">小动物们来庆祝啦</p>
+    <div class="finale-parade" id="animalParade"></div>
+  </div>
+  <div class="finale-footer">
+    <button type="button" class="btn btn-primary btn-lg" id="finaleContinueBtn">继续玩</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="hintSheet" role="dialog" aria-modal="true" aria-labelledby="hintSheetTitle">
+  <div class="sheet">
+    <h3 id="hintSheetTitle">提示用完了</h3>
+    <p>看一段短广告可再拿 <strong>+2</strong> 次提示（最多存 10）。也可以先自己想想，随时再来。</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-purple btn-block" id="hintSheetWatch">观看广告 +2</button>
+      <button type="button" class="btn btn-secondary btn-block" id="hintSheetLater">稍后再说</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="nudgeSheet" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3>卡住了？</h3>
+    <p id="nudgeMsg">连续几次不太对。要用一次提示吗？也可以再试一试。</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-primary btn-block" id="nudgeUseHint">用一次提示</button>
+      <button type="button" class="btn btn-secondary btn-block" id="nudgeDismiss">我再试试</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop center" id="adModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="ad-mock">
+      <div class="ad-label">模拟广告 · DEMO</div>
+      <div class="ad-title" id="adTitle">精彩内容加载中…</div>
+      <div class="ad-progress"><i id="adBar"></i></div>
+    </div>
+    <p style="margin:0 0 12px;font-size:13px;color:var(--ink-muted);text-align:center">
+      正式版将接入激励视频。演示里看满约 2.5 秒即可领取。
+    </p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary btn-block" id="adClaimBtn" disabled>请稍候…</button>
+      <button type="button" class="btn btn-ghost btn-block" id="adSkipBtn">跳过（不领取）</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop center" id="settingsModal" role="dialog" aria-modal="true">
+  <div class="modal-card settings-stub">
+    <h3>设置</h3>
+    <div class="row"><span>音效</span><span class="soon">即将开放</span></div>
+    <div class="row"><span>深色模式</span><span class="soon">即将开放</span></div>
+    <div class="row"><span>语言</span><span class="soon">中文</span></div>
+    <div class="modal-actions" style="margin-top:12px">
+      <button type="button" class="btn btn-secondary btn-block" id="settingsClose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/party-js@2.2.0/bundle/party.min.js"></script>
+<script>
+
+const PASTELS = [
+  '#F2D6C8', '#D6E5C8', '#C8D8F0', '#E8D4F0',
+  '#F0E6C0', '#C8E8E0', '#F0D0D8', '#D8D0C0',
+  '#C8E0F0', '#E0F0D0'
+];
+
+function buildLevel(rows, cols, rects, cluePositions, meta) {
+  const clues = Array.from({ length: rows }, () => Array(cols).fill(null));
+  rects.forEach((rect, i) => {
+    const area = rect.h * rect.w;
+    let cr, cc;
+    if (cluePositions && cluePositions[i]) { cr = cluePositions[i][0]; cc = cluePositions[i][1]; }
+    else { cr = rect.r; cc = rect.c; }
+    clues[cr][cc] = area;
+  });
+  return {
+    rows, cols, clues, solution: rects.map(r => ({ ...r })),
+    diff: (meta && meta.diff) || '简单', name: (meta && meta.name) || ''
+  };
+}
+
+const SEED_LEVELS = [
+  buildLevel(4, 4, [
+    { r: 0, c: 0, h: 2, w: 2 }, { r: 0, c: 2, h: 2, w: 2 },
+    { r: 2, c: 0, h: 2, w: 2 }, { r: 2, c: 2, h: 2, w: 2 }
+  ], [[0,0],[0,3],[3,0],[3,3]], { diff: '简单', name: '入门' }),
+  buildLevel(4, 4, [
+    { r: 0, c: 0, h: 1, w: 2 }, { r: 0, c: 2, h: 3, w: 2 },
+    { r: 1, c: 0, h: 2, w: 2 }, { r: 3, c: 0, h: 1, w: 4 }
+  ], [[0,0],[1,2],[2,0],[3,3]], { diff: '简单', name: '混合' }),
+  buildLevel(5, 5, [
+    { r: 0, c: 0, h: 2, w: 2 }, { r: 0, c: 2, h: 1, w: 3 },
+    { r: 1, c: 2, h: 3, w: 3 }, { r: 2, c: 0, h: 3, w: 2 },
+    { r: 4, c: 2, h: 1, w: 3 }
+  ], [[0,0],[0,4],[2,3],[3,0],[4,4]], { diff: '简单', name: '五阶' }),
+  buildLevel(5, 5, [
+    { r: 0, c: 0, h: 1, w: 1 }, { r: 0, c: 1, h: 2, w: 4 },
+    { r: 1, c: 0, h: 4, w: 1 }, { r: 2, c: 1, h: 2, w: 2 },
+    { r: 2, c: 3, h: 3, w: 2 }, { r: 4, c: 1, h: 1, w: 2 }
+  ], [[0,0],[0,3],[4,0],[2,1],[3,4],[4,2]], { diff: '中等', name: '一点' }),
+  buildLevel(6, 6, [
+    { r: 0, c: 0, h: 3, w: 2 }, { r: 0, c: 2, h: 2, w: 2 },
+    { r: 0, c: 4, h: 2, w: 2 }, { r: 2, c: 2, h: 2, w: 4 },
+    { r: 3, c: 0, h: 3, w: 2 }, { r: 4, c: 2, h: 2, w: 2 },
+    { r: 4, c: 4, h: 2, w: 2 }
+  ], [[1,0],[0,2],[0,5],[2,4],[5,0],[4,2],[5,5]], { diff: '中等', name: '六阶' }),
+  buildLevel(6, 6, [
+    { r: 0, c: 0, h: 1, w: 4 }, { r: 0, c: 4, h: 3, w: 2 },
+    { r: 1, c: 0, h: 2, w: 2 }, { r: 1, c: 2, h: 2, w: 2 },
+    { r: 3, c: 0, h: 1, w: 6 }, { r: 4, c: 0, h: 2, w: 3 },
+    { r: 4, c: 3, h: 2, w: 3 }
+  ], [[0,1],[1,5],[2,0],[2,3],[3,3],[5,1],[5,5]], { diff: '中等', name: '条块' }),
+  buildLevel(7, 7, [
+    { r: 0, c: 0, h: 2, w: 3 }, { r: 0, c: 3, h: 3, w: 2 },
+    { r: 0, c: 5, h: 2, w: 2 }, { r: 2, c: 0, h: 2, w: 3 },
+    { r: 2, c: 5, h: 3, w: 2 }, { r: 3, c: 3, h: 2, w: 2 },
+    { r: 4, c: 0, h: 3, w: 3 }, { r: 5, c: 3, h: 2, w: 4 }
+  ], [[0,0],[1,4],[0,6],[3,1],[3,6],[3,3],[6,0],[6,6]], { diff: '较难', name: '七阶' }),
+  buildLevel(8, 8, [
+    { r: 0, c: 0, h: 2, w: 2 }, { r: 0, c: 2, h: 1, w: 4 },
+    { r: 0, c: 6, h: 4, w: 2 }, { r: 1, c: 2, h: 2, w: 2 },
+    { r: 1, c: 4, h: 3, w: 2 }, { r: 2, c: 0, h: 3, w: 2 },
+    { r: 3, c: 2, h: 2, w: 2 }, { r: 4, c: 4, h: 2, w: 4 },
+    { r: 5, c: 0, h: 3, w: 2 }, { r: 5, c: 2, h: 2, w: 2 },
+    { r: 6, c: 4, h: 2, w: 2 }, { r: 6, c: 6, h: 2, w: 2 },
+    { r: 7, c: 2, h: 1, w: 2 }
+  ], [[0,0],[0,3],[1,7],[1,2],[2,5],[3,0],[3,2],[4,6],[6,0],[5,3],[6,4],[7,7],[7,2]],
+     { diff: '困难', name: '挑战' })
+];
+
+function randInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+
+function partitionRegion(r, c, h, w, opts, depth) {
+  const area = h * w;
+  const canSplit = depth < opts.maxDepth && area > opts.minArea * 2 && (h >= 2 || w >= 2);
+  const forceStop = area <= opts.minArea || depth >= opts.maxDepth;
+  const preferStop = area <= opts.maxArea && (!canSplit || Math.random() < opts.stopChance);
+  if (forceStop || preferStop) return [{ r, c, h, w }];
+
+  let splitH;
+  if (h < 2) splitH = false;
+  else if (w < 2) splitH = true;
+  else if (h > w * 1.35) splitH = true;
+  else if (w > h * 1.35) splitH = false;
+  else splitH = Math.random() < 0.5;
+
+  if (splitH) {
+    let cut;
+    if (opts.skew > 0 && Math.random() < opts.skew) {
+      cut = Math.random() < 0.5 ? 1 : h - 1;
+      if (h >= 4 && Math.random() < 0.5) cut = Math.random() < 0.5 ? 2 : h - 2;
+    } else cut = randInt(1, h - 1);
+    return partitionRegion(r, c, cut, w, opts, depth + 1)
+      .concat(partitionRegion(r + cut, c, h - cut, w, opts, depth + 1));
+  } else {
+    let cut;
+    if (opts.skew > 0 && Math.random() < opts.skew) {
+      cut = Math.random() < 0.5 ? 1 : w - 1;
+      if (w >= 4 && Math.random() < 0.5) cut = Math.random() < 0.5 ? 2 : w - 2;
+    } else cut = randInt(1, w - 1);
+    return partitionRegion(r, c, h, cut, opts, depth + 1)
+      .concat(partitionRegion(r, c + cut, h, w - cut, opts, depth + 1));
+  }
+}
+
+function placeCluesAwayFromCorners(rects) {
+  return rects.map(rect => {
+    const cells = [];
+    for (let rr = rect.r; rr < rect.r + rect.h; rr++)
+      for (let cc = rect.c; cc < rect.c + rect.w; cc++)
+        cells.push([rr, cc]);
+    if (cells.length === 1) return cells[0];
+    const ranked = cells.slice().sort((a, b) => {
+      const score = (p) =>
+        ((p[0] === rect.r || p[0] === rect.r + rect.h - 1) ? 1 : 0) +
+        ((p[1] === rect.c || p[1] === rect.c + rect.w - 1) ? 1 : 0);
+      return score(a) - score(b);
+    });
+    const pool = ranked.slice(0, Math.max(1, Math.ceil(ranked.length * 0.6)));
+    return pool[Math.floor(Math.random() * pool.length)];
+  });
+}
+
+function difficultyForIndex(n) {
+  let size, diff, opts;
+  if (n < 2) {
+    size = 4; diff = '简单';
+    opts = { minArea: 2, maxArea: 6, maxDepth: 4, stopChance: 0.45, skew: 0.15 };
+  } else if (n < 5) {
+    size = 5; diff = '简单';
+    opts = { minArea: 2, maxArea: 8, maxDepth: 5, stopChance: 0.35, skew: 0.25 };
+  } else if (n < 9) {
+    size = 6; diff = '中等';
+    opts = { minArea: 2, maxArea: 9, maxDepth: 6, stopChance: 0.28, skew: 0.35 };
+  } else if (n < 14) {
+    size = 7; diff = '较难';
+    opts = { minArea: 2, maxArea: 10, maxDepth: 7, stopChance: 0.22, skew: 0.45 };
+  } else if (n < 20) {
+    size = 8; diff = '困难';
+    opts = { minArea: 1, maxArea: 12, maxDepth: 8, stopChance: 0.18, skew: 0.5 };
+  } else {
+    size = 9; diff = '困难';
+    opts = { minArea: 1, maxArea: 14, maxDepth: 9, stopChance: 0.15, skew: 0.55 };
+  }
+  let rows = size, cols = size;
+  if (n >= 6 && Math.random() < 0.22) {
+    if (Math.random() < 0.5) rows = Math.max(4, size - 1);
+    else cols = Math.max(4, size - 1);
+  }
+  return { rows, cols, diff, opts };
+}
+
+function generateLevel(puzzleIndex) {
+  const { rows, cols, diff, opts } = difficultyForIndex(puzzleIndex);
+  let rects = null;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const candidate = partitionRegion(0, 0, rows, cols, opts, 0);
+    const minPieces = Math.max(3, Math.floor((rows * cols) / (opts.maxArea + 2)));
+    const maxPieces = Math.floor((rows * cols) / Math.max(1, opts.minArea));
+    if (candidate.length >= minPieces && candidate.length <= maxPieces) { rects = candidate; break; }
+    rects = candidate;
+  }
+  return buildLevel(rows, cols, rects, placeCluesAwayFromCorners(rects), { diff, name: '随机' });
+}
+
+function cellsOf(rect) {
+  const out = [];
+  for (let r = rect.r; r < rect.r + rect.h; r++)
+    for (let c = rect.c; c < rect.c + rect.w; c++) out.push(r + ',' + c);
+  return out;
+}
+function rectArea(rect) { return rect.h * rect.w; }
+function normalizeRect(r1, c1, r2, c2) {
+  return { r: Math.min(r1, r2), c: Math.min(c1, c2), h: Math.abs(r2 - r1) + 1, w: Math.abs(c2 - c1) + 1 };
+}
+function cluesInRect(level, rect) {
+  const found = [];
+  for (let r = rect.r; r < rect.r + rect.h; r++)
+    for (let c = rect.c; c < rect.c + rect.w; c++) {
+      const v = level.clues[r][c];
+      if (v != null) found.push({ r, c, v });
+    }
+  return found;
+}
+function overlapsAny(rect, placed) {
+  const set = new Set();
+  for (const p of placed) for (const k of cellsOf(p)) set.add(k);
+  for (const k of cellsOf(rect)) if (set.has(k)) return true;
+  return false;
+}
+function validatePlacement(level, rect, placed) {
+  if (rect.r < 0 || rect.c < 0 || rect.r + rect.h > level.rows || rect.c + rect.w > level.cols)
+    return { ok: false, reason: '超出边界' };
+  if (overlapsAny(rect, placed)) return { ok: false, reason: '重叠' };
+  const clues = cluesInRect(level, rect);
+  if (clues.length === 0) return { ok: false, reason: '无数字' };
+  if (clues.length > 1) return { ok: false, reason: '数字过多' };
+  if (clues[0].v !== rectArea(rect)) return { ok: false, reason: '面积不符' };
+  return { ok: true };
+}
+function coveredCount(placed) {
+  let n = 0; for (const p of placed) n += rectArea(p); return n;
+}
+function isSolved(level, placed) {
+  const total = level.rows * level.cols;
+  if (coveredCount(placed) !== total) return false;
+  const seen = new Set();
+  for (const p of placed) {
+    if (!validatePlacement(level, p, placed.filter(x => x !== p)).ok) return false;
+    for (const k of cellsOf(p)) { if (seen.has(k)) return false; seen.add(k); }
+  }
+  return seen.size === total;
+}
+function findRectAt(placed, r, c) {
+  const key = r + ',' + c;
+  for (let i = placed.length - 1; i >= 0; i--)
+    if (cellsOf(placed[i]).includes(key)) return i;
+  return -1;
+}
+function hintRect(level, placed) {
+  for (const s of level.solution) {
+    if (validatePlacement(level, s, placed).ok) return { ...s };
+  }
+  return null;
+}
+
+const HINT_DAILY_FREE = 3;
+const HINT_AD_REWARD = 2;
+const HINT_CAP = 10;
+const MILESTONE_EVERY = 10;
+const FAIL_STREAK_NUDGE = 6;
+const LS_KEY = 'shikaku_hint_wallet_v1';
+
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+}
+function loadWallet() {
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { raw = null; }
+  const today = todayKey();
+  if (!raw || raw.day !== today) {
+    const carry = raw && typeof raw.hints === 'number' ? Math.min(raw.hints, HINT_CAP) : 0;
+    const hints = carry >= HINT_DAILY_FREE ? Math.min(carry, HINT_CAP) : HINT_DAILY_FREE;
+    raw = { day: today, hints, adsToday: 0, cleared: (raw && raw.cleared) || 0 };
+    saveWallet(raw);
+  }
+  return raw;
+}
+function saveWallet(w) {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(w)); } catch (e) {}
+}
+const wallet = loadWallet();
+
+let audioCtx = null;
+function ensureAudio() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!audioCtx) audioCtx = new AC();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playPlaceSound() {
+  try {
+    const ctx = ensureAudio(); if (!ctx) return;
+    const t = ctx.currentTime;
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(620, t);
+    o.frequency.exponentialRampToValueAtTime(880, t + 0.07);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.11, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.14);
+  } catch (e) {}
+}
+function playWinSound() {
+  try {
+    const ctx = ensureAudio(); if (!ctx) return;
+    const t = ctx.currentTime;
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(freq, t);
+      const start = t + i * 0.07;
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.14, start + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.38);
+      o.connect(g); g.connect(ctx.destination); o.start(start); o.stop(start + 0.4);
+    });
+  } catch (e) {}
+}
+function playSparkleSound() {
+  try {
+    const ctx = ensureAudio(); if (!ctx) return;
+    const t = ctx.currentTime;
+    [1046.5, 1318.5, 1568, 2093].forEach((freq, i) => {
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.type = 'sine';
+      const start = t + i * 0.045;
+      o.frequency.setValueAtTime(freq, start);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.07, start + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
+      o.connect(g); g.connect(ctx.destination); o.start(start); o.stop(start + 0.24);
+    });
+  } catch (e) {}
+}
+
+const ANIMALS = [
+  { name: 'bear', file: 'assets/animals/bear.svg' },
+  { name: 'cat', file: 'assets/animals/cat.svg' },
+  { name: 'rabbit', file: 'assets/animals/rabbit.svg' },
+  { name: 'fox', file: 'assets/animals/fox.svg' },
+  { name: 'chick', file: 'assets/animals/chick.svg' },
+  { name: 'fish', file: 'assets/animals/fish.svg' },
+  { name: 'panda', file: 'assets/animals/panda.svg' },
+  { name: 'dog', file: 'assets/animals/dog.svg' }
+];
+function animalMarkup(animal) {
+  if (animal && animal.file)
+    return '<img class="animal-face" src="' + animal.file + '" alt="" draggable="false" width="64" height="64"/>';
+  return '';
+}
+function pickAnimalIndex() { return Math.floor(Math.random() * ANIMALS.length); }
+function makeAnimalMark(rect, pop) {
+  const cs = state.cellSize, inset = 3;
+  const blockW = rect.w * cs - inset * 2, blockH = rect.h * cs - inset * 2;
+  const minSide = Math.min(blockW, blockH);
+  let size = Math.round(minSide * 0.62);
+  size = Math.max(16, Math.min(size, Math.round(cs * 1.45), Math.floor(minSide * 0.82)));
+  if (rect.w === 1 && rect.h === 1) size = Math.max(12, Math.min(Math.round(minSide * 0.62), cs - 10));
+  const animalIdx = (rect.animalIndex != null ? rect.animalIndex : 0) % ANIMALS.length;
+  const animal = ANIMALS[animalIdx];
+  const wrap = document.createElement('div');
+  wrap.className = 'animal-mark' + (pop ? ' pop' : '');
+  wrap.innerHTML = animalMarkup(animal);
+  wrap.setAttribute('data-animal', animal.name);
+  wrap.style.left = (blockW / 2) + 'px';
+  wrap.style.top = (blockH / 2) + 'px';
+  wrap.style.width = size + 'px';
+  wrap.style.height = size + 'px';
+  wrap.style.transform = 'translate(-50%, -50%)';
+  if (rect.w === 1 && rect.h === 1) wrap.style.opacity = '0.82';
+  return wrap;
+}
+
+const state = {
+  puzzleIndex: wallet.cleared || 0,
+  level: null, placed: [], history: [], drag: null,
+  cellSize: 48, solved: false, nextId: 1,
+  failStreak: 0, nudgedThisPuzzle: false, started: false
+};
+
+const els = {
+  welcomePage: document.getElementById('welcomePage'),
+  app: document.getElementById('app'),
+  board: document.getElementById('board'),
+  rectsLayer: document.getElementById('rectsLayer'),
+  previewLayer: document.getElementById('previewLayer'),
+  boardFrame: document.getElementById('boardFrame'),
+  toast: document.getElementById('toast'),
+  winOverlay: document.getElementById('winOverlay'),
+  winTitle: document.getElementById('winTitle'),
+  winEmoji: document.getElementById('winEmoji'),
+  winMsg: document.getElementById('winMsg'),
+  winNextBtn: document.getElementById('winNextBtn'),
+  finalePage: document.getElementById('finalePage'),
+  animalParade: document.getElementById('animalParade'),
+  finaleContinueBtn: document.getElementById('finaleContinueBtn'),
+  btnUndo: document.getElementById('btnUndo'),
+  btnReset: document.getElementById('btnReset'),
+  btnHint: document.getElementById('btnHint'),
+  btnNext: document.getElementById('btnNext'),
+  hintBadge: document.getElementById('hintBadge'),
+  hintsChip: document.getElementById('hintsChip'),
+  hintsChipNum: document.getElementById('hintsChipNum'),
+  welcomeHints: document.getElementById('welcomeHints'),
+  btnStart: document.getElementById('btnStart'),
+  welcomeGetHints: document.getElementById('welcomeGetHints'),
+  btnWelcomeSettings: document.getElementById('btnWelcomeSettings'),
+  btnHome: document.getElementById('btnHome'),
+  hintSheet: document.getElementById('hintSheet'),
+  hintSheetWatch: document.getElementById('hintSheetWatch'),
+  hintSheetLater: document.getElementById('hintSheetLater'),
+  nudgeSheet: document.getElementById('nudgeSheet'),
+  nudgeUseHint: document.getElementById('nudgeUseHint'),
+  nudgeDismiss: document.getElementById('nudgeDismiss'),
+  adModal: document.getElementById('adModal'),
+  adTitle: document.getElementById('adTitle'),
+  adBar: document.getElementById('adBar'),
+  adClaimBtn: document.getElementById('adClaimBtn'),
+  adSkipBtn: document.getElementById('adSkipBtn'),
+  settingsModal: document.getElementById('settingsModal'),
+  settingsClose: document.getElementById('settingsClose')
+};
+
+function currentLevel() { return state.level; }
+function showToast(msg, soft) {
+  els.toast.textContent = msg;
+  els.toast.classList.toggle('soft', !!soft);
+  els.toast.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => els.toast.classList.remove('show'), 1200);
+}
+function refreshHintUI() {
+  const n = wallet.hints;
+  els.hintBadge.textContent = String(n);
+  els.hintBadge.classList.toggle('zero', n <= 0);
+  els.hintsChipNum.textContent = String(n);
+  els.hintsChip.classList.toggle('empty', n <= 0);
+  els.welcomeHints.textContent = String(n);
+}
+function addHints(amount) {
+  wallet.hints = Math.min(HINT_CAP, wallet.hints + amount);
+  saveWallet(wallet); refreshHintUI();
+}
+function spendHint() {
+  if (wallet.hints <= 0) return false;
+  wallet.hints -= 1; saveWallet(wallet); refreshHintUI(); return true;
+}
+
+function computeCellSize() {
+  const level = currentLevel();
+  const stage = document.querySelector('.board-stage');
+  const pad = 36;
+  const availW = Math.min(stage.clientWidth - pad, 420);
+  const availH = stage.clientHeight - pad;
+  state.cellSize = Math.max(28, Math.min(64, Math.floor(Math.min(availW / level.cols, availH / level.rows))));
+}
+function renderBoard() {
+  const level = currentLevel();
+  computeCellSize();
+  const cs = state.cellSize;
+  els.board.style.gridTemplateColumns = 'repeat(' + level.cols + ', ' + cs + 'px)';
+  els.board.style.gridTemplateRows = 'repeat(' + level.rows + ', ' + cs + 'px)';
+  els.board.style.width = (level.cols * cs) + 'px';
+  els.board.style.height = (level.rows * cs) + 'px';
+  [...els.board.querySelectorAll('.cell')].forEach(n => n.remove());
+  for (let r = 0; r < level.rows; r++) {
+    for (let c = 0; c < level.cols; c++) {
+      const cell = document.createElement('div');
+      const v = level.clues[r][c];
+      cell.className = 'cell ' + (v != null ? 'clue' : 'empty');
+      cell.textContent = v != null ? String(v) : '';
+      cell.dataset.r = r; cell.dataset.c = c;
+      if (c === level.cols - 1) cell.style.borderRight = 'none';
+      if (r === level.rows - 1) cell.style.borderBottom = 'none';
+      els.board.appendChild(cell);
+    }
+  }
+  els.board.appendChild(els.rectsLayer);
+  els.board.appendChild(els.previewLayer);
+  renderRects(); renderPreview(); updateChrome();
+}
+function rectStyle(rect) {
+  const cs = state.cellSize, inset = 3;
+  return {
+    left: (rect.c * cs + inset) + 'px', top: (rect.r * cs + inset) + 'px',
+    width: (rect.w * cs - inset * 2) + 'px', height: (rect.h * cs - inset * 2) + 'px'
+  };
+}
+function renderRects() {
+  els.rectsLayer.innerHTML = '';
+  state.placed.forEach((rect, idx) => {
+    const el = document.createElement('div');
+    el.className = 'rect-block';
+    Object.assign(el.style, rectStyle(rect));
+    el.style.background = PASTELS[rect.colorIndex % PASTELS.length];
+    el.dataset.idx = String(idx);
+    el.appendChild(makeAnimalMark(rect, !!rect.fresh));
+    if (rect.fresh) rect.fresh = false;
+    el.addEventListener('pointerdown', (e) => {
+      e.stopPropagation(); e.preventDefault(); removeRectAtIndex(idx);
+    });
+    els.rectsLayer.appendChild(el);
+  });
+}
+function renderPreview() {
+  els.previewLayer.innerHTML = '';
+  if (!state.drag) return;
+  const rect = normalizeRect(state.drag.startR, state.drag.startC, state.drag.endR, state.drag.endC);
+  const el = document.createElement('div');
+  el.className = 'preview-block';
+  Object.assign(el.style, rectStyle(rect));
+  if (!validatePlacement(currentLevel(), rect, state.placed).ok) el.classList.add('invalid');
+  const label = document.createElement('div');
+  label.className = 'preview-area';
+  label.textContent = String(rectArea(rect));
+  el.appendChild(label);
+  els.previewLayer.appendChild(el);
+}
+function updateChrome() {
+  els.btnUndo.disabled = state.history.length === 0;
+  els.btnHint.disabled = state.solved;
+  els.btnNext.disabled = !state.solved;
+  refreshHintUI();
+}
+function pushHistory() { state.history.push(state.placed.map(p => ({ ...p }))); }
+
+function makePuzzleForIndex(index) {
+  if (index < SEED_LEVELS.length) {
+    const s = SEED_LEVELS[index];
+    return {
+      rows: s.rows, cols: s.cols,
+      clues: s.clues.map(row => row.slice()),
+      solution: s.solution.map(r => ({ ...r })),
+      diff: s.diff, name: s.name
+    };
+  }
+  return generateLevel(index);
+}
+function loadPuzzle(index) {
+  state.puzzleIndex = Math.max(0, index);
+  state.level = makePuzzleForIndex(state.puzzleIndex);
+  if (!isSolved(state.level, state.level.solution)) {
+    console.warn('Puzzle', state.puzzleIndex, 'invalid — regenerating');
+    state.level = generateLevel(state.puzzleIndex + 1000 + Math.floor(Math.random() * 100));
+  }
+  state.placed = []; state.history = []; state.drag = null;
+  state.solved = false; state.nextId = 1;
+  state.failStreak = 0; state.nudgedThisPuzzle = false;
+  hideWinOverlay(); renderBoard();
+}
+function placeRect(rect) {
+  const check = validatePlacement(currentLevel(), rect, state.placed);
+  if (!check.ok) {
+    flashInvalid(rect);
+    state.failStreak += 1;
+    maybeNudgeOnFailStreak();
+    return false;
+  }
+  state.failStreak = 0;
+  pushHistory();
+  state.placed.push({
+    ...rect,
+    colorIndex: state.placed.length % PASTELS.length,
+    animalIndex: pickAnimalIndex(),
+    id: state.nextId++, fresh: true
+  });
+  playPlaceSound(); renderRects(); updateChrome(); checkWin();
+  return true;
+}
+function flashInvalid(rect) {
+  const el = document.createElement('div');
+  el.className = 'rect-block flash-bad';
+  Object.assign(el.style, rectStyle(rect));
+  el.style.background = 'rgba(209,52,56,0.28)';
+  el.style.borderColor = 'var(--danger)';
+  el.style.pointerEvents = 'none';
+  els.rectsLayer.appendChild(el);
+  setTimeout(() => el.remove(), 350);
+}
+function removeRectAtIndex(idx) {
+  if (idx < 0 || idx >= state.placed.length) return;
+  pushHistory();
+  state.placed.splice(idx, 1);
+  if (state.solved) { state.solved = false; hideWinOverlay(); }
+  renderRects(); updateChrome();
+}
+function maybeNudgeOnFailStreak() {
+  if (state.nudgedThisPuzzle || state.failStreak < FAIL_STREAK_NUDGE || state.solved) return;
+  state.nudgedThisPuzzle = true;
+  openNudgeSheet();
+}
+
+const paradePhysics = { raf: 0, bodies: [], running: false };
+function stopParadePhysics() {
+  paradePhysics.running = false;
+  if (paradePhysics.raf) { cancelAnimationFrame(paradePhysics.raf); paradePhysics.raf = 0; }
+  paradePhysics.bodies = [];
+}
+function startParadePhysics(nodes) {
+  stopParadePhysics();
+  const g = 980, floor = 0, restitution = 0.42, airDrag = 0.995, groundFriction = 0.88;
+  paradePhysics.bodies = nodes.map((el, i) => ({
+    el,
+    x: (Math.random() - 0.5) * 6,
+    y: -(10 + (i % 4) * 5),
+    vx: (Math.random() - 0.5) * 28,
+    vy: -(220 + (i % 5) * 28),
+    hopTimer: i * 0.12,
+    hopPeriod: 0.58 + (i % 5) * 0.06 + Math.random() * 0.08,
+    squash: 1, squashVel: 0,
+    leashX: 10 + Math.random() * 8
+  }));
+  paradePhysics.running = true;
+  let last = performance.now();
+  function tick(now) {
+    if (!paradePhysics.running) return;
+    let dt = (now - last) / 1000; last = now;
+    if (dt > 0.05) dt = 0.05;
+    const steps = dt > 0.016 ? 2 : 1, h = dt / steps;
+    for (let s = 0; s < steps; s++) {
+      for (const b of paradePhysics.bodies) {
+        b.hopTimer -= h;
+        if (b.hopTimer <= 0 && b.y >= floor - 0.5 && b.vy >= -12) {
+          b.vy = -(260 + Math.random() * 80);
+          b.vx += (Math.random() - 0.5) * 36;
+          b.hopTimer = b.hopPeriod + (Math.random() - 0.5) * 0.07;
+          b.squash = 1.06; b.squashVel = 0;
+        }
+        b.vy += g * h; b.vx *= airDrag; b.x += b.vx * h; b.y += b.vy * h;
+        if (b.y >= floor) {
+          b.y = floor;
+          if (b.vy > 0) {
+            const impact = b.vy;
+            b.vy = -b.vy * restitution; b.vx *= groundFriction;
+            b.squash = Math.max(0.90, 1 - impact / 1600); b.squashVel = 0;
+            if (Math.abs(b.vy) < 28) b.vy = 0;
+          }
+        }
+        const force = (1 - b.squash) * 28 - b.squashVel * 8.5;
+        b.squashVel += force * h; b.squash += b.squashVel * h;
+        if (b.squash < 0.88) b.squash = 0.88;
+        if (b.squash > 1.08) b.squash = 1.08;
+        b.vx -= b.x * 0.55 * h;
+        if (Math.abs(b.x) > (b.leashX || 14)) b.vx -= Math.sign(b.x) * 55 * h;
+      }
+    }
+    for (const b of paradePhysics.bodies) {
+      const sy = b.squash, sx = 1 + (1 - sy) * 0.55;
+      b.el.style.transform =
+        'translate(-50%, -50%) translate3d(' + b.x.toFixed(2) + 'px,' + b.y.toFixed(2) + 'px,0) scale(' +
+        sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
+    }
+    paradePhysics.raf = requestAnimationFrame(tick);
+  }
+  paradePhysics.raf = requestAnimationFrame(tick);
+}
+function clearFinaleFx() {
+  stopParadePhysics();
+  clearTimeout(spawnPartyFinale._clearT);
+  try { if (typeof party !== 'undefined' && party.scene && party.scene.current) party.scene.current.clearEmitters(); } catch (e) {}
+  if (els.animalParade) els.animalParade.innerHTML = '';
+}
+function hideFinalePage() {
+  clearFinaleFx();
+  els.finalePage.classList.remove('show');
+  els.finalePage.setAttribute('aria-hidden', 'true');
+}
+function hideWinOverlay() { els.winOverlay.classList.remove('show'); }
+
+function buildAnimalParade() {
+  const parade = els.animalParade; parade.innerHTML = '';
+  const nodes = [], order = ANIMALS.map((_, i) => i); shuffle(order);
+  const anchors = [[42,58],[58,52],[30,48],[68,62],[48,38],[36,68],[62,42],[50,72]];
+  order.forEach((animalIdx, place) => {
+    const animal = ANIMALS[animalIdx];
+    const wrap = document.createElement('div');
+    wrap.className = 'parade-animal';
+    wrap.innerHTML = animalMarkup(animal);
+    wrap.setAttribute('data-animal', animal.name);
+    const [ax, ay] = anchors[place % anchors.length];
+    wrap.style.left = (ax + (Math.random() - 0.5) * 16) + '%';
+    wrap.style.top = (ay + (Math.random() - 0.5) * 14) + '%';
+    wrap.style.transform = 'translate(-50%, -50%)';
+    wrap.style.zIndex = String(10 + Math.floor(Math.random() * 20));
+    const scale = 0.92 + Math.random() * 0.18;
+    wrap.style.width = 'calc(clamp(44px, 12vw, 68px) * ' + scale.toFixed(3) + ')';
+    wrap.style.height = wrap.style.width;
+    parade.appendChild(wrap); nodes.push(wrap);
+  });
+  startParadePhysics(nodes);
+}
+function spawnPartyFinale() {
+  if (typeof party === 'undefined') return;
+  try { party.scene.current.clearEmitters(); } catch (e) {}
+  const w = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+  party.confetti(new party.Rect(0, -10, w, 24), {
+    count: party.variation.range(80, 110),
+    spread: party.variation.range(25, 50),
+    speed: party.variation.range(260, 480),
+    size: party.variation.range(0.65, 1.25),
+    color: () => party.Color.fromHsl(Math.random() * 360, 85, 68)
+  });
+  const sparkleTarget = document.getElementById('finaleTitle') || els.finalePage;
+  if (sparkleTarget) {
+    party.sparkles(sparkleTarget, {
+      count: party.variation.range(14, 22),
+      size: party.variation.range(0.7, 1.3),
+      speed: party.variation.range(80, 160)
+    });
+  }
+  clearTimeout(spawnPartyFinale._clearT);
+  spawnPartyFinale._clearT = setTimeout(() => {
+    try { if (typeof party !== 'undefined' && party.scene && party.scene.current) party.scene.current.clearEmitters(); } catch (e) {}
+  }, 6500);
+}
+function showMidWin() {
+  hideFinalePage();
+  els.winTitle.textContent = '完成!';
+  els.winMsg.textContent = '漂亮，继续下一题';
+  els.winNextBtn.textContent = '下一关';
+  if (els.winEmoji) els.winEmoji.style.display = '';
+  els.winOverlay.classList.add('show');
+}
+function showMilestoneFinale() {
+  els.winOverlay.classList.remove('show');
+  clearFinaleFx();
+  document.getElementById('finaleTitle').textContent = '太棒了!';
+  document.getElementById('finaleSub').textContent = '已连过 ' + wallet.cleared + ' 关 · 小动物们来庆祝啦';
+  els.finalePage.classList.add('show');
+  els.finalePage.setAttribute('aria-hidden', 'false');
+  buildAnimalParade(); spawnPartyFinale(); playSparkleSound();
+}
+function checkWin() {
+  if (!isSolved(currentLevel(), state.placed)) return;
+  state.solved = true; playWinSound(); updateChrome();
+  wallet.cleared = (wallet.cleared || 0) + 1; saveWallet(wallet);
+  const isMilestone = wallet.cleared > 0 && wallet.cleared % MILESTONE_EVERY === 0;
+  setTimeout(() => { if (isMilestone) showMilestoneFinale(); else showMidWin(); }, 220);
+}
+
+function pointerToCell(clientX, clientY) {
+  const level = currentLevel();
+  const rect = els.board.getBoundingClientRect();
+  const c = Math.floor((clientX - rect.left) / state.cellSize);
+  const r = Math.floor((clientY - rect.top) / state.cellSize);
+  if (r < 0 || c < 0 || r >= level.rows || c >= level.cols) return null;
+  return { r, c };
+}
+function onPointerDown(e) {
+  if (state.solved) return;
+  if (e.button != null && e.button !== 0) return;
+  const cell = pointerToCell(e.clientX, e.clientY);
+  if (!cell) return;
+  const existing = findRectAt(state.placed, cell.r, cell.c);
+  if (existing >= 0) { e.preventDefault(); removeRectAtIndex(existing); return; }
+  e.preventDefault();
+  els.board.setPointerCapture?.(e.pointerId);
+  state.drag = { startR: cell.r, startC: cell.c, endR: cell.r, endC: cell.c, pointerId: e.pointerId };
+  renderPreview();
+}
+function onPointerMove(e) {
+  if (!state.drag) return;
+  const cell = pointerToCell(e.clientX, e.clientY);
+  if (!cell) return;
+  if (cell.r === state.drag.endR && cell.c === state.drag.endC) return;
+  state.drag.endR = cell.r; state.drag.endC = cell.c; renderPreview();
+}
+function onPointerUp() {
+  if (!state.drag) return;
+  const drag = state.drag; state.drag = null; renderPreview();
+  placeRect(normalizeRect(drag.startR, drag.startC, drag.endR, drag.endC));
+}
+els.board.addEventListener('pointerdown', onPointerDown);
+els.board.addEventListener('pointermove', onPointerMove);
+els.board.addEventListener('pointerup', onPointerUp);
+els.board.addEventListener('pointercancel', () => { state.drag = null; renderPreview(); });
+els.boardFrame.addEventListener('touchmove', (e) => { if (state.drag) e.preventDefault(); }, { passive: false });
+
+els.btnUndo.addEventListener('click', () => {
+  if (!state.history.length) return;
+  state.placed = state.history.pop(); state.solved = false;
+  hideWinOverlay(); renderRects(); updateChrome();
+});
+els.btnReset.addEventListener('click', () => {
+  if (!state.placed.length && !state.history.length) return;
+  pushHistory(); state.placed = []; state.solved = false;
+  hideWinOverlay(); renderRects(); updateChrome();
+});
+
+function applyHintPlacement() {
+  const level = currentLevel();
+  const h = hintRect(level, state.placed);
+  if (h) { placeRect(h); showToast('已放置一个正确区域', true); return true; }
+  for (const s of level.solution) {
+    const clueCells = cluesInRect(level, s);
+    if (!clueCells.length) continue;
+    const { r, c } = clueCells[0];
+    if (findRectAt(state.placed, r, c) >= 0) continue;
+    pushHistory();
+    const keys = new Set(cellsOf(s));
+    state.placed = state.placed.filter(p => !cellsOf(p).some(k => keys.has(k)));
+    state.placed.push({
+      ...s, colorIndex: state.placed.length % PASTELS.length,
+      animalIndex: pickAnimalIndex(), id: state.nextId++, fresh: true
+    });
+    playPlaceSound(); renderRects(); updateChrome(); checkWin();
+    showToast('已放置一个正确区域', true); return true;
+  }
+  showToast('请先撤销错误区域'); return false;
+}
+function tryUseHint() {
+  if (state.solved) return;
+  if (wallet.hints <= 0) { openHintSheet(); return; }
+  if (!spendHint()) { openHintSheet(); return; }
+  applyHintPlacement();
+}
+els.btnHint.addEventListener('click', tryUseHint);
+
+function goNext() { loadPuzzle(state.puzzleIndex + 1); }
+els.btnNext.addEventListener('click', goNext);
+els.winNextBtn.addEventListener('click', goNext);
+els.finaleContinueBtn.addEventListener('click', () => { hideFinalePage(); goNext(); });
+
+function showWelcome() {
+  hideFinalePage(); hideWinOverlay(); closeAllModals();
+  els.app.classList.remove('show'); els.welcomePage.classList.add('show');
+  refreshHintUI();
+}
+function startGame() {
+  els.welcomePage.classList.remove('show'); els.app.classList.add('show');
+  state.started = true;
+  loadPuzzle(wallet.cleared || 0);
+  ensureAudio();
+}
+els.btnStart.addEventListener('click', startGame);
+els.btnHome.addEventListener('click', showWelcome);
+
+function closeAllModals() {
+  els.hintSheet.classList.remove('show');
+  els.nudgeSheet.classList.remove('show');
+  els.adModal.classList.remove('show');
+  els.settingsModal.classList.remove('show');
+  stopAdTimer();
+}
+function openHintSheet() {
+  els.nudgeSheet.classList.remove('show');
+  els.hintSheet.classList.add('show');
+}
+function openNudgeSheet() {
+  if (wallet.hints <= 0) { openHintSheet(); return; }
+  els.nudgeSheet.classList.add('show');
+}
+els.hintSheetLater.addEventListener('click', () => els.hintSheet.classList.remove('show'));
+els.hintSheetWatch.addEventListener('click', () => { els.hintSheet.classList.remove('show'); openAdModal('hint'); });
+els.nudgeDismiss.addEventListener('click', () => els.nudgeSheet.classList.remove('show'));
+els.nudgeUseHint.addEventListener('click', () => { els.nudgeSheet.classList.remove('show'); tryUseHint(); });
+els.hintsChip.addEventListener('click', () => {
+  if (wallet.hints <= 0) openHintSheet();
+  else openAdModal('bonus');
+});
+els.welcomeGetHints.addEventListener('click', () => openAdModal('welcome'));
+els.btnWelcomeSettings.addEventListener('click', () => els.settingsModal.classList.add('show'));
+els.settingsClose.addEventListener('click', () => els.settingsModal.classList.remove('show'));
+
+let adTimer = null, adReady = false;
+const AD_MS = 2500;
+function stopAdTimer() { if (adTimer) { clearInterval(adTimer); adTimer = null; } }
+function openAdModal(source) {
+  if (wallet.hints >= HINT_CAP) { showToast('提示已满 ' + HINT_CAP + ' 次', true); return; }
+  adReady = false;
+  els.adBar.style.width = '0%';
+  els.adTitle.textContent = '精彩内容播放中…';
+  els.adClaimBtn.disabled = true;
+  els.adClaimBtn.textContent = '请稍候…';
+  els.adModal.classList.add('show');
+  stopAdTimer();
+  const started = performance.now();
+  adTimer = setInterval(() => {
+    const p = Math.min(1, (performance.now() - started) / AD_MS);
+    els.adBar.style.width = (p * 100).toFixed(1) + '%';
+    if (p >= 1) {
+      stopAdTimer(); adReady = true;
+      els.adTitle.textContent = '广告结束';
+      els.adClaimBtn.disabled = false;
+      els.adClaimBtn.textContent = '领取 +' + HINT_AD_REWARD + ' 提示';
+    }
+  }, 50);
+}
+els.adSkipBtn.addEventListener('click', () => { stopAdTimer(); els.adModal.classList.remove('show'); });
+els.adClaimBtn.addEventListener('click', () => {
+  if (!adReady) return;
+  stopAdTimer(); els.adModal.classList.remove('show');
+  wallet.adsToday = (wallet.adsToday || 0) + 1;
+  addHints(HINT_AD_REWARD); saveWallet(wallet);
+  showToast('已获得 +' + HINT_AD_REWARD + ' 提示', true);
+});
+
+window.addEventListener('resize', () => { if (state.started && state.level) renderBoard(); });
+
+(function verify() {
+  let ok = true;
+  SEED_LEVELS.forEach((lv, i) => {
+    const sum = lv.clues.flat().reduce((a, v) => a + (v || 0), 0);
+    if (sum !== lv.rows * lv.cols || !isSolved(lv, lv.solution)) {
+      console.error('Seed', i + 1, 'invalid'); ok = false;
+    }
+  });
+  for (let i = 0; i < 5; i++) {
+    const g = generateLevel(8 + i);
+    if (!isSolved(g, g.solution)) { console.error('Generator fail', 8 + i); ok = false; }
+  }
+  if (ok) console.log('Seeds + generator OK');
+})();
+
+refreshHintUI();
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+{
+  "description": "Animal Squares WeChat mini-game",
+  "packOptions": {
+    "ignore": [
+      {
+        "value": "promo",
+        "type": "folder"
+      },
+      {
+        "value": "promo/**",
+        "type": "glob"
+      },
+      {
+        "value": "web",
+        "type": "folder"
+      },
+      {
+        "value": "web/**",
+        "type": "glob"
+      },
+      {
+        "value": "scripts",
+        "type": "folder"
+      },
+      {
+        "value": "scripts/**",
+        "type": "glob"
+      },
+      {
+        "value": "node_modules",
+        "type": "folder"
+      },
+      {
+        "value": ".git",
+        "type": "folder"
+      },
+      {
+        "value": "README.md",
+        "type": "file"
+      },
+      {
+        "value": "package.json",
+        "type": "file"
+      },
+      {
+        "value": "package-lock.json",
+        "type": "file"
+      },
+      {
+        "value": "code.fortify.config.json",
+        "type": "file"
+      },
+      {
+        "value": "preview-welcome.png",
+        "type": "file"
+      },
+      {
+        "value": "preview-privacy.png",
+        "type": "file"
+      },
+      {
+        "value": "font-compare.png",
+        "type": "file"
+      },
+      {
+        "value": ".sync-fonts-liquid.tgz",
+        "type": "file"
+      },
+      {
+        "value": ".DS_Store",
+        "type": "file"
+      },
+      {
+        "value": "*.map",
+        "type": "suffix"
+      },
+      {
+        "value": "preview-*.png",
+        "type": "glob"
+      },
+      {
+        "value": "docs",
+        "type": "folder"
+      },
+      {
+        "value": "images/share/minigame-qrcode*.png",
+        "type": "glob"
+      },
+      {
+        "value": "backup*",
+        "type": "glob"
+      },
+      {
+        "value": ".backups",
+        "type": "folder"
+      },
+      {
+        "value": "backups",
+        "type": "folder"
+      },
+      {
+        "value": "*.bak*",
+        "type": "glob"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "userConfirmedBundleSwitch": false,
+    "urlCheck": false,
+    "scopeDataCheck": false,
+    "coverView": true,
+    "es6": true,
+    "postcss": true,
+    "compileHotReLoad": false,
+    "lazyloadPlaceholderEnable": false,
+    "preloadBackgroundData": false,
+    "minified": true,
+    "autoAudits": false,
+    "newFeature": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": false,
+    "useIsolateContext": true,
+    "nodeModules": false,
+    "enhance": true,
+    "useMultiFrameRuntime": true,
+    "useApiHook": true,
+    "useApiHostProcess": true,
+    "showShadowRootInWxmlPanel": true,
+    "packNpmManually": false,
+    "enableEngineNative": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "showES6CompileOption": false,
+    "minifyWXML": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "condition": false,
+    "compileWorklet": false,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false
+  },
+  "compileType": "game",
+  "libVersion": "3.5.5",
+  "appid": "wxcf8fca1e89f2ee70",
+  "projectname": "Animal Squares",
+  "condition": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  },
+  "simulatorPluginLibVersion": {},
+  "isGameTourist": false
+}

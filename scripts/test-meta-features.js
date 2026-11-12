@@ -1,0 +1,1687 @@
+/**
+ * Automated tests for Animal Park & Settlement Boost/Gacha features
+ */
+
+var assert = require('assert');
+
+var passed = 0;
+function t(name, fn) {
+  try {
+    fn();
+    console.log('  ✓ ' + name);
+    passed++;
+  } catch (err) {
+    console.error('  ✗ ' + name);
+    console.error(err);
+    process.exit(1);
+  }
+}
+
+function makeWxMock() {
+  var storage = {};
+  var toasts = [];
+  return {
+    storage: storage,
+    toasts: toasts,
+    wx: {
+      getStorageSync: function (k) { return storage[k]; },
+      setStorageSync: function (k, v) { storage[k] = v; },
+      showToast: function (o) { toasts.push(o); }
+    }
+  };
+}
+
+var boost = require('../js/scenes/boost.js');
+var metaExt = require('../js/scenes/meta-extension.js');
+
+// Test 1: Settlement Animal Progress Calculation & Anti-Reset
+t('boost.getNextAnimalProgress accurately calculates remaining clears and next animal', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  // Cleared 0, bonus 0: next is 3rd animal (threshold 10)
+  var p0 = boost.getNextAnimalProgress(0);
+  assert.strictEqual(p0.isMax, false);
+  assert.strictEqual(p0.current, 0);
+  assert.strictEqual(p0.total, 10);
+  assert.strictEqual(p0.canBoost, true);
+
+  // Cleared 6, bonus 0: current is 6/10 (koala)
+  var p6 = boost.getNextAnimalProgress(6);
+  assert.strictEqual(p6.current, 6);
+  assert.strictEqual(p6.animalKey, 'koala');
+
+  // Add boost +2: cleared 6, bonus 2 => MUST be 8/10 (koala), NOT 0/10!
+  boost.addBoostedBonus(2);
+  var p6Boost2 = boost.getNextAnimalProgress(6);
+  assert.strictEqual(p6Boost2.current, 8, '6/10 + 2 must become 8/10');
+  assert.strictEqual(p6Boost2.animalKey, 'koala', 'still koala until 10 clears');
+
+  // Add boost +2 more (total 4 bonus): cleared 6 + 4 = 10 => unlocks koala and legitimately advances to penguin 0/10
+  boost.addBoostedBonus(2);
+  var p6Boost4 = boost.getNextAnimalProgress(6);
+  assert.strictEqual(p6Boost4.current, 0, '10 clears unlocks koala, next starts at 0');
+  assert.strictEqual(p6Boost4.animalKey, 'penguin', 'advances to next animal');
+
+  // Cleared 140: all 16 animals unlocked
+  var pMax = boost.getNextAnimalProgress(140);
+  assert.strictEqual(pMax.isMax, true);
+});
+
+// Test 3: Lucky Chest Adaptive Rewards & Anti-Abuse
+t('boost.openLuckyChest rolls high-value perks and applies them instantly', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var G = {
+    wallet: { hints: 1, cleared: 5 }
+  };
+
+  var res = boost.openLuckyChest(G, G.wallet, 5);
+  assert.ok(res.reward, 'received reward');
+  assert.ok(res.reward.name, 'reward has display name');
+  assert.ok(res.reward.desc, 'reward has description');
+
+  // Verify adaptive rewards: early stage boosts collection
+  var earlyRewards = boost.getAdaptiveChestRewards(5, 1);
+  var boostItem = earlyRewards.find(function (r) { return r.id === 'boost_2'; });
+  assert.strictEqual(boostItem.weight, 50, 'early stage gives 50% boost weight');
+
+  // Verify hints cap strictly clamped to 5
+  boost.addHintsToWallet(10, G, G.wallet);
+  assert.strictEqual(G.wallet.hints, 5, 'hints strictly capped at 5');
+
+  // Verify hints pool becomes 0% when hints are full
+  var fullRewards = boost.getAdaptiveChestRewards(5, 5);
+  var hint2Item = fullRewards.find(function (r) { return r.id === 'hints_2'; });
+  var hint1Item = fullRewards.find(function (r) { return r.id === 'hints_1'; });
+  assert.strictEqual(hint2Item.weight, 0, 'hints_2 is 0% when full');
+  assert.strictEqual(hint1Item.weight, 0, 'hints_1 is 0% when full');
+
+  // Verify single-clear claim lock
+  assert.strictEqual(boost.isChestClaimedForClear(5), true, 'level 5 chest is claimed');
+});
+
+// Test 4: Meta extension installer & hit handlers
+t('metaExtension installer wraps Render methods and hooks boost/gacha hit handlers', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var G = {
+    wallet: { cleared: 7 },
+    hitHandlers: {}
+  };
+
+  metaExt.install(G);
+  assert.strictEqual(typeof G.hitHandlers.win_boost_progress, 'function');
+  assert.strictEqual(typeof G.hitHandlers.win_gacha_hat, 'function');
+
+  // Test trigger win_boost_progress: accelerates collection without skipping levels and shows modal
+  G.hitHandlers.win_boost_progress();
+  assert.strictEqual(G.wallet.cleared, 7, 'wallet.cleared stays 7 (no puzzle level is skipped)');
+  assert.strictEqual(boost.getBoostedBonus(), 2, 'boost bonus incremented by +2');
+  var boostModal = boost.getActiveChestReward();
+  assert.ok(boostModal, 'boost reward modal activated');
+  assert.ok(boostModal.name.includes('伙伴亲密度'), 'boost modal shows boost name');
+  G.hitHandlers.chest_modal_confirm();
+  assert.strictEqual(boost.getActiveChestReward(), null, 'boost modal cleanly dismissed');
+
+  // Test trigger win_gacha_hat: opens chest and activates native celebration modal
+  assert.strictEqual(boost.isChestClaimedForClear(7), false);
+  G.hitHandlers.win_gacha_hat();
+  var activeModal = boost.getActiveChestReward();
+  assert.ok(activeModal, 'reward modal activated');
+  assert.strictEqual(boost.isChestClaimedForClear(7), true, 'marked as claimed');
+
+  // Test modal dismiss
+  assert.strictEqual(typeof G.hitHandlers.chest_modal_confirm, 'function');
+  G.hitHandlers.chest_modal_confirm();
+  assert.strictEqual(boost.getActiveChestReward(), null, 'reward modal cleanly dismissed');
+
+  // Test repeated click on same level clear: blocked by single-clear lock
+  G.hitHandlers.win_gacha_hat();
+  assert.strictEqual(boost.getActiveChestReward(), null, 'repeat click does not reopen modal');
+
+  // Test 5: Verify immediate companion unlock popup when boost reaches 10
+  var col = { order: ['fox', 'panda', 'koala', 'penguin'], announced: 2, viewed: 2 };
+  var mockNextCalled = false;
+  var state = { screen: 'win', modal: null, unlockName: null };
+  var gameInst = {
+    wallet: { cleared: 8 },
+    state: state,
+    collection: col,
+    openModal: function (m) { state.modal = m; },
+    closeModal: function () { state.modal = null; },
+    hitHandlers: {
+      win_next: function () { mockNextCalled = true; }
+    }
+  };
+
+  metaExt.install(gameInst);
+  // Cleared 8 + bonus 0 = 8.
+  // Now user clicks win_boost_progress: bonus +2 => total 10 => unlocks koala!
+  gameInst.hitHandlers.win_boost_progress();
+  assert.strictEqual(boost.getActiveChestReward() !== null, true, 'reward celebration is open');
+
+  // Dismissing reward celebration should immediately trigger unlock popup without waiting for next level!
+  gameInst.hitHandlers.chest_modal_confirm();
+  assert.strictEqual(state.modal, 'unlock', 'unlock modal immediately popped up');
+  assert.strictEqual(state.unlockName, 'koala', 'unlocked animal is koala');
+
+  // Tapping unlock_ok in win screen smoothly advances to next level
+  assert.strictEqual(typeof gameInst.hitHandlers.unlock_ok, 'function');
+  gameInst.hitHandlers.unlock_ok();
+  assert.strictEqual(mockNextCalled, true, 'smoothly advanced to next level on unlock_ok');
+});
+
+// Test 5: Canvas renderers for 3D/solid badge and consistent unopened/opened chest buttons
+t('boost drawing functions render bold badges and unified unopened/opened chest icons', function () {
+  var dummyCtx = {
+    save: function () {},
+    restore: function () {},
+    translate: function () {},
+    rotate: function () {},
+    beginPath: function () {},
+    closePath: function () {},
+    moveTo: function () {},
+    lineTo: function () {},
+    arc: function () {},
+    arcTo: function () {},
+    rect: function () {},
+    fillRect: function () {},
+    strokeRect: function () {},
+    fill: function () {},
+    stroke: function () {},
+    clip: function () {},
+    fillText: function () {},
+    measureText: function () { return { width: 40 }; },
+    createLinearGradient: function () {
+      return { addColorStop: function () {} };
+    },
+    createRadialGradient: function () {
+      return { addColorStop: function () {} };
+    },
+    quadraticCurveTo: function () {},
+    bezierCurveTo: function () {}
+  };
+
+  // 1. Both unopened and opened chest buttons use the unified solid vector icon
+  boost.drawChestButtonIcon(dummyCtx, 100, 100, 16, false);
+  boost.drawChestButtonIcon(dummyCtx, 100, 100, 16, true);
+  boost.drawOpenedGiftIcon(dummyCtx, 100, 100, 16);
+
+  // 2. Both unopened and opened states in win boost card
+  var rect = { x: 20, y: 100, w: 300, h: 200 };
+  var resUnclaimed = boost.drawWinBoostInside(dummyCtx, rect, 220, 10, 390, 844);
+  assert.strictEqual(resUnclaimed.gachaBtn.disabled, false);
+
+  boost.markChestClaimedForClear(10);
+  var resClaimed = boost.drawWinBoostInside(dummyCtx, rect, 220, 10, 390, 844);
+  assert.strictEqual(resClaimed.gachaBtn.disabled, true);
+
+  // 3. High-contrast reward modal renders all perk subjects with bold badges
+  var rewards = [
+    { id: 'shield', name: '🛡️ 连胜守护盾', desc: '守护三星' },
+    { id: 'boost_direct', name: '🐾 伙伴亲密度 +2', desc: '亲密度升级' },
+    { id: 'hint', name: '💡 提示锦囊 +2', desc: '增加提示' },
+    { id: 'auto_place', name: '⚡ 闪电开局', desc: '自动放置' }
+  ];
+
+  rewards.forEach(function (r) {
+    var modalRes = boost.drawChestRewardModal(dummyCtx, r, 390, 844);
+    assert.ok(modalRes.confirmBtn, 'modal button rendered');
+    assert.ok(modalRes.modalRect, 'modal card rendered');
+  });
+});
+
+// Test 6: Polyomino mode lucky chest (Plan A)
+t('poly mode lucky chest provides customized reward pool and integrates with metaExtension', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  // 1. Rewards pool strictly excludes shield and auto_place
+  var rewardsNormal = boost.getPolyChestRewards(0, 2);
+  assert.strictEqual(rewardsNormal.some(function (r) { return r.id === 'shield' || r.id === 'auto_place'; }), false, 'no shield or auto_place');
+  assert.strictEqual(rewardsNormal.some(function (r) { return r.id === 'boost_2'; }), true, 'includes companion boost');
+  assert.strictEqual(rewardsNormal.some(function (r) { return r.id === 'hints_2'; }), true, 'includes hints_2');
+
+  // When hints are full (5), 100% drops companion boost
+  var rewardsFull = boost.getPolyChestRewards(0, 5);
+  assert.strictEqual(rewardsFull.length, 1);
+  assert.strictEqual(rewardsFull[0].id, 'boost_2');
+  assert.strictEqual(rewardsFull[0].weight, 100);
+
+  // 2. Open poly chest and verify claim lock
+  var G = {
+    wallet: { hints: 2 },
+    state: { screen: 'polywin', polyIndex: 1, polyDoubleClaimed: false }
+  };
+  assert.strictEqual(boost.isPolyChestClaimed(1), false);
+  var res = boost.openPolyLuckyChest(G, G.wallet, 1);
+  assert.ok(res.reward);
+  assert.strictEqual(boost.isPolyChestClaimed(1), true, 'marked as claimed');
+  assert.ok(boost.getActiveChestReward(), 'reward modal active');
+  boost.clearActiveChestReward();
+
+  // 3. Poly win render wrapper upgrades button label to 🎁 幸运百宝箱
+  var mockRender = {
+    ctx: {},
+    W: 390,
+    H: 844,
+    drawPolyWin: function (st) {
+      this.drawModalCard('拼好了', ['说明'], [
+        { id: 'polywin_double', label: '再领 2 次提示', style: 'orange' },
+        { id: 'polywin_next', label: '继续下一关', style: 'orangeSoft' }
+      ]);
+    },
+    drawModalCard: function (title, lines, buttons) {
+      this.capturedButtons = buttons;
+    }
+  };
+
+  metaExt.setFriendRankEnabled(true);
+  metaExt.attachRenderExtensions(mockRender);
+  // Unclaimed poly level 2
+  mockRender.drawPolyWin({ polyIndex: 2, polyDoubleClaimed: false });
+  var doubleBtn = mockRender.capturedButtons.find(function (b) { return b.id === 'polywin_double'; });
+  assert.strictEqual(doubleBtn.label, '🎁 幸运百宝箱', 'label upgraded to 🎁 幸运百宝箱');
+
+  // Claimed poly level 1
+  mockRender.drawPolyWin({ polyIndex: 1, polyDoubleClaimed: true });
+  var claimedBtn = mockRender.capturedButtons.find(function (b) { return b.id === 'polywin_double'; });
+  assert.strictEqual(claimedBtn.label, '已开启', 'label updated to 已开启');
+
+  // 4. Hit handler polywin_double triggers chest and unlock flow
+  var col = { order: ['fox', 'panda', 'koala'], announced: 2, viewed: 2 };
+  var nextCalled = false;
+  var polyState = { screen: 'polywin', polyIndex: 3, polyDoubleClaimed: false, modal: null };
+  var polyGame = {
+    wallet: { cleared: 8, hints: 5 }, // hints full => 100% boost_2
+    state: polyState,
+    collection: col,
+    openModal: function (m) { polyState.modal = m; },
+    closeModal: function () { polyState.modal = null; },
+    hitHandlers: {
+      polywin_next: function () { nextCalled = true; }
+    }
+  };
+
+  metaExt.install(polyGame);
+  polyGame.hitHandlers.polywin_double();
+  assert.ok(boost.getActiveChestReward(), 'reward celebration opened');
+  assert.strictEqual(polyState.polyDoubleClaimed, true);
+
+  // Confirming celebration modal immediately triggers new animal unlock
+  polyGame.hitHandlers.polywin_chest_modal_confirm();
+  assert.strictEqual(polyState.modal, 'unlock', 'new animal unlock popped up in poly mode');
+  assert.strictEqual(polyState.unlockName, 'koala');
+
+  // Tapping unlock_ok calls polywin_next
+  polyGame.hitHandlers.unlock_ok();
+  assert.strictEqual(nextCalled, true, 'polywin_next smoothly called on unlock_ok');
+});
+
+// Test 7: Verify input.js modal prefix routing for polywin chest modal
+t('polywin modal prefix ensures chest_modal_confirm and dismiss pass input event filtering', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var hitZones = [];
+  var mockRender = {
+    ctx: {
+      save: function () {}, restore: function () {}, fillRect: function () {},
+      beginPath: function () {}, closePath: function () {}, moveTo: function () {}, lineTo: function () {},
+      bezierCurveTo: function () {}, quadraticCurveTo: function () {},
+      arc: function () {}, arcTo: function () {},
+      fill: function () {}, stroke: function () {}, fillText: function () {}, measureText: function () { return { width: 50 }; },
+      createLinearGradient: function () { return { addColorStop: function () {} }; }
+    },
+    W: 390,
+    H: 844,
+    addHit: function (id, x, y, w, h) {
+      hitZones.push({ id: id, x: x, y: y, w: w, h: h });
+    },
+    drawPolyWin: function () {},
+    drawModalCard: function () {}
+  };
+
+  metaExt.setFriendRankEnabled(true);
+  metaExt.attachRenderExtensions(mockRender);
+
+  // Set active chest reward
+  boost.setActiveChestReward({
+    id: 'boost_2',
+    name: '伙伴亲密度 +2',
+    desc: '测试奖励描述'
+  });
+
+  // Render poly win
+  mockRender.drawPolyWin({ polyIndex: 0 });
+
+  // Verify hit zones
+  var confirmHit = hitZones.find(function (z) { return z.id === 'polywin_chest_modal_confirm'; });
+  var dismissHit = hitZones.find(function (z) { return z.id === 'polywin_chest_modal_dismiss'; });
+  assert.ok(confirmHit, 'polywin_chest_modal_confirm registered');
+  assert.ok(dismissHit, 'polywin_chest_modal_dismiss registered');
+
+  // Verify G.MODAL_PREFIX compatibility: input.js checks id.indexOf(G.MODAL_PREFIX['polywin']) === 0
+  var modalPrefix = 'polywin_';
+  assert.strictEqual(confirmHit.id.indexOf(modalPrefix), 0, 'confirm hit matches polywin_ prefix');
+  assert.strictEqual(dismissHit.id.indexOf(modalPrefix), 0, 'dismiss hit matches polywin_ prefix');
+
+  // Hit test order: confirm button must be tested before backdrop dismiss
+  var lastIdx = hitZones.indexOf(confirmHit);
+  var dismissIdx = hitZones.indexOf(dismissHit);
+  assert.ok(lastIdx > dismissIdx, 'confirm button added after dismiss to receive touch priority');
+
+  // Test handler execution: when no unlock is pending, confirm automatically calls polywin_next
+  var renderCalled = false;
+  var nextCalledOnConfirm = false;
+  var dummyG = {
+    state: { screen: 'play', modal: 'polywin', polyIndex: 0 },
+    render: function () { renderCalled = true; },
+    hitHandlers: {
+      polywin_next: function () { nextCalledOnConfirm = true; }
+    }
+  };
+  metaExt.install(dummyG);
+
+  dummyG.hitHandlers.polywin_chest_modal_confirm();
+  assert.strictEqual(boost.getActiveChestReward(), null, 'active reward cleared on confirm');
+  assert.strictEqual(renderCalled, true, 'render called to refresh screen instantly');
+  assert.strictEqual(nextCalledOnConfirm, true, 'polywin_next automatically called when claiming reward');
+});
+
+// Test 7: Time-Up Revive Modal & +30s Extension
+t('timeup_revive adds +30s and clears timeUp status to preserve 3-star attempt', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var mockRender = {
+    drawTimeUpSheet: function () {},
+    drawModalCard: function (title, lines, buttons) {
+      this.capturedTitle = title;
+      this.capturedButtons = buttons;
+    }
+  };
+
+  metaExt.setFriendRankEnabled(true);
+  metaExt.attachRenderExtensions(mockRender);
+  mockRender.drawTimeUpSheet();
+
+  var reviveBtn = mockRender.capturedButtons.find(function (b) { return b.id === 'timeup_revive'; });
+  assert.ok(reviveBtn, 'timeup_revive button present in time up sheet');
+  assert.strictEqual(reviveBtn.label, '📺 看视频 +30秒');
+
+  var playState = {
+    targetMs: 45000,
+    timeLimitMs: 45000,
+    timeUp: true,
+    relaxed: true,
+    modal: 'timeup'
+  };
+
+  var dummyG = {
+    state: playState,
+    closeModal: function () { playState.modal = null; },
+    hitHandlers: {}
+  };
+
+  metaExt.install(dummyG);
+  dummyG.hitHandlers.timeup_revive();
+
+  assert.strictEqual(playState.targetMs, 75000, 'targetMs extended by 30000ms (+30s)');
+  assert.strictEqual(playState.timeLimitMs, 75000, 'timeLimitMs extended by 30000ms');
+  assert.strictEqual(playState.timeUp, false, 'timeUp flag cleared');
+  assert.strictEqual(playState.relaxed, false, 'relaxed flag reset to allow 3-star score');
+  assert.strictEqual(playState.modal, null, 'timeup modal closed');
+});
+
+// Test 8: Star Milestone Chest Progression & Claim Rewards
+t('star milestone chest awards rich perks at 30, 60, 100, 150 stars', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  // Mock stars with 35 stars total
+  var starsObj = {
+    '1': 3, '2': 3, '3': 3, '4': 3, '5': 3,
+    '6': 3, '7': 3, '8': 3, '9': 3, '10': 3,
+    '11': 3, '12': 2
+  };
+
+  var total = boost.getTotalStars(starsObj);
+  assert.strictEqual(total, 35, 'total stars calculated correctly');
+
+  var prog = boost.getStarMilestoneProgress(starsObj);
+  assert.strictEqual(prog.total, 35);
+  assert.strictEqual(prog.target, 30, 'first milestone is 30 stars');
+  assert.strictEqual(prog.canClaim, true, 'can claim 30 star chest');
+
+  var dummyG = {
+    wallet: { hints: 1 },
+    stars: starsObj,
+    hitHandlers: {}
+  };
+
+  metaExt.install(dummyG);
+  dummyG.hitHandlers.star_chest_claim();
+
+  assert.strictEqual(dummyG.wallet.hints, 4, 'hints increased from 1 to 4 (+3 hints)');
+  var active = boost.getActiveChestReward();
+  assert.ok(active, 'active chest reward shown');
+  assert.ok(active.name.indexOf('30★') !== -1, 'reward mentions 30★ milestone');
+
+  // Next milestone is now 60
+  var prog2 = boost.getStarMilestoneProgress(starsObj);
+  assert.strictEqual(prog2.target, 60, 'advances to next target 60 stars');
+  assert.strictEqual(prog2.canClaim, false, 'cannot claim 60 yet with 35 stars');
+
+  // Verify purple capsule toast is triggered when clicking chest before milestone
+  var toasted = null;
+  dummyG.render = {
+    showToast: function (msg, soft) {
+      toasted = { msg: msg, soft: soft };
+    }
+  };
+  dummyG.hitHandlers.star_chest_claim();
+  assert.ok(toasted, 'game toast invoked');
+  assert.strictEqual(toasted.msg, '集满 60 颗星即可开启！');
+  assert.strictEqual(toasted.soft, true, 'soft=true activates purple capsule style');
+});
+
+// Test 9: WeChat Cloud Storage Score Sync & Friend Rank Modal
+t('syncCloudScore updates cloud storage and rank modal renders cleanly', function () {
+  var env = makeWxMock();
+  var syncedData = null;
+  env.wx.setUserCloudStorage = function (obj) {
+    syncedData = obj.KVDataList;
+    if (obj.success) obj.success();
+  };
+
+  global.wx = env.wx;
+
+  // 1. Sync score test
+  var res = boost.syncCloudScore(15, 42);
+  assert.strictEqual(res.cleared, 15);
+  assert.strictEqual(res.stars, 42);
+  assert.ok(syncedData, 'cloud storage called');
+  var clearedKv = syncedData.find(function (kv) { return kv.key === 'cleared'; });
+  var starsKv = syncedData.find(function (kv) { return kv.key === 'stars'; });
+  assert.strictEqual(clearedKv.value, '15');
+  assert.strictEqual(starsKv.value, '42');
+
+  // 2. Home Rank Button & Modal Hit Areas
+  var hitZones = [];
+  var mockRender = {
+    ctx: {
+      save: function () {}, restore: function () {}, fillRect: function () {}, strokeRect: function () {}, rect: function () {}, clip: function () {},
+      beginPath: function () {}, closePath: function () {}, moveTo: function () {}, lineTo: function () {}, bezierCurveTo: function () {}, quadraticCurveTo: function () {},
+      translate: function () {}, scale: function () {}, rotate: function () {},
+      arc: function () {}, arcTo: function () {}, fill: function () {}, stroke: function () {},
+      fillText: function () {}, measureText: function () { return { width: 50 }; },
+      createLinearGradient: function () { return { addColorStop: function () {} }; }
+    },
+    W: 390,
+    H: 844,
+    insets: { top: 20 },
+    cornerIconPos: function () { return { x: 18, y: 45 }; },
+    drawWelcome: function () {},
+    drawChapterMap: function () {},
+    addHit: function (id, x, y, w, h) {
+      hitZones.push({ id: id, x: x, y: y, w: w, h: h });
+    }
+  };
+
+  metaExt.setFriendRankEnabled(true);
+  metaExt.attachRenderExtensions(mockRender);
+
+  // Render home screen with rank modal open
+  mockRender.G = { state: { modal: 'rank', cleared: 15 }, stars: { s: { '0': 3, '1': 3 } } };
+  mockRender.drawWelcome({ cleared: 15 }, {}, {});
+
+  var rankOpenHit = hitZones.find(function (z) { return z.id === 'rank_open'; });
+  var rankCloseHit = hitZones.find(function (z) { return z.id === 'rank_close'; });
+  var rankCardHit = hitZones.find(function (z) { return z.id === 'rank_card_block'; });
+  var rankDismissHit = hitZones.find(function (z) { return z.id === 'rank_dismiss'; });
+
+  var rankInviteHit = hitZones.find(function (z) { return z.id === 'rank_invite'; });
+
+  assert.ok(rankOpenHit, 'rank_open hit area registered on home screen');
+  assert.strictEqual(rankOpenHit.x, 18, 'rank_open placed at left margin 18 below settings');
+  assert.strictEqual(rankOpenHit.y, 45 + 40 + 36, 'rank_open vertically lowered to 121');
+  assert.strictEqual(rankOpenHit.w, 114, 'rank_open width is 114 to fit 15px font');
+  assert.strictEqual(rankOpenHit.h, 36, 'rank_open height is 36');
+  assert.ok(rankCloseHit, 'rank_close hit area registered');
+  assert.ok(rankInviteHit, 'rank_invite hit area registered for viral sharing');
+  assert.ok(rankCardHit, 'rank_card_block hit area registered to prevent scrim dismissal');
+  assert.ok(rankDismissHit, 'rank_dismiss hit area registered');
+
+  // Test Chapter Map Star Milestone Chest placement (aligned with left earned stars badge)
+  hitZones = [];
+  mockRender.drawChapterMap({ stars: { s: { '0': 3, '1': 3, '2': 3 } } });
+  var chapterChestHit = hitZones.find(function (z) { return z.id === 'star_chest_claim'; });
+  assert.ok(chapterChestHit, 'star_chest_claim registered on chapter map');
+  assert.strictEqual(chapterChestHit.x, 390 - 18 - 122, 'chest aligned on the right with width 122');
+  assert.strictEqual(chapterChestHit.y, 45 + 78 - 16, 'chest vertically centered with left stars badge');
+
+  // 3. Test stars data accuracy & fallback
+  env.storage['animal_squares_stars_v1'] = { v: 1, s: { '0': 3, '1': 3, '2': 3, '3': 2 } };
+  var starsFromStorage = boost.getTotalStars(null);
+  assert.strictEqual(starsFromStorage, 11, 'fallback to storage correctly reads 11 stars');
+  assert.strictEqual(boost.getTotalStars({ s: { '0': 3, '1': 3, '2': 3, '3': 3, '4': 3 } }), 15, 'direct s map reads 15 stars');
+  assert.strictEqual(boost.getTotalStars(35), 35, 'direct number reads 35 stars');
+
+  // 4. Test handlers: rank_open and rank_close
+  var dummyG = {
+    state: { modal: null },
+    hitHandlers: {},
+    render: function () {}
+  };
+  metaExt.install(dummyG);
+
+  dummyG.hitHandlers.rank_open();
+  assert.strictEqual(dummyG.state.modal, 'rank', 'rank modal opened on rank_open');
+
+  dummyG.hitHandlers.rank_close();
+  assert.strictEqual(dummyG.state.modal, null, 'rank modal closed on rank_close');
+
+  // Test rank_invite viral sharing with custom promotional card
+  var lastSharePayload = null;
+  global.wx = global.wx || {};
+  global.wx.shareAppMessage = function (payload) { lastSharePayload = payload; };
+  dummyG.hitHandlers.rank_invite();
+  assert.ok(lastSharePayload, 'rank_invite invokes wx.shareAppMessage');
+  assert.strictEqual(lastSharePayload.imageUrl, 'images/share/share-default.jpg', 'rank_invite uses dedicated 5:4 promo card');
+  assert.ok(lastSharePayload.title.includes('动物方块'), 'rank_invite title contains game name');
+
+  // 5. Test Vector Trophy Icon rendering
+  assert.strictEqual(typeof boost.drawTrophyIcon, 'function', 'drawTrophyIcon is exported');
+  assert.doesNotThrow(function () {
+    boost.drawTrophyIcon(mockRender.ctx, 50, 50, 20);
+  }, 'drawTrophyIcon renders cleanly without error');
+
+  // 6. Test activeG fallback when renderer has no .G property (real runtime engine architecture)
+  hitZones = [];
+  delete mockRender.G;
+  dummyG.state.modal = 'rank';
+  mockRender.drawWelcome({ cleared: 15 }, {}, {});
+  assert.ok(hitZones.find(function (z) { return z.id === 'rank_close'; }), 'rank_close registered via activeG fallback');
+  assert.ok(hitZones.find(function (z) { return z.id === 'rank_card_block'; }), 'rank_card_block registered via activeG fallback');
+});
+
+// Test 10: Classic Mode Zero Hints Rescue Modal & Watch Ad
+t('classic mode zero hints rescue grants +2 hints and triggers auto-hint', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var mockRender = {
+    drawHintSheet: function () {},
+    drawModalCard: function (title, lines, buttons) {
+      this.capturedTitle = title;
+      this.capturedButtons = buttons;
+    }
+  };
+
+  metaExt.setFriendRankEnabled(true);
+  metaExt.attachRenderExtensions(mockRender);
+  mockRender.drawHintSheet('empty', { hints: 0 }, {});
+
+  assert.strictEqual(mockRender.capturedTitle, '💡 提示不足');
+  var reviveAdBtn = mockRender.capturedButtons.find(function (b) { return b.id === 'hint_revive_ad'; });
+  assert.ok(reviveAdBtn, 'hint_revive_ad button exists');
+  assert.strictEqual(reviveAdBtn.label, '📺 看视频 +2次提示');
+
+  var hintTriggered = false;
+  var dummyG = {
+    wallet: { hints: 0 },
+    state: { screen: 'play', modal: 'hint' },
+    closeModal: function () { dummyG.state.modal = null; },
+    hitHandlers: {
+      hint: function () { hintTriggered = true; }
+    },
+    render: function () {}
+  };
+
+  metaExt.install(dummyG);
+  dummyG.hitHandlers.hint_revive_ad();
+
+  assert.strictEqual(dummyG.wallet.hints, 2, 'hints restored to 2');
+  assert.strictEqual(dummyG.state.modal, null, 'hint modal closed');
+  assert.strictEqual(hintTriggered, true, 'auto-hint executed to break deadlock');
+});
+
+// Test 11: Classic Mode In-Play Quit/Abandon Rescue
+t('in-play home click intercepts quit and offers rescue modal', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var homeExited = false;
+  var dummyG = {
+    wallet: { hints: 0 },
+    state: {
+      screen: 'play',
+      won: false,
+      placed: [{ r: 0, c: 0, w: 2, h: 2 }],
+      modal: null
+    },
+    MODAL_PREFIX: {},
+    openModal: function (m) { dummyG.state.modal = m; },
+    closeModal: function () { dummyG.state.modal = null; },
+    hitHandlers: {
+      home: function () { homeExited = true; },
+      hint: function () {}
+    },
+    render: function () {}
+  };
+
+  metaExt.install(dummyG);
+
+  // Tapping home when there is progress should intercept quit
+  dummyG.hitHandlers.home();
+  assert.strictEqual(dummyG.state.modal, 'quit_rescue', 'quit intercepted and quit_rescue modal shown');
+  assert.strictEqual(homeExited, false, 'did not quit immediately');
+  assert.strictEqual(dummyG.MODAL_PREFIX['quit_rescue'], 'quit_', 'modal prefix registered');
+
+  // If user chooses quit_confirm, exit proceeds
+  dummyG.hitHandlers.quit_confirm();
+  assert.strictEqual(homeExited, true, 'quit confirmed and exited');
+
+  // If user chooses quit_revive_ad, grants hints and stays in game
+  homeExited = false;
+  dummyG.state.modal = 'quit_rescue';
+  dummyG.hitHandlers.quit_revive_ad();
+  assert.strictEqual(dummyG.wallet.hints, 2, 'granted +2 hints on quit revive');
+  assert.strictEqual(dummyG.state.modal, null, 'quit modal closed');
+  assert.strictEqual(homeExited, false, 'player stays in game');
+});
+
+// Test 12: Polyomino Mode Revive Place Piece
+t('polyomino mode rescue accurately auto-places 1 solution piece', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var mockRender = {
+    drawPolyGuide: function () {},
+    drawModalCard: function (title, lines, buttons) {
+      this.capturedTitle = title;
+      this.capturedButtons = buttons;
+    }
+  };
+
+  metaExt.setFriendRankEnabled(true);
+  metaExt.attachRenderExtensions(mockRender);
+  mockRender.drawPolyGuide();
+
+  assert.strictEqual(mockRender.capturedTitle, '🧩 异形拼图灵感');
+  var placeBtn = mockRender.capturedButtons.find(function (b) { return b.id === 'polyguide_revive_place'; });
+  assert.ok(placeBtn, 'polyguide_revive_place button present in guide sheet');
+
+  // Test auto-place handler
+  var polyCore = require('../js/core/polyomino.js');
+  var sample = polyCore.polySample(0);
+
+  var polyState = {
+    screen: 'poly',
+    polyIndex: 0,
+    placed: [],
+    polyTray: [
+      { id: 'p0', shape: 'L4' },
+      { id: 'p1', shape: 'T4' },
+      { id: 'p2', shape: 'T4' }
+    ],
+    modal: 'polyguide',
+    won: false
+  };
+
+  var dummyG = {
+    state: polyState,
+    closeModal: function () { polyState.modal = null; },
+    openModal: function (m) { polyState.modal = m; },
+    hitHandlers: {},
+    render: function () {}
+  };
+
+  metaExt.install(dummyG);
+  dummyG.hitHandlers.polyguide_revive_place();
+
+  assert.strictEqual(polyState.placed.length, 1, '1 piece placed on board');
+  assert.strictEqual(polyState.placed[0].shape, 'L4', 'placed correct L4 piece');
+  assert.strictEqual(polyState.polyTray.length, 2, 'removed piece from tray');
+  assert.strictEqual(polyState.modal, null, 'polyguide modal closed');
+});
+
+t('modal scrim click blockers prevent click penetration across all rescue modals', function () {
+  var hits = [];
+  var mockRender = {
+    prototype: {
+      W: 375,
+      H: 667,
+      addHit: function (id, x, y, w, h) {
+        hits.push({ id: id, x: x, y: y, w: w, h: h });
+      },
+      drawModalCard: function () {},
+      drawTimeUpSheet: function () {},
+      drawHintSheet: function () {},
+      drawPolyGuide: function () {},
+      drawPlay: function () {}
+    }
+  };
+
+  metaExt.setFriendRankEnabled(true);
+  metaExt.attachRenderExtensions(mockRender);
+
+  // 1. TimeUp sheet scrim blocker
+  hits = [];
+  mockRender.prototype.drawTimeUpSheet();
+  var timeupScrim = hits.find(function (h) { return h.id === 'timeup_scrim_block'; });
+  assert.ok(timeupScrim, 'timeup_scrim_block registered');
+  assert.strictEqual(timeupScrim.w, 375);
+  assert.strictEqual(timeupScrim.h, 667);
+
+  // 2. Hint sheet scrim blocker
+  hits = [];
+  mockRender.prototype.drawHintSheet();
+  var hintScrim = hits.find(function (h) { return h.id === 'hint_scrim_block'; });
+  assert.ok(hintScrim, 'hint_scrim_block registered');
+  assert.strictEqual(hintScrim.w, 375);
+  assert.strictEqual(hintScrim.h, 667);
+
+  // 3. Poly guide scrim blocker
+  hits = [];
+  mockRender.prototype.drawPolyGuide();
+  var polyScrim = hits.find(function (h) { return h.id === 'polyguide_scrim_block'; });
+  assert.ok(polyScrim, 'polyguide_scrim_block registered');
+  assert.strictEqual(polyScrim.w, 375);
+  assert.strictEqual(polyScrim.h, 667);
+
+  // 4. Quit rescue scrim blocker
+  hits = [];
+  mockRender.prototype.drawPlay({ screen: 'play', modal: 'quit_rescue' }, {});
+  var quitScrim = hits.find(function (h) { return h.id === 'quit_scrim_block'; });
+  assert.ok(quitScrim, 'quit_scrim_block registered');
+  assert.strictEqual(quitScrim.w, 375);
+  assert.strictEqual(quitScrim.h, 667);
+
+  // 5. Blocker hit handlers safely absorb clicks
+  var dummyG = { hitHandlers: {}, MODAL_PREFIX: {} };
+  metaExt.install(dummyG);
+  assert.strictEqual(typeof dummyG.hitHandlers.timeup_scrim_block, 'function');
+  assert.strictEqual(typeof dummyG.hitHandlers.hint_scrim_block, 'function');
+  assert.strictEqual(typeof dummyG.hitHandlers.polyguide_scrim_block, 'function');
+  assert.strictEqual(typeof dummyG.hitHandlers.quit_scrim_block, 'function');
+
+  // Ensure calling blockers doesn't throw
+  dummyG.hitHandlers.timeup_scrim_block();
+  dummyG.hitHandlers.hint_scrim_block();
+  dummyG.hitHandlers.polyguide_scrim_block();
+  dummyG.hitHandlers.quit_scrim_block();
+});
+
+// Test 14: Native Component Singleton Protection (prevents insertTextView:fail already exist)
+t('native component singleton reuses existing button and guards against duplicate creation', function () {
+  var createCount = 0;
+  var mockWx = {
+    createUserInfoButton: function (opts) {
+      createCount++;
+      return {
+        style: { left: opts.style.left, top: opts.style.top },
+        destroy: function () {}
+      };
+    }
+  };
+  global.wx = mockWx;
+
+  delete require.cache[require.resolve('../js/scenes/meta-extension.js')];
+  var metaExt = require('../js/scenes/meta-extension.js');
+
+  var btn1 = wx.createUserInfoButton({ style: { left: 10, top: 20 } });
+  assert.strictEqual(createCount, 1);
+  assert.strictEqual(btn1.style.left, 10);
+
+  // Calling createUserInfoButton a second time should reuse existing instance and update style
+  var btn2 = wx.createUserInfoButton({ style: { left: 50, top: 60 } });
+  assert.strictEqual(createCount, 1, 'underlying native create was NOT called a second time');
+  assert.strictEqual(btn2.style.left, 50, 'style updated on existing button');
+  assert.strictEqual(btn1, btn2, 'reused the same button reference');
+
+  // After destroying, creating should call native create again cleanly
+  btn2.destroy();
+  assert.strictEqual(wx.__lastUserInfoButton, null);
+  var btn3 = wx.createUserInfoButton({ style: { left: 100, top: 120 } });
+  assert.strictEqual(createCount, 2);
+  assert.strictEqual(btn3.style.left, 100);
+});
+
+// Test 15: Friend Rank toggle (enableFriendRank=false) suppresses home button & hit zone
+t('enableFriendRank flag cleanly controls home friend rank pill and hit zone', function () {
+  var renderExt = require('../js/scenes/meta/render-extension.js');
+  
+  // Set to false (standalone ICP filing in progress)
+  renderExt.setFriendRankEnabled(false);
+  assert.strictEqual(renderExt.isFriendRankEnabled(), false);
+
+  var hitZones = [];
+  var dummyTarget = {
+    drawWelcome: function () {},
+    addHit: function (id, x, y, w, h) {
+      hitZones.push({ id: id, x: x, y: y, w: w, h: h });
+    },
+    cornerIconPos: function () { return { x: 50, y: 50 }; },
+    ctx: {
+      save: function () {},
+      restore: function () {},
+      translate: function () {},
+      rotate: function () {},
+      beginPath: function () {},
+      closePath: function () {},
+      moveTo: function () {},
+      lineTo: function () {},
+      arc: function () {},
+      arcTo: function () {},
+      rect: function () {},
+      roundRect: function () {},
+      fillRect: function () {},
+      strokeRect: function () {},
+      fill: function () {},
+      stroke: function () {},
+      clip: function () {},
+      fillText: function () {},
+      measureText: function () { return { width: 40 }; },
+      createLinearGradient: function () { return { addColorStop: function () {} }; },
+      createRadialGradient: function () { return { addColorStop: function () {} }; },
+      quadraticCurveTo: function () {},
+      bezierCurveTo: function () {}
+    },
+    W: 375,
+    H: 667
+  };
+
+  renderExt.attachRenderExtensions(dummyTarget);
+
+  // Render home with friend rank disabled
+  dummyTarget.drawWelcome({}, {}, {});
+  assert.strictEqual(hitZones.length, 0, 'no hit zone added when friend rank is disabled');
+
+  // Dynamically enable
+  renderExt.setFriendRankEnabled(true);
+  assert.strictEqual(renderExt.isFriendRankEnabled(), true);
+  dummyTarget.drawWelcome({}, {}, {});
+  assert.strictEqual(hitZones.length, 1, 'hit zone registered when enabled');
+  assert.strictEqual(hitZones[0].id, 'rank_open');
+
+  // Re-disable to maintain safe default for current release
+  renderExt.setFriendRankEnabled(false);
+});
+
+// Test 16: Star milestone chest max-claim behavior triggers purple toast
+t('star chest max-claimed state triggers max-complete purple toast', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var rankHandlers = require('../js/scenes/meta/rank-handlers.js');
+  var boost = require('../js/scenes/boost.js');
+
+  // Mock full completion: all milestones claimed
+  boost.setStorage(boost.STORAGE_KEY_STAR_CHEST, [30, 60, 100, 150]);
+  var fullStarsObj = { '1': 3, '2': 3, '3': 3, '4': 3, '5': 3 };
+  for (var k = 1; k <= 60; k++) fullStarsObj[String(k)] = 3;
+
+  var prog = boost.getStarMilestoneProgress(fullStarsObj);
+  assert.strictEqual(prog.isMax, true);
+
+  var toasted = null;
+  var dummyG = {
+    stars: fullStarsObj,
+    hitHandlers: {},
+    render: {
+      showToast: function (msg, soft) {
+        toasted = { msg: msg, soft: soft };
+      }
+    }
+  };
+
+  rankHandlers.registerRankHandlers(dummyG);
+  dummyG.hitHandlers.star_chest_claim();
+
+  assert.ok(toasted, 'toast was called');
+  assert.strictEqual(toasted.msg, '已领完所有星级宝箱！');
+  assert.strictEqual(toasted.soft, true, 'uses purple capsule style (soft=true)');
+});
+
+// Test 17: Storage backward compatibility with JSON string values
+t('getStorage safely deserializes JSON strings from localStorage / wx', function () {
+  var boost = require('../js/scenes/boost.js');
+  
+  // Simulate an environment where storage stored a JSON string
+  global.localStorage = {
+    _data: {},
+    getItem: function (k) { return this._data[k] || null; },
+    setItem: function (k, v) { this._data[k] = String(v); }
+  };
+
+  boost.setStorage(boost.STORAGE_KEY_STAR_CHEST, [30, 60]);
+  var claimed = boost.getClaimedStarMilestones();
+  assert.ok(Array.isArray(claimed));
+  assert.strictEqual(claimed.length, 2);
+  assert.strictEqual(claimed[0], 30);
+  assert.strictEqual(claimed[1], 60);
+});
+
+// Test 18: Chest modal dismiss and in-play quit confirm interactions
+t('chest modal dismiss and in-play quit confirm interactions behave correctly', function () {
+  var rescueHandlers = require('../js/scenes/meta/rescue-handlers.js');
+  var boost = require('../js/scenes/boost.js');
+  var dummyG = {
+    state: { screen: 'play', modal: 'quit', paused: true },
+    hitHandlers: {
+      home: function () {}
+    },
+    closeModal: function () {
+      this.state.modal = null;
+    }
+  };
+
+  rescueHandlers.registerRescueHandlers(dummyG);
+
+  // 1. chest_modal_dismiss cleanly closes reward modal
+  boost.setActiveChestReward({ id: 'hint', name: '💡 提示锦囊 +2' });
+  assert.ok(boost.getActiveChestReward() !== null);
+  assert.ok(typeof dummyG.hitHandlers.chest_modal_dismiss === 'function');
+  dummyG.hitHandlers.chest_modal_dismiss();
+  assert.strictEqual(boost.getActiveChestReward(), null, 'active reward cleared on dismiss');
+
+  // 2. quit_confirm cleanly closes quit modal and triggers navigation
+  var homeCalled = false;
+  dummyG.origHome = function () { homeCalled = true; };
+  dummyG.hitHandlers.home = function () {
+    // intercepted
+    dummyG.state.modal = 'quit';
+  };
+  assert.ok(typeof dummyG.hitHandlers.quit_confirm === 'function');
+  dummyG.hitHandlers.quit_confirm();
+  assert.strictEqual(dummyG.state.modal, null);
+});
+
+// Test 19: Pure Single-Player Hint Shortage Modal (Friend Ask Removed)
+t('renderExtension: pure single-player hint sheet without friend ask button', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var metaExt = require('../js/scenes/meta/index.js');
+
+  var capturedCard = null;
+  var mockRender = {
+    ctx: env.ctx,
+    W: 375,
+    H: 667,
+    insets: { top: 20 },
+    drawHintSheet: function () {},
+    drawWin: function () {},
+    addHit: function () {},
+    drawModalCard: function (title, lines, buttons) {
+      capturedCard = { title: title, lines: lines, buttons: buttons };
+    }
+  };
+
+  metaExt.attachRenderExtensions(mockRender);
+
+  // 1. Test drawHintSheet contains ONLY video reward and rethink buttons
+  mockRender.drawHintSheet('play', { hints: 0 });
+  assert.ok(capturedCard, 'modal card rendered');
+  assert.strictEqual(capturedCard.title, '💡 提示不足');
+  var friendBtn = capturedCard.buttons.find(function (b) { return b.id === 'hint_ask_friend'; });
+  assert.strictEqual(friendBtn, undefined, 'hint_ask_friend button is completely removed');
+  var videoBtn = capturedCard.buttons.find(function (b) { return b.id === 'hint_revive_ad'; });
+  var laterBtn = capturedCard.buttons.find(function (b) { return b.id === 'hint_later'; });
+  assert.ok(videoBtn, 'watch video +2 hints button present');
+  assert.strictEqual(videoBtn.style, 'orange', 'video reward is primary action');
+  assert.ok(laterBtn, 'think later button present');
+});
+
+// Test 20: Clean Win Modal without rescue mode contamination
+t('renderExtension: standard clean win modal rendering without rescue mode banner', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var metaExt = require('../js/scenes/meta/index.js');
+
+  var origPopupCalled = false;
+  var dummyCtx = {
+    save: function () {},
+    restore: function () {},
+    translate: function () {},
+    rotate: function () {},
+    beginPath: function () {},
+    closePath: function () {},
+    moveTo: function () {},
+    lineTo: function () {},
+    arc: function () {},
+    arcTo: function () {},
+    rect: function () {},
+    fillRect: function () {},
+    strokeRect: function () {},
+    fill: function () {},
+    stroke: function () {},
+    clip: function () {},
+    fillText: function () {},
+    measureText: function () { return { width: 40 }; },
+    createLinearGradient: function () { return { addColorStop: function () {} }; },
+    createRadialGradient: function () { return { addColorStop: function () {} }; },
+    quadraticCurveTo: function () {},
+    bezierCurveTo: function () {}
+  };
+  var mockRender = {
+    ctx: dummyCtx,
+    W: 375,
+    H: 667,
+    insets: { top: 20 },
+    drawPopupCard: function () { origPopupCalled = true; },
+    drawWin: function () { this.drawPopupCard(); },
+    addHit: function () {}
+  };
+
+  metaExt.attachRenderExtensions(mockRender);
+  mockRender.drawWin({ screen: 'win' }, { cleared: 5 });
+  assert.strictEqual(origPopupCalled, true, 'standard popup card rendered normally');
+});
+
+// Test 21: In-play Home navigation returns to home normally
+t('inPlay: home click navigates back without rescue sandbox interruption', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var rescueHandlers = require('../js/scenes/meta/rescue-handlers.js');
+
+  var homeTarget = null;
+  var mockG = {
+    state: {
+      screen: 'play',
+      placed: []
+    },
+    hitHandlers: {
+      home: function () { homeTarget = 'welcome'; }
+    },
+    render: function () {}
+  };
+
+  rescueHandlers.registerRescueHandlers(mockG);
+  mockG.hitHandlers.home();
+  assert.strictEqual(homeTarget, 'welcome', 'home click proceeds to normal destination');
+});
+
+// Test 22: Polyomino mode "Hint" button directly auto-places tray piece into board
+t('poly mode hint click: directly places tray piece into board instead of showing text toast', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var rescueHandlers = require('../js/scenes/meta/rescue-handlers.js');
+  var polyCore = require('../js/core/polyomino.js');
+
+  var sample = polyCore.polySample(0);
+  var initialTray = [
+    { id: 'p1', shape: 'L4' },
+    { id: 'p2', shape: 'T4' },
+    { id: 'p3', shape: 'T4' }
+  ];
+
+  var mockG = {
+    state: {
+      screen: 'play',
+      polyIndex: 0,
+      level: sample,
+      placed: [],
+      polyTray: initialTray.slice()
+    },
+    wallet: { hints: 2 },
+    MODAL_PREFIX: {},
+    openModal: function (m) { this.state.modal = m; },
+    closeModal: function () { this.state.modal = null; },
+    renderer: {
+      toastText: null,
+      showToast: function (txt) { this.toastText = txt; }
+    },
+    hitHandlers: {
+      hint: function () {}
+    },
+    render: function () {}
+  };
+
+  rescueHandlers.registerRescueHandlers(mockG);
+
+  // 1. First hint click: deducts 1 hint, takes matching L4 from tray and auto-places to board
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.wallet.hints, 1, 'hints deducted by 1 (2 -> 1)');
+  assert.strictEqual(mockG.state.placed.length, 1, '1 piece accurately placed on board');
+  assert.strictEqual(mockG.state.placed[0].shape, 'L4');
+  assert.strictEqual(mockG.state.placed[0].r, 0);
+  assert.strictEqual(mockG.state.placed[0].c, 0);
+  assert.strictEqual(mockG.state.polyTray.length, 2, 'tray reduced from 3 to 2 pieces');
+  assert.ok(mockG.renderer.toastText.includes('已精准拼入'), 'purple toast confirms direct piece placement');
+
+  // 2. Second hint click: places T4 piece
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.wallet.hints, 0, 'hints deducted to 0');
+  assert.strictEqual(mockG.state.placed.length, 2, '2 pieces now on board');
+  assert.strictEqual(mockG.state.polyTray.length, 1);
+
+  // 3. Third hint click with 0 hints: opens standard hint modal without locking game
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.state.modal, 'hint', 'opens standard hint modal when hints = 0');
+  assert.strictEqual(mockG.state.placed.length, 2, 'no piece placed when out of hints');
+  assert.strictEqual(mockG.MODAL_PREFIX['hint'], 'hint_', 'hint modal prefix registered for input filtering');
+
+  // 4. Tap "think later" dismisses modal cleanly
+  mockG.hitHandlers.hint_later();
+  assert.strictEqual(mockG.state.modal, null, 'hint_later dismisses modal');
+
+  // 5. Tap hint again with 0 hints and click scrim backdrop
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.state.modal, 'hint');
+  mockG.hitHandlers.hint_scrim_block();
+  assert.strictEqual(mockG.state.modal, null, 'hint_scrim_block safely dismisses modal');
+
+  // 6. Watch video ad via hint_revive_ad grants 2 hints, dismisses modal and auto-places 3rd piece
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.state.modal, 'hint');
+  mockG.hitHandlers.hint_revive_ad();
+  assert.strictEqual(mockG.wallet.hints, 1, 'hints increased by 2, then 1 used immediately for auto-place');
+  assert.strictEqual(mockG.state.placed.length, 3, '3 pieces on board after video hint execution');
+  assert.strictEqual(mockG.state.won, true, 'level solved after placing all 3 pieces');
+  assert.strictEqual(mockG.state.modal, 'polywin', 'transitions from hint modal to polywin victory modal');
+});
+
+// Test 23: Polyomino level 2 (poly-2) intelligent rotation & top-clue auto placement
+t('poly mode level 2: hint auto-rotates L3 piece (rot: 2) to cover top row clue first', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var rescueHandlers = require('../js/scenes/meta/rescue-handlers.js');
+  var polyCore = require('../js/core/polyomino.js');
+
+  var sample = polyCore.polySample(1); // poly-2 is index 1
+  assert.strictEqual(sample.id, 'poly-2');
+
+  // Initial tray has 4 L3 pieces, default rot: 0
+  var initialTray = [
+    { uid: 'u1', shape: 'L3', rot: 0, colorIndex: 0, animalIndex: 0 },
+    { uid: 'u2', shape: 'L3', rot: 0, colorIndex: 1, animalIndex: 1 },
+    { uid: 'u3', shape: 'L3', rot: 0, colorIndex: 2, animalIndex: 2 },
+    { uid: 'u4', shape: 'L3', rot: 0, colorIndex: 3, animalIndex: 3 }
+  ];
+
+  var mockG = {
+    state: {
+      screen: 'play',
+      polyIndex: 1,
+      level: sample,
+      placed: [],
+      polyTray: initialTray.slice(),
+      polySelected: 'u1'
+    },
+    wallet: { hints: 4 },
+    renderer: {
+      toastText: null,
+      showToast: function (txt) { this.toastText = txt; }
+    },
+    hitHandlers: {
+      hint: function () {}
+    },
+    openModal: function (m) { this.state.modal = m; },
+    render: function () {}
+  };
+
+  rescueHandlers.registerRescueHandlers(mockG);
+
+  // First hint: must target top-left clue (0, 0), requiring rot: 2 (rotated 180 degrees)
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.state.placed.length, 1, '1st piece placed');
+  var p1 = mockG.state.placed[0];
+  assert.strictEqual(p1.r, 0, 'placed on row 0');
+  assert.strictEqual(p1.c, 0, 'placed on col 0');
+  assert.strictEqual(p1.rot, 2, 'auto-rotated to rot: 2 to cover clue at (0, 0)');
+  assert.strictEqual(p1.uid, 'u1', 'preserved uid from tray');
+  assert.strictEqual(mockG.state.polyTray.length, 3, 'tray now has 3 pieces');
+  assert.strictEqual(mockG.state.polySelected, 'u2', 'tray selected advanced to next piece');
+
+  // Second hint: must target top-right clue (0, 2), requiring rot: 2
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.state.placed.length, 2, '2nd piece placed');
+  var p2 = mockG.state.placed[1];
+  assert.strictEqual(p2.r, 0);
+  assert.strictEqual(p2.c, 2);
+  assert.strictEqual(p2.rot, 2, 'auto-rotated to rot: 2 to cover clue at (0, 2)');
+
+  // Third hint: targets bottom clue (1, 0), rot: 0
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.state.placed.length, 3, '3rd piece placed');
+  var p3 = mockG.state.placed[2];
+  assert.strictEqual(p3.r, 1);
+  assert.strictEqual(p3.c, 0);
+  assert.strictEqual(p3.rot, 0);
+
+  // Fourth hint: targets bottom clue (1, 2), rot: 0 -> completes level!
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.state.placed.length, 4, 'all 4 pieces placed');
+  assert.strictEqual(mockG.state.won, true, 'level won flag set');
+  assert.strictEqual(mockG.state.modal, 'polywin', 'triggers polywin modal');
+  assert.strictEqual(mockG.state.polyTray.length, 0, 'tray is empty');
+});
+
+// Test 24: 异形骨牌入槽果冻微缩放与微触感震动反馈
+t('polyomino piece snap-in jelly spring scaling and haptic vibration feedback', function () {
+  var audio = require('../js/platform/audio.js');
+  var vibrateCalls = [];
+  var origVibrate = audio.vibrateShort;
+  audio.vibrateShort = function (type) {
+    vibrateCalls.push(type);
+  };
+
+  var Render = require('../js/ui/renderer.js').Render;
+  var renderExt = require('../js/scenes/meta/render-extension.js');
+  renderExt.attachRenderExtensions(Render);
+
+  var mockCtx = {
+    save: function () { this._saved = (this._saved || 0) + 1; },
+    restore: function () { this._restored = (this._restored || 0) + 1; },
+    translate: function (x, y) { this._lastTranslate = [x, y]; },
+    scale: function (sx, sy) { this._lastScale = [sx, sy]; },
+    beginPath: function () {},
+    closePath: function () {},
+    moveTo: function () {},
+    lineTo: function () {},
+    arcTo: function () {},
+    fill: function () {},
+    stroke: function () {}
+  };
+
+  var inst = {
+    ctx: mockCtx,
+    drawPolyLayer: Render.prototype.drawPolyLayer,
+    _paintPolyCover: function () {},
+    _drawPolyAnimal: function () {}
+  };
+
+  // 模拟第一帧：放入一块全新骨牌
+  var piece = { uid: 'snap_1', shape: 'L3', rot: 0, r: 0, c: 0 };
+  inst.drawPolyLayer(null, [piece]);
+
+  assert.strictEqual(vibrateCalls.length >= 1, true, 'vibrateShort called on piece snap');
+  assert.strictEqual(vibrateCalls[0], 'light', 'vibrateShort light mode');
+  assert.ok(piece.bornAt > 0, 'bornAt timestamp attached');
+
+  // 恢复 mock
+  audio.vibrateShort = origVibrate;
+});
+
+// Test 25: 骨牌旋转与撤销微触感震动 (覆盖底栏旋转与托盘点选旋转双路径)
+t('polyomino rotation and undo haptic light vibration feedback', function () {
+  var audio = require('../js/platform/audio.js');
+  var vibrateTypes = [];
+  var clickCount = 0;
+  var origVibrate = audio.vibrateShort;
+  var origClick = audio.playClickSound;
+  audio.vibrateShort = function (t) { vibrateTypes.push(t); };
+  audio.playClickSound = function () { clickCount++; };
+
+  var trayPiece = { uid: 'tray_p0', shape: 'L3', rot: 0 };
+  var mockG = {
+    state: {
+      screen: 'poly',
+      polyTray: [trayPiece],
+      polySelected: 'tray_p0'
+    },
+    hitHandlers: {
+      poly_rotate: function () {
+        trayPiece.rot = (trayPiece.rot + 1) & 3;
+        return 'rotated';
+      },
+      undo: function () { return 'undone'; }
+    },
+    polyPointerUp: function () {
+      // 模拟托盘中点选拼块旋转
+      trayPiece.rot = (trayPiece.rot + 1) & 3;
+    }
+  };
+
+  var rescueHandlers = require('../js/scenes/meta/rescue-handlers.js');
+  rescueHandlers.registerRescueHandlers(mockG);
+
+  // 1. 途径 A：点击底栏“旋转”按钮
+  mockG.hitHandlers.poly_rotate();
+  assert.strictEqual(vibrateTypes[vibrateTypes.length - 1], 'light', 'bottom rotate triggered light vibration');
+  assert.strictEqual(clickCount >= 1, true, 'playClickSound triggered on rotate');
+
+  // 2. 途径 B：点击托盘里的拼块旋转 (触发 polyPointerUp)
+  var prevVibrates = vibrateTypes.length;
+  mockG.polyPointerUp();
+  assert.strictEqual(vibrateTypes.length > prevVibrates, true, 'tray piece tap triggered light vibration via polyPointerUp');
+  assert.strictEqual(vibrateTypes[vibrateTypes.length - 1], 'light', 'tray tap light vibration mode');
+
+  // 3. 撤销按钮微触感
+  mockG.hitHandlers.undo();
+  assert.strictEqual(vibrateTypes[vibrateTypes.length - 1], 'light', 'undo triggered light vibration');
+
+  audio.vibrateShort = origVibrate;
+  audio.playClickSound = origClick;
+});
+
+// Test 26: 通关音画波浪联动与 900ms 凝视沉淀期延时机制
+t('polyomino victory wave 900ms contemplation delay and musical arpeggio linkage', function (done) {
+  var audio = require('../js/platform/audio.js');
+  var winSoundPlayed = false;
+  var origWinSound = audio.playWinSound;
+  audio.playWinSound = function () { winSoundPlayed = true; };
+
+  var modalOpened = null;
+  var mockG = {
+    state: { screen: 'poly', won: true },
+    openModal: function (m) { modalOpened = m; },
+    render: function () {}
+  };
+
+  var renderExt = require('../js/scenes/meta/render-extension.js');
+  renderExt.setActiveG(mockG);
+
+  // 触发 polywin
+  mockG.openModal('polywin');
+
+  assert.strictEqual(winSoundPlayed, true, 'playWinSound triggered immediately');
+  assert.ok(mockG.state.polyWaveStart > 0, 'polyWaveStart timestamp recorded');
+  assert.strictEqual(modalOpened, null, 'polywin modal delayed during contemplation phase');
+
+  // 恢复
+  audio.playWinSound = origWinSound;
+});
+
+// Test 27: 连续多关卡通关音画波浪与沉淀期重置保证
+t('polyomino victory wave resets cleanly across consecutive levels', function () {
+  var audio = require('../js/platform/audio.js');
+  var playWinCount = 0;
+  var origWinSound = audio.playWinSound;
+  audio.playWinSound = function () { playWinCount++; };
+
+  var modalOpened = null;
+  var mockG = {
+    state: { screen: 'poly', polyIndex: 0, won: true },
+    openModal: function (m) { modalOpened = m; },
+    render: function () {}
+  };
+
+  var renderExt = require('../js/scenes/meta/render-extension.js');
+  renderExt.setActiveG(mockG);
+
+  // 1. 关卡 1 通关
+  mockG.openModal('polywin');
+  assert.strictEqual(playWinCount, 1, 'win sound played for level 1');
+  assert.strictEqual(modalOpened, null, 'level 1 modal delayed');
+  assert.strictEqual(mockG.state._inPolyWaveDelay, true, 'wave delay flag active');
+
+  // 模拟关卡 1 定时器 1.0 秒结束
+  mockG.state._inPolyWaveDelay = false;
+  mockG.state.polyWaveStart = 0;
+  modalOpened = 'polywin';
+
+  // 2. 玩家点击下一关进入关卡 2
+  modalOpened = null;
+  mockG.state.polyIndex = 1;
+  mockG.state.won = false;
+
+  // 3. 关卡 2 通关：必须再次成功触发波浪与沉淀期！绝不能跳过！
+  mockG.state.won = true;
+  mockG.openModal('polywin');
+  assert.strictEqual(playWinCount, 2, 'win sound MUST be played for level 2 as well');
+  assert.strictEqual(modalOpened, null, 'level 2 modal MUST be delayed by wave period');
+  assert.strictEqual(mockG.state._inPolyWaveDelay, true, 'wave delay flag active for level 2');
+
+  audio.playWinSound = origWinSound;
+});
+
+// Test 28: 经典模式通关 G.checkWin 拦截与 900ms 凝视波浪沉淀期
+t('classic mode victory G.checkWin 900ms contemplation delay and board animal wave jumping', function () {
+  var audio = require('../js/platform/audio.js');
+  var playWinCount = 0;
+  var origWinSound = audio.playWinSound;
+  audio.playWinSound = function () { playWinCount++; };
+
+  var checkWinCalled = false;
+  var confettiSpawned = 0;
+  var transforms = [];
+  var mockRender = {
+    ctx: {
+      save: function () { transforms.push('save'); },
+      restore: function () { transforms.push('restore'); },
+      translate: function (x, y) { transforms.push('translate: ' + Math.round(x) + ' ' + Math.round(y)); },
+      scale: function (sx, sy) { transforms.push('scale: ' + sx.toFixed(2)); }
+    },
+    drawWinOverlay: function () {},
+    drawPopupCard: function () {},
+    spawnConfetti: function () { confettiSpawned++; },
+    drawBoard: function () {},
+    _drawAnimalInRect: function () { transforms.push('drawn'); }
+  };
+
+  var renderExt = require('../js/scenes/meta/render-extension.js');
+  renderExt.attachRenderExtensions(mockRender);
+
+  var mockG = {
+    state: {
+      screen: 'play',
+      puzzleIndex: 0,
+      won: false,
+      level: { rows: 2, cols: 2, clues: [[4, null], [null, null]], solution: [{ r: 0, c: 0, w: 2, h: 2 }] },
+      placed: [{ r: 0, c: 0, w: 2, h: 2 }]
+    },
+    renderer: mockRender,
+    render: function () {},
+    checkWin: function () { checkWinCalled = true; mockG.state.won = true; }
+  };
+  mockRender.G = mockG;
+  renderExt.setActiveG(mockG);
+
+  // 1. 经典关卡放置完成触发 checkWin：进入 900ms 凝视沉淀期
+  mockG.checkWin();
+  assert.strictEqual(playWinCount, 1, 'win sound played for classic mode');
+  assert.ok(mockG.state.classicWaveStart > 0, 'classicWaveStart timestamp initialized');
+  assert.strictEqual(mockG.state._inClassicWaveDelay, true, 'classic wave delay flag active');
+  assert.strictEqual(checkWinCalled, false, 'original checkWin intercepted during contemplation period');
+
+  // 2. 测试棋盘动物贴纸 _drawAnimalInRect 在波浪期的对角线跳动变换
+  transforms = [];
+  mockG.state.classicWaveStart = Date.now() - 100;
+  mockRender._drawAnimalInRect({ r: 0, c: 0, w: 2, h: 2 }, 100, 100, 60, 60, 30);
+  assert.ok(transforms.indexOf('save') >= 0, 'ctx.save called during wave jumping');
+  assert.ok(transforms.some(function (t) { return t.indexOf('scale: 1.') >= 0; }), 'scale applied for wave bounce');
+  assert.ok(transforms.indexOf('restore') >= 0, 'ctx.restore called cleanly');
+
+  // 3. 模拟下一关重置
+  mockG.state.puzzleIndex = 1;
+  mockG.state.won = false;
+  mockRender.drawBoard({}, [], null, {});
+  assert.strictEqual(mockG.state.classicWaveStart, 0, 'classicWaveStart reset cleanly for next level');
+
+  audio.playWinSound = origWinSound;
+});
+
+// Test 29: 异形模式通关波浪期解除棋盘 clip 边界限制
+t('polyomino victory wave disables clip restriction to allow jumping beyond board boundary', function () {
+  var renderExt = require('../js/scenes/meta/render-extension.js');
+  var clipCalled = false;
+  var mockRender = {
+    ctx: {
+      save: function () {},
+      restore: function () {},
+      beginPath: function () {},
+      rect: function () {},
+      clip: function () { clipCalled = true; }
+    },
+    drawPolyLayer: function () {
+      // 内部会调用 this.ctx.clip()
+      this.ctx.clip();
+    }
+  };
+
+  renderExt.attachRenderExtensions(mockRender);
+
+  var mockG = {
+    state: { screen: 'poly', polyIndex: 0, polyWaveStart: Date.now() - 100 },
+    render: function () {}
+  };
+  mockRender.G = mockG;
+  renderExt.setActiveG(mockG);
+
+  // 在波浪期间调用 drawPolyLayer，验证原有的 clip() 不会被执行（已置为空函数，方块边界能跳出棋盘外）
+  mockRender.drawPolyLayer(null, [{ r: 0, c: 0, shape: 'L3' }]);
+  assert.strictEqual(clipCalled, false, 'board clipping is cleanly disabled during victory wave, allowing pieces to jump out');
+});
+
+// Test 30: 启动失败防护与 0ms 极速首帧秒开验证
+t('launch guard: game.js registers top-level error catcher, provides instant first frame splash, and open-data avoids eager coldboot fetch', function () {
+  var fs = require('fs');
+  var gameSrc = fs.readFileSync(__dirname + '/../game.js', 'utf8');
+  var openDataSrc = fs.readFileSync(__dirname + '/../open-data/index.js', 'utf8');
+
+  // 1. game.js 顶层全局未捕获异常与 Promise 拒绝拦截
+  assert(gameSrc.indexOf('Launch Guard') !== -1, 'game.js includes top-level Launch Guard');
+  assert(gameSrc.indexOf('wx.onError') !== -1, 'game.js registers wx.onError early');
+  assert(gameSrc.indexOf('wx.onUnhandledRejection') !== -1, 'game.js registers wx.onUnhandledRejection early');
+
+  // 2. 0ms 极速首帧闪屏绘制
+  assert(gameSrc.indexOf('#FFFDF8') !== -1, 'game.js draws cream-yellow first frame splash');
+  assert(gameSrc.indexOf('动物方块') !== -1, 'game.js renders title in splash frame');
+  assert(gameSrc.indexOf('__fastSplashDone') !== -1, 'game.js marks fast splash done flag');
+
+  // 3. open-data 杜绝冷启动顶层自执行请求云存储抢占网络/CPU
+  assert(openDataSrc.indexOf('try {\n  fetchFriendData();\n} catch (e) {}') === -1, 'open-data does not eagerly fetch at cold boot root scope');
+  assert(openDataSrc.indexOf("data.command === 'preload'") !== -1, 'open-data cleanly supports post-launch preload');
+});
+
+// Test 31: 验证异形模式 (state.mode === 'poly') 下提示按钮扣减道具且精准且可见地填入棋盘
+t('poly mode (state.mode === poly) hint button deducts wallet hint and visibly & logically fills board', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var rescueHandlers = require('../js/scenes/meta/rescue-handlers.js');
+  var polyCore = require('../js/core/polyomino.js');
+  var Render = require('../js/ui/renderer.js').Render;
+  var renderExt = require('../js/scenes/meta/render-extension.js');
+  renderExt.attachRenderExtensions(Render);
+
+  var audio = require('../js/platform/audio.js');
+  var soundPlayed = false;
+  var hapticPlayed = false;
+  var origPlaceSound = audio.playPlaceSound;
+  var origVibrate = audio.vibrateShort;
+  audio.playPlaceSound = function () { soundPlayed = true; };
+  audio.vibrateShort = function (type) { if (type === 'light') hapticPlayed = true; };
+
+  var sample = polyCore.polySample(0); // 3x4: L4, T4, T4
+  var initialTray = [
+    { uid: 'u_l4', id: 'u_l4', shape: 'L4', rot: 0, colorIndex: 0, animalIndex: 1 },
+    { uid: 'u_t4_1', id: 'u_t4_1', shape: 'T4', rot: 0, colorIndex: 1, animalIndex: 2 },
+    { uid: 'u_t4_2', id: 'u_t4_2', shape: 'T4', rot: 0, colorIndex: 2, animalIndex: 3 }
+  ];
+
+  var renderCalls = 0;
+  var paintedCellCount = 0;
+
+  var mockRenderer = {
+    toastText: null,
+    showToast: function (txt) { this.toastText = txt; },
+    boardLayout: { x: 20, y: 100, w: 320, h: 240, cell: 80 },
+    ctx: {
+      save: function () {},
+      restore: function () {},
+      beginPath: function () {},
+      closePath: function () {},
+      clip: function () {},
+      rect: function () {},
+      fillRect: function () {},
+      strokeRect: function () {},
+      fillText: function () {},
+      measureText: function () { return { width: 10 }; },
+      globalAlpha: 1
+    },
+    drawPolyLayer: Render.prototype.drawPolyLayer,
+    _paintPolyCover: function (cells) {
+      paintedCellCount += (cells || []).length;
+    },
+    _drawPolyAnimal: function () {}
+  };
+
+  var mockG = {
+    state: {
+      mode: 'poly',
+      screen: 'play',
+      polyIndex: 0,
+      level: sample,
+      placed: [],
+      polyTray: initialTray.slice(),
+      polySelected: null
+    },
+    wallet: { hints: 3 },
+    renderer: mockRenderer,
+    hitHandlers: {
+      hint: function () { throw new Error('Unwrapped origHintHandler should not be called in poly mode'); }
+    },
+    openModal: function (m) { this.state.modal = m; },
+    closeModal: function () { this.state.modal = null; },
+    render: function () {
+      renderCalls++;
+      // 触发真实渲染逻辑
+      mockRenderer.drawPolyLayer(this.state.level, this.state.placed, null, this.state.polyHint);
+    }
+  };
+
+  mockRenderer.G = mockG;
+  renderExt.setActiveG(mockG);
+  rescueHandlers.registerRescueHandlers(mockG);
+
+  // 1. 点击第 1 次提示：扣减 1 次提示
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.wallet.hints, 2, 'wallet hint deducted by 1 (3 -> 2)');
+  assert.strictEqual(mockG.state.placed.length, 1, '1 piece logically placed in state.placed');
+  assert.strictEqual(mockG.state.polyTray.length, 2, 'polyTray reduced from 3 to 2 pieces');
+  assert.strictEqual(mockG.state.placed[0].uid, 'u_l4', 'tray piece u_l4 selected and placed');
+  assert.strictEqual(mockG.state.placed[0].shape, 'L4', 'placed piece shape is L4');
+  assert.strictEqual(mockG.state.placed[0].rot, 1, 'auto-rotated to solution rot: 1');
+  assert.strictEqual(mockG.state.placed[0].r, 0, 'placed at solution r: 0');
+  assert.strictEqual(mockG.state.placed[0].c, 0, 'placed at solution c: 0');
+
+  // 逻辑验证：验证该图块符合关卡合法摆放约束，且覆盖相应线索
+  var val1 = polyCore.polyValidate(sample, mockG.state.placed[0], []);
+  assert.strictEqual(val1.ok, true, 'placed piece passes polyValidate: ' + (val1.reason || ''));
+
+  // 视觉绘制验证：G.render 被调用，且 drawPolyLayer 成功将 4 个骨牌单元格绘制到棋盘上（主图层与果冻缓动微光）
+  assert.ok(renderCalls >= 1, 'G.render() was called to trigger visual refresh');
+  assert.ok(paintedCellCount >= 4, 'cells visibly painted on board canvas');
+  assert.ok(mockRenderer.toastText && mockRenderer.toastText.includes('已精准拼入'), 'feedback toast confirmed');
+  assert.strictEqual(soundPlayed, true, 'playPlaceSound played');
+  assert.strictEqual(hapticPlayed, true, 'vibrateShort light haptic played');
+
+  // 2. 点击第 2 次提示：放入第 2 块 T4
+  soundPlayed = false;
+  paintedCellCount = 0;
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.wallet.hints, 1, 'wallet hint deducted to 1');
+  assert.strictEqual(mockG.state.placed.length, 2, '2 pieces now on board');
+  assert.strictEqual(mockG.state.polyTray.length, 1, 'polyTray reduced to 1 piece');
+  assert.ok(paintedCellCount >= 8, 'both pieces visibly painted on board');
+
+  // 3. 点击第 3 次提示：放入第 3 块 T4，棋盘全部填满，判定通关
+  soundPlayed = false;
+  paintedCellCount = 0;
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.wallet.hints, 0, 'wallet hint deducted to 0');
+  assert.strictEqual(mockG.state.placed.length, 3, 'all 3 pieces logically placed on board');
+  assert.strictEqual(mockG.state.polyTray.length, 0, 'polyTray completely emptied');
+  assert.ok(paintedCellCount >= 12, 'all pieces visibly painted on 3x4 board');
+  assert.strictEqual(polyCore.polyIsSolved(sample, mockG.state.placed), true, 'polyIsSolved returns true');
+  assert.strictEqual(mockG.state.won, true, 'state.won is set to true');
+  assert.ok(mockG.state.modal === 'polywin' || mockG.state._inPolyWaveDelay, 'modal transitions to polywin (or enters contemplation wave)');
+
+  // 4. 恢复 mock 函数
+  audio.playPlaceSound = origPlaceSound;
+  audio.vibrateShort = origVibrate;
+});
+
+console.log('\nAll meta extension tests passed successfully (' + passed + ' tests)!');

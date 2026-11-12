@@ -1,0 +1,17 @@
+{
+  "name": "animal-squares-minigame",
+  "version": "0.6.4",
+  "description": "灵感来自 Shikaku（四角に切れ）",
+  "main": "game.js",
+  "scripts": {
+    "test": "node js/core/polyomino.js && node js/core/polyomino.test.js",
+    "play": "node scripts/serve-web.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "canvas": "^3.2.3"
+  }
+}

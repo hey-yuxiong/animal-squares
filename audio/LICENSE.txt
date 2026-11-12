@@ -1,0 +1,48 @@
+Background music (6-track random rotation)
+
+1) Happy Vibes — audio/bgm.mp3
+   Author: Ruskerdax
+   Source: https://opengameart.org/content/happy-vibes
+   License: CC0 1.0 Universal (Public Domain Dedication)
+   https://creativecommons.org/publicdomain/zero/1.0/
+   Cute, lighthearted loopable tune made for a puzzle game jam.
+
+2) Children's March Theme — audio/bgm-march.mp3
+   Author: Cleyton Kauffman
+   Source: https://opengameart.org/content/childrens-march-theme
+   License: CC0 1.0 Universal
+   https://creativecommons.org/publicdomain/zero/1.0/
+   Warm playful march. Attribution appreciated (not required under CC0):
+   Music by Cleyton Kauffman — https://soundcloud.com/cleytonkauffman
+
+3) Happy Wireframes — audio/bgm-wireframes.mp3
+   Author: Bobjt
+   Source: https://opengameart.org/content/happy-wireframes
+   License: CC0 1.0 Universal
+   https://creativecommons.org/publicdomain/zero/1.0/
+   Jovial tune suitable for casual play.
+
+4) Shop Theme (Buy Something!) — audio/bgm-shop.mp3
+   Author: Cleyton Kauffman
+   Source: https://opengameart.org/content/shop-theme
+   License: CC0 1.0 Universal
+   https://creativecommons.org/publicdomain/zero/1.0/
+   Upbeat, bossa-nova store/adventure loop.
+
+5) Forest Whisper Theme — audio/bgm-forest.mp3
+   Author: Cleyton Kauffman
+   Source: https://opengameart.org/content/forest-whisper-theme
+   License: CC0 1.0 Universal
+   https://creativecommons.org/publicdomain/zero/1.0/
+   Peaceful, acoustic gentle puzzle ambiance.
+
+6) Two Left Socks — audio/bgm-socks.mp3
+   Author: Airos
+   Source: https://opengameart.org/content/two-left-socks
+   License: CC0 1.0 Universal
+   https://creativecommons.org/publicdomain/zero/1.0/
+   Cheerful, bouncy elevator/puzzle bossa nova.
+
+All packaged as mono 96 kbps MP3 (loudness-normalized ≈ −14 LUFS)
+for WeChat mini-game package size and compatibility. Sound effects are
+synthesized at runtime via Web Audio (no sample files).

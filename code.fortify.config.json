@@ -1,0 +1,136 @@
+{
+  "plugin_protect": {
+    "name": "外挂防护",
+    "files": []
+  },
+  "watermark": {
+    "name": "水印保护",
+    "files": [
+      "js/core/rollcall.js",
+      "js/scenes/level-view.js"
+    ]
+  },
+  "obfuscation": {
+    "name": "代码混淆",
+    "tasks": [
+      {
+        "level": 3,
+        "files": [
+          "game.js",
+          "js/core/board.js",
+          "js/core/chapters.js",
+          "js/core/daily.js",
+          "js/core/difficulty.js",
+          "js/core/generator.js",
+          "js/core/hints.js",
+          "js/core/index.js",
+          "js/core/levels.js",
+          "js/core/meta.js",
+          "js/core/polyomino.js",
+          "js/core/rng.js",
+          "js/core/rollcall.js",
+          "js/core/scoring.js",
+          "js/core/solver.js",
+          "js/core/topup.js",
+          "js/core/variants.js",
+          "js/main.js",
+          "js/platform/ads.js",
+          "js/platform/game-club.js",
+          "js/platform/server-time.js",
+          "js/platform/share.js",
+          "js/scenes/daily.js",
+          "js/scenes/hints.js",
+          "js/scenes/input.js",
+          "js/scenes/level.js",
+          "js/scenes/manager.js",
+          "js/scenes/poly.js",
+          "js/store/board-progress.js",
+          "js/store/index.js",
+          "js/store/json-storage.js",
+          "js/store/keys.js",
+          "js/store/mascot.js",
+          "js/store/profile.js",
+          "js/store/stars.js",
+          "js/store/storage.js",
+          "js/store/wallet.js"
+        ]
+      },
+      {
+        "level": 2,
+        "files": [
+          "js/platform/audio.js",
+          "js/platform/debug.js",
+          "js/platform/evaluate.js",
+          "js/platform/feedback.js",
+          "js/platform/font.js",
+          "js/platform/user-info.js",
+          "js/scenes/collection-view.js",
+          "js/scenes/collection.js",
+          "js/scenes/daily-view.js",
+          "js/scenes/guide.js",
+          "js/scenes/home-view.js",
+          "js/scenes/home.js",
+          "js/scenes/level-select-view.js",
+          "js/scenes/level-select.js",
+          "js/scenes/level-view.js",
+          "js/scenes/list-scroll.js",
+          "js/scenes/meta-extension.js",
+          "js/scenes/meta/index.js",
+          "js/scenes/meta/native-shield.js",
+          "js/scenes/meta/rank-handlers.js",
+          "js/scenes/meta/render-extension.js",
+          "js/scenes/meta/rescue-card.js",
+          "js/scenes/meta/rescue-handlers.js",
+          "js/scenes/meta/viral-rescue.js",
+          "js/scenes/nav-view.js",
+          "js/scenes/nav.js",
+          "js/scenes/poly-view.js",
+          "js/scenes/settings-view.js",
+          "js/scenes/settings.js",
+          "js/scenes/state.js",
+          "js/scenes/win-view.js",
+          "js/scenes/win.js",
+          "js/ui/animals.js",
+          "js/ui/background.js",
+          "js/ui/buttons.js",
+          "js/ui/effects.js",
+          "js/ui/icons.js",
+          "js/ui/index.js",
+          "js/ui/mascot.js",
+          "js/ui/popup.js",
+          "js/ui/renderer.js",
+          "js/ui/stars.js",
+          "js/ui/theme.js"
+        ]
+      }
+    ]
+  },
+  "anti_inject": {
+    "name": "代码防注入",
+    "files": [
+      "js/core/board.js",
+      "js/core/daily.js",
+      "js/core/difficulty.js",
+      "js/core/generator.js",
+      "js/core/hints.js",
+      "js/core/index.js",
+      "js/core/levels.js",
+      "js/core/meta.js",
+      "js/core/polyomino.js",
+      "js/core/rng.js",
+      "js/core/rollcall.js",
+      "js/core/scoring.js",
+      "js/core/solver.js",
+      "js/core/topup.js",
+      "js/core/variants.js",
+      "js/platform/ads.js",
+      "js/platform/server-time.js",
+      "js/store/stars.js",
+      "js/store/wallet.js"
+    ]
+  },
+  "platform_lock": {
+    "name": "平台锁",
+    "files": []
+  }
+}

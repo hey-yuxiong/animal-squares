@@ -1,0 +1,51 @@
+Animal face icons in images/animals/ (PNG versions of the Fluent UI Emoji Color assets)
+
+Source: Microsoft Fluent UI Emoji (Color)
+https://github.com/microsoft/fluentui-emoji
+
+License: MIT License
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+Files used (Color face / full-body variants):
+  images/animals/fox.png       <- Fox
+  images/animals/panda.png     <- Panda
+  images/animals/koala.png     <- Koala
+  images/animals/penguin.png   <- Penguin
+  images/animals/otter.png     <- Otter
+  images/animals/raccoon.png   <- Raccoon
+  images/animals/owl.png       <- Owl
+  images/animals/frog.png      <- Frog
+  images/animals/lion.png      <- Lion
+  images/animals/tiger.png     <- Tiger face
+  images/animals/flamingo.png  <- Flamingo
+  images/animals/hedgehog.png  <- Hedgehog
+  images/animals/kangaroo.png  <- Kangaroo
+  images/animals/giraffe.png   <- Giraffe
+  images/animals/dolphin.png   <- Dolphin
+  images/animals/turtle.png    <- Turtle
+
+Processing: assets/<Name>/Color/<name>_color.svg rendered to a 256x256 RGBA PNG
+(transparent background), near-invisible glow pixels (alpha < 16) cleared,
+lossless PNG optimisation. No other modification.
+
+Roster note (2026-10-31): common pets (bear/cat/rabbit/chick/fish/dog/pig/cow)
+were replaced with rarer species for freshness. Existing saves remap via
+js/meta.js ANIMAL_REMAP so unlocked slots and companions are preserved.
+
+Animal id remap (existing saves → new roster):
+  bear→koala  cat→otter  rabbit→hedgehog  chick→flamingo
+  fish→dolphin  dog→raccoon  pig→kangaroo  cow→giraffe
+  (fox/panda/koala/penguin/owl/frog/lion/tiger keep their ids)
+Duplicates after remap collapse to the first occurrence; missing roster
+ids are appended in ANIMAL_NAMES art order. Unlock count stays
+clears-based; at most one catch-up unlock card on upgrade.
