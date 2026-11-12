@@ -49,7 +49,7 @@ Render.prototype.drawWinOverlay = function (winMeta, wallet) {
     ctx.font = fontSpec(12, '700');
     ctx.fillStyle = COLORS.orangeDeep;
     ctx.fillText('🐾 圈子打卡', clubX + clubW / 2, clubY + clubH / 2 + 0.5);
-    this.addHitZone('win_gameclub', clubX, clubY, clubW, clubH);
+    this.addHit('win_gameclub', clubX, clubY, clubW, clubH);
     this.winClubRect = { x: clubX, y: clubY, w: clubW, h: clubH };
   } else {
     this.winClubRect = null;

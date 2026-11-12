@@ -9,10 +9,15 @@
  */
 var ads = require('./ads.js');
 
+/**
+ * 场景定向链接配置：
+ * - 当为 null 时：微信在真机上直接拉起原生半屏游戏圈（最稳定、全机型 100% 兼容支持）；
+ * - 当在微信公众平台【游戏圈 -> 话题管理】中创建了话题并获取了专属【游戏内跳转ID】时，可配置于此。
+ */
 var SCENE_LINKS = {
-  welcome: null, // 默认首页
-  win: '1632717956', // 每日打卡与三星过关讨论
-  collection: '1632722716' // 图鉴与闪光动物获取攻略
+  welcome: null, // 首页打开圈子
+  win: null, // 胜利页打开原生半屏圈子打卡（移除无效的纯数字帖子ID，确保真机 100% 弹出半屏）
+  collection: null // 图鉴页打开原生半屏圈子
 };
 
 function isSupported() {
@@ -138,14 +143,7 @@ module.exports = function install(G) {
       if (typeof btn.onTap === 'function') {
         btn.onTap(function () {
           if (G.log) G.log('gameclub tap scene=' + scene + ' link=' + targetLink);
-          if (scene === 'win' && !state.winClubClaimed) {
-            state.winClubClaimed = true;
-            if (wallet && typeof wallet.hints === 'number' && wallet.hints < 10) {
-              wallet.hints = Math.min(10, wallet.hints + 1);
-              if (G.store && G.store.saveWallet) G.store.saveWallet(wallet);
-              render.showToast('已打卡！获赠提示 +1', true, 2200);
-            }
-          }
+          handleGameClubReward(scene);
         });
       }
     } catch (e3) {
@@ -155,18 +153,38 @@ module.exports = function install(G) {
     }
   }
 
-  // Fallbacks for non-WeChat environments
+  function handleGameClubReward(scene) {
+    if (scene === 'win' && !state.winClubClaimed) {
+      state.winClubClaimed = true;
+      if (wallet && typeof wallet.hints === 'number' && wallet.hints < 10) {
+        wallet.hints = Math.min(10, wallet.hints + 1);
+        if (G.store && G.store.saveWallet) G.store.saveWallet(wallet);
+      }
+      // Check if running inside PC DevTools simulator
+      var isDevTools = false;
+      if (typeof wx !== 'undefined' && wx.getSystemInfoSync) {
+        try {
+          var sys = wx.getSystemInfoSync();
+          isDevTools = sys.platform === 'devtools' || sys.platform === 'mac' || sys.platform === 'windows';
+        } catch (eSys) {}
+      }
+      if (isDevTools) {
+        render.showToast('打卡成功！提示 +1 (真机可体验半屏圈子)', true, 2600);
+      } else {
+        render.showToast('已打卡！获赠提示 +1', true, 2200);
+      }
+    }
+  }
+
+  // Fallbacks for non-WeChat environments or canvas clicks
   G.hitHandlers.welcome_gameclub = function () {
-    if (btn) return;
-    render.showToast('当前微信版本暂不支持游戏圈入口', false, 2200);
+    render.showToast('请在手机微信真机中体验游戏圈', false, 2200);
   };
   G.hitHandlers.win_gameclub = function () {
-    if (btn) return;
-    render.showToast('请在微信真机中体验游戏圈通关打卡', false, 2200);
+    handleGameClubReward('win');
   };
   G.hitHandlers.collection_gameclub = function () {
-    if (btn) return;
-    render.showToast('请在微信真机中查看图鉴攻略', false, 2200);
+    render.showToast('请在手机微信真机中查看图鉴攻略', false, 2200);
   };
 
   G.syncGameClubButton = syncGameClubButton;

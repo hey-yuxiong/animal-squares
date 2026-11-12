@@ -42,7 +42,7 @@ Render.prototype.drawCollection = function (data) {
   ctx.font = fontSpec(12, '700');
   ctx.fillStyle = COLORS.orangeDeep;
   ctx.fillText('🐾 图鉴攻略', clubX + clubW / 2, clubY + clubH / 2 + 0.5);
-  this.addHitZone('collection_gameclub', clubX, clubY, clubW, clubH);
+  this.addHit('collection_gameclub', clubX, clubY, clubW, clubH);
   this.collClubRect = { x: clubX, y: clubY, w: clubW, h: clubH };
 
   var total = data.total, n = data.unlocked;
