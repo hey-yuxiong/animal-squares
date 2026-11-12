@@ -163,6 +163,10 @@ function patchNativeComponentSingleton() {
         try { wx.__lastFeedbackButton.destroy(); } catch (e) {}
         wx.__lastFeedbackButton = null;
       }
+      if (wx.__lastGameClubButton) {
+        try { wx.__lastGameClubButton.destroy(); } catch (e) {}
+        wx.__lastGameClubButton = null;
+      }
     });
     wx.__singletonHideHooked = true;
   }

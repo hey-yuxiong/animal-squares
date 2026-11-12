@@ -146,7 +146,7 @@
     "useCompilerPlugins": false
   },
   "compileType": "game",
-  "libVersion": "3.5.5",
+  "libVersion": "3.7.6",
   "appid": "wxcf8fca1e89f2ee70",
   "projectname": "Animal Squares",
   "condition": {},
