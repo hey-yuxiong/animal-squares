@@ -1,2 +1,484 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=84,p=32,q=12,r=2,s=47,t=21,u=60,v=66,w=71,x=75,y=58,z=78,A=21,B=41,C=62,D=97,E=59,F=76,G=32,H=43,I=11,J=90,K=34,L=99,M=10,N=73,O=21,P=75,Q=40,R=54,S=4,T=7,U=8,V=14,W=82,X=99,Y=21,Z=27,_0=77,_1=13,_2=64,_3=70,_4=3,_5=25,_6=30,_7=41,_8=57,_9=62,ba=46,bb=59,bc=10,bd=8,be=13,bf=83,bg=44,bh=57,bi=34,bj=87,bk=89,bl=70,bm=12,br=93,bs=30,bt=16,bu=80,bv=46,bw=29,bx=31,by=70,bz=46,bA=95,bB=1,bC=59,bD=82,bE=45,bF=44,bG=42,bH=98,bI=8,bJ=53;var bK=98*98+83*bf+Y*Y<83*Y+21*bH+98*bf,bL=g(2*a(f(bE*32+bC*58)))>g(a(bE*bE+bC*bC)+a(y*y+G*G)),bN=bI*bI+21*t+A*A>=A*21+t*8+bI*21,bO=c((bg+62+bs+41)/4)>=c(e((a(44)+a(41)+a(30)+a(_9))/4)),bP=g(2*a(f(21*57+53*93)))<=g(a(bJ*bJ+O*21)+a(_8*57+93*93)),bQ=c((_6+bc+12+p)/4)<c(e((a(12)+a(32)+a(_6)+a(bc))/4)),bR=c((bB+bx+bJ+V)/4)<c(e((a(bx)+a(53)+a(bB)+a(14))/4)),bS=89*89+84*o+8*bd+w*w<71*o+89*71+84*bd+8*89,bT=c((bs+98+57+27)/4)<c(e((a(bH)+a(27)+a(bh)+a(30))/4)),bU=c((46+O+_1+13)/4)>=c(e((a(46)+a(_1)+a(21)+a(13))/4)),bV=8*8+bD*bD+11*11>=I*8+82*11+8*bD,bW=76*76+_0*77+97*97<F*D+97*_0+_0*F,bX=78*z+p*p+bA*bA+21*21>=bA*32+z*21+Y*95+p*z,bY=C*62+W*W+32*G+78*78>=G*78+z*C+82*32+62*W,bZ=bl*70+B*41+ba*ba+10*bc>=bc*46+46*bl+41*bc+bl*41,b0=g(2*a(f(29*13+ba*bG)))>g(a(46*ba+29*29)+a(42*bG+be*be)),b1=c((34+_2+77)/3)<c(e((a(77)+a(64)+a(K))/3)),b2=c((bc+_6+v)/3)<c(e((a(10)+a(v)+a(_6))/3)),b3=c((70+u+73+bt)/4)>=c(e((a(73)+a(70)+a(60)+a(bt))/4)),b4=2*r+bt*16+I*I+w*w<bt*11+I*2+71*16+2*71,b5=g(2*a(f(bf*1+2*2)))>g(a(83*83+r*r)+a(r*r+bB*bB)),b6=g(2*a(f(97*10+J*53)))<=g(a(D*D+90*J)+a(bc*10+bJ*bJ)),b7=K*34+br*93+bG*bG+1*1<bG*34+K*bB+bB*br+93*42,b8=g(2*a(f(57*44+29*29)))<=g(a(bw*29+57*_8)+a(44*44+bw*29)),b9=c((10+34+_7)/3)>=c(e((a(_7)+a(34)+a(10))/3)),ca=c((57+_8+10+53)/4)>=c(e((a(57)+a(53)+a(57)+a(bc))/4)),cb=c((bm+83+8)/3)>=c(e((a(8)+a(bm)+a(bf))/3)),ce=c((3+64+bF)/3)<c(e((a(44)+a(_4)+a(64))/3)),cf=g(2*a(f(41*41+64*83)))<=g(a(64*_2+_7*41)+a(41*41+bf*83)),cg=g(2*a(f(T*97+98*bH)))>g(a(T*T+98*98)+a(97*97+98*98)),ch=58*58+bk*bk+16*bt<y*16+89*58+16*89,ci=g(2*a(f(73*bj+S*4)))<=g(a(4*S+N*73)+a(4*S+87*bj)),cj=g(2*a(f(12*32+bv*98)))<=g(a(46*46+12*q)+a(bH*98+32*p)),ck=y*y+D*97+25*25+30*_6<D*y+_6*_5+y*_6+_5*97,cl=J*90+71*71+84*84+60*60>=w*u+u*84+84*90+90*w,cm=bH*bH+B*B+bj*87+p*p<B*87+87*p+98*B+32*98,cn=60*u+71*71+12*q>=w*12+u*w+q*60,co=c((44+47+H)/3)>=c(e((a(47)+a(43)+a(bg))/3)),cp=c((95+bI+M+bs)/4)<c(e((a(bA)+a(10)+a(bs)+a(8))/4)),cq=bI*bI+32*p+46*bv<46*8+8*p+32*bv;var cs,ct,cu,cv,cw,bn,bo,bp,bq,cx,cy,bM;var cc,cd,cz,cA,cB,cC,cD;var cE,cF,cG;var cH,cI,gg,gh,gi,gj,gk,gn,go,gp,gq,gr,gs,gt,gu;var cJ=+bO;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cK={j:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cL="";var cM=new Array(25);cL=cK.j("出退关 IPdi",2);cM[0]=cL.s(2);cL=cK.j("！关 gnpcrapotnimlvlxam",3);cM[1]=cL.s(3);cL=cK.j("dlobevastfelgardslocswor_lvltsettnofllifyalpniojhsupmirtmorf",4);cM[2]=cL.s(4);cL=cK.j("seulc开解已关 eltithctamecilstilpshtdiwdnuoryreuqladomxedniroolfleveletats",5);cM[3]=cL.s(5);cL=cK.j("elddimretnecekortseucsertArahcwohSnodecalpsavnaclamronyalpertcejboneercsthgiehhtgnelgnirtstellawrednerrebmun",6);cM[4]=cL.s(6);cL=cK.j("stropxeerotseryrotsihfOxedniFFFFFF#deraelcemoclew",7);cM[5]=cL.s(7);cL=cK.j(" 第友好知通拟模～助求友好起唤已epyTelifcepStnoftxeTlliflrUegamiyalPwardrerednernoitcnuf",8);cM[6]=cL.s(8);cL=cK.j("ngilAtxethtdiWenil！看看来快，啦关 htdiWtsedhtaPesolchtaPnigebyalPevaelelytSlliftceRdnuortsaoTwohsdenifednu",9);cM[7]=cL.s(9);cL=cK.j("yreuQesraprulBwodahsniw_eucser～法解看查友好知通已thgieHtsedxednIlevelyalpeRdaolnruteRyalpladoMesolcnoitisnart",10);cM[8]=cL.s(10);cL=cK.j("elytSekortstnerapsnartenod_eucsertuoyaLdraobsj.tsoob/..emocleWwohsroloCwodahssreldnaHtihxednIelzzup",11);cM[9]=cL.s(11);cL=cK.j("enilesaBtxet 第助求友好向：起唤拟模edoMeucseRsi",12);cM[10]=cL.s(12);cL=cK.j("YtesffOwodahsfires-snas xp",13);cM[11]=cL.s(13);cL=cK.j("edoMeucseRtixeleveLenilniam_",14);cM[12]=cL.s(14);cL=cK.j("dneirf_ksa_tnihegasseMppAerahs",15);cM[13]=cL.s(15);cL=cK.j("rennaBeucseRwardeucseRleveLerahstellaWoTstniHdda=lvl&eucser=morfsj.drac-eucser/.dnuoSelkrapSyalp",16);cM[14]=cL.s(16);cL=cK.j("xednIleveLtcartxedecalPdraoBedoceddecalPdraoBedocne！我帮帮来快？分么怎地领物动小关 sj.emeht/iu/../..xednIroFleveLekamleveLtegraTeucser",17);cM[15]=cL.s(17);cL=cK.j("hcnuaLeucseReldnahsseccuSeucseRerahskcolb_mircs_eucser～吧局破 AT 帮快，中谜解友好助协dneirf_llet_eucserniam_nruter_eucserxednIroFelzzuPekamcnyShtaPeliFpmeTot",18);cM[16]=cL.s(18);cL=cK.j("leveLeucseRetelpmocntb_delbasid_eucsertsaoTgnidnePeucser_",19);cM[17]=cL.s(19);cL=cK.j("stnevEeucseRretsigersj.slevel/eroc/../..cnySsnoitpOhcnuaLteg",20);cM[18]=cL.s(20);cL=cK.j("tohspanSelzzuPerutpac=lvl&enod_eucser=morfdraCerahSeucseRredner",21);cM[19]=cL.s(21);cL=cK.j("sj.oidua/mroftalp/../..",23);cM[20]=cL.s(23);cL=cK.j("renetsiLhcnuaLeucseRtini)49.0 ,642 ,29 ,931(abgr)82.0 ,712 ,04 ,901(abgr",24);cM[21]=cL.s(24);cL=cK.j(")52.0 ,552 ,552 ,552(abgr)53.0 ,552 ,552 ,552(abgr",25);cM[22]=cL.s(25);cL=cK.j("gpj.tluafed-erahs/erahs/segami",30);cM[23]=cL.s(30);cL=cK.j("tceRtneilCgnidnuoBnottuBuneMteg",31);cM[24]=cL.s(31);var cN='11,e",F,I*,G",x@,qJ,jn,V,l,;,B7,CT,A,b,L';function cO(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cP=cO(cN);if(cJ){cs=cM[9][4];ct=cM[15][2];cu=cM[6][5];cv=" ";cw=cM[14][1];bn="r";bo="c";bp="w";bq="h";cx=",";cy="_";bM=cM[19][0];cc="x";cd="y";cz="?";cA="&";cB="=";cC="🐾 第 ";cD="🎉 我已经帮你解开第 ";cE="🐾 正在协助好友解谜第 ";cF="🎉 好友已帮你解开第 ";cG="🐾 已返回你的主线进度";cH="🐾 正在协助好友第 ";cI=cM[5][6];gg=cM[8][9];gh=cM[15][4];gi=cM[15][5];gj=cM[15][6];gk=cM[19][2];gn=cM[14][4];go=cM[16][6];gp=cM[16][7];gq=cM[12][1];gr=cM[17][2];gs=cM[14][5];gt=cM[21][2];gu=cM[18][2]}cJ=0;cL=null;cN=null;var boost=require(cs);var theme=require(ct);var fontSpec=theme[cu]||function(a,b){var c=cM;return(b||c[4][9])+cv+a+c[11][0]};var rescueCard=require(cw);function showGameToast(a,b,c){var d=cM,e=d[7][1],f=d[6][0];if(!b)return;var g=c||cP[0];var h=a&&a[d[6][1]]||a&&a[d[4][1]];if(h&&typeof h[e]===f){try{h[e](b,true,g);return}catch(a){}}if(a&&typeof a[e]===f){try{a[e](b,true,g);return}catch(a){}}}function playSparkleSound(){var a=cM,b=a[14][0];try{var c=require(a[20][0]);if(c&&typeof c[b]===a[6][0])c[b]()}catch(a){}}function extractLevelIndex(a,b){var c=cM,d=c[4],e=c[1],f=c[3],g=d[0],h=e[0],i=f[2],j=d[3],k=c[2][1],l=d[7],m=c[9][0],n=f[3],o=c[0][0],p=f[10],q=e[1],r=c[8][4],s=c[15][0],t=f[1],u=d[2],v=c[5][1];if(typeof b===g&&!isNaN(b))return Math[h](0,Math[i](b));if(typeof b===j&&/^\d+$/[c[2][7]](b[k]()))return Math[h](0,parseInt(b[k](),10));if(b&&typeof b===l){if(typeof b[m]===g&&!isNaN(b[m]))return Math[h](0,Math[i](b[m]));if(typeof b[n]===g&&!isNaN(b[n]))return Math[h](0,Math[i](b[n]));if(typeof b[o]===g&&!isNaN(b[o]))return Math[h](0,Math[i](b[o]));if(typeof b[o]===j){var w=b[o][p](/\d+/);if(w)return Math[h](0,parseInt(w[0],10))}if(typeof b[q]===g&&!isNaN(b[q]))return Math[h](0,Math[i](b[q]))}var x=a&&a[c[3][0]];if(!x)return 0;if(typeof x[m]===g&&!isNaN(x[m]))return Math[h](0,Math[i](x[m]));if(typeof x[r]===g&&!isNaN(x[r]))return Math[h](0,Math[i](x[r]));if(typeof x[s]===g&&!isNaN(x[s]))return Math[h](0,Math[i](x[s]));if(typeof x[t]===g&&!isNaN(x[t]))return Math[h](0,Math[i](x[t]));if(x[t]&&typeof x[t]===l){if(typeof x[t][n]===g&&!isNaN(x[t][n]))return Math[h](0,Math[i](x[t][n]));if(typeof x[t][o]===g&&!isNaN(x[t][o]))return Math[h](0,Math[i](x[t][o]));if(typeof x[t][o]===j){var y=x[t][o][p](/\d+/);if(y)return Math[h](0,parseInt(y[0],10))}}var z=a[u]||x[u];if(z&&typeof z[v]===g&&!isNaN(z[v]))return Math[h](0,Math[i](z[v]));return 0}function encodeBoardPlaced(a){var b=cM,c=b[4][4],d=b[2][3];if(!a||!a[c])return"";var e=[];for(var f=0;f<a[c];f++){var g=a[f];if(g&&g[bn]!=null&&g[bo]!=null&&g[bp]!=null&&g[bq]!=null){e[b[2][2]]([g[bn],g[bo],g[bp],g[bq]][d](cx))}}return e[d](cy)}function decodeBoardPlaced(a){var b=cM,c=b[3][8],d=b[4][4];if(!a||typeof a!==b[4][3])return[];var e=a[c](cy);var f=[];for(var g=0;g<e[d];g++){var h=e[g][c](cx);if(h[d]>=4){var i=parseInt(h[0],10);var j=parseInt(h[1],10);var k=parseInt(h[2],10);var l=parseInt(h[3],10);if(!isNaN(i)&&!isNaN(j)&&!isNaN(k)&&!isNaN(l)){f[b[2][2]]({[bn]:i,[bo]:j,[bp]:k,[bq]:l})}}}return f}function capturePuzzleSnapshot(a,b){var c=cM,d=cP,e=c[8],f=c[7],g=c[3],h=c[4],i=c[6],j=c[1],k=g[0],l=h[1],m=i[0],n=i[1],o=i[2],p=h[10],q=c[16][0],ho=g[7],r=g[6],s=j[0],t=j[2],hs=h[5];var u=rescueCard[c[19][0]](a,b);if(u)return u;try{if(a&&a[k]){a[k][c[3][4]]=null;a[k][e[0]]=null}if(a&&typeof a[l]===m){try{a[l]()}catch(a){}}else if(a&&a[n]&&typeof a[n][o]===m&&a[k]){try{a[n][o](a[k],a[c[4][2]]||{})}catch(a){}}var v=a&&(a[p]||a[n]&&a[n][p])||(typeof canvas!==f[0]?canvas:null);if(v&&typeof v[q]===m){var w=a&&a[n]&&a[n][c[9][5]];var x=0;var y=0;var z=v[ho];var A=Math[r](v[ho]*.8);if(w&&w[bp]>0&&w[bq]>0){var B=d[1];x=Math[s](0,Math[r](w[cc]-B));y=Math[s](0,Math[r](w[cd]-B));z=Math[t](v[ho]-x,Math[r](w[bp]+B*2));A=Math[t](v[hs]-y,Math[r](w[bq]+B*2))}return v[q]({[cc]:x,[cd]:y,[ho]:z,[hs]:A,[f[7]]:Math[t](d[2],z),[e[5]]:Math[t](d[3],A),[c[6][6]]:c[1][5]})}}catch(a){}return c[23][0]}function parseQuery(a){var b=cM,c=b[4],d=b[3][9];if(!a)return{};if(typeof a===c[7])return a;if(typeof a!==c[3])return{};var e={},f=a[c[13]](0)===cz?a[d](1):a;var g=f[b[3][8]](cA);for(var h=0;h<g[c[4]];h++){var i=g[h];if(!i)continue;var j=i[b[5][3]](cB),k=j<0?i:i[d](0,j),l=j<0?"":i[d](j+1);try{k=decodeURIComponent(k)}catch(a){}try{l=decodeURIComponent(l)}catch(a){}if(k)e[k]=l}return e}function shareLevelRescue(a,b){var c=cM,d=c[3],e=c[6],f=c[8][1],g=c[6][0],h=c[4][1],i=c[13][0];var j=a&&a[d[0]];var k=extractLevelIndex(a,b);var l=typeof k===c[4][0]&&!isNaN(k)?Math[c[1][0]](0,Math[d[2]](k)):0;var m=l+1;var n=cC+m+c[15][3];var o=c[14][2]+l;if(j){j[d[4]]=null;j[c[8][0]]=null}if(a&&typeof a[f]===g){try{a[f]()}catch(a){}}if(a&&typeof a[h]===g){try{a[h]()}catch(a){}}var p=capturePuzzleSnapshot(a,m);if(typeof wx!==c[7][0]&&typeof wx[i]===g){try{wx[i]({[d[11]]:n,[d[5]]:o,[e[3]]:p});showGameToast(a,e[7])}catch(a){}}else{showGameToast(a,c[10][1]+m+c[0][2])}}function shareRescueSuccess(a){var b=cM,c=b[3],d=b[7],e=b[6],f=b[13][0];var g=a&&a[c[0]];var h=extractLevelIndex(a,g&&g[b[15][0]]);var i=typeof h===b[4][0]&&!isNaN(h)?Math[b[1][0]](0,Math[c[2]](h)):0;var j=i+1;var k=cD+j+d[8];var l=b[19][1]+i;var m=capturePuzzleSnapshot(a,j);if(typeof wx!==d[0]&&typeof wx[f]===e[0]){try{wx[f]({[c[11]]:k,[c[5]]:l,[e[3]]:m});showGameToast(a,b[8][6])}catch(a){}}else{showGameToast(a,e[8]+j+c[12])}}function handleRescueLaunch(a,b){var c=cM,d=cP,e=c[2],f=c[3],g=c[4],h=c[0],i=c[15],j=c[8],k=e[0],l=f[0],m=c[1][1],n=c[10][0],o=i[1],p=c[16][1],q=f[1],r=c[9][0],s=g[6],t=e[4],u=j[2],v=c[5][0],w=g[8],x=i[0],y=j[3],z=c[6][0],A=g[1];if(!a)return false;var B=parseQuery(b);if(!B||!B[k])return false;var C=a[l]||{};a[l]=C;if(B[k]===g[14]&&B[m]!=null){var D=parseInt(B[m],10);if(isNaN(D)||D<0)return false;if(!C[n])a[c[12][0]]=extractLevelIndex(a);var E=require(c[18][1]);var F=E[o]&&E[o](D)||E[p]&&E[p](D)||{[h[0]]:e[8]+D,[e[9]]:4,[e[10]]:4,[f[13]]:[]};C[q]=F;C[r]=D;C[s]=t;C[u]=v;C[w]=false;C[n]=true;C[x]=D;C[f[4]]=null;C[e[11]]=null;C[c[5][4]]=[];if(typeof a[y]===z){try{a[y](D)}catch(a){}C[q]=F;C[r]=D;C[s]=t;C[u]=v;C[w]=false;C[n]=true;C[x]=D}C[g[11]]=[];var G=cE+(D+1)+h[2];a[c[17][0]]=G;showGameToast(a,G,d[4]);if(typeof a[A]===z){try{a[A]()}catch(a){}}return true}if(B[k]===c[9][6]&&B[m]!=null){var H=parseInt(B[m],10);if(!isNaN(H)){showGameToast(a,cF+(H+1)+c[1][6],d[5])}return true}return false}function exitRescueMode(a){var b=cM,c=b[4],d=b[8],e=b[3][0],f=b[12][0],g=d[2],h=b[5][0],i=c[6],j=b[9][3],k=b[6][0],l=b[7][4],m=d[3],n=c[1];if(!a||!a[e])return;var o=a[e];var p=a[f]!=null?a[f]:0;o[b[10][0]]=false;o[b[15][0]]=null;o[c[8]]=false;o[g]=h;o[b[3][4]]=null;o[b[8][0]]=null;o[i]=h;o[c[11]]=[];if(typeof a[j]===k){try{a[j]()}catch(a){}}else if(typeof a[l]===k){try{a[l](h)}catch(a){}}else if(typeof a[m]===k){try{a[m](p)}catch(a){}}o[i]=h;o[g]=h;a[b[17][0]]=cG;showGameToast(a,cG,cP[6]);if(typeof a[n]===k){try{a[n]()}catch(a){}}}function completeRescueLevel(a){var b=cM,c=b[4],d=b[3][0],e=c[2],f=c[1];if(!a||!a[d]||!a[d][b[10][0]])return;var g=a[d];var h=a[e]||g&&g[e];boost[b[14][3]](2,a,h);playSparkleSound();g[b[3][4]]=b[8][7];if(typeof a[f]===b[6][0]){try{a[f]()}catch(a){}}}function drawRescueBanner(a,b,c,d,e,f){var g=cM,h=cP,i=g[7],j=g[4],k=g[2],l=g[9],m=g[21],n=g[0],o=g[22],p=g[6],q=g[1],r=g[24][0],s=p[0],t=q[3],u=g[4][5],v=q[2],w=g[9][2],x=i[5],y=i[2],z=q[4],A=g[0][1],B=i[6],C=i[3],D=k[5],E=k[6],F=g[5][2],G=p[4];if(!a)return;var H=d!=null?d+1:1;var I=null;if(typeof wx!==i[0]&&typeof wx[r]===s){try{var J=wx[r]();if(J&&J[t]>0&&J[u]>0)I=J}catch(a){}}var K=I&&I[u]?I[u]:h[7];var L=I&&I[t]>0?I[t]:e&&e[t]>0?e[t]+6:h[8];var M=I?b-I[k[12]]+10:h[9];var N=b-M*2;var O=Math[g[1][0]](h[10],Math[v](N,h[11]));var P=(b-O)/2;var Q=K/2;a[k[13]]();if(a[w]){a[w]=m[0];a[g[8][8]]=8;a[g[11][1]]=2}a[x]();if(typeof a[y]===s){a[y](P,L,O,K,Q)}else{a[z](P+O-Q,L+Q,Q,-Math[A]/2,Math[A]/2);a[z](P+Q,L+K-Q,Q,Math[A]/2,-Math[A]/2);a[B]()}a[C]=m[1];a[D]();a[w]=l[7];a[l[8]]=o[0];a[i[9]]=1;a[j[15]]();a[E]=fontSpec(h[12],k[14]);a[C]=F;a[i[10]]=j[16];a[g[10][2]]=j[17];a[G](cH+H+n[2],P+O/2-h[1],L+K/2);var R=h[13];var S=Math[v](h[14],K-8);var T=P+O-R-5;var U=L+(K-S)/2;var V=S/2;a[x]();if(typeof a[y]===s){a[y](T,U,R,S,V)}else{a[z](T+R-V,U+V,V,-Math[A]/2,Math[A]/2);a[z](T+V,U+S-V,V,Math[A]/2,-Math[A]/2);a[B]()}a[C]=o[1];a[D]();a[E]=fontSpec(10,j[9]);a[C]=F;a[G](n[3],T+R/2,U+S/2);a[g[5][5]]();if(typeof f===s){f(g[16][2],T-4,U-4,R+8,S+8)}}function initRescueLaunchListener(a){var b=cM,c=b[18][0],d=b[6][0],e=b[3][5],f=b[4][12];if(typeof wx===b[7][0])return;try{if(typeof wx[c]===d){var g=wx[c]()||{};if(g[e]){handleRescueLaunch(a,g[e])}}}catch(a){}try{if(typeof wx[f]===d){wx[f](function(b){var c=cM,d=c[3][5];if(b&&b[d]){handleRescueLaunch(a,b[d])}})}}catch(a){}}function registerRescueEvents(a){var b=cM,c=b[16],d=b[9][1];if(!a||!a[d])return;a[d][b[13][1]]=function(){var b=cM,c=b[6],d=b[3][0],e=b[8][1],f=c[0],g=b[4][1],h=c[1],i=c[2];if(a[d]){a[d][b[3][4]]=null;a[d][b[8][0]]=null}if(typeof a[e]===f){try{a[e]()}catch(a){}}if(typeof a[g]===f){try{a[g]()}catch(a){}}else if(a[h]&&typeof a[h][i]===f&&a[d]){try{a[h][i](a[d],a[b[4][2]]||{})}catch(a){}}shareLevelRescue(a)};a[d][c[3]]=function(){shareRescueSuccess(a)};a[d][c[2]]=function(){exitRescueMode(a)};a[d][b[17][1]]=function(){showGameToast(a,cM[16][4])};a[d][c[5]]=function(){}}module[cI]={[gg]:parseQuery,[gh]:encodeBoardPlaced,[gi]:decodeBoardPlaced,[gj]:extractLevelIndex,[gk]:capturePuzzleSnapshot,[bM]:rescueCard[bM],[gn]:shareLevelRescue,[go]:shareRescueSuccess,[gp]:handleRescueLaunch,[gq]:exitRescueMode,[gr]:completeRescueLevel,[gs]:drawRescueBanner,[gt]:initRescueLaunchListener,[gu]:registerRescueEvents};//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Miwib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNzoyNDoyMSJ9)
-//# sourceMappingURL=viral-rescue.js.map
+/**
+ * 好友求助与解谜协同裂变模块 (Viral Rescue & Friend Help)
+ */
+
+var boost = require('../boost.js');
+var theme = require('../../ui/theme.js');
+var fontSpec = theme.fontSpec || function (size, weight) { return (weight || 'normal') + ' ' + size + 'px sans-serif'; };
+var rescueCard = require('./rescue-card.js');
+
+// 内部统一手绘风格紫色胶囊消息提示 (优先使用引擎内部游戏级手绘紫色胶囊)
+function showGameToast(G, title, duration) {
+  if (!title) return;
+  var d = duration || 2800;
+  var r = (G && G.renderer) || (G && G.render);
+  if (r && typeof r.showToast === 'function') {
+    try { r.showToast(title, true, d); return; } catch (e) {}
+  }
+  if (G && typeof G.showToast === 'function') {
+    try { G.showToast(title, true, d); return; } catch (e) {}
+  }
+}
+function playSparkleSound() {
+  try {
+    var audio = require('../../platform/audio.js');
+    if (audio && typeof audio.playSparkleSound === 'function') audio.playSparkleSound();
+  } catch (e) {}
+}
+
+// 健壮提取当前纯数字关卡索引 (0-based)，彻底杜绝 explicitLvl 或 state.level 为对象时的 [object Object]
+function extractLevelIndex(G, explicitLvl) {
+  if (typeof explicitLvl === 'number' && !isNaN(explicitLvl)) return Math.max(0, Math.floor(explicitLvl));
+  if (typeof explicitLvl === 'string' && /^\d+$/.test(explicitLvl.trim())) return Math.max(0, parseInt(explicitLvl.trim(), 10));
+
+  if (explicitLvl && typeof explicitLvl === 'object') {
+    if (typeof explicitLvl.puzzleIndex === 'number' && !isNaN(explicitLvl.puzzleIndex)) return Math.max(0, Math.floor(explicitLvl.puzzleIndex));
+    if (typeof explicitLvl.index === 'number' && !isNaN(explicitLvl.index)) return Math.max(0, Math.floor(explicitLvl.index));
+    if (typeof explicitLvl.id === 'number' && !isNaN(explicitLvl.id)) return Math.max(0, Math.floor(explicitLvl.id));
+    if (typeof explicitLvl.id === 'string') {
+      var matchLvl = explicitLvl.id.match(/\d+/);
+      if (matchLvl) return Math.max(0, parseInt(matchLvl[0], 10));
+    }
+    if (typeof explicitLvl.lvl === 'number' && !isNaN(explicitLvl.lvl)) return Math.max(0, Math.floor(explicitLvl.lvl));
+  }
+
+  var state = G && G.state;
+  if (!state) return 0;
+  if (typeof state.puzzleIndex === 'number' && !isNaN(state.puzzleIndex)) return Math.max(0, Math.floor(state.puzzleIndex));
+  if (typeof state.levelIndex === 'number' && !isNaN(state.levelIndex)) return Math.max(0, Math.floor(state.levelIndex));
+  if (typeof state.rescueTargetLevel === 'number' && !isNaN(state.rescueTargetLevel)) return Math.max(0, Math.floor(state.rescueTargetLevel));
+  if (typeof state.level === 'number' && !isNaN(state.level)) return Math.max(0, Math.floor(state.level));
+  if (state.level && typeof state.level === 'object') {
+    if (typeof state.level.index === 'number' && !isNaN(state.level.index)) return Math.max(0, Math.floor(state.level.index));
+    if (typeof state.level.id === 'number' && !isNaN(state.level.id)) return Math.max(0, Math.floor(state.level.id));
+    if (typeof state.level.id === 'string') {
+      var match = state.level.id.match(/\d+/);
+      if (match) return Math.max(0, parseInt(match[0], 10));
+    }
+  }
+
+  var wallet = G.wallet || state.wallet;
+  if (wallet && typeof wallet.cleared === 'number' && !isNaN(wallet.cleared)) return Math.max(0, Math.floor(wallet.cleared));
+  return 0;
+}
+
+// 编码当前已放置的领地矩形为紧凑短串 (保持 4 元组高压缩格式如 "0,0,2,2_2,0,2,1")
+function encodeBoardPlaced(placed) {
+  if (!placed || !placed.length) return '';
+  var list = [];
+  for (var i = 0; i < placed.length; i++) {
+    var p = placed[i];
+    if (p && p.r != null && p.c != null && p.w != null && p.h != null) {
+      list.push([p.r, p.c, p.w, p.h].join(','));
+    }
+  }
+  return list.join('_');
+}
+
+// 解码紧凑短字符串还原为矩形数组
+function decodeBoardPlaced(str) {
+  if (!str || typeof str !== 'string') return [];
+  var items = str.split('_');
+  var placed = [];
+  for (var i = 0; i < items.length; i++) {
+    var parts = items[i].split(',');
+    if (parts.length >= 4) {
+      var r = parseInt(parts[0], 10);
+      var c = parseInt(parts[1], 10);
+      var w = parseInt(parts[2], 10);
+      var h = parseInt(parts[3], 10);
+      if (!isNaN(r) && !isNaN(c) && !isNaN(w) && !isNaN(h)) {
+        placed.push({ r: r, c: c, w: w, h: h });
+      }
+    }
+  }
+  return placed;
+}
+
+// 实时截取当前残局 (优先生成独立 5:4 黄金卡片)
+function capturePuzzleSnapshot(G, lvlDisplay) {
+  var offCard = rescueCard.renderRescueShareCard(G, lvlDisplay);
+  if (offCard) return offCard;
+
+  // 兜底方案：强制关闭任何弹窗并立即同步重绘，杜绝捕获弹窗
+  try {
+    if (G && G.state) {
+      G.state.modal = null;
+      G.state.transition = null;
+    }
+    if (G && typeof G.render === 'function') {
+      try { G.render(); } catch (e) {}
+    } else if (G && G.renderer && typeof G.renderer.drawPlay === 'function' && G.state) {
+      try { G.renderer.drawPlay(G.state, G.wallet || {}); } catch (e) {}
+    }
+
+    var c = (G && (G.canvas || (G.renderer && G.renderer.canvas))) || (typeof canvas !== 'undefined' ? canvas : null);
+    if (c && typeof c.toTempFilePathSync === 'function') {
+      var layout = G && G.renderer && G.renderer.boardLayout;
+      var clipX = 0;
+      var clipY = 0;
+      var clipW = c.width;
+      var clipH = Math.round(c.width * 0.8);
+      if (layout && layout.w > 0 && layout.h > 0) {
+        var pad = 16;
+        clipX = Math.max(0, Math.round(layout.x - pad));
+        clipY = Math.max(0, Math.round(layout.y - pad));
+        clipW = Math.min(c.width - clipX, Math.round(layout.w + pad * 2));
+        clipH = Math.min(c.height - clipY, Math.round(layout.h + pad * 2));
+      }
+      return c.toTempFilePathSync({
+        x: clipX,
+        y: clipY,
+        width: clipW,
+        height: clipH,
+        destWidth: Math.min(800, clipW),
+        destHeight: Math.min(640, clipH),
+        fileType: 'png'
+      });
+    }
+  } catch (e) {}
+  return 'images/share/share-default.jpg';
+}
+
+// 解析微信启动参数
+function parseQuery(rawQuery) {
+  if (!rawQuery) return {};
+  if (typeof rawQuery === 'object') return rawQuery;
+  if (typeof rawQuery !== 'string') return {};
+  var query = {}, cleanStr = rawQuery.charAt(0) === '?' ? rawQuery.slice(1) : rawQuery;
+  var pairs = cleanStr.split('&');
+  for (var i = 0; i < pairs.length; i++) {
+    var p = pairs[i];
+    if (!p) continue;
+    var eq = p.indexOf('='), k = eq < 0 ? p : p.slice(0, eq), v = eq < 0 ? '' : p.slice(eq + 1);
+    try { k = decodeURIComponent(k); } catch (e) {}
+    try { v = decodeURIComponent(v); } catch (e) {}
+    if (k) query[k] = v;
+  }
+  return query;
+}
+
+// 发起微信好友求助（玩家 A 卡关时调用，直接发起纯净关卡挑战）
+function shareLevelRescue(G, level) {
+  var state = G && G.state;
+  var rawLvl = extractLevelIndex(G, level);
+  var lvl = (typeof rawLvl === 'number' && !isNaN(rawLvl)) ? Math.max(0, Math.floor(rawLvl)) : 0;
+  var lvlDisplay = lvl + 1;
+  var title = '🐾 第 ' + lvlDisplay + ' 关小动物领地怎么分？快来帮帮我！';
+  var query = 'from=rescue&lvl=' + lvl;
+
+  // 1. 彻底关闭提示弹窗，重置过渡动画，露出纯净棋盘画面
+  if (state) {
+    state.modal = null;
+    state.transition = null;
+  }
+  if (G && typeof G.closeModal === 'function') {
+    try { G.closeModal(); } catch (e) {}
+  }
+  if (G && typeof G.render === 'function') {
+    try { G.render(); } catch (e) {}
+  }
+
+  // 2. 生成纯净 5:4 黄金比例的关卡分享卡片
+  var snapshotImg = capturePuzzleSnapshot(G, lvlDisplay);
+  if (typeof wx !== 'undefined' && typeof wx.shareAppMessage === 'function') {
+    try {
+      wx.shareAppMessage({ title: title, query: query, imageUrl: snapshotImg });
+      showGameToast(G, '已唤起好友求助～');
+    } catch (e) {}
+  } else {
+    showGameToast(G, '模拟唤起：向好友求助第 ' + lvlDisplay + ' 关');
+  }
+}
+
+// 协助通关后告知好友（二次回流分享）
+function shareRescueSuccess(G) {
+  var state = G && G.state;
+  var rawLvl = extractLevelIndex(G, state && state.rescueTargetLevel);
+  var lvl = (typeof rawLvl === 'number' && !isNaN(rawLvl)) ? Math.max(0, Math.floor(rawLvl)) : 0;
+  var lvlDisplay = lvl + 1;
+  var title = '🎉 我已经帮你解开第 ' + lvlDisplay + ' 关啦，快来看看！';
+  var query = 'from=rescue_done&lvl=' + lvl;
+  var snapshotImg = capturePuzzleSnapshot(G, lvlDisplay);
+
+  if (typeof wx !== 'undefined' && typeof wx.shareAppMessage === 'function') {
+    try {
+      wx.shareAppMessage({ title: title, query: query, imageUrl: snapshotImg });
+      showGameToast(G, '已通知好友查看解法～');
+    } catch (e) {}
+  } else {
+    showGameToast(G, '模拟通知好友第 ' + lvlDisplay + ' 关已解开');
+  }
+}
+
+// 处理 URL Query 调度：进入救援模式或接收通关回流
+function handleRescueLaunch(G, rawQuery) {
+  if (!G) return false;
+  var query = parseQuery(rawQuery);
+  if (!query || !query.from) return false;
+
+  var state = G.state || {};
+  G.state = state;
+
+  if (query.from === 'rescue' && query.lvl != null) {
+    var targetLvl = parseInt(query.lvl, 10);
+    if (isNaN(targetLvl) || targetLvl < 0) return false;
+
+    if (!state.isRescueMode) G._mainlineLevel = extractLevelIndex(G);
+
+    // 1. 同步完整关卡谜题对象，确保棋盘能被即刻渲染出来
+    var logic = require('../../core/levels.js');
+    var puzzle = (logic.makeLevelForIndex && logic.makeLevelForIndex(targetLvl)) ||
+                 (logic.makePuzzleForIndex && logic.makePuzzleForIndex(targetLvl)) ||
+                 { id: 'lvl_' + targetLvl, rows: 4, cols: 4, clues: [] };
+
+    state.level = puzzle;
+    state.puzzleIndex = targetLvl;
+    state.screen = 'play';
+    state.playReturn = 'welcome';
+    state.replay = false;
+    state.isRescueMode = true;
+    state.rescueTargetLevel = targetLvl;
+    state.modal = null;
+    state.drag = null;
+    state.history = [];
+
+    // 引擎级 loadReplay 兼容调用（不走带有耗时过渡的 startReplay）
+    if (typeof G.loadReplay === 'function') {
+      try { G.loadReplay(targetLvl); } catch (e) {}
+      state.level = puzzle;
+      state.puzzleIndex = targetLvl;
+      state.screen = 'play';
+      state.playReturn = 'welcome';
+      state.replay = false;
+      state.isRescueMode = true;
+      state.rescueTargetLevel = targetLvl;
+    }
+
+    // 2. 协助模式从关卡纯净初始状态开局，不再回填残局
+    state.placed = [];
+
+    // 3. 弹出长效手绘紫色胶囊提示（持续 4500ms，保证用户看清）
+    var toastTip = '🐾 正在协助好友解谜第 ' + (targetLvl + 1) + ' 关';
+    G._rescuePendingToast = toastTip;
+    showGameToast(G, toastTip, 4500);
+
+    if (typeof G.render === 'function') {
+      try { G.render(); } catch (e) {}
+    }
+    return true;
+  }
+
+  if (query.from === 'rescue_done' && query.lvl != null) {
+    var doneLvl = parseInt(query.lvl, 10);
+    if (!isNaN(doneLvl)) {
+      showGameToast(G, '🎉 好友已帮你解开第 ' + (doneLvl + 1) + ' 关！', 3800);
+    }
+    return true;
+  }
+
+  return false;
+}
+
+// 退出救援模式，直接纯净跳转回首页，弹出统一紫色提示
+function exitRescueMode(G) {
+  if (!G || !G.state) return;
+  var state = G.state;
+  var restoreLevel = (G._mainlineLevel != null) ? G._mainlineLevel : 0;
+
+  state.isRescueMode = false;
+  state.rescueTargetLevel = null;
+  state.replay = false;
+  state.playReturn = 'welcome';
+  state.modal = null;
+  state.transition = null;
+  state.screen = 'welcome';
+  state.placed = [];
+
+  if (typeof G.showWelcome === 'function') {
+    try { G.showWelcome(); } catch (e) {}
+  } else if (typeof G.leavePlay === 'function') {
+    try { G.leavePlay('welcome'); } catch (e) {}
+  } else if (typeof G.loadReplay === 'function') {
+    try { G.loadReplay(restoreLevel); } catch (e) {}
+  }
+
+  state.screen = 'welcome';
+  state.playReturn = 'welcome';
+
+  G._rescuePendingToast = '🐾 已返回你的主线进度';
+  showGameToast(G, '🐾 已返回你的主线进度', 3200);
+
+  if (typeof G.render === 'function') {
+    try { G.render(); } catch (e) {}
+  }
+}
+
+// 协助通关胜利处理：发放助人奖励并拦截主线关卡越级
+function completeRescueLevel(G) {
+  if (!G || !G.state || !G.state.isRescueMode) return;
+  var state = G.state;
+  var wallet = G.wallet || (state && state.wallet);
+
+  boost.addHintsToWallet(2, G, wallet);
+  playSparkleSound();
+  state.modal = 'rescue_win';
+
+  if (typeof G.render === 'function') {
+    try { G.render(); } catch (e) {}
+  }
+}
+
+// 绘制救援模式顶部悬浮药丸横幅 (与微信三点胶囊严格水平对齐)
+function drawRescueBanner(ctx, W, H, targetLvl, insets, addHit) {
+  if (!ctx) return;
+  var lvlDisplay = (targetLvl != null) ? (targetLvl + 1) : 1;
+
+  var menu = null;
+  if (typeof wx !== 'undefined' && typeof wx.getMenuButtonBoundingClientRect === 'function') {
+    try {
+      var rect = wx.getMenuButtonBoundingClientRect();
+      if (rect && rect.top > 0 && rect.height > 0) menu = rect;
+    } catch (e) {}
+  }
+
+  var bannerH = (menu && menu.height) ? menu.height : 32;
+  var bannerY = (menu && menu.top > 0) ? menu.top : ((insets && insets.top > 0) ? insets.top + 6 : 48);
+
+  var rightMargin = menu ? (W - menu.left + 10) : 85;
+  var maxSafeW = W - rightMargin * 2;
+  var bannerW = Math.max(160, Math.min(maxSafeW, 210));
+  var bannerX = (W - bannerW) / 2;
+  var r = bannerH / 2;
+
+  ctx.save();
+  if (ctx.shadowColor) {
+    ctx.shadowColor = 'rgba(109, 40, 217, 0.28)';
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 2;
+  }
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') {
+    ctx.roundRect(bannerX, bannerY, bannerW, bannerH, r);
+  } else {
+    ctx.arc(bannerX + bannerW - r, bannerY + r, r, -Math.PI / 2, Math.PI / 2);
+    ctx.arc(bannerX + r, bannerY + bannerH - r, r, Math.PI / 2, -Math.PI / 2);
+    ctx.closePath();
+  }
+  ctx.fillStyle = 'rgba(139, 92, 246, 0.94)';
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.font = fontSpec(11, 'bold');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('🐾 正在协助好友第 ' + lvlDisplay + ' 关', bannerX + bannerW / 2 - 16, bannerY + bannerH / 2);
+
+  var exitBtnW = 38;
+  var exitBtnH = Math.min(22, bannerH - 8);
+  var exitBtnX = bannerX + bannerW - exitBtnW - 5;
+  var exitBtnY = bannerY + (bannerH - exitBtnH) / 2;
+  var exitR = exitBtnH / 2;
+
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') {
+    ctx.roundRect(exitBtnX, exitBtnY, exitBtnW, exitBtnH, exitR);
+  } else {
+    ctx.arc(exitBtnX + exitBtnW - exitR, exitBtnY + exitR, exitR, -Math.PI / 2, Math.PI / 2);
+    ctx.arc(exitBtnX + exitR, exitBtnY + exitBtnH - exitR, exitR, Math.PI / 2, -Math.PI / 2);
+    ctx.closePath();
+  }
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+  ctx.fill();
+
+  ctx.font = fontSpec(10, 'normal');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText('退出', exitBtnX + exitBtnW / 2, exitBtnY + exitBtnH / 2);
+  ctx.restore();
+
+  if (typeof addHit === 'function') {
+    addHit('rescue_return_main', exitBtnX - 4, exitBtnY - 4, exitBtnW + 8, exitBtnH + 8);
+  }
+}
+
+// 监听微信原生启动和切前台事件
+function initRescueLaunchListener(G) {
+  if (typeof wx === 'undefined') return;
+
+  try {
+    if (typeof wx.getLaunchOptionsSync === 'function') {
+      var launchOpts = wx.getLaunchOptionsSync() || {};
+      if (launchOpts.query) {
+        handleRescueLaunch(G, launchOpts.query);
+      }
+    }
+  } catch (e) {}
+
+  try {
+    if (typeof wx.onShow === 'function') {
+      wx.onShow(function (res) {
+        if (res && res.query) {
+          handleRescueLaunch(G, res.query);
+        }
+      });
+    }
+  } catch (e) {}
+}
+
+// 注册求助裂变相关的事件点击处理函数
+function registerRescueEvents(G) {
+  if (!G || !G.hitHandlers) return;
+
+  G.hitHandlers.hint_ask_friend = function () {
+    if (G.state) {
+      G.state.modal = null;
+      G.state.transition = null;
+    }
+    if (typeof G.closeModal === 'function') {
+      try { G.closeModal(); } catch (e) {}
+    }
+    if (typeof G.render === 'function') {
+      try { G.render(); } catch (e) {}
+    } else if (G.renderer && typeof G.renderer.drawPlay === 'function' && G.state) {
+      try { G.renderer.drawPlay(G.state, G.wallet || {}); } catch (e) {}
+    }
+    shareLevelRescue(G);
+  };
+
+  G.hitHandlers.rescue_tell_friend = function () {
+    shareRescueSuccess(G);
+  };
+
+  G.hitHandlers.rescue_return_main = function () {
+    exitRescueMode(G);
+  };
+
+  G.hitHandlers.rescue_disabled_btn = function () {
+    showGameToast(G, '协助好友解谜中，快帮 TA 破局吧～');
+  };
+
+  G.hitHandlers.rescue_scrim_block = function () {
+    // 阻止点击穿透
+  };
+}
+
+module.exports = {
+  parseQuery: parseQuery,
+  encodeBoardPlaced: encodeBoardPlaced,
+  decodeBoardPlaced: decodeBoardPlaced,
+  extractLevelIndex: extractLevelIndex,
+  capturePuzzleSnapshot: capturePuzzleSnapshot,
+  renderRescueShareCard: rescueCard.renderRescueShareCard,
+  shareLevelRescue: shareLevelRescue,
+  shareRescueSuccess: shareRescueSuccess,
+  handleRescueLaunch: handleRescueLaunch,
+  exitRescueMode: exitRescueMode,
+  completeRescueLevel: completeRescueLevel,
+  drawRescueBanner: drawRescueBanner,
+  initRescueLaunchListener: initRescueLaunchListener,
+  registerRescueEvents: registerRescueEvents
+};

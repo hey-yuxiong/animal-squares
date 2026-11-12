@@ -1,2 +1,197 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=20,p=79,q=15,r=45,s=84,t=61,u=4,v=8,w=91,x=9,y=21,z=3,A=69,B=73,C=8,D=28,E=37,F=52,G=70,H=43,I=13,J=36,K=94,L=63,M=62,N=42,O=88,P=17,Q=87,R=57,S=11,T=36,U=1,V=89,W=24,X=50,Y=99,Z=57,_0=85,_1=70,_2=98,_3=75,_4=96,_5=76,_6=15,_7=6,_8=73,_9=27,ba=69,bb=3,bc=75,bd=79,be=29,bf=50,bg=70,bh=62,bi=48,bj=74,bk=38,bl=48,bm=12,bn=73,bo=19,bp=27,bq=30,br=81,bs=36,bt=78,bu=99,bv=73,bw=61,bx=22,by=74,bz=97,bA=51,bB=30,bC=71,bD=33,bE=92,bF=31;var bG=c((74+I+73+y)/4)>=c(e((a(y)+a(13)+a(74)+a(bn))/4)),bH=c((48+8+bm+45)/4)<c(e((a(45)+a(v)+a(bi)+a(bm))/4)),bI=g(2*a(f(69*11+61*t)))>g(a(t*t+A*69)+a(S*11+t*t)),bJ=84*84+73*73+x*9>=s*9+x*73+73*s,bK=c((70+97+63)/3)>=c(e((a(_1)+a(63)+a(97))/3)),bL=g(2*a(f(K*57+o*73)))>g(a(20*o+K*K)+a(bv*bv+57*57)),bM=g(2*a(f(Z*V+y*bn)))>g(a(21*y+57*Z)+a(73*bn+V*89)),bN=97*bz+K*K+61*61>=bz*K+K*bw+bw*bz,bO=A*69+_8*73+70*_1+bv*73<69*73+_1*73+73*69+73*_1,bP=c((3+B+Q+99)/4)>=c(e((a(B)+a(bu)+a(87)+a(bb))/4)),bQ=81*br+62*62+A*A+70*70>=A*62+_1*69+bh*br+81*70,bR=g(2*a(f(89*89+bE*M)))<=g(a(V*89+bE*bE)+a(89*V+62*62)),bS=c((75+_3+88+bD)/4)>=c(e((a(O)+a(33)+a(75)+a(75))/4)),bT=bp*27+C*8+36*36+75*bc>=27*36+75*8+8*bp+bs*75,bU=c((bs+96+98)/3)<c(e((a(_4)+a(98)+a(36))/3)),bV=g(2*a(f(36*62+52*F)))>g(a(36*36+F*52)+a(M*M+52*F)),bW=g(2*a(f(88*N+87*B)))>g(a(87*Q+88*O)+a(73*B+N*42)),bX=g(2*a(f(bd*12+bg*70)))>g(a(bd*bd+bg*70)+a(12*12+70*70)),bY=g(2*a(f(_2*A+bn*bq)))<=g(a(98*_2+73*73)+a(30*bq+69*A)),bZ=17*P+bh*62+50*50+84*s>=X*bh+17*50+84*17+bh*s,b0=c((37+_8+M+bA)/4)>=c(e((a(37)+a(51)+a(M)+a(73))/4)),b1=c((50+_6+u)/3)>=c(e((a(4)+a(X)+a(_6))/3)),b2=c((s+bu+20)/3)<c(e((a(bu)+a(s)+a(o))/3)),b3=43*43+61*61+bf*bf>=H*50+61*43+bf*61,b4=g(2*a(f(12*33+76*61)))>g(a(12*bm+76*76)+a(61*61+33*33)),b5=c((38+84+C+1)/4)<c(e((a(8)+a(38)+a(84)+a(U))/4)),b6=g(2*a(f(H*73+s*15)))>g(a(H*43+s*84)+a(_8*73+_6*15)),b7=57*R+r*45+73*_8<r*57+57*73+_8*r,b8=J*J+75*75+ba*69<ba*75+75*J+36*69,b9=c((31+61+v+y)/4)<c(e((a(t)+a(bF)+a(8)+a(21))/4)),ca=57*R+20*20+_0*_0>=57*20+o*_0+85*R,cb=A*69+F*F+99*Y+S*S<99*52+F*A+69*11+11*99,cc=c((bs+91+x+78)/4)>=c(e((a(x)+a(bt)+a(91)+a(36))/4)),cd=g(2*a(f(79*17+t*61)))<=g(a(79*p+t*61)+a(t*61+17*P)),ce=_2*_2+76*_5+w*w<91*_2+_2*76+_5*w,cf=c((30+13+E)/3)<c(e((a(E)+a(I)+a(bq))/3)),cg=g(2*a(f(30*bg+81*bn)))<=g(a(br*81+bq*bq)+a(73*bn+bg*bg)),ch=c((76+bF+s+57)/4)>=c(e((a(R)+a(31)+a(s)+a(76))/4)),ci=21*y+_5*_5+bo*19+bj*74<y*74+_5*21+bj*bo+bo*_5,cj=p*79+s*84+71*71>=79*bC+s*p+71*84;var ck,cl,cm,cn,co,cp;var cq=+b1;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cs={e:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var ct="";var cu=new Array(20);ct=cs.e("tasm",2);cu[0]=ct.s(2);ct=cs.e("nimniwwon",3);cu[1]=ct.s(3);ct=cs.e("txenyalptsebslocsworedomedafdnikksat",4);cu[2]=ct.s(4);ct=cs.e("statsetatssratsretfayliadlevelylppaladomstnih",5);cu[3]=ct.s(5);ct=cs.e("txeNogliaFnolaminaelanifkcolnudeniagtellawrednerdeppacyalperdevlosdecalpdetnihhtgnelneercs",6);cu[4]=ct.s(6);ct=cs.e("+ 示提取领已dekcolbstropxederaelcdexalerateMniw",7);cu[5]=ct.s(7);ct=cs.e("niWkcehcdraweRnotxen_niwroFsratsdevloSsiceRsratsSM_SNARTdevorpmiPAC_TNIHwoNstnihsMevitcaobmoCxamsekatsim",8);cu[6]=ct.s(8);ct=cs.e("yrter_niwsratSevasnoinapmocelbuoDnactsaoTwohs",9);cu[7]=ct.s(9);ct=cs.e("edaraPpots试再后稍，中备准频视dednEtoNnoelbuod_niwnoitisnartemaNkcolnudeniaGtnihelzzuPdaolnoitcelloctellaWevas",10);cu[8]=ct.s(10);ct=cs.e("哦励奖得获能才频视完看yalpeRtratssreldnaHtihsratSdroceredaraPtratsxednIelzzupsMleveLtsal",11);cu[9]=ct.s(11);ct=cs.e("dedraweRwohstnuoCdekcolbksaTetaulavednuoSniWyalp",12);cu[10]=ct.s(12);ct=cs.e("ittefnoCnwapssemaNdekcolnunoitisnarTtesniWyliaDkcehcdemialCelbuod",13);cu[11]=ct.s(13);ct=cs.e("tniHraelCtnargraelCleveLetontAdetratSlevel",14);cu[12]=ct.s(14);ct=cs.e("eunitnoc_elanifYREVE_ENOTSELIMkcolnUwohSebyamtsaoTenecSebyamtsaoTynihShsulfnoitisnarTnigebsj.atem/eroc/..",15);cu[13]=ct.s(15);ct=cs.e("sj.xedni/eroc/..dnuoSelkrapSyalp",16);cu[14]=ct.s(16);ct=cs.e("slaminAweNgnidnepsj.xedni/erots/..",17);cu[15]=ct.s(17);ct=cs.e("ssergorPdraoBraelcsj.sda/mroftalp/..derugifnoCdedraweresUtniHecniSsraelcelzzuPsihTtniHdesu",18);cu[16]=ct.s(18);ct=cs.e("eunitnoCretfAkcolnu",19);cu[17]=ct.s(19);ct=cs.e("sj.oidua/mroftalp/..",20);cu[18]=ct.s(20);ct=cs.e("nehTlaititsretnIebyamstnirptooFraelCdrocer",21);cu[19]=ct.s(21);var cv="100,A,[,VK,Fy";function cw(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cx=cw(cv);if(cq){ck=cu[14][1];cl=cu[15][0];cm=cu[18][0];cn=cu[16][3];co=cu[13][0];cp=cu[5][3]}cq=0;ct=null;cv=null;var logic=require(ck);var store=require(cl);var audio=require(cm);var ads=require(cn);var meta=require(co);module[cp]=function a(a){var b=cu,c=b[6],d=b[13],e=b[8],f=b[4];var g=a[c[6]],h=a[d[1]],i=a[b[11][1]],j=a[b[16][4]],k=a[e[1]],l=a[d[2]],m=a[e[2]],n=a[d[3]],o=a[d[4]],p=a[b[15][1]],q=a[b[19][0]],r=a[f[7]],s=a[c[7]],t=a[b[3][7]],u=a[f[8]];function v(){var b=cu,c=cx,d=b[6],e=b[3],f=b[4],g=b[12],m=b[8],n=b[5],o=b[16],s=n[2],v=b[12][0],z=o[1],A=n[0],dz=b[4][6],B=e[0],C=o[2],D=e[1];if(!logic[d[8]](t[e[3]],t[f[3]]))return;if(t[b[2][3]]===e[4]){i();return}t[f[4]]=true;audio[b[10][0]]();var E=w();if(t[f[5]]){y(E);return}var F=u[s]||0;u[s]=F+1;t[b[9][0]]=t[v]?Date[b[1][0]]()-t[v]:null;ads[g[1]]();var G=logic[g[2]](u);if(t[b[16][0]]){u[z]=0}else{u[z]=(u[z]||0)+1}t[A]={[m[3]]:G[f[9]],[dz]:G[dz],[d[3]]:u[B],[b[7][1]]:!!(ads[C]&&ads[C]()&&u[B]<logic[d[4]])};x(t[A],E);store[m[0]](u);j();var H=u[s]>0&&u[s]%logic[b[13][5]]===0;t[b[17][0]]=p()[f[1]]>0;var I=q(F);if(t[D]===f[10]){t[D]=null;t[m[4]]=null;t[m[5]]=null;r[b[11][2]](null)}setTimeout(function(){var b=cu,c=b[2],d=b[3];h({[c[1]]:c[2],[d[2]]:function(){var b=cu,c=b[4],d=b[11],e=b[4][0];if(H){t[e]=c[11];t[b[3][1]]=null;r[b[9][2]](meta[d[3]](k,u[b[5][2]]||0),a[b[7][2]][c[12]],I);r[d[4]](cx[0]);audio[b[14][0]]()}else{t[e]=b[1][1]}},[d[5]]:function(){if(!H)l()}})},c[1])}function w(){var a=cu,b=a[3],c=a[10],d=a[4],e=a[9],f=a[6],g=a[2],dR=f[0],dS=f[1],dT=f[2],dU=a[5][1],dV=a[0][0],dW=g[4],dX=g[5],h=a[16][0],dZ=g[0];var i=t[b[8]]||{[dR]:0,[dS]:0,[dT]:0,[dU]:false};var j=t[b[3]];var k=logic[c[1]](j,t[d[3]]);var l=logic[a[6][9]]({[dR]:i[dR],[dS]:i[dS],[dV]:i[dT],[dW]:j[dW],[dX]:j[dX],[a[5][4]]:logic[c[2]](j),[b[0]]:t[h]?1:0,[dU]:!!i[dU],[dZ]:k});var m=logic[e[3]](s,t[e[1]],l);store[a[7][3]](s);m[dR]=i[dR];m[dS]=i[dS];m[dV]=i[dT];m[d[2]]=!!t[h];m[dU]=!!i[dU];m[dZ]=k;return m}function x(a,b){var c=cu,d=c[2],e=c[6],f=c[3][6],h=d[6],i=e[5],j=e[0],k=e[1],l=c[0][0],m=c[4][2],n=c[5][1],o=d[0];a[f]=b[f];a[h]=b[h];a[i]=b[i];a[j]=b[j];a[k]=b[k];a[l]=b[l];a[m]=b[m];a[n]=b[n];a[o]=b[o];a[c[0][1]]=Date[c[1][0]]()+cx[1]+g/2}function y(a){var b=cu,c=b[5][0];t[c]={[b[4][5]]:true};x(t[c],a);setTimeout(function(){var a=cu,b=a[2];h({[b[1]]:b[2],[a[3][2]]:function(){var a=cu;t[a[4][0]]=a[1][1]}})},cx[1])}function z(){var a=cu,b=a[4],c=a[9][0];var d=t[c];t[c]=null;if(!t[b[4]]){A();return}if(t[a[17][0]]||p()[b[1]]){A();return}ads[a[19][1]](d,A)}function A(){var a=cu,b=a[2],c=a[3];h({[b[1]]:b[2],[c[2]]:function(){var a=cu;m(t[a[9][1]]+1);t[a[4][0]]=a[2][7];n()},[c[5]]:function(){var a=cu,b=a[17][0];if(t[b]||p()[a[4][1]]){t[b]=false;o(true)}l()}})}var B=a[b[9][4]];B[b[7][4]]=function(){var b=cu,c=b[9];a[c[5]](t[c[1]])};B[b[2][8]]=B[c[10]]=function(){var a=cu;if(t[a[2][3]]!==a[3][4])z()};B[e[6]]=function(){var a=cu,b=a[5][0];if(!t[b]||t[b][a[11][0]])return;if(!ads[a[16][2]]()){z();return}ads[a[10][3]]({[a[6][11]]:function(){var a=cu,b=cx,c=a[6],d=a[3][0],e=a[5][0];var f=2;u[d]=Math[a[1][2]](logic[c[4]],(u[d]||0)+f);store[a[8][0]](u);if(t[e]){t[e][a[11][0]]=true;t[e][c[3]]=u[d]}audio[a[14][0]]();r[a[7][0]](a[5][5]+f,true,b[2]);setTimeout(function(){z()},b[3])},[a[8][7]]:function(){var a=cu;r[a[7][0]](a[9][6],true)},[a[4][13]]:function(){var a=cu;r[a[7][0]](a[8][8],true)}})};B[d[6]]=function(){r[cu[8][9]]();z()};a[c[12]]=v;a[f[14]]=z};//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Miwib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNjoyOToyNSJ9)
-//# sourceMappingURL=win.js.map
+/**
+ * Win + finale scene logic: win check, stars, next level.
+ * (Split out of the former js/main.js createGame closure; code unchanged.)
+ */
+var logic = require('../core/index.js');
+var store = require('../store/index.js');
+var audio = require('../platform/audio.js');
+var ads = require('../platform/ads.js');
+var meta = require('../core/meta.js');
+
+module.exports = function install(G) {
+  var TRANS_MS = G.TRANS_MS, beginTransition = G.beginTransition, checkDailyWin = G.checkDailyWin,
+      clearBoardProgress = G.clearBoardProgress, collection = G.collection,
+      flushShinyToast = G.flushShinyToast, loadPuzzle = G.loadPuzzle,
+      maybeSceneToast = G.maybeSceneToast, maybeShowUnlock = G.maybeShowUnlock,
+      pendingNewAnimals = G.pendingNewAnimals, recordClearFootprints = G.recordClearFootprints,
+      render = G.render, starsRec = G.starsRec, state = G.state, wallet = G.wallet;
+
+  function checkWin() {
+    if (!logic.isSolved(state.level, state.placed)) return;
+    if (state.mode === 'daily') { checkDailyWin(); return; }
+    state.solved = true;
+    audio.playWinSound();
+    var starInfo = rateStars();
+    if (state.replay) { finishReplayWin(starInfo); return; }
+    var prevCleared = wallet.cleared || 0;
+    wallet.cleared = prevCleared + 1;
+    state.lastLevelMs = state.levelStartedAt ? (Date.now() - state.levelStartedAt) : null;
+    ads.noteLevelClear();
+
+    // Clear reward: +1 every HINT_CLEAR_EVERY clears (soft stockpile), still capped
+    var grant = logic.grantClearHint(wallet);
+
+    // Streak of clears without spending a hint (for optional ad offer)
+    if (state.usedHintThisPuzzle) {
+      wallet.clearsSinceHintUse = 0;
+    } else {
+      wallet.clearsSinceHintUse = (wallet.clearsSinceHintUse || 0) + 1;
+    }
+
+    // 过关页奖励信息：如果已接入激励视频且未达上限，展示自愿双倍入口
+    state.winMeta = {
+      hintGained: grant.gained,
+      capped: grant.capped,
+      hintsNow: wallet.hints,
+      canDouble: !!(ads.rewardedConfigured && ads.rewardedConfigured() && (wallet.hints < logic.HINT_CAP))
+    };
+    copyStarMeta(state.winMeta, starInfo);
+
+    store.saveWallet(wallet);
+    clearBoardProgress();
+    var isMilestone = wallet.cleared > 0 && wallet.cleared % logic.MILESTONE_EVERY === 0;
+    // Animal unlocks share the 10-clear finale cadence. Hold the unlock card
+    // until after celebration → continue → next board (see maybeShowUnlock).
+    state.unlockAfterContinue = pendingNewAnimals().length > 0;
+    var shinyName = recordClearFootprints(prevCleared);
+    // Kill any unlock sheet that raced in before this flag (should not happen).
+    if (state.modal === 'unlock') {
+      state.modal = null;
+      state.unlockName = null;
+      state.transition = null;
+      render.setTransition(null);
+    }
+    setTimeout(function () {
+      beginTransition({
+        kind: 'fade',
+        apply: function () {
+          if (isMilestone) {
+            state.screen = 'finale';
+            state.modal = null; // celebration only — never unlock on top of finale
+            render.startParade(meta.unlockedNames(collection, wallet.cleared || 0), G.companion.animal, shinyName);
+            render.spawnConfetti(100);
+            audio.playSparkleSound();
+          } else {
+            state.screen = 'win';
+          }
+        },
+        after: function () { if (!isMilestone) flushShinyToast(); }
+      });
+    }, 180);
+  }
+
+  /** Stars for the board just solved; stores the best per level. */
+  function rateStars() {
+    var st = state.stats || { mistakes: 0, maxCombo: 0, activeMs: 0, relaxed: false };
+    var lv = state.level;
+    var task = logic.evaluateTask(lv, state.placed); // null when the level has no 点名任务
+    var stars = logic.starsFor({
+      mistakes: st.mistakes, maxCombo: st.maxCombo, ms: st.activeMs,
+      rows: lv.rows, cols: lv.cols, blocked: logic.blockedCount(lv),
+      hints: state.usedHintThisPuzzle ? 1 : 0, relaxed: !!st.relaxed, task: task
+    });
+    var rec = logic.recordStars(starsRec, state.puzzleIndex, stars);
+    store.saveStars(starsRec);
+    rec.mistakes = st.mistakes;
+    rec.maxCombo = st.maxCombo;
+    rec.ms = st.activeMs;
+    rec.hinted = !!state.usedHintThisPuzzle;
+    rec.relaxed = !!st.relaxed;
+    rec.task = task;
+    return rec;
+  }
+
+  function copyStarMeta(m, info) {
+    m.stars = info.stars;
+    m.best = info.best;
+    m.improved = info.improved;
+    m.mistakes = info.mistakes;
+    m.maxCombo = info.maxCombo;
+    m.ms = info.ms;
+    m.hinted = info.hinted;
+    m.relaxed = info.relaxed;
+    m.task = info.task; // true / false / null (no 点名任务)
+    m.at = Date.now() + 180 + TRANS_MS / 2; // stars pop in once the card is visible
+  }
+
+  function finishReplayWin(info) {
+    state.winMeta = { replay: true };
+    copyStarMeta(state.winMeta, info);
+    setTimeout(function () {
+      beginTransition({ kind: 'fade', apply: function () { state.screen = 'win'; } });
+    }, 180);
+  }
+
+  /** 去下一关：仅在这个过场里按频控决定是否插一条插屏，关闭后再进入下一关。 */
+  function goNext() {
+    var levelMs = state.lastLevelMs;
+    state.lastLevelMs = null;
+    if (!state.solved) { doGoNext(); return; }
+    // A new animal unlock beats interstitial: never bury the card under an ad.
+    if (state.unlockAfterContinue || pendingNewAnimals().length) {
+      doGoNext();
+      return;
+    }
+    ads.maybeInterstitialThen(levelMs, doGoNext);
+  }
+
+  function doGoNext() {
+    beginTransition({
+      kind: 'fade',
+      apply: function () {
+        loadPuzzle(state.puzzleIndex + 1);
+        state.screen = 'play';
+        maybeSceneToast();
+      },
+      after: function () {
+        // Explicitly open the unlock card once the next board is up (tick poll
+        // alone was easy to miss when finale + interstitial shared the moment).
+        if (state.unlockAfterContinue || pendingNewAnimals().length) {
+          state.unlockAfterContinue = false;
+          maybeShowUnlock(true);
+        }
+        flushShinyToast();
+      }
+    });
+  }
+
+  /* ---- taps: win / finale ---- */
+  var on = G.hitHandlers;
+  on.win_retry = function () { G.startReplay(state.puzzleIndex); };
+  on.next = on.win_next = function () { if (state.mode !== 'daily') goNext(); };
+  on.win_double = function () {
+    if (!state.winMeta || state.winMeta.doubleClaimed) return;
+    if (!ads.rewardedConfigured()) {
+      goNext();
+      return;
+    }
+    ads.showRewarded({
+      onReward: function () {
+        var gained = 2;
+        wallet.hints = Math.min(logic.HINT_CAP, (wallet.hints || 0) + gained);
+        store.saveWallet(wallet);
+        if (state.winMeta) {
+          state.winMeta.doubleClaimed = true;
+          state.winMeta.hintsNow = wallet.hints;
+        }
+        audio.playSparkleSound();
+        render.showToast('已领取提示 +' + gained, true, 2000);
+        setTimeout(function () { goNext(); }, 600);
+      },
+      onNotEnded: function () {
+        render.showToast('看完视频才能获得奖励哦', true);
+      },
+      onFail: function () {
+        render.showToast('视频准备中，稍后再试', true);
+      }
+    });
+  };
+  on.finale_continue = function () {
+    render.stopParade();
+    goNext();
+  };
+
+
+  G.checkWin = checkWin;
+  G.goNext = goNext;
+};

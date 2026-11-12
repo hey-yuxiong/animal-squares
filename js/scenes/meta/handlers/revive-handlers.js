@@ -8,6 +8,7 @@
 
 var boost = require('../../boost.js');
 var safeShowRewarded = require('./hint-handler.js').safeShowRewarded;
+var toastHelper = require('../toast-helper.js');
 
 function registerReviveHandlers(G) {
   if (!G || !G.hitHandlers) return;
@@ -32,13 +33,11 @@ function registerReviveHandlers(G) {
         var audio = require('../../../platform/audio.js');
         if (audio && audio.playSparkleSound) audio.playSparkleSound();
       } catch (e) {}
-      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-        wx.showToast({ title: '已增加 30 秒，继续挑战！', icon: 'none' });
-      }
+      toastHelper.showGameToast(G, '已增加 30 秒，继续挑战！');
       if (typeof G.render === 'function') {
         try { G.render(); } catch (e) {}
       }
-    }, '视频未播放完毕，暂未复活');
+    }, '视频未播放完毕，暂未复活', G);
   };
 
   // 2. 闯关中途退出挽救拦截
@@ -94,20 +93,29 @@ function registerReviveHandlers(G) {
           G.state.modal = null;
         }
       }
-      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-        wx.showToast({ title: '已获得 2 次提示，继续加油！', icon: 'none' });
-      }
+      toastHelper.showGameToast(G, '已获得 2 次提示，继续加油！');
       if (typeof G.render === 'function') {
         try { G.render(); } catch (e) {}
       }
-    }, '视频未播放完毕，暂未获得提示');
+    }, '视频未播放完毕，暂未获得提示', G);
   };
 
-  // 3. 模态遮罩防点击穿透阻断器
+  // 3. 模态遮罩防点击穿透阻断器与蒙层点击关闭继续游戏
   var noopBlocker = function () {};
   G.hitHandlers.timeup_scrim_block = noopBlocker;
   G.hitHandlers.polyguide_scrim_block = noopBlocker;
-  G.hitHandlers.quit_scrim_block = noopBlocker;
+  G.hitHandlers.quit_scrim_block = function () {
+    if (G.state) {
+      if (typeof G.closeModal === 'function') {
+        G.closeModal();
+      } else {
+        G.state.modal = null;
+      }
+    }
+    if (typeof G.render === 'function') {
+      try { G.render(); } catch (e) {}
+    }
+  };
 }
 
 module.exports = {

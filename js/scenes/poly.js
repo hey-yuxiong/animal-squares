@@ -1,2 +1,514 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=36,p=29,q=46,r=50,s=43,t=26,u=38,v=82,w=25,x=18,y=33,z=98,A=27,B=70,C=52,D=72,E=15,F=71,G=65,H=70,I=2,J=66,K=20,L=9,M=34,N=68,O=33,P=89,Q=8,R=32,S=80,T=64,U=4,V=9,W=6,X=78,Y=98,Z=97,_0=38,_1=80,_2=48,_3=67,_4=72,_5=98,_6=6,_7=34,_8=82,_9=66,ba=67,bb=96,bc=23,bd=14,be=97,bf=98,bg=87,bh=69,bi=55,bj=89,bk=15,bl=27,bm=56,bn=89,bo=39,bp=84,bq=41,br=31,bu=25,bv=95,bw=75,bx=78,by=27,bz=68,bA=54,bB=44,bC=20,bD=90,bE=25,bF=55,bG=58,bH=9;var bI=bg*87+97*Z+78*78+bl*bl<27*X+97*bl+87*Z+X*87,bJ=g(2*a(f(48*48+27*9)))>g(a(_2*48+27*27)+a(48*48+9*bH)),bK=g(2*a(f(34*bv+_5*bd)))<=g(a(98*98+34*_7)+a(14*bd+bv*95)),bL=g(2*a(f(y*y+6*2)))<=g(a(6*6+33*y)+a(y*33+I*I)),bM=c((4+bp+bx+w)/4)<c(e((a(bx)+a(25)+a(84)+a(U))/4)),bN=38*38+bj*89+68*68+33*33>=bj*68+38*89+bz*33+33*38,bO=g(2*a(f(14*14+9*9)))<=g(a(9*9+bd*bd)+a(14*14+9*L)),bP=r*r+_7*34+bB*bB<_7*bB+44*r+50*34,bQ=g(2*a(f(bD*97+bl*15)))<=g(a(bD*90+27*27)+a(E*E+97*Z)),bR=g(2*a(f(80*29+B*97)))<=g(a(70*70+_1*_1)+a(29*29+97*be)),bS=g(2*a(f(26*26+Y*80)))>g(a(26*t+Y*Y)+a(26*t+S*80)),bT=bC*20+bl*27+55*55+_8*82<bC*55+55*82+82*bl+bl*bC,bU=39*39+bn*bn+u*38+bq*bq>=38*41+89*39+41*89+bo*38,bV=g(2*a(f(44*98+58*4)))>g(a(58*58+bB*44)+a(4*U+98*98)),bW=c((98+90+R)/3)>=c(e((a(98)+a(90)+a(32))/3)),bX=g(2*a(f(98*39+bz*87)))<=g(a(98*98+68*bz)+a(bo*bo+87*bg)),bY=c((bw+9+8+P)/4)>=c(e((a(89)+a(bw)+a(9)+a(Q))/4)),bZ=c((bB+25+s)/3)>=c(e((a(25)+a(s)+a(bB))/3)),b0=A*A+15*15+98*bf<15*bf+bf*A+A*15,b1=g(2*a(f(75*26+27*87)))>g(a(27*bl+bw*75)+a(87*87+26*26)),b2=g(2*a(f(D*55+_7*_7)))>g(a(34*34+72*D)+a(34*34+55*bi)),b3=g(2*a(f(58*87+ba*66)))>g(a(bG*58+67*ba)+a(66*J+87*bg)),b4=g(2*a(f(br*bi+bk*52)))>g(a(31*br+bk*15)+a(55*bi+52*52)),b5=c((20+90+q)/3)>=c(e((a(20)+a(90)+a(q))/3)),b6=L*L+R*32+44*bB+75*75<bB*L+9*bw+75*32+R*44,b7=R*R+33*33+34*_7>=_7*O+O*32+32*34,b8=B*70+F*71+bC*20>=71*B+70*20+20*F,b9=g(2*a(f(bd*bd+H*72)))>g(a(bd*bd+H*H)+a(D*72+bd*bd)),ca=c((bk+_2+90+27)/4)<c(e((a(by)+a(15)+a(90)+a(48))/4)),cb=T*64+55*bF+39*39>=T*bo+bo*55+bF*64,cc=4*4+z*z+bA*bA+71*F<54*z+U*bA+z*F+71*4,cd=c((96+75+bd+bz)/4)>=c(e((a(bd)+a(bw)+a(68)+a(bb))/4)),ce=g(2*a(f(38*38+bd*25)))<=g(a(_0*38+14*bd)+a(25*25+_0*_0)),cf=g(2*a(f(41*bq+78*67)))<=g(a(78*78+bq*41)+a(67*_3+bq*41)),cg=c((G+r+bb)/3)<c(e((a(50)+a(65)+a(bb))/3)),ch=g(2*a(f(25*bu+bv*bk)))<=g(a(25*25+95*95)+a(bk*15+25*bu)),ci=g(2*a(f(9*34+X*bF)))>g(a(78*X+bH*bH)+a(34*34+55*55)),cj=_5*_5+bx*bx+80*80+95*bv<_5*78+S*95+78*S+95*98,ck=c((96+15+z)/3)>=c(e((a(bk)+a(98)+a(bb))/3)),cl=c((P+bC+o)/3)<c(e((a(20)+a(89)+a(o))/3));var cm,cn,co,cp,cq,cs,ct,cu,cv,cw,cx,cy,cz,cA,cB,cC,cD,cE,cF,cG,cH,cI,cJ,cK,cL,cM,cN,cO,cP,cQ,cR,cS,cT,cU,cV,cW,cX,cY,cZ,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,da;var db,bs,bt;var dc,ed,ee,dd;var de;var df=+bR;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var dg={g:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var dh="";var di=new Array(21);dh=dg.g("ko0p4Ldi",2);di[0]=dh.s(2);dh=dg.g("nimyekpampopwondiutor",3);di[1]=dh.s(3);dh=dg.g("块一点先edomslocsworeluredafeulcenodyartatemneesyalphsupdnikylopgard",4);di[2]=dh.s(4);dh=dg.g("etatsthgilseulcstnihhserfxednisllececilsladomegatsylppalevelepahs",5);di[3]=dh.s(5);dh=dg.g("tellawredneryalperliaFnoecilpstAeulcetatordItxentcelestAnrobneercsdevloshtgneldecalp",6);di[4]=dh.s(6);dh=dg.g("+ 示提取领已nwodyek上盘棋在都块拼ateMniwfOxednidetratsstropxeemoclewniwylopyrotsihpaTylop",7);di[5]=dh.s(7);dh=dg.g("yloPdaolPAC_TNIHodnUylopmgBtratsdraweRnonoitulosniWkcehcdetcelesYretniopXretnioptniHylopyarTylop",8);di[6]=dh.s(8);dh=dg.g("yloPtratstxen_ylopdenifednuteseRyloppleh_yloplliPenecsediugylopladoMneposlleCylopxednIyloptoRtegratdiUtegrattsaoTwohsediuGylop",9);di[7]=dh.s(9);dh=dg.g("试再后稍，中备准频视tellaWevas吧满铺盘棋把！了棒太kaertSliafelpmaSylopedaraPpotstAdniFylopnoitisnartteSegarotsdednEtoNnoladoMesolcnruteRyalpxednIroloc",10);di[8]=dh.s(10);dh=dg.g("sreldnaHtih哦励奖得获能才频视完看etator_yloptuoyaLdraob_eceip_ylopoiduAerusne 字数住盖，好转块这把emocleWwohsdetceleSsawsMleveLtsalxednIlamina",11);di[9]=dh.s(11);dh=dg.g("ylop_emoclewdevloSsIylopdedraweRwohstxen_niwylopemoh_niwylopetadilaVyloptArohcnAylopdnuoSniWyalpdilavnIhsalftrohSetarbivyarTekaMylopdetceleSylop",12);di[10]=dh.s(12);dh=dg.g("ydaeRtniHyloppUretnioPylopyrter_niwylopediuGyloPnepolleCoTretnioppetSediuGylopnoitisnarTtesdloTseluRylop",13);di[11]=dh.s(13);dh=dg.g("piks_ediugylopelbuod_niwylopspetSediuGyloptxen_ediugylopdnuoSrorrEyalpstatSyalPtesertAdetratSlevelraelCleveLetondnuoSkcilCyalpceRneeStnairav",14);di[12]=dh.s(14);dh=dg.g("tniHyloPweiverpnwoDretnioPylopevoMretnioPylopeulCderevoCyloptnuoCelpmaSylopnoitisnarTnigeb",15);di[13]=dh.s(15);dh=dg.g("dnuoSelkrapSyalpYEK_NEES_TNAIRAVelzzuPsihTdegdunsj.xedni/eroc/..renetsiLtnevEdda",16);di[14]=dh.s(16);dh=dg.g("sj.xedni/erots/..demialCelbuoDylop",17);di[15]=dh.s(17);dh=dg.g("elzzuPsihTtniHdesusj.sda/mroftalp/..derugifnoCdedrawerroFxednIlaminAkcipntBofnIresUyortsedtAdetratSleveLylop",18);di[16]=dh.s(18);dh=dg.g("eunitnoCretfAkcolnusj.egarots/erots/..",19);di[17]=dh.s(19);dh=dg.g("sseccuSecalPkcabdeefsj.oidua/mroftalp/..",20);di[18]=dh.s(20);dh=dg.g("nehTlaititsretnIebyameceiPnoituloStxeNylop",21);di[19]=dh.s(21);dh=dg.g(" 字数住盖，好转块这把。个一盖只块每，数格于等字数",25);di[20]=dh.s(25);var dj='11,B,A,D,C,E,J,L,I,P,K,N,G,M,F,O,Q,R,S,H,m,a,n,X,i,k,g,T,V,e,W,o,q,f,j,Y,c,p,U,Z,d,h,b,l,e",Yd,WJ,Gx';function dk(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var dl=dk(dj);if(df){cm=dl[0];cn=dl[1];co=dl[2];cp=dl[3];cq=dl[4];cs=dl[5];ct=dl[6];cu=dl[7];cv=dl[8];cw=dl[9];cx=dl[10];cy=dl[11];cz=dl[12];cA=dl[13];cB=dl[14];cC=dl[15];cD=dl[16];cE=dl[17];cF=dl[18];cG=dl[19];cH=dl[20];cI=dl[21];cJ=dl[22];cK=dl[23];cL=dl[24];cM=dl[25];cN=dl[26];cO=dl[27];cP=dl[28];cQ=dl[29];cR=dl[30];cS=dl[31];cT=dl[32];cU=dl[33];cV=dl[34];cW=dl[35];cX=dl[36];cY=dl[37];cZ=dl[38];c0=dl[39];c1=dl[40];c2=dl[41];c3=dl[42];c4="";c5=di[14][1];c6=di[18][0];c7=di[16][4];c8=di[15][1];c9=di[17][0];da=di[8][4];db=di[5][4];bs="r";bt="c";dc=di[0][0];ed="x";ee="y";dd=di[5][7];de="R"}if(df&&bQ){c4="sl"}if(df&&b3){c4+=dd}if(df&&bS){c4+=dc}if(df&&bW){c4+="ice"}df=0;dh=null;dj=null;function dm(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var dn=[9];var dp=1;var dq=[0,1];var dr=[cm,3,cn,10,co,1,2,cp,7,0,4,9,6,cq,8,5];var ds=[2];var dt=3;var du=[cn,9,cs,cp,ct,10,2,cu,1,cv,cw,cx,cy,4,co,cz,cA,8,cB,cC,7,cm,0,cD,cq,cE,5,cF,3,6];var dv=[10,2,3,9,5,7,6,1,4,0,8];var dw=0;var dx=1;var dy=[4];var dz=[9,1,2,7,5,cn,0,3,4,8,10,6];var dA=[cp];if(g(2*a(f(E*E+bg*_6)))<=g(a(bg*bg+E*E)+a(_6*_6+E*E)))dn=[2,cy,cq,cz,cm,7,cB,cx,cv,cp,8,cA,4,9,1,cu,0,6,cn,cF,ct,10,3,cw,cs,co,5];if(c((I+bD+bF+bo)/4)>=c(e((a(bD)+a(I)+a(bF)+a(bo))/4)))dp=8;if(ci)dm(dq,0,1);if(b8)dm(dq,1,0);if(g(2*a(f(bm*bm+M*bD)))<=g(a(bm*bm+M*M)+a(bm*bm+bD*bD)))dm(dr,2,cp);if(bM)dm(dr,7,cn);if(cf)dm(dr,5,0);if(bY)ds=[6,9,4,3,8,7,5,0,1,2];if(b8)dt+=1;if(ci)dt+=0;if(bI)dm(du,10,7);if(bv*bv+bB*bB+Y*Y>=Y*bB+bB*bv+bv*Y)dm(du,cw,cp);if(c((H+bm+bA+t)/4)>=c(e((a(bm)+a(bA)+a(H)+a(t))/4)))dm(du,cs,ct);if(cd)dm(dv,3,2);if(r*r+_2*_2+M*M+Y*Y>=_2*r+Y*M+M*_2+r*Y)dm(dv,6,8);if(bT)dm(dv,10,5);if(b7)dw=2;if(bZ)dx=3;if(b8)dy=[4,1,0,5,7,2,3,6];if(b9)dm(dz,4,5);if(_4*_4+bH*bH+t*t+C*C>=t*C+_4*t+C*bH+bH*_4)dm(dz,7,8);if(_3*_3+L*L+by*by+o*o>=L*_3+o*by+by*L+_3*o)dm(dz,5,10);if(z*z+_2*_2+bn*bn>=bn*z+z*_2+_2*bn)dA=[cG,cA,cm,cH,6,cF,10,cx,cp,cI,cJ,cK,5,cu,1,cL,cM,cz,cN,cO,cP,cQ,cR,cS,cT,4,2,cU,cV,8,cq,7,cW,cC,0,cX,cw,cD,cE,cY,cs,9,cv,cn,cZ,co,3,cB,cy,ct,c0,c1,c2,c3];var dB=dn[c4](0);var dC=dp;var dD=ds[c4](0);var dE=dw;var dF=dx;var dG=dy[c4](0);var dH=dA[c4](0);var ads,audio,logic,HISTORY_CAP,store,DRAG_SLOP,storageSet;logic=require(c5);audio=require(c6);ads=require(c7);store=require(c8);storageSet=require(c9)[da];HISTORY_CAP=c0;DRAG_SLOP=cm;module[db]=function a(a){var b=di,c=dl,d=b[4],e=b[11],f=b[13],g=b[12],h=b[6],i=b[7],j=b[10],k=b[9],l=c[1],m=c[0],n=c[3],o=c[2],p=c[4],q=c[13],r=c[11],s=c[18],t=c[7],u=c[5],v=c[9],w=c[6],x=c[12],y=c[10],z=c[14],A=c[8],B=b[6][5],C=b[14][0];ds[b[1][3]]();dw=1;var D,E,F,G;let H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,_0,_1,_2,_3,_4,_5,_6,_7;w0_b:for(let b of dB){if(bV)dw=1;switch(b){case 0:S=function(){var a=di,b=a[4],c=a[6][0],d=a[3][0];var e;e=logic[a[19][0]](_9[a[3][1]],_9[b[0]]);if(!e)return false;var f;for(f=0;f<(_9[c]||[])[b[1]];f++){if(_9[c][f][d]===e[d])return true}return false};break;case 1:L=function(a){var b=di,c=b[3],d=b[2],e=b[4][1];var f,g,h,i,j;f=logic[b[7][5]](a);i=[];j=_9[c[1]];for(g=0;g<f[e];g++){h=f[g];if(h[bs]>=0&&h[bt]>=0&&h[bs]<j[d[12]]&&h[bt]<j[d[13]])i[d[3]](h)}if(i[e])_8[b[10][3]](function(){var a=di,mK=a[2][1],mL=a[3][6];let b;b={[mK]:0,[mL]:0};b[mK]=true;b[mL]=i;return b}[c[2]]())};break;case 2:P=function(a){return(a||[])[di[1][4]](function(a){return function(){var b=di,c=b[1],mO=c[1],mP=b[3][0],mQ=c[0],mR=b[8][0];let d;d={[mO]:0,[mP]:0,[mQ]:0,[mR]:0};d[mO]=a[mO];d[mP]=a[mP];d[mQ]=a[mQ]||0;d[mR]=a[mR]||0;return d}[di[3][2]]()})};break;case 3:_3=function(){var a=di;_9[a[3][4]]=null;_9[a[8][5]]=null;_8[a[11][1]](null)};break;case 4:H=function(){var a=di,b=dl,c=a[10],d=a[4],e=a[5],f=a[6],g=b[1],h=a[3][4];let i=0,j=dC;w0_h:while(i<b[0]){++i;switch(j){case 7:_9[c[0]]=null;j=9;break;case 3:_9[d[2]]=false;j=6;break;case 1:_9[d[0]]=[];j=2;break;case 6:_9[d[6]]=1;j=g;break;case 8:if(!N()&&!_9[e[1]][d[1]])return;j=0;break;case 4:U();j=8;break;case 5:_9[f[1]]=null;j=3;break;case 0:if(N())Z();j=1;break;case g:if(_9[h]===e[2])_9[h]=null;j=4;break;case 10:_9[e[0]]=null;j=5;break;case 9:_9[a[2][0]]=null;j=10;break;case 2:_9[f[0]]=logic[c[1]](_9[a[3][1]]);j=7;break;default:break}}};break;case 5:_6=function(){var b=di,c=b[7];_9[b[11][2]]=0;a[c[6]](c[7])};break;case 6:_4=function(){var a=di,b=dl,c=a[3],d=a[7],e=c[1],f=a[4][1],g=a[10][0],h=a[11][0],i=a[6][0],j=c[0],k=a[1][0];var l,m,n,o,p,q,r;for(let b of dq){if(-1==b){}else if(0==b){o=null;continue}else if(1==b){q=logic[a[19][0]](_9[e],_9[a[4][0]]);continue}}var s;w0_r:for(let t of dr){switch(t){case 0:for(s=0;s<p[f];s++){if(_9[e][c[10]][p[s][bs]][p[s][bt]]!=null)r=p[s]};break;case 1:if(!q)return false;break;case 2:_9[g]=o[a[1][1]];break;case 3:n=R(_9[g]);break;case 4:m=logic[a[13][2]](_9[e],q);break;case 5:return true;break;case 6:l=_9[h]?a[9][4]+m:a[20][0]+m;break;case 7:r=null;break;case 8:_8[d[1]](l,true,b[43]);break;case 9:_9[a[6][1]]=function(){var a=di,b=a[1],c=a[3],ne=a[2][9],nf=a[4][8],ng=b[0],nh=c[0],ni=c[6],nj=b[1];let d;for(let a of dD){if(-1==a){}else if(0==a){d[ne]=m;continue}else if(1==a){d[nf]=r;continue}else if(2==a){return d;continue}else if(3==a){d[ng]=q[ng]||0;continue}else if(4==a){d[nh]=q[nh];continue}else if(5==a){d[ni]=p;continue}if(6==a){d={[nj]:0,[nh]:0,[ng]:0,[bs]:0,[bt]:0,[ni]:0,[ne]:0,[nf]:0};continue}else if(7==a){d[bt]=q[bt];continue}else if(8==a){d[bs]=q[bs];continue}else if(9==a){d[nj]=o[nj];continue}}}[c[2]]();break;case 10:if(!o){for(s=0;s<_9[i][f];s++){if(_9[i][s][j]===q[j]){o=_9[i][s];break}}};break;case b[1]:_9[h]=true;break;case b[0]:o[k]=q[k]||0;break;case b[3]:p=logic[d[5]](q);break;case b[2]:if(!o)return false;break;case b[4]:if(n&&n[j]===q[j])o=n;break;default:break}}};break;case 7:I=function(b){var c=di,d=c[5],e=c[16][1];_9[c[8][1]]=d[3];_9[d[5]]=true;audio[c[9][5]]();audio[c[6][8]]();if(a[e])a[e]();a[c[13][0]](function(){var a=di,no=a[2][2],np=a[3][2];let c;c={[no]:0,[np]:0};c[no]=a[2][10];c[np]=function(){var a=di;Q(b||0);_9[a[4][3]]=a[2][4]};return c}[c[3][2]]())};break;case 8:N=function(){var a=di,b=a[4],c=b[0],d=b[1],e=a[6][0];if(_9[c]&&_9[c][d])return true;var f;for(f=0;f<(_9[e]||[])[d];f++)if(_9[e][f][a[1][0]])return true;return false};break;case 9:_1=function(a){var b=di,c=dl,d=b[4],e=b[6],f=b[4][0],g=b[3][4];var h;let i=0,j=dt;w0_j:while(i<c[1]){++i;switch(j){case 8:_9[b[10][0]]=h[b[1][1]];j=2;break;case 1:_9[d[2]]=false;j=7;break;case 2:_9[e[1]]=null;j=1;break;case 5:_9[f][d[9]](a,1);j=10;break;case 9:Z();j=5;break;case 6:if(!h)return;j=9;break;case 0:U();j=4;break;case 7:if(_9[g]===b[5][2])_9[g]=null;j=3;break;case 4:h=_9[f][a];j=6;break;case 3:audio[b[12][1]]();j=0;break;case 10:_9[e[0]][b[2][3]](function(){var a=di,b=a[1],nD=b[1],nE=a[3][0],nF=b[0],nG=a[8][0];let c;c={[nD]:0,[nE]:0,[nF]:0,[nG]:0};c[nD]=h[nD];c[nE]=h[nE];c[nF]=h[nF]||0;c[nG]=h[nG]||0;return c}[b[3][2]]());j=8;break;default:break}}};break;case 10:_0=function(){var b=di,c=b[5],d=b[4][2],e=b[16][0];if(_9[d])return;_9[d]=true;_9[b[2][0]]=null;_9[c[0]]=null;_9[b[9][1]]=_9[e]?Date[b[1][2]]()-_9[e]:null;ads[b[12][2]]();audio[b[10][4]]();a[b[7][6]](c[2])};break;case l:_5=function(a,b,c){var d=di,e=d[4],f=d[3],g=d[5],h=f[1],i=d[0][0],j=d[2][6],k=f[7];var l,m;if(_9[e[2]]||_9[f[4]]||!_9[h])return;if(c&&c[i]&&c[i][g[6]](d[9][6])===0){var n,o;o=c[j]&&c[j][k]!=null?c[j][k]:-1;n=_9[d[6][0]][o];if(!n)return;_9[g[0]]=function(){var c=di,nU=c[3][7],nV=c[1][1],nW=c[9][2];let d;d={[nU]:0,[nV]:0,[ed]:0,[ee]:0,[nW]:0};d[nU]=o;d[nV]=n[nV];d[ed]=a;d[ee]=b;d[nW]=_9[c[10][0]]===n[nV];return d}[f[2]]();_9[d[10][0]]=n[d[1][1]];audio[d[12][1]]();U();return}m=_8[d[11][3]](a,b,_9[h]);if(!m)return;l=logic[d[8][6]](_9[e[0]],m[bs],m[bt]);if(l>=0)_1(l)};break;case m:Q=function(b){var c=di,d=dl,e=c[4],f=c[5],g=c[6],h=c[10],i=c[12],j=c[2],k=c[7],l=c[8],m=c[16],n=c[3],o=n[1],p=c[12][0],q=c[2][5],r=c[7][0],s=c[6][6],t=n[2],u=c[1][2];var v,w;for(let n of du){if(-1==n){}else if(0==n){_9[e[11]]=false;continue}else if(1==n){_9[f[0]]=null;continue}else if(2==n){_9[g[0]]=logic[h[1]](_9[o]);continue}else if(3==n){v=!!(a[p]&&a[p][q]&&a[p][q][r]);continue}else if(4==n){_9[c[17][1]]=false;continue}else if(5==n){_8[l[7]]();continue}else if(6==n){if(!v&&b===0){var x;x=_9[o]&&_9[o][s]&&_9[o][s][0]||function(){var a=di,oh=a[3][0],oi=a[1][0];let b;b={[oh]:0,[oi]:0,[bs]:0,[bt]:0};b[oh]=a[0][1];b[oi]=1;b[bs]=0;b[bt]=0;return b}[t]();_9[r]=function(){var a=di,b=a[1],c=a[7],om=a[3][3],oo=c[2],op=c[3],oq=a[4][4],d=a[6][0],e=a[1][0];let f;f={[om]:0,[oo]:0,[op]:0,[oq]:0};f[om]=a[4][5];f[oo]=_9[d]&&_9[d][0]?_9[d][0][b[1]]:a[0][2];f[op]=x[e]!=null?x[e]:1;f[oq]=Date[b[2]]();return f}[t]()}else{_9[r]=null}continue}else if(7==n){_9[m[0]]=Date[u]();continue}else if(8==n){_9[m[5]]=false;continue}else if(9==n){b=(b%w+w)%w;continue}else if(10==n){_9[o]=logic[l[8]](b);continue}else if(d[1]==n){w=logic[c[13][1]]();continue}if(d[0]==n){_9[e[2]]=false;continue}else if(d[3]==n){_9[k[4]]=b;continue}else if(d[2]==n){_9[e[6]]=1;continue}else if(d[4]==n){_9[i[3]]=Date[u]();continue}else if(d[13]==n){_9[c[14][2]]=false;continue}else if(d[11]==n){_9[g[1]]=null;continue}else if(d[18]==n){_8[k[8]]=null;continue}else if(d[7]==n){_9[h[0]]=null;continue}else if(d[5]==n){_9[j[14]]=j[1];continue}else if(d[9]==n){_9[f[1]]=[];continue}if(d[6]==n){_9[l[1]]=f[3];continue}else if(d[12]==n){_9[l[9]]=0;continue}else if(d[10]==n){_9[j[0]]=null;continue}else if(d[14]==n){_9[f[7]]=null;continue}else if(d[8]==n){_9[e[0]]=[];continue}else if(d[15]==n){_9[c[3][4]]=null;continue}else if(d[16]==n){_9[c[15][0]]=false;continue}else if(d[17]==n){a[i[4]]();continue}}};break;case n:W=function(){var a=di,b=a[7][1];var c,d;d=_9[a[6][0]]||[];if(!d[a[4][1]]){_8[b](a[5][8],true);return}c=_9[a[10][0]];if(!R(c)){_8[b](a[2][15],true);return}Y(c,true)};break;case o:V=function(){var b=di,c=b[12][0],d=b[2][5],e=b[7][0];if(!a[c][d][e]){a[c][d][e]=1;storageSet(a[b[14][3]],a[c])}};break;case p:K=function(){return function(){var a=di,oB=a[4][0],oC=a[2][7],oD=a[6][4];let b;b={[oB]:0,[oC]:0,[oD]:0};b[oB]=J(_9[oB]);b[oC]=P(_9[a[6][0]]);b[oD]=_9[a[10][0]];return b}[di[3][2]]()};break;case q:T=function(){var a=di,b=a[5],c=a[6],d=a[2],e=a[4],f=a[3][4],g=a[5][1],h=a[4][0];var i;for(let j of dv){if(-1==j){}else if(0==j){if(_9[f]===b[2])_9[f]=null;continue}else if(1==j){_9[c[1]]=null;continue}else if(2==j){i=_9[g][a[1][3]]();continue}if(3==j){_9[c[0]]=P(i[d[7]]);continue}else if(4==j){_9[b[0]]=null;continue}else if(5==j){_9[a[10][0]]=i[c[4]];continue}else if(6==j){_9[e[2]]=false;continue}else if(7==j){_9[d[0]]=null;continue}else if(8==j){U();continue}else if(9==j){_9[h]=J(i[h]);continue}else if(10==j){if(!_9[g][e[1]])return;continue}}};break;case r:J=function(a){var b=di;return(a||[])[b[1][4]](function(a){var b=di;return function(){var b=di,c=b[1],oP=c[0],oQ=b[0][0],oR=b[8][0],oS=b[3][0],oT=c[1],oU=b[9][0];let d;let e=0,f=dE;w0_d:while(e<10){++e;switch(f){case 0:d[oP]=a[oP]||0;f=3;break;case 6:d[bt]=a[bt];f=4;break;case 8:d[oQ]=a[oQ];f=9;break;case 5:d[oR]=a[oR]||0;f=1;break;case 2:d={[oS]:0,[oP]:0,[bs]:0,[bt]:0,[oT]:0,[oR]:0,[oU]:0,[oQ]:0};f=7;break;case 3:d[bs]=a[bs];f=6;break;case 1:d[oU]=a[oU];f=8;break;case 4:d[oT]=a[oT];f=5;break;case 7:d[oS]=a[oS];f=0;break;case 9:return d;f=2;break;default:break}}}[b[3][2]]()})};break;case s:O=function(a,b){var c=di,d=c[3],e=c[6],f=c[2],g=c[5][0],h=f[0],i=f[2],j=f[1],k=c[10][2];if(_9[g]&&!(_9[h]&&_9[h][i]===j)){var l,m,n;m=a-_9[g][ed];l=b-_9[g][ee];if(m*m+l*l<DRAG_SLOP*DRAG_SLOP)return;n=R(_9[g][c[1][1]]);_9[g]=null;if(!n)return;_9[h]=function(){var c=di,d=c[1],e=c[6],o8=c[2][2],o9=d[1],pa=c[3][0],pb=d[0],pc=c[8][0],pd=e[2],pe=e[3];let f;f={[o8]:0,[o9]:0,[pa]:0,[pb]:0,[pc]:0,[pd]:0,[pe]:0};f[o8]=c[2][1];f[o9]=n[o9];f[pa]=n[pa];f[pb]=n[pb]||0;f[pc]=n[pc]||0;f[pd]=a;f[pe]=b;return f}[d[2]]();if(audio&&audio[k])audio[k](d[11]);return}if(_9[h]&&_9[h][i]===j){_9[h][e[2]]=a;_9[h][e[3]]=b}};break;case t:_2=function(b){var c=di,d=c[10],e=c[6],f=c[3],g=f[2],h=f[1],i=c[4][0],j=c[2][3],k=c[6][0],l=c[1][1];var m,n,o,p;let q=0,r=dF;w0_l:while(q<7){++q;switch(r){case 1:p=function(){var a=di,pg=a[3][0],ph=a[1][0];let c;c={[pg]:0,[ph]:0,[bs]:0,[bt]:0};c[pg]=b[pg];c[ph]=b[ph]||0;c[bs]=o[bs];c[bt]=o[bt];return c}[g]();r=5;break;case 6:n=[];r=3;break;case 4:if(!m[c[0][3]]){L(p);audio[c[12][5]]();return};r=0;break;case 3:o=logic[d[5]](_9[h],b,b[e[2]],b[e[3]],_8[c[9][7]]);r=2;break;case 2:if(!o)return;r=1;break;case 5:m=logic[d[6]](_9[h],p,_9[i]);r=4;break;case 0:Z();r=6;break;default:break}}var s;w0_n:for(let f of dG){switch(f){case 0:_9[i][j](function(){var c=di,d=dl,e=c[3],f=c[1],pv=c[8][0],pw=e[0],px=f[0],py=c[0][0],pz=c[9][0],g=c[16][2],pB=e[8],pC=f[1],pD=c[4][4];let h;for(let e of dz){if(-1==e){}else if(0==e){h[pv]=b[pv]||0;continue}else if(1==e){h[pw]=p[pw];continue}else if(2==e){h[px]=p[px];continue}else if(3==e){h[py]=_9[c[4][6]]++;continue}else if(4==e){h[pz]=a[g]?a[g](p):0;continue}else if(5==e){h[bt]=p[bt];continue}else if(6==e){return h;continue}else if(7==e){h[bs]=p[bs];continue}else if(8==e){h[pB]=true;continue}else if(9==e){h={[pw]:0,[px]:0,[bs]:0,[bt]:0,[pC]:0,[pv]:0,[pz]:0,[py]:0,[pB]:0,[pD]:0};continue}else if(10==e){h[pC]=b[pC];continue}if(d[1]==e){h[pD]=Date[c[1][2]]();continue}}}[g]());break;case 1:_9[k]=n;break;case 2:audio[c[18][1]](0);break;case 3:U();break;case 4:for(s=0;s<_9[k][c[4][1]];s++){if(_9[k][s][l]!==b[l])n[j](_9[k][s])};break;case 5:_9[d[0]]=null;break;case 6:a[e[5]]();break;case 7:_9[e[1]]=null;break;default:break}}};break;case u:X=function(){var a=di;var b;b=_9[a[7][4]]||0;_3();Q(b);_9[a[4][3]]=a[2][4]};break;case v:M=function(){var b=di,c=b[9][1];var d,e;e=logic[b[13][1]]();_3();if((_9[b[7][4]]||0)+1>=e){a[b[9][3]]();return}d=_9[c];_9[c]=null;ads[b[19][1]](d,function(){var b=di;a[b[13][0]](function(){var a=di,pJ=a[2][2],pK=a[3][2];let b;b={[pJ]:0,[pK]:0};b[pJ]=a[2][10];b[pK]=function(){var a=di;Q((_9[a[7][4]]||0)+1);_9[a[4][3]]=a[2][4]};return b}[b[3][2]]())})};break;case w:_7=function(a,b){var c=di,d=c[2],e=c[6],f=c[2][0],g=c[5][0];if(_9[f]&&_9[f][d[2]]===d[1]){var h;if(a!=null)_9[f][e[2]]=a;if(b!=null)_9[f][e[3]]=b;h=_9[f];_9[f]=null;_9[g]=null;_2(h);return}if(_9[g]){var i;i=_9[g];_9[g]=null;if(i[c[9][2]])Y(i[c[1][1]],true)}};break;case x:Z=function(){var a=di,b=a[5][1],c=a[4][1];_9[b][a[2][3]](K());if(_9[b][c]>HISTORY_CAP)_9[b][a[4][9]](0,_9[b][c]-HISTORY_CAP)};break;case y:U=function(){var a=di,b=a[7],c=a[2],d=a[4],e=b[0],f=a[3][3],g=c[8],h=d[0],i=b[2],j=d[5],k=a[10][0],l=a[1][0],m=b[3],n=c[0],o=d[7];var p,q;if(!_9[e]||_9[e][f]===g)return;if(_9[h]&&_9[h][a[4][1]]>0){_9[e][f]=g;V();_8[a[7][1]](a[8][10],true,dl[44]);return}p=_9[e];q=R(p[i]);if(!q){_9[e][f]=g;V();return}if(p[f]===j){if(_9[k]===p[i]){p[f]=(q[l]||0)===p[m]?n:o}}else if(p[f]===o){if(_9[k]!==p[i]){p[f]=j}else if((q[l]||0)===p[m]){p[f]=n}}else if(p[f]===n){if(_9[k]!==p[i]){p[f]=j}else if((q[l]||0)!==p[m]){p[f]=o}}};break;case z:R=function(a){var b=di,c=b[6][0];var d;for(d=0;d<(_9[c]||[])[b[4][1]];d++){if(_9[c][d][b[1][1]]===a)return _9[c][d]}return null};break;case A:Y=function(a,b){var c=di,d=c[2],e=c[1][0],f=c[2][0];var g;g=R(a);if(!g)return false;g[e]=(g[e]||0)+1&3;_9[c[10][0]]=a;_9[c[6][1]]=null;if(_9[f]&&_9[f][d[2]]===d[1]&&_9[f][c[1][1]]===a)_9[f][e]=g[e];if(!b)audio[c[12][1]]();U();return true};break;default:break}}var _8=a[d[12]],_9=a[b[3][12]];for(let J of dH){if(-1==J){}else if(0==J){a[e[4]]=_6;continue}else if(1==J){continue}else if(2==J){continue}else if(3==J){a[f[3]]=O;continue}else if(4==J){continue}else if(5==J){continue}else if(6==J){continue}else if(7==J){D[g[6]]=function(){V();a[di[8][2]]()};continue}else if(8==J){continue}else if(9==J){D[e[5]]=function(){X()};continue}else if(10==J){continue}else if(l==J){G=a[B];continue}else if(m==J){continue}else if(n==J){continue}else if(o==J){a[f[4]]=_5;continue}else if(p==J){D[i[9]]=function(){_6()};continue}else if(q==J){E=a[d[13]];continue}else if(r==J){a[h[9]]=T;continue}else if(s==J){continue}else if(t==J){continue}else if(u==J){D[j[7]]=function(){_3();a[di[9][3]]()};continue}else if(v==J){D[k[8]]=function(){W()};continue}else if(w==J){a[i[10]]=H;continue}else if(x==J){continue}else if(y==J){continue}else if(z==J){a[e[6]]=_7;continue}else if(A==J){if(typeof window!==i[11]&&window[C]){window[C](b[5][9],function(a){var b=di,c=b[2],d=b[3][1],e=b[1][5];if(!_9[d]||_9[d][c[11]]!==c[1]||_9[b[4][3]]!==c[4]||_9[b[3][4]])return;if(a[e]===bs||a[e]===de)W()})}continue}else if(c[15]==J){a[g[7]]=F;continue}else if(c[16]==J){D[i[12]]=function(){if(_9[di[4][2]])M()};continue}else if(c[17]==J){D[j[8]]=function(){M()};continue}else if(c[26]==J){continue}else if(c[37]==J){D[g[8]]=function(){var a=di,b=a[16][3];if(_9[a[15][0]])return;if(!ads[b]||!ads[b]()){M();return}ads[a[10][9]](function(){var a=di,qm=a[6][7],qn=a[8][3],qo=a[4][10];let b;b={[qm]:0,[qn]:0,[qo]:0};b[qm]=function(){var a=di,b=dl,c=a[3][9];var d;d=2;E[c]=Math[a[1][6]](logic[a[6][10]],(E[c]||0)+d);store[a[8][11]](E);_9[a[15][0]]=true;audio[a[14][4]]();_8[a[7][1]](a[5][10]+d,true,b[45]);setTimeout(function(){M()},b[46])};b[qn]=function(){var a=di;_8[a[7][1]](a[9][9],true)};b[qo]=function(){var a=di;_8[a[7][1]](a[8][12],true)};return b}[a[3][2]]())};continue}else if(c[27]==J){continue}else if(c[29]==J){continue}else if(c[22]==J){continue}else if(c[34]==J){continue}else if(c[38]==J){a[B]=function(){var a=di,b=a[2],c=a[4],d=a[3][1];if(_9[d]&&_9[d][b[11]]===b[1]){if(_9[c[2]])return;if(!logic[a[10][10]](_9[d],_9[c[0]]))return;_0();return}if(G)G()};continue}else if(c[20]==J){continue}else if(c[41]==J){a[i[13]]=I;continue}if(c[35]==J){D[g[9]]=function(){V();a[di[8][2]]()};continue}else if(c[39]==J){a[e[7]]=S;continue}else if(c[28]==J){continue}if(c[32]==J){continue}if(c[25]==J){continue}else if(c[40]==J){a[f[5]]=_4;continue}else if(c[23]==J){continue}else if(c[33]==J){F=[0,1,2,3];continue}else if(c[24]==J){continue}if(c[42]==J){a[h[11]]=Q;continue}if(c[19]==J){D=a[k[10]];continue}else if(c[21]==J){continue}else if(c[30]==J){continue}else if(c[36]==J){D[j[11]]=function(){I(0)};continue}else if(c[31]==J){continue}}};//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Mywib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNjoyOTozMyJ9)
-//# sourceMappingURL=poly.js.map
+/**
+ * 异形拼块 sample mode: tray drag, 90° rotate, cover-complete win.
+ * Does not touch main-line progress, stars, hints or the board save.
+ */
+var logic = require('../core/index.js');
+var audio = require('../platform/audio.js');
+var ads = require('../platform/ads.js');
+var store = require('../store/index.js');
+var storageSet = require('../store/storage.js').storageSet;
+
+var HISTORY_CAP = 40;
+var DRAG_SLOP = 12;
+
+module.exports = function install(G) {
+  var render = G.render, state = G.state;
+  var on = G.hitHandlers;
+  var wallet = G.wallet;
+
+  function cloneTray(list) {
+    return (list || []).map(function (t) {
+      return { uid: t.uid, shape: t.shape, rot: t.rot || 0, colorIndex: t.colorIndex || 0 };
+    });
+  }
+
+  function clonePlaced(list) {
+    return (list || []).map(function (p) {
+      return {
+        shape: p.shape, rot: p.rot || 0, r: p.r, c: p.c, uid: p.uid,
+        colorIndex: p.colorIndex || 0, animalIndex: p.animalIndex, id: p.id
+      };
+    });
+  }
+
+  function snapshot() {
+    return { placed: clonePlaced(state.placed), tray: cloneTray(state.polyTray), selected: state.polySelected };
+  }
+
+  function pushPolyHistory() {
+    state.history.push(snapshot());
+    if (state.history.length > HISTORY_CAP) state.history.splice(0, state.history.length - HISTORY_CAP);
+  }
+
+  function loadPoly(index) {
+    var n = logic.polySampleCount();
+    index = ((index % n) + n) % n;
+    state.mode = 'poly';
+    state.polyIndex = index;
+    state.playReturn = 'welcome';
+    state.level = logic.polySample(index);
+    state.polyTray = logic.polyMakeTray(state.level);
+    state.polySelected = null;
+    state.polyTap = null;
+    state.placed = [];
+    state.history = [];
+    state.drag = null;
+    state.polyHint = null;
+    state.solved = false;
+    state.nextId = 1;
+    state.failStreak = 0;
+    state.nudgedThisPuzzle = false;
+    state.usedHintThisPuzzle = false;
+    state.winMeta = null;
+    state.modal = null;
+    state.replay = false;
+    state.unlockAfterContinue = false;
+    state.polyLevelStartedAt = Date.now();
+    state.polyDoubleClaimed = false;
+    state.levelStartedAt = Date.now();
+    G.resetPlayStats();
+    render.stopParade();
+    render.scenePill = null;
+
+    // Interactive onboarding guide on sample 0 if not seen yet
+    var guideSeen = !!(G.variantSeenRec && G.variantSeenRec.seen && G.variantSeenRec.seen.polyGuide);
+    if (!guideSeen && index === 0) {
+      var sol0 = (state.level && state.level.solution && state.level.solution[0]) || { shape: 'L4', rot: 1, r: 0, c: 0 };
+      state.polyGuide = {
+        stage: 'select',
+        targetUid: (state.polyTray && state.polyTray[0]) ? state.polyTray[0].uid : 'p0',
+        targetRot: sol0.rot != null ? sol0.rot : 1,
+        bornAt: Date.now()
+      };
+    } else {
+      state.polyGuide = null;
+    }
+  }
+
+  function startPoly(index) {
+    state.playReturn = 'welcome';
+    state.started = true;
+    audio.ensureAudio();
+    audio.startBgm();
+    if (G.destroyUserInfoBtn) G.destroyUserInfoBtn();
+    G.beginTransition({
+      kind: 'fade',
+      apply: function () {
+        loadPoly(index || 0);
+        state.screen = 'play';
+      }
+    });
+  }
+
+  function trayByUid(uid) {
+    var i;
+    for (i = 0; i < (state.polyTray || []).length; i++) {
+      if (state.polyTray[i].uid === uid) return state.polyTray[i];
+    }
+    return null;
+  }
+
+  function updateInteractiveGuide() {
+    if (!state.polyGuide || state.polyGuide.stage === 'done') return;
+    if (state.placed && state.placed.length > 0) {
+      state.polyGuide.stage = 'done';
+      markGuideSeen();
+      render.showToast('太棒了！把棋盘铺满吧', true, 2200);
+      return;
+    }
+    var guide = state.polyGuide;
+    var piece = trayByUid(guide.targetUid);
+    if (!piece) {
+      state.polyGuide.stage = 'done';
+      markGuideSeen();
+      return;
+    }
+    if (guide.stage === 'select') {
+      if (state.polySelected === guide.targetUid) {
+        guide.stage = (piece.rot || 0) === guide.targetRot ? 'drag' : 'rotate';
+      }
+    } else if (guide.stage === 'rotate') {
+      if (state.polySelected !== guide.targetUid) {
+        guide.stage = 'select';
+      } else if ((piece.rot || 0) === guide.targetRot) {
+        guide.stage = 'drag';
+      }
+    } else if (guide.stage === 'drag') {
+      if (state.polySelected !== guide.targetUid) {
+        guide.stage = 'select';
+      } else if ((piece.rot || 0) !== guide.targetRot) {
+        guide.stage = 'rotate';
+      }
+    }
+  }
+
+  function rotateUid(uid, silent) {
+    var piece = trayByUid(uid);
+    if (!piece) return false;
+    piece.rot = ((piece.rot || 0) + 1) & 3;
+    state.polySelected = uid;
+    state.polyHint = null;
+    if (state.drag && state.drag.kind === 'poly' && state.drag.uid === uid) state.drag.rot = piece.rot;
+    if (!silent) audio.playClickSound();
+    updateInteractiveGuide();
+    return true;
+  }
+
+  function polyRotate() {
+    var tray = state.polyTray || [];
+    if (!tray.length) {
+      render.showToast('拼块都在棋盘上', true);
+      return;
+    }
+    var uid = state.polySelected;
+    if (!trayByUid(uid)) {
+      render.showToast('先点一块', true);
+      return;
+    }
+    rotateUid(uid, true);
+  }
+
+  function polyDirty() {
+    if (state.placed && state.placed.length) return true;
+    var i;
+    for (i = 0; i < (state.polyTray || []).length; i++) if (state.polyTray[i].rot) return true;
+    return false;
+  }
+
+  function polyUndo() {
+    if (!state.history.length) return;
+    var snap = state.history.pop();
+    state.placed = clonePlaced(snap.placed);
+    state.polyTray = cloneTray(snap.tray);
+    state.polySelected = snap.selected;
+    state.drag = null;
+    state.polyTap = null;
+    state.polyHint = null;
+    state.solved = false;
+    if (state.modal === 'polywin') state.modal = null;
+    updateInteractiveGuide();
+  }
+
+  function polyReset() {
+    if (!polyDirty() && !state.history.length) return;
+    if (polyDirty()) pushPolyHistory();
+    state.placed = [];
+    state.polyTray = logic.polyMakeTray(state.level);
+    state.polySelected = null;
+    state.drag = null;
+    state.polyTap = null;
+    state.polyHint = null;
+    state.solved = false;
+    state.nextId = 1;
+    if (state.modal === 'polywin') state.modal = null;
+    updateInteractiveGuide();
+  }
+
+  function returnPiece(idx) {
+    var piece = state.placed[idx];
+    if (!piece) return;
+    pushPolyHistory();
+    state.placed.splice(idx, 1);
+    state.polyTray.push({
+      uid: piece.uid,
+      shape: piece.shape,
+      rot: piece.rot || 0,
+      colorIndex: piece.colorIndex || 0
+    });
+    state.polySelected = piece.uid;
+    state.polyHint = null;
+    state.solved = false;
+    if (state.modal === 'polywin') state.modal = null;
+    audio.playClickSound();
+    updateInteractiveGuide();
+  }
+
+  function flashPiece(piece) {
+    var cells = logic.polyCells(piece);
+    var vis = [];
+    var i, cell, level = state.level;
+    for (i = 0; i < cells.length; i++) {
+      cell = cells[i];
+      if (cell.r >= 0 && cell.c >= 0 && cell.r < level.rows && cell.c < level.cols) vis.push(cell);
+    }
+    if (vis.length) render.flashInvalid({ poly: true, cells: vis });
+  }
+
+  function tryPlace(drag) {
+    var anchor = logic.polyAnchorAt(state.level, drag, drag.pointerX, drag.pointerY, render.boardLayout);
+    if (!anchor) return;
+    var piece = { shape: drag.shape, rot: drag.rot || 0, r: anchor.r, c: anchor.c };
+    var check = logic.polyValidate(state.level, piece, state.placed);
+    if (!check.ok) {
+      flashPiece(piece);
+      audio.playErrorSound();
+      return;
+    }
+    pushPolyHistory();
+    var kept = [];
+    var i;
+    for (i = 0; i < state.polyTray.length; i++) {
+      if (state.polyTray[i].uid !== drag.uid) kept.push(state.polyTray[i]);
+    }
+    state.polyTray = kept;
+    state.placed.push({
+      shape: piece.shape,
+      rot: piece.rot,
+      r: piece.r,
+      c: piece.c,
+      uid: drag.uid,
+      colorIndex: drag.colorIndex || 0,
+      animalIndex: G.pickAnimalIndexFor ? G.pickAnimalIndexFor(piece) : 0,
+      id: state.nextId++,
+      fresh: true,
+      bornAt: Date.now()
+    });
+    state.polySelected = null;
+    state.polyHint = null;
+    audio.feedbackPlaceSuccess(0);
+    updateInteractiveGuide();
+    G.checkWin();
+  }
+
+  function polyHintReady() {
+    var next = logic.polyNextSolutionPiece(state.level, state.placed);
+    if (!next) return false;
+    var i;
+    for (i = 0; i < (state.polyTray || []).length; i++) {
+      if (state.polyTray[i].shape === next.shape) return true;
+    }
+    return false;
+  }
+
+  /** Turn the next tray piece to the solution angle and mark where it belongs. Does not place it. */
+  function previewPolyHint() {
+    var next = logic.polyNextSolutionPiece(state.level, state.placed);
+    var piece = null;
+    var i;
+    if (!next) return false;
+    var selected = trayByUid(state.polySelected);
+    if (selected && selected.shape === next.shape) piece = selected;
+    if (!piece) {
+      for (i = 0; i < state.polyTray.length; i++) {
+        if (state.polyTray[i].shape === next.shape) { piece = state.polyTray[i]; break; }
+      }
+    }
+    if (!piece) return false;
+    piece.rot = next.rot || 0;
+    state.polySelected = piece.uid;
+    var cells = logic.polyCells(next);
+    var clueAt = null;
+    for (i = 0; i < cells.length; i++) {
+      if (state.level.clues[cells[i].r][cells[i].c] != null) clueAt = cells[i];
+    }
+    var clue = logic.polyCoveredClue(state.level, next);
+    state.polyHint = {
+      uid: piece.uid, shape: next.shape, rot: next.rot || 0,
+      r: next.r, c: next.c, cells: cells, clue: clue, clueAt: clueAt
+    };
+    var msg = state.polyRulesTold
+      ? ('把这块转好，盖住数字 ' + clue)
+      : ('数字等于格数，每块只盖一个。把这块转好，盖住数字 ' + clue);
+    state.polyRulesTold = true;
+    render.showToast(msg, true, 2800);
+    return true;
+  }
+
+  function polyPointerDown(x, y, hz) {
+    if (state.solved || state.modal || !state.level) return;
+    if (hz && hz.id && hz.id.indexOf('poly_piece_') === 0) {
+      var index = hz.meta && hz.meta.index != null ? hz.meta.index : -1;
+      var piece = state.polyTray[index];
+      if (!piece) return;
+      state.polyTap = {
+        index: index,
+        uid: piece.uid,
+        x: x,
+        y: y,
+        wasSelected: state.polySelected === piece.uid
+      };
+      state.polySelected = piece.uid;
+      audio.playClickSound();
+      updateInteractiveGuide();
+      return;
+    }
+    var cell = render.pointerToCell(x, y, state.level);
+    if (!cell) return;
+    var found = logic.polyFindAt(state.placed, cell.r, cell.c);
+    if (found >= 0) returnPiece(found);
+  }
+
+  function polyPointerMove(x, y) {
+    if (state.polyTap && !(state.drag && state.drag.kind === 'poly')) {
+      var dx = x - state.polyTap.x;
+      var dy = y - state.polyTap.y;
+      if (dx * dx + dy * dy < DRAG_SLOP * DRAG_SLOP) return;
+      var piece = trayByUid(state.polyTap.uid);
+      state.polyTap = null;
+      if (!piece) return;
+      state.drag = {
+        kind: 'poly',
+        uid: piece.uid,
+        shape: piece.shape,
+        rot: piece.rot || 0,
+        colorIndex: piece.colorIndex || 0,
+        pointerX: x,
+        pointerY: y
+      };
+      if (audio && audio.vibrateShort) audio.vibrateShort('light');
+      return;
+    }
+    if (state.drag && state.drag.kind === 'poly') {
+      state.drag.pointerX = x;
+      state.drag.pointerY = y;
+    }
+  }
+
+  function polyPointerUp(x, y) {
+    if (state.drag && state.drag.kind === 'poly') {
+      if (x != null) state.drag.pointerX = x;
+      if (y != null) state.drag.pointerY = y;
+      var drag = state.drag;
+      state.drag = null;
+      state.polyTap = null;
+      tryPlace(drag);
+      return;
+    }
+    if (state.polyTap) {
+      var tap = state.polyTap;
+      state.polyTap = null;
+      if (tap.wasSelected) rotateUid(tap.uid, true);
+    }
+  }
+
+  function finishPolyWin() {
+    if (state.solved) return;
+    state.solved = true;
+    state.drag = null;
+    state.polyTap = null;
+    state.lastLevelMs = state.polyLevelStartedAt ? (Date.now() - state.polyLevelStartedAt) : null;
+    ads.noteLevelClear();
+    audio.playWinSound();
+    G.openModal('polywin');
+  }
+
+  function clearModalNow() {
+    state.modal = null;
+    state.transition = null;
+    render.setTransition(null);
+  }
+
+  function advancePoly() {
+    var n = logic.polySampleCount();
+    clearModalNow();
+    if ((state.polyIndex || 0) + 1 >= n) {
+      G.showWelcome();
+      return;
+    }
+    var levelMs = state.lastLevelMs;
+    state.lastLevelMs = null;
+    ads.maybeInterstitialThen(levelMs, function () {
+      G.beginTransition({
+        kind: 'fade',
+        apply: function () {
+          loadPoly((state.polyIndex || 0) + 1);
+          state.screen = 'play';
+        }
+      });
+    });
+  }
+
+  function retryPoly() {
+    var idx = state.polyIndex || 0;
+    clearModalNow();
+    loadPoly(idx);
+    state.screen = 'play';
+  }
+
+  var GUIDE = [0, 1, 2, 3];
+
+  function markGuideSeen() {
+    if (!G.variantSeenRec.seen.polyGuide) {
+      G.variantSeenRec.seen.polyGuide = 1;
+      storageSet(G.VARIANT_SEEN_KEY, G.variantSeenRec);
+    }
+  }
+
+  function openPolyGuide() {
+    state.polyGuideStep = 0;
+    G.openModal('polyguide');
+  }
+
+  on.poly_help = function () { openPolyGuide(); };
+  on.polyguide_next = function () {
+    markGuideSeen();
+    G.closeModal();
+  };
+  on.polyguide_skip = function () {
+    markGuideSeen();
+    G.closeModal();
+  };
+
+  G.polyGuideSteps = GUIDE;
+  G.openPolyGuide = openPolyGuide;
+  on.welcome_poly = function () { startPoly(0); };
+  on.poly_rotate = function () { polyRotate(); };
+  on.poly_next = function () { if (state.solved) advancePoly(); };
+  on.polywin_next = function () { advancePoly(); };
+  on.polywin_double = function () {
+    if (state.polyDoubleClaimed) return;
+    if (!ads.rewardedConfigured || !ads.rewardedConfigured()) {
+      advancePoly();
+      return;
+    }
+    ads.showRewarded({
+      onReward: function () {
+        var gained = 2;
+        wallet.hints = Math.min(logic.HINT_CAP, (wallet.hints || 0) + gained);
+        store.saveWallet(wallet);
+        state.polyDoubleClaimed = true;
+        audio.playSparkleSound();
+        render.showToast('已领取提示 +' + gained, true, 2000);
+        setTimeout(function () {
+          advancePoly();
+        }, 600);
+      },
+      onNotEnded: function () {
+        render.showToast('看完视频才能获得奖励哦', true);
+      },
+      onFail: function () {
+        render.showToast('视频准备中，稍后再试', true);
+      }
+    });
+  };
+  on.polywin_home = function () { clearModalNow(); G.showWelcome(); };
+  on.polywin_retry = function () { retryPoly(); };
+
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('keydown', function (e) {
+      if (!state.level || state.level.rule !== 'poly' || state.screen !== 'play' || state.modal) return;
+      if (e.key === 'r' || e.key === 'R') polyRotate();
+    });
+  }
+
+  var prevCheck = G.checkWin;
+  G.checkWin = function () {
+    if (state.level && state.level.rule === 'poly') {
+      if (state.solved) return;
+      if (!logic.polyIsSolved(state.level, state.placed)) return;
+      finishPolyWin();
+      return;
+    }
+    if (prevCheck) prevCheck();
+  };
+
+  G.polyPointerDown = polyPointerDown;
+  G.polyPointerMove = polyPointerMove;
+  G.polyPointerUp = polyPointerUp;
+  G.polyUndo = polyUndo;
+  G.polyReset = polyReset;
+  G.polyHintReady = polyHintReady;
+  G.previewPolyHint = previewPolyHint;
+  G.startPoly = startPoly;
+  G.loadPoly = loadPoly;
+};

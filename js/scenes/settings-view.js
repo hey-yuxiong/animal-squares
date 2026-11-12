@@ -1,2 +1,86 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=29,p=89,q=75,r=20,s=22,t=30,u=22,v=54,w=32,x=72,y=11,z=3,A=35,B=4,C=27,D=5,E=96,F=30,G=53,H=42,I=46,J=36,K=68,L=40,M=64,N=3,O=23,P=61,Q=20,R=27,S=65,T=92,U=32,V=27,W=55,X=89,Y=29,Z=37,_0=25,_1=99,_2=65,_3=71,_4=48,_5=17,_6=19,_7=63,_8=6,_9=23,ba=78,bb=93,bc=67,bd=6,be=13,bf=21,bg=18,bh=64,bi=93,bj=24,bk=83,bl=85,bm=6,bn=25,bo=84,bp=52,bq=44,br=2,bs=88,bt=69,bu=14,bv=8,bw=48,bx=39,by=62,bz=42,bB=94,bC=63,bD=16,bE=90,bF=99,bG=32;var bH=c((s+68+bw+27)/4)<c(e((a(68)+a(bw)+a(27)+a(22))/4)),bI=c((G+be+37+93)/4)>=c(e((a(93)+a(13)+a(Z)+a(53))/4)),bJ=g(2*a(f(K*89+37*Z)))>g(a(37*Z+K*68)+a(p*89+Z*37)),bK=R*27+X*89+bg*bg+t*t<X*bg+R*t+bg*R+30*X,bL=c((63+83+27+42)/4)>=c(e((a(63)+a(42)+a(bk)+a(27))/4)),bM=40*40+11*y+37*Z+83*83<11*L+40*37+37*bk+83*y,bN=g(2*a(f(83*32+bd*36)))>g(a(bk*bk+6*6)+a(32*32+36*36)),bO=s*s+64*bh+o*o>=s*bh+29*22+bh*29,bP=c((L+A+5+63)/4)<c(e((a(5)+a(A)+a(L)+a(63))/4)),bQ=g(2*a(f(bd*s+M*53)))>g(a(64*M+6*bd)+a(s*22+53*53)),bR=c((16+18+bw)/3)>=c(e((a(bw)+a(16)+a(18))/3)),bS=32*32+22*22+A*35+by*by<u*U+U*62+62*35+A*u,bT=c((93+bo+21)/3)>=c(e((a(93)+a(bf)+a(bo))/3)),bU=g(2*a(f(4*4+o*bj)))<=g(a(B*4+29*29)+a(bj*24+B*4)),bV=c((r+bs+64)/3)<c(e((a(88)+a(r)+a(M))/3)),bW=c((L+J+54)/3)<c(e((a(L)+a(J)+a(54))/3)),bX=c((6+52+94)/3)>=c(e((a(52)+a(bB)+a(6))/3)),bY=c((bo+67+71)/3)<c(e((a(71)+a(bc)+a(84))/3)),bZ=g(2*a(f(bF*23+78*O)))<=g(a(bF*99+ba*ba)+a(23*O+23*_9)),b0=c((O+6+36+bj)/4)>=c(e((a(bj)+a(6)+a(36)+a(23))/4)),b1=c((L+bb+48+_6)/4)<c(e((a(19)+a(40)+a(_4)+a(93))/4)),b2=c((Q+18+99)/3)<c(e((a(18)+a(99)+a(20))/3)),b3=83*bk+27*27+32*32>=C*bk+bk*U+U*C,b4=92*92+bf*21+bx*bx+17*_5<21*bx+T*17+bx*92+17*21,b5=g(2*a(f(G*40+bv*Y)))<=g(a(53*G+bv*bv)+a(29*Y+40*L)),b6=g(2*a(f(67*27+16*W)))<=g(a(bc*bc+16*bD)+a(C*27+55*W)),b7=S*S+bv*8+_4*48+N*3<65*3+3*bv+8*48+_4*S,b8=c((65+46+bw)/3)>=c(e((a(48)+a(46)+a(65))/3)),b9=c((z+94+14+32)/4)>=c(e((a(U)+a(14)+a(z)+a(bB))/4)),ca=c((88+E+F+53)/4)>=c(e((a(30)+a(88)+a(96)+a(53))/4)),cb=be*13+_4*_4+75*75+63*_7>=48*q+13*_4+q*63+63*be,cc=g(2*a(f(_3*_3+C*_8)))>g(a(C*27+_3*71)+a(71*71+6*6)),cd=g(2*a(f(v*24+89*bE)))>g(a(54*v+89*89)+a(90*bE+24*bj)),ce=c((bC+bE+94+_6)/4)<c(e((a(bE)+a(bC)+a(94)+a(_6))/4)),cf=g(2*a(f(_6*q+bj*t)))<=g(a(bj*bj+_6*_6)+a(30*t+75*q)),cg=c((G+bt+_9+bg)/4)>=c(e((a(G)+a(69)+a(bg)+a(23))/4)),ch=c((36+32+42+93)/4)>=c(e((a(32)+a(93)+a(42)+a(36))/4)),ci=g(2*a(f(be*bb+99*52)))>g(a(99*_1+be*13)+a(52*bp+93*bb)),cj=27*C+30*30+27*27+bn*25<C*bn+V*t+25*27+30*C,ck=_7*_7+S*65+M*M+U*U>=S*U+_7*64+64*65+U*_7;var cl,cm,cn,co,cp,cq,cs,ct,cu,cv,cw,cx,cy;var cz,bA;var cA=+bR;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cB={e:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cC="";var cD=new Array(16);cC=cB.e("闭关动震效音置设不暂",2);cD[0]=cC.s(2);cC=cB.e("006xfsmgbpagpotxamxtc007",3);cD[1]=cC.s(3);cC=cB.e("馈反见意乐音景背ydobEPYTlaetllifdniktnof",4);cD[2]=cC.s(4);cC=cB.e("tsohg续继并意同htdiwteehs",5);cD[3]=cC.s(5);cC=cB.e("tiHdda示提护保私隐stesniSROLOCredneRhtgnelretnecegnaro",6);cD[4]=cC.s(6);cC=cB.e("yramirpydoBknietarbiv",7);cD[5]=cC.s(7);cC=cB.e("》引指护保私隐《cepStnoftxeTllifssergorp",8);cD[6]=cC.s(8);cC=cB.e("dnuoRllif意同并读阅请前用使elytSllifngilAtxetmircSwardepytotorp",9);cD[7]=cC.s(9);cC=cB.e("tfoSegnaromottoBefaspeeDegnarohtdiWpupopnottuBwardnoitisnart",10);cD[8]=cC.s(10);cC=cB.e("woRkniLwardtxeTerusaemhtdiWekorts",11);cD[9]=cC.s(11);cC=cB.e("tceRkcabdeefxfs_sgnittesmgb_sgnittessgnitteSwardenilesaBtxet",12);cD[10]=cC.s(12);cC=cB.e("eerga_ycavirpdraCpupoPwardwoRelggoTward",13);cD[11]=cC.s(13);cC=cB.e("esolc_sgnittes。像头和称昵信微的你取获要需sj.emeht/iu/..",14);cD[12]=cC.s(14);cC=cB.e("txeTrekcitSllif",15);cD[13]=cC.s(15);cC=cB.e("etarbiv_sgnitteseergasid_ycavirptcartnoc_ycavirp，像头的你示展上脸物动页首在了为teehSycavirPward",16);cD[14]=cC.s(16);cC=cB.e("kcabdeef_sgnittessj.reredner/iu/..",17);cD[15]=cC.s(17);var cE="15,DZ,Z,J,N,F,z,A,E,B,R,BR,h,r,p,1,H,f";function cF(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cG=cF(cE);if(cA){cl=cD[15][0];cm=cD[4][3];cn=cD[12][0];co=cD[4][4];cp=cD[13][0];cq=cD[6][2];cs=cD[2][4];ct=cD[7][0];cu=cD[14][0];cv="W";cw="H";cx=cD[8][2];cy=cD[1][7];cz=cD[10][1];bA=""}if(cA&&b3){bA="b"}if(cA&&ci){bA+=cx}if(cA&&bW){bA+=cy}if(cA&&bO){bA+="gm"}cA=0;cC=null;cE=null;var Render=require(cl)[cm];var COLORS=require(cn)[co];var fillStickerText=require(cn)[cp];var fontSpec=require(cn)[cq];var TYPE=require(cn)[cs];Render[ct][cu]=function(){var a=cD,b=cG,c=a[1],d=a[8],e=a[2],f=a[3],g=a[7],h=a[4],i=a[11],j=a[9],k=a[5],l=a[14],m=a[6],n=b[1],o=b[2],p=b[5],q=b[11],r=d[0],s=m[0],t=c[2],u=e[0],v=c[0],w=a[7][3],x=a[4][2],y=m[1],z=e[3],A=d[1];var B=this[c[1]],C=this[cv],D=this[cw];var E=1;if(this[r]&&this[r][e[1]]===f[0]){E=this[r][s]!=null?this[r][s]:1}this[g[1]](E);var F=this[d[2]]();var G=b[0];var H=(C-F)/2;var I=Math[t](D*.42,D-G-Math[t](n,this[h[5]][d[4]]+o))+(1-E)*b[3];this[i[1]](H,I,F,G,o,COLORS[h[0]]);B[g[2]]=h[1];B[a[10][0]]=c[3];B[u]=fontSpec(b[4],v);fillStickerText(B,h[6],C/2,I+o,{[c[4]]:1.5,[j[0]]:6,[e[2]]:COLORS[d[3]]});B[w]=COLORS[k[1]];B[u]=fontSpec(TYPE[e[5]],c[7]);var J=[l[1],a[12][1],g[4]];for(var K=0;K<J[x];K++)B[y](J[K],C/2,I+p+K*o);var L=a[6][3];B[u]=fontSpec(b[6],v);B[w]=COLORS[z];var M=I+p+J[x]*o+4;B[y](L,C/2,M);var N=B[j[1]](L)[f[1]];this[g[5]](C/2-N/2,M+b[7],N,2,1,COLORS[z]);this[h[7]](l[2],C/2-N/2-8,M-6,N+b[8],b[9]);var O=I+G-b[10];this[A](H+o,O,F-q,q,f[2],k[2],i[2]);this[A](H+o,O+b[12],F-q,n,a[0][0],f[3],l[3])};Render[ct][cz]=function(a){var b=cD,c=cG,d=b[1],e=b[8],f=b[2],g=b[7],h=b[4],i=b[10],j=b[0],k=b[9],l=c[3],m=c[13],n=c[2],c1=b[1][6],c2=b[5][0],o=b[8][0],p=b[6][0],q=b[11][0];var r=this[d[1]],s=this[cv],t=this[cw];a=a||{[bA]:true,[c1]:true,[c2]:true};var u=0;var v=.45;if(this[o]&&this[o][f[1]]===b[3][0]){var w=this[o][p]!=null?this[o][p]:1;u=(1-w)*l;v=.45*w}this[g[1]](v/.45);var x=this[e[2]]();var y=m;var z=c[14]+y*4+l+m+n;var A=(s-x)/2;var B=(t-z)/2+u;this[b[11][1]](A,B,x,z,n,COLORS[h[0]]);r[g[2]]=h[1];r[i[0]]=d[3];r[f[0]]=fontSpec(c[15],d[0]);fillStickerText(r,j[1],s/2,B+n,{[d[4]]:3,[k[0]]:7,[f[2]]:COLORS[e[3]]});var C=B+c[5];var D=x-c[9];var E=A+c[8];this[q](E,C,D,y-8,f[6],!!a[bA],i[2]);C+=y;this[q](E,C,D,y-8,j[2],!!a[c1],i[3]);C+=y;this[q](E,C,D,y-8,j[3],!!a[c2],b[14][4]);C+=y;this[i[4]]=this[k[2]](E,C,D,y-8,f[7],b[15][1]);C+=y+8;this[e[1]](A+n,C,x-c[11],c[16],j[4],e[5],b[12][2])};//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Miwib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNjozMDoyNiJ9)
-//# sourceMappingURL=settings-view.js.map
+/**
+ * Settings + privacy sheet views (Render mixin).
+ * (Split out of the former js/render.js; code unchanged.)
+ */
+var Render = require('../ui/renderer.js').Render;
+var COLORS = require('../ui/theme.js').COLORS;
+var fillStickerText = require('../ui/theme.js').fillStickerText;
+var fontSpec = require('../ui/theme.js').fontSpec;
+var TYPE = require('../ui/theme.js').TYPE;
+
+/** Custom privacy popup (wx.onNeedPrivacyAuthorization). */
+Render.prototype.drawPrivacySheet = function () {
+  var ctx = this.ctx, W = this.W, H = this.H;
+  var p = 1;
+  if (this.transition && this.transition.kind === 'sheet') {
+    p = this.transition.progress != null ? this.transition.progress : 1;
+  }
+  this.drawScrim(p);
+  var cw = this.popupWidth();
+  var ch = 310;
+  var cx = (W - cw) / 2;
+  // keep card in the lower half so it never sits under the mascot's native button
+  var cy = Math.max(H * 0.42, H - ch - Math.max(40, this.insets.safeBottom + 24)) + (1 - p) * 28;
+  this.drawPopupCard(cx, cy, cw, ch, 24, COLORS.orange);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.font = fontSpec(20, '700');
+  fillStickerText(ctx, '隐私保护提示', W / 2, cy + 24, { gap: 1.5, strokeWidth: 6, fill: COLORS.orangeDeep });
+  ctx.fillStyle = COLORS.inkBody;
+  ctx.font = fontSpec(TYPE.body, '600');
+  var body = ['为了在首页动物脸上展示你的头像，', '需要获取你的微信昵称和头像。', '使用前请阅读并同意'];
+  for (var i = 0; i < body.length; i++) ctx.fillText(body[i], W / 2, cy + 66 + i * 24);
+  // contract link
+  var link = '《隐私保护指引》';
+  ctx.font = fontSpec(15, '700');
+  ctx.fillStyle = COLORS.teal;
+  var ly = cy + 66 + body.length * 24 + 4;
+  ctx.fillText(link, W / 2, ly);
+  var lw = ctx.measureText(link).width;
+  this.fillRound(W / 2 - lw / 2, ly + 19, lw, 2, 1, COLORS.teal);
+  this.addHit('privacy_contract', W / 2 - lw / 2 - 8, ly - 6, lw + 16, 32);
+  var by = cy + ch - 122;
+  this.drawButton(cx + 24, by, cw - 48, 48, '同意并继续', 'primary', 'privacy_agree');
+  this.drawButton(cx + 24, by + 58, cw - 48, 40, '暂不', 'ghost', 'privacy_disagree');
+};
+
+Render.prototype.drawSettings = function (settings) {
+  var ctx = this.ctx, W = this.W, H = this.H;
+  settings = settings || { bgm: true, sfx: true, vibrate: true };
+  var slide = 0;
+  var dim = 0.45;
+  if (this.transition && this.transition.kind === 'sheet') {
+    var p = this.transition.progress != null ? this.transition.progress : 1;
+    slide = (1 - p) * 28;
+    dim = 0.45 * p;
+  }
+  this.drawScrim(dim / 0.45);
+  var cw = this.popupWidth();
+  var rowH = 56;
+  var ch = 68 + rowH * 4 + 28 + 56 + 24;
+  var cx = (W - cw) / 2;
+  var cy = (H - ch) / 2 + slide;
+  this.drawPopupCard(cx, cy, cw, ch, 24, COLORS.orange);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.font = fontSpec(22, '700');
+  fillStickerText(ctx, '设置', W / 2, cy + 24, {
+    gap: 3,
+    strokeWidth: 7,
+    fill: COLORS.orangeDeep
+  });
+  var ry = cy + 66;
+  var rw = cw - 32;
+  var rx = cx + 16;
+  this.drawToggleRow(rx, ry, rw, rowH - 8, '背景音乐', !!settings.bgm, 'settings_bgm');
+  ry += rowH;
+  this.drawToggleRow(rx, ry, rw, rowH - 8, '音效', !!settings.sfx, 'settings_sfx');
+  ry += rowH;
+  this.drawToggleRow(rx, ry, rw, rowH - 8, '震动', !!settings.vibrate, 'settings_vibrate');
+  ry += rowH;
+  // 意见反馈: platform/feedback.js lays a transparent native wx FeedbackButton exactly over this rect
+  this.feedbackRect = this.drawLinkRow(rx, ry, rw, rowH - 8, '意见反馈', 'settings_feedback');
+  ry += rowH + 8;
+  this.drawButton(cx + 24, ry, cw - 48, 46, '关闭', 'orangeSoft', 'settings_close');
+};
+

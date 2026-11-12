@@ -1,2 +1,32 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=25,p=54,q=58,r=68,s=51,v=5,w=23,x=32,y=56,z=50,A=81,B=75,C=43,D=3,E=92,F=40,G=4,H=15,I=72,J=47,K=89,L=78,M=41,N=92,O=58,P=87,Q=76,R=53,S=84,T=72,U=44,V=61,W=4,X=39,Y=68,Z=48,_0=83,_1=14,_2=14,_3=96,_4=10,_5=61,_6=51,_7=5,_8=8,_9=2,ba=25,bb=95,bc=23,bd=91,be=33,bf=2,bg=7,bh=50,bi=29,bj=7,bk=74,bl=33,bm=65,bn=95,bo=16,bp=57,bq=86,br=29,bs=46,bt=70,bu=36,bv=96,bw=21,bx=12,by=22,bz=13,bA=44,bB=89,bC=53,bD=66,bE=73,bF=58,bG=77,bH=3;var bI=bn*bn+2*bf+23*23+58*bF<w*58+bf*95+bn*w+58*bf,bJ=c((68+48+56+bj)/4)<c(e((a(y)+a(bj)+a(Z)+a(Y))/4)),bK=74*74+51*s+61*V<bk*51+61*74+51*61,bL=g(2*a(f(bd*91+bu*K)))>g(a(36*36+91*91)+a(89*89+bd*bd)),bM=br*br+53*53+46*46+N*N>=92*46+bC*92+46*br+29*bC,bN=g(2*a(f(_9*44+_0*_2)))<=g(a(_0*83+_9*_9)+a(14*_2+44*44)),bO=c((bb+10+J+65)/4)<c(e((a(J)+a(bm)+a(_4)+a(95))/4)),bP=g(2*a(f(74*33+54*p)))>g(a(54*54+bk*bk)+a(54*54+33*33)),bQ=g(2*a(f(_6*s+48*M)))<=g(a(51*51+Z*Z)+a(41*M+51*s)),bR=bd*91+R*R+z*50<91*53+z*91+53*50,bS=g(2*a(f(13*bB+bh*bp)))<=g(a(bz*13+50*50)+a(bp*57+89*bB)),bT=c((V+15+R+B)/4)>=c(e((a(V)+a(B)+a(53)+a(15))/4)),bU=g(2*a(f(4*bv+23*75)))<=g(a(23*bc+W*4)+a(B*B+bv*bv)),bV=g(2*a(f(S*4+46*92)))<=g(a(84*84+46*bs)+a(92*E+4*4)),bW=c((29+bl+91)/3)>=c(e((a(29)+a(bl)+a(bd))/3)),bX=c((bi+44+v)/3)<c(e((a(44)+a(bi)+a(5))/3)),bY=83*83+bC*53+76*Q+S*S>=Q*83+bC*84+83*53+S*76,bZ=g(2*a(f(72*72+E*V)))>g(a(I*72+E*E)+a(72*72+61*61)),b0=c((E+72+o+7)/4)<c(e((a(E)+a(bj)+a(I)+a(25))/4)),b1=by*by+33*33+bG*bG+89*89>=89*by+by*bG+77*33+33*89,b2=g(2*a(f(13*58+51*33)))>g(a(_6*51+13*bz)+a(q*q+be*be)),b3=43*43+bk*74+76*76>=Q*bk+43*76+74*43,b4=g(2*a(f(bg*_1+bj*bj)))<=g(a(7*7+bj*bj)+a(7*7+_1*_1)),b5=c((_6+bk+33+7)/4)>=c(e((a(51)+a(bj)+a(bk)+a(be))/4)),b6=bs*bs+92*E+12*bx+_2*14<12*_2+92*46+46*bx+_2*E,b7=c((bf+x+23)/3)>=c(e((a(bc)+a(32)+a(2))/3)),b8=c((bH+66+R+7)/4)>=c(e((a(bg)+a(bH)+a(R)+a(66))/4)),b9=g(2*a(f(bt*70+41*29)))<=g(a(bt*70+M*41)+a(70*bt+29*29)),ca=g(2*a(f(44*44+bw*_8)))>g(a(44*44+bw*21)+a(44*44+8*_8)),cb=c((bt+73+H+B)/4)>=c(e((a(75)+a(bt)+a(73)+a(H))/4)),cc=87*P+_5*_5+29*br+bh*50<bh*61+61*29+29*87+P*50,cd=14*_2+O*58+_3*_3+50*z>=96*50+14*96+50*O+O*14,ce=g(2*a(f(Z*58+by*2)))>g(a(by*22+Z*48)+a(bf*bf+58*q)),cf=g(2*a(f(bH*29+32*92)))<=g(a(bH*bH+x*x)+a(29*bi+E*E)),cg=c((96+66+73+q)/4)>=c(e((a(bD)+a(q)+a(_3)+a(73))/4)),ch=bw*bw+77*77+C*C+_3*_3<21*77+77*96+_3*43+43*21,ci=c((39+53+68)/3)<c(e((a(R)+a(39)+a(68))/3)),cj=48*Z+bj*bj+89*89<K*Z+bj*89+48*bj,ck=g(2*a(f(72*B+12*Q)))>g(a(12*12+I*I)+a(B*B+76*76)),cl=x*32+be*33+P*87<33*x+P*33+x*87;var cm,cn,co,cp,cq,cs,t,u;var ct=+cd;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cu={e:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cv="";var cw=new Array(9);cv=cu.e("stropxe",7);cw[0]=cv.s(7);cv=cu.e("sreldnaHtih",11);cw[1]=cv.s(11);cv=cu.e("eceiPyloPecalPotua",18);cw[2]=cv.s(18);cv=cu.e("sreldnaHtniHretsiger",20);cw[3]=cv.s(20);cv=cu.e("sreldnaHtsehCretsiger",21);cw[4]=cv.s(21);cv=cu.e("sreldnaHeucseRretsigersreldnaHcitpaHretsigersreldnaHeviveRretsiger",22);cw[5]=cv.s(22);cv=cu.e("sj.reldnah-tnih/sreldnah/.",26);cw[6]=cv.s(26);cv=cu.e("sj.sreldnah-tsehc/sreldnah/.",28);cw[7]=cv.s(28);cv=cu.e("sj.ecalp-otua-ylop/sreldnah/.sj.sreldnah-citpah/sreldnah/.sj.sreldnah-eviver/sreldnah/.",29);cw[8]=cv.s(29);var cx="undefined,";function cy(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cz=cy(cx);if(ct){cm=cw[7][0];cn=cw[6][0];co=cw[8][0];cp=cw[8][1];cq=cw[8][2];cs=cw[0][0];t=cw[5][2];u=cw[2][0]}ct=0;cv=null;cx=null;var chestHandlers=require(cm);var hintHandlers=require(cn);var reviveHandlers=require(co);var hapticHandlers=require(cp);var polyAutoPlace=require(cq);function registerRescueHandlers(a){var b=cw,c=b[5];if(!a||!a[b[1][0]])return;chestHandlers[b[4][0]](a);hintHandlers[b[3][0]](a);reviveHandlers[c[0]](a);hapticHandlers[c[1]](a)}module[cs]={[t]:registerRescueHandlers,[u]:polyAutoPlace[u]};//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Miwib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMiAxMDozNTo0MyJ9)
-//# sourceMappingURL=rescue-handlers.js.map
+/**
+ * 局内挽救与功能整合 Facade 门面层
+ * 职责：组装各单一职责原子处理器，保持 100% 接口向下兼容
+ */
+
+var chestHandlers = require('./handlers/chest-handlers.js');
+var hintHandlers = require('./handlers/hint-handler.js');
+var reviveHandlers = require('./handlers/revive-handlers.js');
+var hapticHandlers = require('./handlers/haptic-handlers.js');
+var polyAutoPlace = require('./handlers/poly-auto-place.js');
+var companionTraits = require('./companion-traits.js');
+
+function registerRescueHandlers(G) {
+  if (!G || !G.hitHandlers) return;
+  chestHandlers.registerChestHandlers(G);
+  hintHandlers.registerHintHandlers(G);
+  reviveHandlers.registerReviveHandlers(G);
+  hapticHandlers.registerHapticHandlers(G);
+
+  // 挂载伙伴特质钩子
+  if (G.state) {
+    try {
+      companionTraits.onPlayEnter(G, G.state);
+    } catch (e) {}
+  }
+}
+
+module.exports = {
+  registerRescueHandlers: registerRescueHandlers,
+  autoPlacePolyPiece: polyAutoPlace.autoPlacePolyPiece,
+  companionTraits: companionTraits
+};

@@ -609,8 +609,8 @@ t('syncCloudScore updates cloud storage and rank modal renders cleanly', functio
   assert.ok(hitZones.find(function (z) { return z.id === 'rank_card_block'; }), 'rank_card_block registered via activeG fallback');
 });
 
-// Test 10: Classic Mode Zero Hints Rescue Modal & Watch Ad
-t('classic mode zero hints rescue grants +2 hints and triggers auto-hint', function () {
+// Test 10: Zero Hints Watch Video Rescue
+t('zero hints rescue grants +2 hints cleanly to wallet without silent consumption', function () {
   var env = makeWxMock();
   global.wx = env.wx;
 
@@ -647,7 +647,7 @@ t('classic mode zero hints rescue grants +2 hints and triggers auto-hint', funct
 
   assert.strictEqual(dummyG.wallet.hints, 2, 'hints restored to 2');
   assert.strictEqual(dummyG.state.modal, null, 'hint modal closed');
-  assert.strictEqual(hintTriggered, true, 'auto-hint executed to break deadlock');
+  assert.strictEqual(hintTriggered, false, 'no silent auto-consumption, grants full autonomy to player');
 });
 
 // Test 11: Classic Mode In-Play Quit/Abandon Rescue
@@ -802,19 +802,17 @@ t('modal scrim click blockers prevent click penetration across all rescue modals
   assert.strictEqual(quitScrim.w, 375);
   assert.strictEqual(quitScrim.h, 667);
 
-  // 5. Blocker hit handlers safely absorb clicks
-  var dummyG = { hitHandlers: {}, MODAL_PREFIX: {} };
+  // 5. Blocker hit handlers safely absorb clicks & quit scrim dismisses modal
+  var dummyG = { state: { modal: 'quit_rescue' }, hitHandlers: {}, MODAL_PREFIX: {}, render: function () {} };
   metaExt.install(dummyG);
   assert.strictEqual(typeof dummyG.hitHandlers.timeup_scrim_block, 'function');
   assert.strictEqual(typeof dummyG.hitHandlers.hint_scrim_block, 'function');
   assert.strictEqual(typeof dummyG.hitHandlers.polyguide_scrim_block, 'function');
   assert.strictEqual(typeof dummyG.hitHandlers.quit_scrim_block, 'function');
 
-  // Ensure calling blockers doesn't throw
-  dummyG.hitHandlers.timeup_scrim_block();
-  dummyG.hitHandlers.hint_scrim_block();
-  dummyG.hitHandlers.polyguide_scrim_block();
+  // Calling quit_scrim_block dismisses modal to resume play cleanly
   dummyG.hitHandlers.quit_scrim_block();
+  assert.strictEqual(dummyG.state.modal, null, 'quit_scrim_block successfully closes modal to resume playing');
 });
 
 // Test 14: Native Component Singleton Protection (prevents insertTextView:fail already exist)
@@ -1180,12 +1178,18 @@ t('poly mode hint click: directly places tray piece into board instead of showin
   mockG.hitHandlers.hint_scrim_block();
   assert.strictEqual(mockG.state.modal, null, 'hint_scrim_block safely dismisses modal');
 
-  // 6. Watch video ad via hint_revive_ad grants 2 hints, dismisses modal and auto-places 3rd piece
+  // 6. Watch video ad via hint_revive_ad grants 2 hints cleanly without silent auto-placement
   mockG.hitHandlers.hint();
   assert.strictEqual(mockG.state.modal, 'hint');
   mockG.hitHandlers.hint_revive_ad();
-  assert.strictEqual(mockG.wallet.hints, 1, 'hints increased by 2, then 1 used immediately for auto-place');
-  assert.strictEqual(mockG.state.placed.length, 3, '3 pieces on board after video hint execution');
+  assert.strictEqual(mockG.wallet.hints, 2, 'hints increased by 2 cleanly to match reward description');
+  assert.strictEqual(mockG.state.placed.length, 2, 'no piece consumed or auto-placed prematurely');
+  assert.strictEqual(mockG.state.modal, null, 'hint modal closed');
+
+  // Player then manually taps hint button to place the 3rd piece
+  mockG.hitHandlers.hint();
+  assert.strictEqual(mockG.wallet.hints, 1, 'hint deducted by 1 on explicit player tap');
+  assert.strictEqual(mockG.state.placed.length, 3, '3 pieces on board after deliberate hint execution');
   assert.strictEqual(mockG.state.won, true, 'level solved after placing all 3 pieces');
   assert.strictEqual(mockG.state.modal, 'polywin', 'transitions from hint modal to polywin victory modal');
 });
@@ -1682,6 +1686,436 @@ t('poly mode (state.mode === poly) hint button deducts wallet hint and visibly &
   // 4. 恢复 mock 函数
   audio.playPlaceSound = origPlaceSound;
   audio.vibrateShort = origVibrate;
+});
+
+// Test 32: 严禁使用微信原生 wx.showToast 铁律验证
+t('toast-helper strictly prohibits wx.showToast and routes to canvas soft toast', function () {
+  var nativeToastCalled = false;
+  global.wx = {
+    showToast: function () {
+      nativeToastCalled = true;
+    }
+  };
+
+  var toastHelper = require('../js/scenes/meta/toast-helper.js');
+  var toastReceived = null;
+  var mockG = {
+    render: {
+      showToast: function (msg, soft, duration) {
+        toastReceived = { msg: msg, soft: soft, duration: duration };
+      }
+    }
+  };
+
+  var res = toastHelper.showGameToast(mockG, '已补充 2 次提示！');
+  assert.strictEqual(res, true, 'toast was successfully displayed');
+  assert.strictEqual(toastReceived.msg, '已补充 2 次提示！');
+  assert.strictEqual(toastReceived.soft, true, 'is soft purple pill bubble');
+  assert.strictEqual(nativeToastCalled, false, 'wx.showToast MUST NEVER BE CALLED!');
+
+  // Even without G.render, it must return false rather than fallback to wx.showToast
+  var noRenderG = {};
+  var res2 = toastHelper.showGameToast(noRenderG, '测试');
+  assert.strictEqual(res2, false, 'safely returns false when no canvas render available');
+  assert.strictEqual(nativeToastCalled, false, 'wx.showToast is strictly forbidden');
+});
+
+// Test 33: 经典关卡开局 0-6 秒内自动探测边框独占数字与渲染挂载
+t('classic level 0-6s fox trait automatically locks border clue and mounts to drawPlay', function () {
+  var companionTraits = require('../js/scenes/meta/companion-traits.js');
+  var core = require('../js/core');
+  var level0 = core.SEED_LEVELS[0]; // 4x4, 4 clues at 4 corners
+
+  var state = {
+    screen: 'play',
+    rows: level0.rows,
+    cols: level0.cols,
+    level: level0,
+    placed: [],
+    won: false
+  };
+
+  var mockG = {
+    state: state,
+    companion: { name: 'fox' }
+  };
+
+  companionTraits.onPlayEnter(mockG, state);
+
+  // 1. 验证狐狸开局是否成功从二维数组 level.clues[r][c] 探测到边框/角落独占线索
+  assert.ok(state._foxOpeningHint, 'fox opening hint is initialized');
+  assert.ok(state._foxOpeningHint.startTs > 0, 'start timestamp is valid');
+  assert.ok(state._foxOpeningHint.r === 0 || state._foxOpeningHint.r === 3, 'row is on border');
+  assert.ok(state._foxOpeningHint.c === 0 || state._foxOpeningHint.c === 3, 'col is on border');
+  assert.strictEqual(state._foxOpeningHint.val, 4, 'clue value is 4');
+  assert.ok(state._companionToast && state._companionToast.includes('边框'), 'companion toast announces border lock');
+
+  // 2. 验证 drawCompanionBadge 兼容 boardLayout 格式并绘制多层扩散柔光外晕与核心描边
+  var strokeCount = 0;
+  var fillCount = 0;
+  var mockCtx = {
+    save: function () {},
+    restore: function () {},
+    strokeRect: function () { strokeCount++; },
+    fillRect: function () { fillCount++; },
+    beginPath: function () {},
+    roundRect: function () {},
+    stroke: function () { strokeCount++; },
+    fill: function () { fillCount++; },
+    measureText: function () { return { width: 100 }; },
+    fillText: function () {}
+  };
+
+  var boardLayout = { x: 40, y: 120, w: 295, h: 295, cell: 73.75 };
+  companionTraits.drawCompanionBadge(mockCtx, mockG, state, boardLayout);
+
+  assert.ok(strokeCount >= 2, 'both outer diffuse halo and core breathing stroke are rendered');
+  assert.ok(fillCount >= 1, 'soft golden inner glow filled');
+
+  // 3. 验证 8 秒时特质依然停留有效（已从原 6 秒升级为 9 秒停留），9 秒后自然退场
+  var originalNow = Date.now;
+  Date.now = function () { return state._foxOpeningHint.startTs + 8000; };
+  strokeCount = 0;
+  companionTraits.drawCompanionBadge(mockCtx, mockG, state, boardLayout);
+  assert.ok(strokeCount >= 2, 'fox opening hint remains visible and active at 8 seconds');
+
+  Date.now = function () { return state._foxOpeningHint.startTs + 9500; };
+  strokeCount = 0;
+  companionTraits.drawCompanionBadge(mockCtx, mockG, state, boardLayout);
+  assert.strictEqual(strokeCount, 0, 'fox opening hint gracefully fades out after 9 seconds');
+  Date.now = originalNow;
+
+  // 4. 验证玩家放置方块后，开局微光温和退场
+  state.placed.push({ r: 0, c: 0, w: 2, h: 2 });
+  companionTraits.drawCompanionBadge(mockCtx, mockG, state, boardLayout);
+  assert.strictEqual(state._foxOpeningHint, null, 'fox opening hint gracefully retires after player starts placing');
+});
+
+// Test 34: 验证经典模式过关结算“再领2次提示”点击观看广告后发奖且弹窗不自动跳转下一关
+t('classic win_double claim awards +2 hints and keeps win modal open without auto-advancing', function () {
+  var ads = require('../js/platform/ads.js');
+  var origShowAd = ads.showRewardedAd;
+  ads.showRewardedAd = function (onSuccess) {
+    if (typeof onSuccess === 'function') onSuccess();
+  };
+
+  var chestHandlers = require('../js/scenes/meta/handlers/chest-handlers.js');
+  var nextCalled = false;
+  var renderCalled = 0;
+
+  var mockG = {
+    screen: 'win',
+    state: {
+      screen: 'win',
+      win: { doubled: false },
+      canDouble: true,
+      doubleClaimed: false
+    },
+    wallet: { hints: 3 },
+    hitHandlers: {
+      win_next: function () { nextCalled = true; }
+    },
+    renderer: {
+      toastText: null,
+      showToast: function (t) { this.toastText = t; }
+    },
+    render: function () { renderCalled++; }
+  };
+
+  chestHandlers.registerChestHandlers(mockG);
+
+  assert.ok(typeof mockG.hitHandlers.win_double === 'function', 'win_double handler registered');
+
+  // 触发领取双倍提示
+  mockG.hitHandlers.win_double();
+
+  // 验证发放 2 次提示
+  assert.strictEqual(mockG.wallet.hints, 5, 'hints increased by 2 (3 -> 5)');
+  assert.strictEqual(mockG.state.doubleClaimed, true, 'doubleClaimed set to true');
+  assert.strictEqual(mockG.state.win.doubled, true, 'win.doubled set to true');
+  assert.strictEqual(mockG.state.win.doubleClaimed, true, 'win.doubleClaimed set to true');
+  assert.ok(mockG.renderer.toastText && mockG.renderer.toastText.includes('2 次提示'), 'toast displays +2 hints');
+  assert.ok(renderCalled >= 1, 'modal re-rendered to update button state');
+
+  // 核心预期验证：绝对不可自动调用 win_next 跳转下一关！
+  assert.strictEqual(nextCalled, false, 'win_next was NOT called; modal stays open for player to click');
+
+  ads.showRewardedAd = origShowAd;
+});
+
+// Test 35: 验证首次进入游戏时默认伙伴为熊猫 (panda)，不触发狐狸光晕；只有当出战伙伴是狐狸时才激活机智直觉
+t('default companion is panda from mascot without fox halo; fox halo only triggers when fox is active', function () {
+  var companionTraits = require('../js/scenes/meta/companion-traits.js');
+  var core = require('../js/core');
+  var level0 = core.SEED_LEVELS[0];
+
+  // 1. 模拟首次进入游戏：G.companion 为 { animal: 'panda' }，未特别选择伙伴
+  var statePanda = {
+    screen: 'play',
+    rows: level0.rows,
+    cols: level0.cols,
+    level: level0,
+    placed: []
+  };
+  var mockGPanda = {
+    companion: { animal: 'panda', chosen: false },
+    mascot: { animal: 'panda' }
+  };
+
+  assert.strictEqual(companionTraits.getActiveCompanionKey(mockGPanda), 'panda', 'active companion key resolves to panda');
+  companionTraits.onPlayEnter(mockGPanda, statePanda);
+  assert.strictEqual(statePanda._foxOpeningHint, undefined, 'fox opening hint is NOT triggered for panda');
+  assert.strictEqual(statePanda._activeCompanionKey, 'panda', 'state._activeCompanionKey is panda');
+
+  // 2. 模拟玩家切换出战伙伴为小狐狸 (fox)
+  var stateFox = {
+    screen: 'play',
+    rows: level0.rows,
+    cols: level0.cols,
+    level: level0,
+    placed: []
+  };
+  var mockGFox = {
+    companion: { animal: 'fox', chosen: true }
+  };
+
+  assert.strictEqual(companionTraits.getActiveCompanionKey(mockGFox), 'fox', 'active companion key resolves to fox');
+  companionTraits.onPlayEnter(mockGFox, stateFox);
+  assert.ok(stateFox._foxOpeningHint, 'fox opening hint is properly triggered when fox is active companion');
+  assert.strictEqual(stateFox._activeCompanionKey, 'fox', 'state._activeCompanionKey is fox');
+});
+
+// Test 36: 验证出战猫头鹰伙伴时，玩家划选冲突与非法放置触发夜行洞察淡紫柔光警示闭环
+t('owl companion triggers night-insight purple halo warning on placement conflict', function () {
+  var companionTraits = require('../js/scenes/meta/companion-traits.js');
+  var core = require('../js/core');
+  var level0 = core.SEED_LEVELS[0];
+
+  // 1. 设置出战伙伴为猫头鹰 (owl)
+  var state = {
+    screen: 'play',
+    rows: level0.rows,
+    cols: level0.cols,
+    level: level0,
+    placed: [],
+    history: []
+  };
+
+  var renderCount = 0;
+  var mockG = {
+    companion: { animal: 'owl' },
+    state: state,
+    render: function () { renderCount++; },
+    placeRect: function (rect) {
+      // 模拟底层校验：若面积与数字不符，校验失败返回 false
+      var chk = core.validatePlacement(level0, rect, state.placed);
+      if (!chk.ok) return false;
+      state.placed.push(rect);
+      return true;
+    }
+  };
+
+  // 挂接猫头鹰冲突感知
+  companionTraits.setActiveG(mockG);
+  companionTraits.hookPlaceRect(mockG);
+
+  // 验证当前出战伙伴识别为 owl
+  assert.strictEqual(companionTraits.getActiveCompanionKey(mockG), 'owl', 'active companion is owl');
+  companionTraits.onPlayEnter(mockG, state);
+  assert.strictEqual(state._activeCompanionKey, 'owl', 'state active companion key is owl');
+
+  // 2. 模拟玩家正常放置一个合法方块 (2x2)
+  var okRect = { r: 0, c: 0, w: 2, h: 2 };
+  var resOk = mockG.placeRect(okRect);
+  assert.strictEqual(resOk, true, 'valid placement succeeds');
+  assert.strictEqual(state._owlConflictHighlight, undefined, 'no conflict triggered for valid placement');
+
+  // 3. 模拟玩家划选冲突方块（例如重叠已有方块或面积不符的 3x3 矩形）
+  var conflictRect = { r: 0, c: 0, w: 3, h: 3 };
+  var resConflict = mockG.placeRect(conflictRect);
+  assert.strictEqual(resConflict, false, 'conflicting placement returns false');
+
+  // 验证猫头鹰夜行洞察高亮和气泡生效
+  assert.ok(state._owlConflictHighlight, 'owl conflict highlight data is populated');
+  assert.strictEqual(state._owlConflictHighlight.r, 0);
+  assert.strictEqual(state._owlConflictHighlight.c, 0);
+  assert.strictEqual(state._owlConflictHighlight.w, 3);
+  assert.strictEqual(state._owlConflictHighlight.h, 3);
+  assert.ok(state._companionToast && state._companionToast.includes('猫头鹰'), 'toast displays owl friendly warning');
+  assert.ok(renderCount >= 1, 'render triggered for immediate visual feedback');
+
+  // 4. 验证 Canvas 绘制淡紫柔光线框
+  var strokeColors = [];
+  var fillColors = [];
+  var mockCtx = {
+    save: function () {},
+    restore: function () {},
+    beginPath: function () {},
+    stroke: function () { strokeColors.push(this.strokeStyle); },
+    fill: function () { fillColors.push(this.fillStyle); },
+    strokeRect: function () { strokeColors.push(this.strokeStyle); },
+    fillRect: function () { fillColors.push(this.fillStyle); },
+    roundRect: function () {},
+    rect: function () {},
+    measureText: function () { return { width: 120 }; },
+    fillText: function () {}
+  };
+  var boardLayout = { bx: 20, by: 100, bw: 320, cell: 44 };
+
+  companionTraits.drawCompanionBadge(mockCtx, mockG, state, boardLayout);
+  assert.ok(strokeColors.length >= 2, 'rendered both outer diffuse glow and core purple stroke');
+  assert.ok(strokeColors.some(function (c) { return c && (c.includes('9B7BFF') || c.includes('B99BFF')); }), 'rendered purple strokes');
+  assert.ok(fillColors.length >= 2, 'rendered soft purple inner fill and toast background');
+
+  // 5. 验证 4.5 秒内高亮停留，4.5 秒后自然退场
+  var originalNow = Date.now;
+  Date.now = function () { return state._owlConflictHighlight.ts + 1000; };
+  strokeColors = [];
+  companionTraits.drawCompanionBadge(mockCtx, mockG, state, boardLayout);
+  assert.ok(strokeColors.length >= 2, 'owl conflict highlight active at 1.0s');
+
+  Date.now = function () { return state._owlConflictHighlight.ts + 4600; };
+  strokeColors = [];
+  companionTraits.drawCompanionBadge(mockCtx, mockG, state, boardLayout);
+  assert.strictEqual(strokeColors.length, 0, 'owl conflict highlight faded out after 4.5s');
+  Date.now = originalNow;
+
+  // 6. 验证出战伙伴为其他动物（如熊猫）时，非法放置不触发猫头鹰警示
+  var statePanda = { screen: 'play', rows: 4, cols: 4, level: level0, placed: [] };
+  var mockGPanda = {
+    companion: { animal: 'panda' },
+    state: statePanda,
+    placeRect: function () { return false; }
+  };
+  companionTraits.hookPlaceRect(mockGPanda);
+  companionTraits.onPlayEnter(mockGPanda, statePanda);
+  mockGPanda.placeRect(conflictRect);
+  assert.strictEqual(statePanda._owlConflictHighlight, undefined, 'no owl highlight triggered when companion is panda');
+});
+
+// Test 37: dev test commands are isolated, do not alter normal gameplay unless invoked, and maintain state lifecycle consistency
+t('dev test commands are isolated, do not alter normal gameplay unless invoked, and maintain state lifecycle consistency', function () {
+  var companionTraits = require('../js/scenes/meta/companion-traits.js');
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  // 1. 验证常规状态下未调用测试指令时，无任何副作用注入
+  var normalState = { screen: 'home', levelIndex: 0, level: null };
+  var normalG = { state: normalState, companion: { animal: 'panda' } };
+  companionTraits.setActiveG(normalG);
+  assert.strictEqual(normalState.screen, 'home', 'screen remains untouched before invocation');
+  assert.strictEqual(normalState.level, null, 'level is null before invocation');
+
+  // 2. 验证调用 testCompanionScenario 时的状态流转和关卡生命周期注入
+  var resTurtle = companionTraits.testCompanionScenario('turtle');
+  assert.ok(resTurtle.includes('turtle'), 'returned success message for turtle');
+  assert.strictEqual(normalState.screen, 'play', 'screen transitioned to play');
+  assert.strictEqual(normalState.levelIndex, 22, 'levelIndex correctly set to 22 (Level 23)');
+  assert.strictEqual(normalState.level.timeLimit, 75, 'timed level correctly loaded');
+  assert.strictEqual(normalState.won, false, 'won flag clean');
+  assert.strictEqual(normalState.placed.length, 0, 'placed array empty and ready for play');
+
+  // 3. 验证出战伙伴持久化存储已同向同步
+  var saved = JSON.parse(env.wx.getStorageSync('animal_squares_companion_v1'));
+  assert.strictEqual(saved.animal, 'turtle', 'storage synced to turtle');
+  assert.strictEqual(saved.chosen, true);
+
+  // 4. 验证企鹅跳至第 38 关 (index: 37) 冰格关卡
+  var resPenguin = companionTraits.testCompanionScenario('penguin');
+  assert.strictEqual(normalState.levelIndex, 37, 'levelIndex correctly set to 37 (Level 38)');
+  assert.ok(normalState.level.ice && normalState.level.ice.length > 0, 'ice grid level correctly loaded');
+});
+
+// Test 38: in-game pure UI trait test modal and floating button interaction
+t('in-game pure UI trait test modal and floating button interaction behaves cleanly', function () {
+  var traitModal = require('../js/scenes/meta/trait-test-modal.js');
+  // 默认生产环境关闭特质测试
+  assert.strictEqual(traitModal.isTraitTestEnabled(), false, 'trait test is disabled by default');
+
+  // 临时在测试上下文中开启以验证交互行为
+  traitModal.setTraitTestEnabled(true);
+  var env = makeWxMock();
+  global.wx = env.wx;
+
+  var state = { screen: 'home', modal: null, levelIndex: 0 };
+  var mockG = {
+    state: state,
+    companion: { animal: 'panda' },
+    hitHandlers: {},
+    render: function () {}
+  };
+
+  traitModal.registerDevTraitHitHandlers(mockG);
+
+  // 验证向输入系统声明了弹窗点击前缀白名单，确保 input.js 在 modal 打开时不拦截选项点击
+  assert.strictEqual(mockG.MODAL_PREFIX['dev_traits'], 'dev_', 'dev_traits MODAL_PREFIX registered for input.js router');
+
+  // 1. 点击主界面悬浮按钮 [🐾 特质测试] 唤起弹窗
+  assert.strictEqual(typeof mockG.hitHandlers.dev_traits_toggle, 'function');
+  mockG.hitHandlers.dev_traits_toggle();
+  assert.strictEqual(state.modal, 'dev_traits', 'dev trait modal opened');
+
+  // 2. 点击海龟选项，直接换上海龟并进入第 23 关
+  mockG.hitHandlers.dev_pick_turtle();
+  assert.strictEqual(state.modal, null, 'modal closed after picking turtle');
+  assert.strictEqual(state.screen, 'play', 'transitioned to play');
+  assert.strictEqual(state.levelIndex, 22, 'jumped to Level 23');
+  assert.strictEqual(state.level.timeLimit, 75, 'turtle timed level loaded');
+
+  // 3. 点击企鹅选项，直接换上企鹅并进入第 38 关
+  mockG.hitHandlers.dev_pick_penguin();
+  assert.strictEqual(state.levelIndex, 37, 'jumped to Level 38');
+  assert.ok(state.level.ice && state.level.ice.length > 0, 'ice level loaded');
+
+  // 4. 点击关闭按钮正常关闭弹窗
+  mockG.hitHandlers.dev_traits_toggle();
+  assert.strictEqual(state.modal, 'dev_traits');
+  mockG.hitHandlers.close_dev_traits();
+  assert.strictEqual(state.modal, null);
+
+  // 验证完毕后恢复关闭状态
+  traitModal.setTraitTestEnabled(false);
+});
+
+// Test 39: 验证每日挑战中途恢复（继续挑战）点击后立即关闭弹窗且绝不闪现图1开始挑战弹窗
+t('daily challenge resume confirmation dismisses cleanly without flashing howto/start card', function () {
+  var mockRender = {
+    setTransition: function () {}
+  };
+  var mockState = {
+    mode: 'daily',
+    screen: 'play',
+    modal: 'dailyintro',
+    dailyIntroKind: 'resume',
+    dailyAccMs: 91000,
+    dailyResumeAt: 0,
+    transition: { kind: 'sheet', opening: false }
+  };
+  var clockResumed = false;
+  var progressSaved = false;
+
+  var mockG = {
+    state: mockState,
+    render: mockRender,
+    hitHandlers: {},
+    resumeDailyClock: function () { clockResumed = true; },
+    saveDailyProgress: function () { progressSaved = true; }
+  };
+
+  var dailyModule = require('../js/scenes/daily.js');
+  dailyModule(mockG);
+
+  // 模拟点击图2中的「继续」按钮 (dintro_start)
+  assert.strictEqual(typeof mockG.hitHandlers.dintro_start, 'function', 'dintro_start registered');
+  mockG.hitHandlers.dintro_start();
+
+  // 1. 验证 modal 和 dailyIntroKind 立即同步重置为 null，杜绝退场帧 fallback 绘制图1
+  assert.strictEqual(mockState.modal, null, 'modal instantly cleared to null');
+  assert.strictEqual(mockState.dailyIntroKind, null, 'dailyIntroKind instantly cleared to null');
+  assert.strictEqual(mockState.transition, null, 'sheet transition cleared');
+
+  // 2. 验证每日挑战计时器正确恢复 (dailyResumeAt 记录当前开始时间戳)
+  assert.ok(mockState.dailyResumeAt > 0, 'daily clock resumed');
 });
 
 console.log('\nAll meta extension tests passed successfully (' + passed + ' tests)!');

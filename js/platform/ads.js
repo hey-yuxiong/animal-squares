@@ -1,2 +1,354 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=83,p=5,q=16,r=83,s=39,t=45,u=57,v=65,w=58,x=2,y=95,z=78,A=26,B=79,C=32,D=93,E=39,F=45,G=79,H=20,I=11,J=82,K=22,L=22,M=63,N=39,O=70,P=84,Q=7,R=7,S=70,T=65,U=13,V=24,W=37,X=55,Y=72,Z=74,_0=9,_1=16,_2=10,_3=41,_4=19,_5=6,_6=90,_7=68,_8=34,_9=14,ba=43,bb=94,bc=49,bd=19,be=17,bf=38,bg=94,bh=78,bi=61,bj=59,bk=67,bl=10,bm=96,bn=49,bo=15,bp=31,bq=78,br=52,bs=49,bt=86,bu=82,bv=84,bw=57,bx=66,by=29,bz=42,bA=96,bB=48,bC=35,bD=19,bE=36,bF=29;var bG=g(2*a(f(49*P+V*24)))>g(a(24*V+bc*49)+a(24*V+84*P)),bH=c((X+45+36)/3)<c(e((a(36)+a(F)+a(55))/3)),bI=c((_2+bx+82)/3)<c(e((a(10)+a(82)+a(bx))/3)),bJ=10*_2+bh*78+C*32+70*S>=10*S+70*bh+78*32+32*10,bK=g(2*a(f(83*83+13*bc)))<=g(a(U*13+83*r)+a(r*83+49*bc)),bL=31*bp+R*7+45*t+bC*35<31*7+7*t+t*35+bC*31,bM=R*7+ba*ba+bb*94+bk*67>=94*ba+bk*bb+7*67+ba*7,bN=g(2*a(f(x*2+be*L)))>g(a(2*2+17*17)+a(22*L+x*x)),bO=g(2*a(f(49*68+J*Q)))<=g(a(49*49+82*82)+a(Q*7+68*_7)),bP=c((22+bA+w)/3)>=c(e((a(58)+a(96)+a(L))/3)),bQ=c((bx+52+68+2)/4)>=c(e((a(br)+a(68)+a(2)+a(bx))/4)),bR=g(2*a(f(Z*bi+37*_8)))>g(a(Z*74+W*37)+a(61*61+_8*_8)),bS=65*v+83*o+q*16<v*q+q*83+o*v,bT=7*7+67*67+78*78+C*32>=67*7+bh*32+R*78+C*bk,bU=o*o+N*39+78*z<o*78+78*N+39*o,bV=bF*bF+_3*41+N*39+br*br>=br*41+_3*bF+bF*N+39*br,bW=48*48+bA*96+42*bz+by*29>=bz*29+48*42+96*bB+by*96,bX=c((_9+48+_4)/3)<c(e((a(19)+a(bB)+a(_9))/3)),bY=L*22+38*38+Q*7+19*19<bD*bf+L*7+Q*bD+38*L,bZ=7*Q+74*Z+_0*9+11*I>=7*_0+Z*Q+9*11+I*Z,b0=g(2*a(f(z*95+14*20)))>g(a(_9*_9+z*z)+a(H*H+y*95)),b1=c((C+10+16)/3)>=c(e((a(C)+a(bl)+a(_1))/3)),b2=c((_9+39+78+52)/4)>=c(e((a(78)+a(52)+a(14)+a(39))/4)),b3=bj*59+96*96+84*84<bv*bj+bA*84+59*bA,b4=c((B+57+39)/3)>=c(e((a(u)+a(79)+a(39))/3)),b5=_2*10+bm*96+11*I+_6*_6<11*96+bm*90+10*11+_6*_2,b6=45*45+16*16+57*57+Q*Q>=bw*16+45*Q+q*45+Q*bw,b7=g(2*a(f(bs*17+_3*D)))>g(a(49*49+_3*_3)+a(93*93+be*17)),b8=_2*_2+19*19+bC*35+61*bi<10*bi+35*19+bi*bC+19*_2,b9=c((94+L+bA)/3)<c(e((a(94)+a(L)+a(bA))/3)),ca=g(2*a(f(16*bs+10*L)))>g(a(q*q+_2*_2)+a(22*22+bs*49)),cb=c((_8+bj+22+bA)/4)<c(e((a(bj)+a(bA)+a(K)+a(34))/4)),cc=c((16+F+R)/3)<c(e((a(7)+a(F)+a(16))/3)),cd=c((bB+96+bF+93)/4)>=c(e((a(48)+a(29)+a(96)+a(93))/4)),ce=g(2*a(f(U*U+bC*57)))<=g(a(13*U+35*35)+a(57*57+13*13)),cf=c((9+19+94+7)/4)>=c(e((a(_0)+a(Q)+a(19)+a(bb))/4)),cg=g(2*a(f(ba*55+x*49)))<=g(a(x*2+ba*ba)+a(49*49+55*X)),ch=_5*6+S*70+55*55<S*6+6*X+55*S,ci=g(2*a(f(Q*y+94*86)))<=g(a(bb*bb+Q*Q)+a(bt*86+95*95)),cj=66*bx+O*O+48*bB>=48*70+bx*bB+O*bx;var ck,cl,cm,cn,co,cp,cq,cs,ct,cu,cv,cw,cx,cy;var cz,cA,cB,cC;var cD=+b6;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cE={h:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cF="";var cG=new Array(25);cF=cE.h("ko",2);cG[0]=cF.s(2);cF=cE.h("xamwonyad",3);cG[1]=cF.s(3);cF=cE.h("tsettinietaldaolwohsnrawneht",4);cG[2]=cF.s(4);cF=cE.h("rorreesraphctacecilsdnEnoylppa",5);cG[3]=cF.s(5);cF=cE.h("GIFNOCysuBsignirtsdaoLnotcejerliaFnonosaergsMrre",6);cG[4]=cF.s(6);cF=cE.h("stropxedednEsigniloocesolCnororrEnotuoemitedoCrrenigeBno",7);cG[5]=cF.s(7);cF=cE.h("yeKyliaddraweRnonoitcnufdedrawersnoissesdItinUda",8);cG[6]=cF.s(8);cF=cE.h("pac_yliaddenifednugniniamer",9);cG[7]=cF.s(9);cF=cE.h("sj.gubed/.dednEtoNno",10);cG[8]=cF.s(10);cF=cE.h("detroppusnu",11);cG[9]=cF.s(11);cF=cE.h("yeKyaDemaSsilaititsretnidedraweRwohs",12);cG[10]=cF.s(12);cF=cE.h("yadoTdedrawer",13);cG[11]=cF.s(13);cF=cE.h("sutatSdedrawerraelCleveLetoncnySegarotStescnySegarotSteg",14);cG[12]=cF.s(14);cF=cE.h("sj.xedni/eroc/..",16);cG[13]=cF.s(16);cF=cE.h("derugifnoCdedrawerPAC_YLIAD_DEDRAWER",18);cG[14]=cF.s(18);cF=cE.h("LAITITSRETNI_ELBANEDI_TINU_DA_DEDRAWER",19);cG[15]=cF.s(19);cF=cE.h("puekaMkaertSreffOnacdAlaititsretnIetaercPUEKAM_KAERTS_ELBANE",20);cG[16]=cF.s(20);cF=cE.h("1v_sda_serauqs_laminanehTlaititsretnIebyamdAoediVdedraweRetaerc",21);cG[17]=cF.s(21);cF=cE.h("rorrEno dedrawer ]sda[",22);cG[18]=cF.s(22);cF=cE.h("61bfc7990f5009dc-tinuda5053dd791e8d677a-tinudaDI_TINU_DA_LAITITSRETNI",23);cG[19]=cF.s(23);cF=cE.h("egaPerahSkcabllaFelbasidSM_NWODLOOC_LAITITSRETNI",24);cG[20]=cF.s(24);cF=cE.h("SM_LEVEL_NIM_LAITITSRETNISRAELC_YREVE_LAITITSRETNI",25);cG[21]=cF.s(25);cF=cE.h("deliaf wohs dedrawer ]sda[rorrEno laititsretni ]sda[deppiks laititsretni ]sda[",26);cG[22]=cF.s(26);cF=cE.h("NOISSES_TSRIF_PIKS_LAITITSRETNI",31);cG[23]=cF.s(31);cF=cE.h("SM_HCNUAL_ECNIS_NIM_LAITITSRETNI",32);cG[24]=cF.s(32);var cH='11,H,C,E,K,A,B,J,I,F,D,G,hT,WK,WL,WM,CqJ,BU",LJ@,Hkx,BrT';function cI(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cJ=cI(cH);if(cD){ck=cJ[0];cl=cJ[1];cm=cJ[2];cn=cJ[3];co=cJ[4];cp=cJ[5];cq=cJ[6];cs=cJ[7];ct=cJ[8];cu=cJ[9];cv=cJ[10];cw=cG[3][2];cx=cG[3][0];cy=cG[1][1];cz=cG[8][1];cA=cG[13][0];cB=cG[17][2];cC=cG[5][7]}cD=0;cF=null;cH=null;function cK(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var cL=[ck];var cM=[2];var cN=[2,0,3,1];var cO=0;var cP=[5];var cQ=0;var cR=0;var cS=2;var cT=1;var cU=[6];var cV=0;if(ci)cL=[4,cl,cm,10,cn,3,co,cp,9,cq,8,2,cs,5,1,ct,7,0,cu,cv,ck,6];if(ci)cM=[3,1,2,0];if(bT)cK(cN,0,2);if(bL)cK(cN,0,2);if(cf)cK(cN,3,1);if(bM)cO+=1;if(g(2*a(f(o*o+bC*bc)))>g(a(o*o+bC*bC)+a(bc*bc+o*o)))cO+=0;if(cj)cP=[4,3,1,2,5,6,0];if(cd)cQ+=0;if(bX)cQ+=0;if(bJ)cR+=0;if(c((bg+by+bp)/3)<c(e((a(bp)+a(bg)+a(by))/3)))cR+=0;if(bW)cS=3;if(bW)cT+=1;if(c((P+bf+bD+bn)/4)<c(e((a(P)+a(bn)+a(bD)+a(bf))/4)))cT+=0;if(bP)cU=[5,0,4,7,3,1,6,2];if(g(2*a(f(w*bB+s*B)))<=g(a(s*s+w*w)+a(B*B+bB*bB)))cV+=4;if(g(2*a(f(bD*Y+A*A)))>g(a(A*A+bD*bD)+a(A*A+Y*Y)))cV+=3;var cW=cL[cw](0);var cX=cM[cw](0);var cY=cP[cw](0);var cZ=cS;var c0=cU[cw](0);let refreshDay,maybeInterstitialThen,noteLevelClear,interstitialEligible,init,rewardedConfigured,saveStats,initInterstitial,storageGet,rewardedStatus,todayKey,beginAd,canOfferStreakMakeup,storageSet,rewardedSupported,isBusy,hasWx,interstitialSupported,loadStats,showRewarded,endAd,initRewarded;for(let a of cW){if(-1==a){}else if(0==a){maybeInterstitialThen=function(a,b){var c=cG,d=cJ,e=c[2];let f,g,h;for(let c of cX){if(-1==c){}else if(0==c){if(!interstitialEligible(a)){b();return}continue}if(1==c){f=function(){j=true;clearsSinceInterstitial=0};continue}else if(2==c){h=function(a){var b=cG;if(j||k)return;k=true;dbg[b[2][1]](b[22][0],a&&a[b[5][1]],a&&a[b[4][0]]);interstitialDone=null;endAd();g()};continue}else if(3==c){g=function(){if(i)return;i=true;b()};continue}}var i=false;for(let a of cN){if(-1==a){}if(0==a){beginAd(c[10][1]);continue}else if(1==a){pending=true;continue}else if(2==a){interstitialDone=g;continue}else if(3==a){continue}}var j=false,k=false;let l=0,m=cO;w0_i:while(l<4){++l;switch(m){case 2:setTimeout(function(){h(function(){var a=cG,eN=a[4][0];let b;b={[eN]:0};b[eN]=a[5][2];return b}[cG[3][0]]())},d[11]);m=3;break;case 0:;m=2;break;case 1:;m=0;break;case 3:try{interstitial[e[2]]()[e[0]](f)[c[3][3]](function(a){var b=cG,c=cJ,d=b[2][0];var e;e=a&&a[b[5][1]];if(e===c[12]||e===c[13]||e===c[14]){h(a);return}interstitial[b[2][3]]()[d](function(){var a=cG;if(k)return Promise[a[4][3]](function(){var a=cG,eS=a[4][0];let b;b={[eS]:0};b[eS]=a[2][4];return b}[a[3][0]]());return interstitial[a[2][2]]()})[d](f)[b[3][3]](h)})}catch(a){h(a)};m=1;break;default:break}}};continue}else if(1==a){initInterstitial=function(){var a=cG,b=a[5];if(!interstitialSupported()||interstitial)return;try{interstitial=wx[a[16][1]](function(){var a=cG,eW=a[6][0];let b;b={[eW]:0};b[eW]=CONFIG[a[19][0]];return b}[a[3][0]]())}catch(a){interstitial=null;return}if(!interstitial)return;interstitial[a[4][4]](function(){interstitialLoaded=true});interstitial[b[3]](function(a){var b=cG;interstitialLoaded=false;dbg[b[2][1]](b[22][1],a&&a[b[5][1]],a&&a[b[4][0]])});interstitial[b[4]](function(){var a;interstitialLoaded=false;a=interstitialDone;interstitialDone=null;endAd();if(a)a()})};continue}else if(2==a){rewardedStatus=function(){var a=cG,b=a[1],c=a[3][0],d=a[14][0];var e,f;if(!rewardedSupported()||!rewarded)return function(){var a=cG,eZ=a[0][0],e0=a[4][1],e1=a[7][0];let b;b={[eZ]:0,[e0]:0,[e1]:0};b[eZ]=false;b[e0]=a[9][0];b[e1]=0;return b}[c]();refreshDay();f=CONFIG[d]>0;e=f?Math[b[2]](0,CONFIG[d]-stats[a[11][0]]):Infinity;if(e<=0)return function(){var a=cG,e7=a[0][0],e8=a[4][1],e9=a[7][0];let b;b={[e7]:0,[e8]:0,[e9]:0};b[e7]=false;b[e8]=a[7][2];b[e9]=0;return b}[c]();if(rewardedErrorAt&&Date[b[1]]()-rewardedErrorAt<cJ[15])return function(){var a=cG,fb=a[0][0],fc=a[4][1],fd=a[7][0];let b;b={[fb]:0,[fc]:0,[fd]:0};b[fb]=false;b[fc]=a[5][5];b[fd]=e;return b}[c]();return function(){var a=cG,ff=a[0][0],fg=a[4][1],fh=a[7][0];let b;b={[ff]:0,[fg]:0,[fh]:0};b[ff]=true;b[fg]=null;b[fh]=e;return b}[c]()};continue}else if(3==a){saveStats=function(){storageSet(STATS_KEY,stats)};continue}else if(4==a){storageGet=function(a){var b=cG,c=b[12][0];try{if(typeof wx!==b[7][1]&&wx[c]){var d;d=wx[c](a);if(d===""||d==null)return null;if(typeof d===b[4][5]){try{return JSON[b[3][4]](d)}catch(a){return null}}return d}}catch(a){}return null};continue}else if(5==a){interstitialSupported=function(){var a=cG;return!!(CONFIG[a[15][1]]&&CONFIG[a[19][0]]&&hasWx()&&typeof wx[a[16][1]]===a[6][3])};continue}else if(6==a){canOfferStreakMakeup=function(){if(CONFIG[cG[16][0]]!==true)return false;return rewardedSupported()};continue}else if(7==a){interstitialEligible=function(a){var b=cG,c=b[21];var d;if(!interstitialSupported()||!interstitial)return false;if(showing||pending)return false;if(CONFIG[b[23][0]]&&stats[b[6][1]]<=1)return false;d=Date[b[1][1]]();if(d-launchAt<CONFIG[b[24][0]])return false;if(lastAdCloseAt&&d-lastAdCloseAt<CONFIG[b[20][0]])return false;if(clearsSinceInterstitial<CONFIG[c[0]])return false;if(a!=null&&a<CONFIG[c[1]])return false;return true};continue}if(8==a){initRewarded=function(){var a=cG,b=a[5];if(!rewardedSupported()||rewarded)return;try{rewarded=wx[a[17][0]](function(){var a=cG,fq=a[6][0],fr=a[20][1];let b;b={[fq]:0,[fr]:0};b[fq]=CONFIG[a[15][0]];b[fr]=true;return b}[a[3][0]]())}catch(a){rewarded=null;return}if(!rewarded)return;rewarded[a[4][4]](function(){rewardedLoaded=true;rewardedErrorAt=0});rewarded[b[3]](function(a){var b=cG;rewardedLoaded=false;rewardedErrorAt=Date[b[1][1]]();dbg[b[2][1]](b[18][0],a&&a[b[5][1]],a&&a[b[4][0]])});rewarded[b[4]](function(a){var b=cG,c=b[6][4],d=b[8][0];var e,f;e=rewardCb;rewardCb=null;rewardedLoaded=false;f=a&&a[b[5][6]]||a===undefined;endAd();if(!e)return;if(f){refreshDay();stats[b[11][0]]+=1;saveStats();if(e[c])e[c]()}else if(e[d]){e[d]()}})};continue}else if(9==a){endAd=function(){var a=cG,b=a[3][1];var c;c=showing;showing=null;pending=false;lastAdCloseAt=Date[a[1][1]]();if(hooks[b]){try{hooks[b](c)}catch(a){}}};continue}else if(10==a){hasWx=function(){return typeof wx!==cG[7][1]&&wx};continue}else if(co==a){refreshDay=function(){var a=cG,b=a[1][0];var c;c=todayKey();if(stats[b]===c)return;if(typeof stats[b]===a[4][5]&&/^\d{8}$/[a[2][6]](stats[b])&&c<stats[b])return;stats[b]=c;stats[a[11][0]]=0;saveStats()};continue}else if(cp==a){beginAd=function(a){var b=cG,c=b[5][0];showing=a;if(hooks[c]){try{hooks[c](a)}catch(a){}}};continue}else if(cl==a){storageSet=function(a,b){var c=cG,d=c[12][1];try{if(typeof wx!==c[7][1]&&wx[d])wx[d](a,b)}catch(a){}};continue}else if(cu==a){init=function(a){var b=cG,c=b[5][0],d=b[3][1];a=a||{};hooks[c]=a[c]||null;hooks[d]=a[d]||null;if(!stats)loadStats();initRewarded();initInterstitial()};continue}else if(cm==a){todayKey=function(){return logic[cG[6][5]]()};continue}if(ct==a){noteLevelClear=function(){clearsSinceInterstitial+=1};continue}else if(cv==a){isBusy=function(){return!!(showing||pending)};continue}else if(ck==a){rewardedConfigured=function(){return!!CONFIG[cG[15][0]]};continue}else if(cs==a){showRewarded=function(a){var b=cG,c=cJ,d=b[2],e=b[4][2];var f;let g,h,i,j;for(let c of cY){if(-1==c){}else if(0==c){if(!f[b[0][0]]){if(a&&a[e])a[e](f[b[4][1]]);return false}continue}else if(1==c){h=function(a,b){var c=cG,d=c[4][2];var e;if(n||o||!g())return;o=true;dbg[c[2][1]](c[22][2],a&&a[c[5][1]],a&&a[c[4][0]]);rewardedErrorAt=Date[c[1][1]]();e=rewardCb;if(!b)rewardCb=null;endAd();if(e&&e[d])e[d](c[3][5])};continue}else if(2==c){j=function(a){if(o){if(g()&&!n)rewardCb=null;return}h(a,false)};continue}else if(3==c){i=function(){if(!g()||n)return;n=true;rewardedErrorAt=0;if(o&&!showing)beginAd(cG[6][2])};continue}if(4==c){g=function(){return k===rewardAttempt};continue}if(5==c){if(showing||pending)return false;continue}else if(6==c){f=rewardedStatus();continue}}var k=++rewardAttempt;let l=0,m=cQ;w0_c:while(l<3){++l;switch(m){case 1:rewardCb=a||null;m=2;break;case 2:beginAd(b[6][2]);m=0;break;case 0:pending=true;m=1;break;default:break}}var n=false;var o=false;let p=0,q=cR;w0_e:while(p<7){++p;switch(q){case 6:setTimeout(function(){var a=cG;if(!n&&!o&&g()&&showing===a[6][2])h(function(){var a=cG,fP=a[4][0];let b;b={[fP]:0};b[fP]=a[5][2];return b}[a[3][0]](),true)},c[16]);q=5;break;case 1:;q=4;break;case 4:;q=6;break;case 3:return true;q=0;break;case 5:try{rewarded[d[2]]()[d[0]](i)[b[3][3]](function(){var a=cG,b=a[2][0];rewarded[a[2][3]]()[b](function(){var a=cG;if(o||!g())return Promise[a[4][3]](function(){var a=cG,fU=a[4][0];let b;b={[fU]:0};b[fU]=a[2][4];return b}[a[3][0]]());return rewarded[a[2][2]]()})[b](i)[a[3][3]](j)})}catch(a){j(a)};q=3;break;case 2:;q=1;break;case 0:;q=2;break;default:break}}};continue}if(cq==a){rewardedSupported=function(){var a=cG;return!!(CONFIG[a[15][0]]&&hasWx()&&typeof wx[a[17][0]]===a[6][3])};continue}else if(cn==a){loadStats=function(){var a,b;a=storageGet(STATS_KEY)||{};b=todayKey();stats=function(){var c=cG,fX=c[1][0],fY=c[11][0],fZ=c[6][1];let d;d={[fX]:0,[fY]:0,[fZ]:0};d[fX]=b;d[fY]=logic[c[10][2]](a[fX],b)?a[fY]||0:0;d[fZ]=(a[fZ]||0)+1;return d}[cG[3][0]]();storageSet(STATS_KEY,stats)};continue}}var dbg=require(cz);var logic=require(cA);var CONFIG=function(){var a=cG,b=cJ,c=a[19],d=a[15],e=a[21],f4=d[0],f5=a[19][0],f6=d[1],f7=a[16][0],f8=a[14][0],f9=e[0],ga=a[20][0],gb=a[24][0],gc=a[23][0],gd=e[1];let f={[f4]:0,[f5]:0,[f6]:0,[f7]:0,[f8]:0,[f9]:0,[ga]:0,[gb]:0,[gc]:0,[gd]:0};f[f4]=c[1];f[f5]=c[2];f[f6]=true;f[f7]=true;f[f8]=0;f[f9]=3;f[ga]=b[17];f[gb]=b[18];f[gc]=false;f[gd]=b[19];return f}[cx]();var STATS_KEY=cB;let c1=0,c2=cZ;w0_k:while(c1<4){++c1;switch(c2){case 1:;c2=3;break;case 0:;c2=1;break;case 2:;c2=0;break;case 3:;c2=2;break;default:break}}var launchAt=Date[cy]();var stats=null;var rewarded=null;var rewardedLoaded=false;var rewardedErrorAt=0;var interstitial=null;var interstitialLoaded=false;var showing=null;var pending=false;var lastAdCloseAt=0;var clearsSinceInterstitial=0;var hooks=function(){var a=cG,gf=a[5][0],gg=a[3][1];let b={[gf]:0,[gg]:0};b[gf]=null;b[gg]=null;return b}[cx]();var rewardCb=null;var rewardAttempt=0;let c3=0,c4=cT;w0_m:while(c3<co){++c3;switch(c4){case 2:;c4=6;break;case 3:;c4=2;break;case 1:;c4=8;break;case 7:;c4=1;break;case 9:;c4=7;break;case 6:;c4=0;break;case 8:;c4=5;break;case 10:;c4=4;break;case 4:;c4=9;break;case 0:;c4=10;break;case 5:;c4=3;break;default:break}}var interstitialDone=null;w0_o:for(let a of c0){switch(a){case 0:;break;case 1:;break;case 2:module[cC]=function(){var a=cG,b=cJ,c=a[4],d=a[12],gk=a[10][0],gl=a[16][2],gm=c[6],gn=d[2],go=c[7],gp=d[3],gq=a[2][5],gr=a[14][1],gs=a[17][1];let e;let f=0,g=cV;w0_q:while(f<b[4]){++f;switch(g){case 8:e[gk]=showRewarded;g=9;break;case 10:e[gl]=canOfferStreakMakeup;g=3;break;case 5:e[gm]=isBusy;g=7;break;case 9:e[gn]=noteLevelClear;g=0;break;case 6:return e;g=4;break;case 3:e[go]=CONFIG;g=2;break;case 1:e[gp]=rewardedStatus;g=8;break;case 4:e={[gl]:0,[go]:0,[gq]:0,[gm]:0,[gr]:0,[gp]:0,[gk]:0,[gn]:0,[gs]:0};g=10;break;case 2:e[gq]=init;g=5;break;case 7:e[gr]=rewardedConfigured;g=1;break;case 0:e[gs]=maybeInterstitialThen;g=6;break;default:break}}}[cx]();break;case 3:;break;case 4:;break;case 5:;break;case 6:;break;case 7:;break;default:break}}//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Mywib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNjoyOTo0MSJ9)
-//# sourceMappingURL=ads.js.map
+/**
+ * 微信小游戏广告封装（激励视频 + 插屏），严格按官方文档：
+ *   - 激励视频 wx.createRewardedVideoAd（基础库 >= 2.0.4，全局单例）
+ *     https://developers.weixin.qq.com/minigame/dev/guide/open-ability/ad/rewarded-video-ad.html
+ *   - 插屏 wx.createInterstitialAd（基础库 >= 2.6.0）
+ *     https://developers.weixin.qq.com/minigame/dev/api/ad/wx.createInterstitialAd.html
+ *     平台频控：启动后一定时间内不展示(2001)、距上次插屏/激励视频间隔不足(2002)、正在播放(2003)
+ *
+ * 体验优先原则：
+ *   - 激励视频只由玩家主动点击触发，绝不自动弹出、绝不卡关。
+ *   - 插屏极度克制，只在「点下一关」的过场出现，可用 ENABLE_INTERSTITIAL 一键关闭。
+ *   - 任何失败都静默或一行轻提示，不弹窗。
+ *   - 没有 Banner。
+ */
+
+var dbg = require('./debug.js');
+var logic = require('../core/index.js');
+
+/* ================== 配置（开通流量主后填写） ================== */
+var CONFIG = {
+  // ★ 提示补给阶段总开关（唯一需要改的地方）★
+  //   留空  = 阶段一：提示用完时每天「今日免费领取」1 次，领完显示「今日已领取，明天再来」，不出现任何视频。
+  //   填 ID = 阶段二：每天第 1 次仍免费；之后变成「看视频领 1 次提示」，看完才发，不限次数。
+  // 开通流量主后，在 mp.weixin.qq.com →「流量主 → 广告管理」创建激励视频广告位，把 ID 粘贴到这里：
+  REWARDED_AD_UNIT_ID: 'adunit-a776d8e197dd3505',  // 激励视频广告位 ID（提示补给）
+  INTERSTITIAL_AD_UNIT_ID: 'adunit-cd9005f0997cfb16',  // 插屏广告位 ID（下一关过场）
+
+  ENABLE_INTERSTITIAL: true,    // 插屏总开关：改成 false 即完全不出插屏
+  // 连续打卡「看视频补签」开关：开启后允许自愿看视频补回昨天中断的打卡记录
+  ENABLE_STREAK_MAKEUP: true,
+
+  // 激励视频：0 = 不设自有每日上限（产品决定阶段二不限次数；平台本身仍有频控，失败时只轻提示）
+  REWARDED_DAILY_CAP: 0,
+
+  // 插屏频控（合理平衡手感与曝光收益）
+  INTERSTITIAL_EVERY_CLEARS: 3,            // 每通关 3 关可触发一次（原为5关）
+  INTERSTITIAL_COOLDOWN_MS: 90000,         // 距上次广告 >= 90 秒（原为180秒，平台底线30秒）
+  INTERSTITIAL_MIN_SINCE_LAUNCH_MS: 60000, // 启动后 60 秒内不展示（给玩家留足前两关适应期）
+  INTERSTITIAL_SKIP_FIRST_SESSION: false,  // 首次会话正常按频控触发（挽回首日流失玩家曝光）
+  INTERSTITIAL_MIN_LEVEL_MS: 12000         // 关卡用时 < 12 秒跳过（过滤极速秒关，原为25秒）
+};
+
+var STATS_KEY = 'animal_squares_ads_v1';
+
+function storageGet(key) {
+  try {
+    if (typeof wx !== 'undefined' && wx.getStorageSync) {
+      var v = wx.getStorageSync(key);
+      if (v === '' || v == null) return null;
+      if (typeof v === 'string') { try { return JSON.parse(v); } catch (e) { return null; } }
+      return v;
+    }
+  } catch (e) {}
+  return null;
+}
+
+function storageSet(key, value) {
+  try {
+    if (typeof wx !== 'undefined' && wx.setStorageSync) wx.setStorageSync(key, value);
+  } catch (e) {}
+}
+
+/** 北京时间日历日 YYYYMMDD，与每日挑战 / 提示钱包一致。 */
+function todayKey() {
+  return logic.dailyKey();
+}
+
+function hasWx() { return typeof wx !== 'undefined' && wx; }
+
+var launchAt = Date.now();
+var stats = null;           // { day, rewardedToday, sessions }
+var rewarded = null;        // RewardedVideoAd 单例
+var rewardedLoaded = false;
+var rewardedErrorAt = 0;
+var interstitial = null;    // InterstitialAd（小游戏单页面，创建一次复用）
+var interstitialLoaded = false;
+var showing = null;         // null | 'rewarded' | 'interstitial'
+var pending = false;        // 已点击、正在拉取/准备展示
+var lastAdCloseAt = 0;
+var clearsSinceInterstitial = 0;
+var hooks = { onBegin: null, onEnd: null };
+var rewardCb = null;        // { onReward, onNotEnded, onFail }；超时后仍保留到 onClose
+var rewardAttempt = 0;      // 每次点击 +1，区分迟到的回调属于哪一次
+
+function loadStats() {
+  var raw = storageGet(STATS_KEY) || {};
+  var t = todayKey();
+  stats = {
+    day: t,
+    rewardedToday: logic.isSameDayKey(raw.day, t) ? (raw.rewardedToday || 0) : 0,
+    sessions: (raw.sessions || 0) + 1
+  };
+  storageSet(STATS_KEY, stats);
+}
+
+function saveStats() { storageSet(STATS_KEY, stats); }
+
+function refreshDay() {
+  var t = todayKey();
+  if (stats.day === t) return;
+  // Clock set back: keep the higher day so rewardedToday is not reset for a re-grant exploit.
+  if (typeof stats.day === 'string' && /^\d{8}$/.test(stats.day) && t < stats.day) return;
+  stats.day = t; stats.rewardedToday = 0; saveStats();
+}
+
+function beginAd(kind) {
+  showing = kind;
+  if (hooks.onBegin) { try { hooks.onBegin(kind); } catch (e) {} }
+}
+
+function endAd() {
+  var kind = showing;
+  showing = null;
+  pending = false;
+  lastAdCloseAt = Date.now();
+  if (hooks.onEnd) { try { hooks.onEnd(kind); } catch (e) {} }
+}
+
+/* ---------------- 激励视频 ---------------- */
+function rewardedSupported() {
+  return !!(CONFIG.REWARDED_AD_UNIT_ID && hasWx() && typeof wx.createRewardedVideoAd === 'function');
+}
+
+function initRewarded() {
+  if (!rewardedSupported() || rewarded) return;
+  try {
+    rewarded = wx.createRewardedVideoAd({
+      adUnitId: CONFIG.REWARDED_AD_UNIT_ID,
+      // 关闭 1004 兜底分享页：按钮写的是「看视频」，不让玩家意外进入分享流程
+      disableFallbackSharePage: true
+    });
+  } catch (e) {
+    rewarded = null;
+    return;
+  }
+  if (!rewarded) return;
+  rewarded.onLoad(function () { rewardedLoaded = true; rewardedErrorAt = 0; });
+  rewarded.onError(function (err) {
+    rewardedLoaded = false;
+    rewardedErrorAt = Date.now();
+    dbg.warn('[ads] rewarded onError', err && err.errCode, err && err.errMsg);
+  });
+  rewarded.onClose(function (res) {
+    var cb = rewardCb;
+    rewardCb = null;
+    rewardedLoaded = false; // 关闭后组件会自动拉取下一条
+    // 官方：小于 2.1.0 的基础库 res 为 undefined，视为已看完
+    var ended = (res && res.isEnded) || res === undefined;
+    endAd();
+    if (!cb) return;
+    if (ended) {
+      refreshDay();
+      stats.rewardedToday += 1;
+      saveStats();
+      if (cb.onReward) cb.onReward();
+    } else if (cb.onNotEnded) {
+      cb.onNotEnded();
+    }
+  });
+}
+
+/**
+ * 激励视频入口状态，供 UI 置灰/隐藏：
+ *   { ok, reason: 'unsupported'|'daily_cap'|'cooling'|null, remaining }
+ */
+function rewardedStatus() {
+  if (!rewardedSupported() || !rewarded) return { ok: false, reason: 'unsupported', remaining: 0 };
+  refreshDay();
+  var capped = CONFIG.REWARDED_DAILY_CAP > 0;
+  var remaining = capped ? Math.max(0, CONFIG.REWARDED_DAILY_CAP - stats.rewardedToday) : Infinity;
+  if (remaining <= 0) return { ok: false, reason: 'daily_cap', remaining: 0 };
+  // 刚拉取失败（如 1004 暂无合适广告）时短暂置灰，20 秒后允许再试
+  if (rewardedErrorAt && Date.now() - rewardedErrorAt < 20000) return { ok: false, reason: 'cooling', remaining: remaining };
+  return { ok: true, reason: null, remaining: remaining };
+}
+
+/**
+ * 仅由玩家点击调用。cb: { onReward, onNotEnded, onFail }
+ * 超时（10s）只先给失败轻提示并解锁触摸，但奖励回调保留到 onClose：
+ * 若平台随后仍把这条广告展示出来且玩家看完，照样发奖励（onClose 里只发一次）。
+ */
+function showRewarded(cb) {
+  if (showing || pending) return false;
+  var st = rewardedStatus();
+  if (!st.ok) { if (cb && cb.onFail) cb.onFail(st.reason); return false; }
+  var attempt = ++rewardAttempt;
+  pending = true;
+  rewardCb = cb || null;
+  beginAd('rewarded');
+  var shown = false;    // 广告已真正展示
+  var settled = false;  // 已向玩家报告过失败（含超时）
+  function isCurrent() { return attempt === rewardAttempt; }
+  function onShown() {
+    if (!isCurrent() || shown) return;
+    shown = true;
+    rewardedErrorAt = 0;
+    // 超时后广告才迟到展示：重新进入广告态（暂停 BGM、锁触摸），奖励在 onClose 结算
+    if (settled && !showing) beginAd('rewarded');
+  }
+  function reportFail(err, keepCb) {
+    if (shown || settled || !isCurrent()) return;
+    settled = true;
+    dbg.warn('[ads] rewarded show failed', err && err.errCode, err && err.errMsg);
+    rewardedErrorAt = Date.now();
+    var c = rewardCb;
+    if (!keepCb) rewardCb = null;
+    endAd();
+    if (c && c.onFail) c.onFail('error');
+  }
+  function giveUp(err) {
+    // 真正失败：若已因超时报告过，只需丢弃保留的回调
+    if (settled) { if (isCurrent() && !shown) rewardCb = null; return; }
+    reportFail(err, false);
+  }
+  // 兜底：拉取长时间无响应时解锁触摸，避免卡住（保留回调等待可能迟到的展示）
+  setTimeout(function () {
+    if (!shown && !settled && isCurrent() && showing === 'rewarded') reportFail({ errMsg: 'timeout' }, true);
+  }, 10000);
+  try {
+    rewarded.show().then(onShown).catch(function () {
+      // 官方推荐：失败后手动 load 再 show，只重试一次；已超时报告过就不再主动弹出
+      rewarded.load()
+        .then(function () {
+          if (settled || !isCurrent()) return Promise.reject({ errMsg: 'late' });
+          return rewarded.show();
+        })
+        .then(onShown)
+        .catch(giveUp);
+    });
+  } catch (e) { giveUp(e); }
+  return true;
+}
+
+/* ---------------- 插屏 ---------------- */
+function interstitialSupported() {
+  return !!(CONFIG.ENABLE_INTERSTITIAL && CONFIG.INTERSTITIAL_AD_UNIT_ID &&
+    hasWx() && typeof wx.createInterstitialAd === 'function');
+}
+
+function initInterstitial() {
+  if (!interstitialSupported() || interstitial) return;
+  try {
+    interstitial = wx.createInterstitialAd({ adUnitId: CONFIG.INTERSTITIAL_AD_UNIT_ID });
+  } catch (e) {
+    interstitial = null;
+    return;
+  }
+  if (!interstitial) return;
+  interstitial.onLoad(function () { interstitialLoaded = true; });
+  interstitial.onError(function (err) {
+    interstitialLoaded = false;
+    dbg.warn('[ads] interstitial onError', err && err.errCode, err && err.errMsg);
+  });
+  interstitial.onClose(function () {
+    interstitialLoaded = false;
+    var done = interstitialDone;
+    interstitialDone = null;
+    endAd();
+    if (done) done();
+  });
+}
+
+var interstitialDone = null;
+
+/** 每次通关调用一次（只计数，不展示）。 */
+function noteLevelClear() {
+  clearsSinceInterstitial += 1;
+}
+
+/** 是否满足全部插屏频控（levelMs：刚解完这关用了多久）。 */
+function interstitialEligible(levelMs) {
+  if (!interstitialSupported() || !interstitial) return false;
+  if (showing || pending) return false;
+  if (CONFIG.INTERSTITIAL_SKIP_FIRST_SESSION && stats.sessions <= 1) return false;
+  var now = Date.now();
+  if (now - launchAt < CONFIG.INTERSTITIAL_MIN_SINCE_LAUNCH_MS) return false;
+  if (lastAdCloseAt && now - lastAdCloseAt < CONFIG.INTERSTITIAL_COOLDOWN_MS) return false;
+  if (clearsSinceInterstitial < CONFIG.INTERSTITIAL_EVERY_CLEARS) return false;
+  if (levelMs != null && levelMs < CONFIG.INTERSTITIAL_MIN_LEVEL_MS) return false;
+  return true;
+}
+
+/**
+ * 在「去下一关」的过场调用。满足频控则展示插屏，关闭（或失败）后再调用 next；
+ * 不满足则直接 next。任何失败都静默。
+ */
+function maybeInterstitialThen(levelMs, next) {
+  if (!interstitialEligible(levelMs)) { next(); return; }
+  var called = false;
+  function proceed() { if (called) return; called = true; next(); }
+  pending = true;
+  interstitialDone = proceed;
+  beginAd('interstitial');
+  var shown = false, failed = false;
+  function onShown() { shown = true; clearsSinceInterstitial = 0; }
+  function fail(err) {
+    if (shown || failed) return;
+    failed = true;
+    // 2001/2002/2003 为平台频控，静默跳过
+    dbg.warn('[ads] interstitial skipped', err && err.errCode, err && err.errMsg);
+    interstitialDone = null;
+    endAd();
+    proceed();
+  }
+  // 兜底：拉取过慢就不等了，直接进下一关，过场保持顺滑
+  setTimeout(function () { fail({ errMsg: 'timeout' }); }, 3000);
+  try {
+    interstitial.show().then(onShown).catch(function (err) {
+      var code = err && err.errCode;
+      if (code === 2001 || code === 2002 || code === 2003) { fail(err); return; }
+      interstitial.load()
+        .then(function () { if (failed) return Promise.reject({ errMsg: 'late' }); return interstitial.show(); })
+        .then(onShown)
+        .catch(fail);
+    });
+  } catch (e) { fail(e); }
+}
+
+/* ---------------- 公共 ---------------- */
+function init(opts) {
+  opts = opts || {};
+  hooks.onBegin = opts.onBegin || null;
+  hooks.onEnd = opts.onEnd || null;
+  if (!stats) loadStats();
+  initRewarded();       // 提前创建即预加载
+  initInterstitial();
+}
+
+function isBusy() { return !!(showing || pending); }
+
+/** 阶段二？＝ 已填激励视频广告位 ID（见 CONFIG.REWARDED_AD_UNIT_ID）。只看配置，不看本机是否支持。 */
+function rewardedConfigured() { return !!CONFIG.REWARDED_AD_UNIT_ID; }
+
+/**
+ * Reserved: whether a "watch a video to keep yesterday's streak" offer may be shown.
+ * Disabled stub: returns false while CONFIG.ENABLE_STREAK_MAKEUP is false, and no UI calls it yet.
+ * If enabled later it still requires a rewarded unit id; wiring the offer is a separate product decision.
+ */
+function canOfferStreakMakeup() {
+  if (CONFIG.ENABLE_STREAK_MAKEUP !== true) return false;
+  return rewardedSupported();
+}
+
+module.exports = {
+  canOfferStreakMakeup: canOfferStreakMakeup,
+  CONFIG: CONFIG,
+  init: init,
+  isBusy: isBusy,
+  rewardedConfigured: rewardedConfigured,
+  rewardedStatus: rewardedStatus,
+  showRewarded: showRewarded,
+  noteLevelClear: noteLevelClear,
+  maybeInterstitialThen: maybeInterstitialThen
+};

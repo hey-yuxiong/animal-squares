@@ -1,2 +1,168 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=82,p=31,q=94,r=76,s=13,t=28,u=1,v=89,w=71,x=45,y=92,z=94,A=90,B=84,C=35,D=51,E=72,F=89,G=86,H=49,I=17,J=17,K=56,L=34,M=6,N=36,O=72,P=4,Q=47,R=99,S=11,T=22,U=45,V=1,W=36,X=10,Y=48,Z=53,_0=81,_1=11,_2=18,_3=5,_4=30,_5=9,_6=11,_7=17,_8=92,_9=57,ba=79,bb=5,bc=68,bd=75,be=65,bf=99,bg=72,bh=98,bi=84,bj=48,bk=38,bl=44,bm=10,bn=25,bo=56,bp=96,bq=32,br=47,bs=46,bt=71,bu=23,bv=95,bw=84,bx=75,by=43,bz=53,bA=16,bB=34,bC=22,bD=47,bE=30,bF=26;var bG=g(2*a(f(34*bD+17*bi)))>g(a(17*_7+bB*bB)+a(bD*47+bi*84)),bH=25*bn+47*Q+E*72+bo*bo>=E*25+bo*Q+Q*E+25*bo,bI=g(2*a(f(11*99+by*S)))>g(a(11*11+43*by)+a(11*S+99*99)),bJ=c((22+36+30+89)/4)<c(e((a(F)+a(30)+a(22)+a(W))/4)),bK=84*84+22*T+45*U+99*R>=84*U+R*T+45*R+T*bi,bL=g(2*a(f(94*q+89*38)))<=g(a(89*F+q*94)+a(94*94+bk*38)),bM=c((bq+_8+90+72)/4)>=c(e((a(32)+a(90)+a(_8)+a(bg))/4)),bN=g(2*a(f(81*30+10*10)))<=g(a(_0*81+10*bm)+a(10*10+_4*30)),bO=89*F+bo*56+79*ba<F*ba+56*F+ba*bo,bP=g(2*a(f(84*53+84*B)))<=g(a(bw*bw+84*84)+a(B*84+53*Z)),bQ=c((bf+56+47+O)/4)>=c(e((a(bf)+a(47)+a(72)+a(56))/4)),bR=47*br+44*bl+r*76<44*76+76*47+br*44,bS=w*w+11*11+86*G<w*G+_6*71+G*11,bT=g(2*a(f(r*Y+_8*v)))<=g(a(r*r+_8*92)+a(89*89+48*48)),bU=c((F+4+49)/3)<c(e((a(4)+a(89)+a(H))/3)),bV=c((1+30+X)/3)<c(e((a(X)+a(30)+a(V))/3)),bW=g(2*a(f(N*36+86*_1)))>g(a(G*G+36*N)+a(N*36+_1*_1)),bX=g(2*a(f(47*br+34*_9)))<=g(a(br*47+34*34)+a(57*_9+br*br)),bY=be*65+bD*bD+48*Y<65*48+47*65+Y*bD,bZ=c((75+68+84+28)/4)<c(e((a(bi)+a(bx)+a(28)+a(68))/4)),b0=c((x+p+A+13)/4)<c(e((a(A)+a(13)+a(45)+a(p))/4)),b1=c((45+N+1+w)/4)<c(e((a(u)+a(x)+a(71)+a(36))/4)),b2=C*C+22*bC+w*w+A*90<35*A+bC*w+90*bC+71*35,b3=B*84+31*p+bz*bz+bn*bn>=B*53+25*84+p*25+bz*31,b4=p*p+32*32+_2*_2+N*36>=31*32+36*_2+32*N+_2*31,b5=c((86+72+U+bD)/4)<c(e((a(72)+a(86)+a(bD)+a(45))/4)),b6=c((bo+23+p+_4)/4)<c(e((a(30)+a(bo)+a(23)+a(31))/4)),b7=_4*30+5*bb+bl*44>=44*5+_4*44+bb*_4,b8=c((11+72+72)/3)>=c(e((a(E)+a(O)+a(S))/3)),b9=x*45+84*84+17*17<x*84+B*J+17*45,ca=g(2*a(f(47*t+R*6)))>g(a(Q*Q+R*R)+a(28*28+M*M)),cb=bg*bg+V*1+72*72+u*1<72*1+1*1+u*bg+72*O,cc=c((H+47+_0)/3)>=c(e((a(_0)+a(47)+a(49))/3)),cd=g(2*a(f(bA*Y+53*H)))<=g(a(16*bA+Z*Z)+a(49*49+48*48)),ce=c((96+_1+9+bd)/4)<c(e((a(96)+a(9)+a(11)+a(bd))/4)),cf=71*w+p*31+56*K+90*90>=A*31+31*71+71*56+K*90,cg=c((11+bC+96)/3)>=c(e((a(11)+a(bC)+a(96))/3)),ch=D*D+z*94+u*1>=D*94+1*51+94*1,ci=c((9+5+4)/3)>=c(e((a(_5)+a(bb)+a(4))/3)),cj=g(2*a(f(_8*17+w*5)))<=g(a(71*71+92*_8)+a(_3*5+I*I));var ck,cl,cm,cn,co,cp,cq,cs,ct,cu;var cv,cw;var cx=+ch;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cy={h:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cz="";var cA=new Array(22);cz=cy.h("天今sm",2);cA[0]=cz.s(2);cz=cy.h("golyad！天  用我 是这yekniw",3);cA[1]=cz.s(3);cz=cy.h("了开解 morfniamtsetyalpedom",4);cA[2]=cz.s(4);cz=cy.h("etatslebaltilpssunemylppaeltityliadyreuqecils",5);cA[3]=cz.s(5);cz=cy.h("redner 卡打续连已tcejbotArahcgnirtsdevloskaertsneercs",6);cA[4]=cz.s(6);cz=cy.h("享分中信微在请fOxednihcaErofstropxe",7);cA[5]=cz.s(7);cz=cy.h("lrUegamiyeKyliadnoitcnuf",8);cA[6]=cz.s(8);cz=cy.h("tsaoTwohsdenifednu",9);cA[7]=cz.s(9);cz=cy.h("yliaDerahserahSputesyliaDtratsweiVtocsametaDCTUteglebaLyliad",10);cA[8]=cz.s(10);cz=cy.h("htnoMCTUteg？呢你，战挑格方物动的tluseRyliad",11);cA[9]=cz.s(11);cz=cy.h("页首在战挑日今，战挑的 ",12);cA[10]=cz.s(12);cz=cy.h("straPyeKyliad=d&yliad=morfuneMerahSwohs",13);cA[11]=cz.s(13);cz=cy.h("raeYlluFCTUteg",14);cA[12]=cz.s(14);cz=cy.h("yreuQhcnuaLdaeregasseMppAerahs",15);cA[13]=cz.s(15);cz=cy.h("liaf egami erahs～解来你等战挑日今！格方物动玩来nCnoitaruDtamrofsj.xedni/eroc/..",16);cA[14]=cz.s(16);cz=cy.h("ssergorPdraoBevasegasseMppAerahSno",17);cA[15]=cz.s(17);cz=cy.h("liaf uneMerahSwohs",18);cA[16]=cz.s(18);cz=cy.h("egamIerahSyliaDekamcnySsnoitpOretnEteg",19);cA[17]=cz.s(19);cz=cy.h("liaf egasseMppAerahscnySsnoitpOhcnuaLteg",20);cA[18]=cz.s(20);cz=cy.h("yrtnEerahSyliaDeldnah",21);cA[19]=cz.s(21);cz=cy.h("liaf egasseMppAerahSno",22);cA[20]=cz.s(22);cz=cy.h("gpj.tluafed-erahs/erahs/segami",30);cA[21]=cz.s(30);var cB='11,A,e",B,U,Bcu7@';function cC(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cD=cC(cB);if(cx){ck=cD[0];cl=cA[3][0];cm=cA[14][0];cn=cA[21][0];co=cA[5][0];cp="d";cq="?";cs="&";ct="=";cu=" ";cv="m";cw="y"}cx=0;cz=null;cB=null;function cE(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var cF=[3];var cG=[9];var cH=[3];var cI=[0];if(bK)cF=[2,3,5,1,6,0,4];if(cc)cG=[8,2,3,ck,4,9,0,5,1,10,6,7];if(bM)cH=[4,0,3,1,2];if(bQ)cI=[0,5,4,1,2,3];var cJ=cF[cl](0);var cK=cG[cl](0);var cL=cH[cl](0);var cM=cI[cl](0);var DEFAULT_SHARE_IMAGE,logic;logic=require(cm);DEFAULT_SHARE_IMAGE=cn;module[co]=function a(a){var b=cA,c=b[8];let d,e,f,g,h,i,j;for(let a of cJ){if(-1==a){}else if(0==a){j=function(a){var b=cA,c=cD,d=b[2],e=d[0],h=b[3][2],i=b[6][1],j=b[4][0],k=d[1],l=b[1][0];var r,s,t,u,v;w0_b:for(let w of cK){switch(w){case 0:q=r;break;case 1:if(t===s){if(p[e]===h&&p[i]===s&&(p[j]===k||p[j]===l)){return true}if((p[j]===k||p[j]===l)&&p[e]===d[3]&&!p[b[4][2]]){n()}o();return true};break;case 2:if(String(v[d[4]]||"")!==h)return false;break;case 3:t=String(v[cp]||"");break;case 4:r=b[11][1]+t;break;case 5:s=logic[i]();break;case 6:m[b[7][1]](b[1][2]+u+b[10][0],true,c[1]);break;case 7:return true;break;case 8:v=g(a);break;case 9:if(q===r)return false;break;case 10:u=logic[b[8][0]](t);break;case c[0]:if(!f(t))return false;break;default:break}}};continue}else if(1==a){g=function(a){var b=cA,c=b[4],d=b[3];if(!a)return{};if(typeof a===c[3]){var e,f;f={};e=a[c[4]](0)===cq?a[d[0]](1):a;if(!e)return f;e[d[6]](cs)[b[5][1]](function(a){var b=cA,c=b[3][0];var d,e,g;if(!a)return;g=a[b[5][2]](ct);d=g<0?a:a[c](0,g);e=g<0?"":a[c](g+1);try{d=decodeURIComponent(d)}catch(a){}try{e=decodeURIComponent(e)}catch(a){}if(d)f[d]=e});return f}if(typeof a===c[5])return a;return{}};continue}else if(2==a){e=function(a){var b=cA,c=b[1],d=b[2],e=b[3],f=b[14],g=b[1][1],h=b[0][0],i=b[4][1],j=b[6][2];var n,o,p;p=logic[b[6][1]]();o=a&&a[g]?String(a[g]):p;if(!/^\d{8}$/[d[2]](o))o=p;var q;if(a&&a[h]!=null){var r;r=o===p?b[0][1]:cu+(a[e[7]]||logic[b[8][0]](o))+cu;q=c[3]+logic[f[1]](a[h])+d[5]+r+b[9][1];if((a[i]|0)>=2&&o===p){q=b[4][6]+a[i]+c[4]+q}}else{q=f[2]}n=function(){var a=cA,b=a[3],c4=b[3],c5=b[1];let c;c={[c4]:0,[c5]:0};c[c4]=q;c[c5]=a[11][1]+o;return c}[e[4]]();if(a&&a[h]!=null){try{var s;s=m[b[17][1]](a,l());if(s)n[j]=s}catch(a){k(f[3],a)}}if(!n[j])n[j]=DEFAULT_SHARE_IMAGE;return n};continue}if(3==a){d=function(){var a=cA,b=a[7],c=a[13][0];var d;d=p[a[9][0]];if(!d)return;if(typeof wx===b[0]||typeof wx[c]!==a[6][0]){m[b[1]](a[5][3],true);return}try{wx[c](e(d))}catch(b){k(a[18][1],b)}};continue}else if(4==a){i=function(){var a=cA,b=a[18][0],c=a[6][0],d=a[3][1],e=a[17][0];if(typeof wx===a[7][0])return null;try{if(typeof wx[b]===c){var f;f=wx[b]();if(f&&f[d])return f[d]}}catch(a){}try{if(typeof wx[e]===c){var g;g=wx[e]();if(g&&g[d])return g[d]}}catch(a){}return null};continue}if(5==a){h=function(){var a=cA,b=a[11][0],c=a[6][0],d=a[16][0],f=a[15][0];if(typeof wx===a[7][0])return;try{if(typeof wx[b]===c){try{wx[b](function(){var a=cA,dk=a[3][5];let b;b={[dk]:0};b[dk]=[a[13][0]];return b}[a[3][4]]())}catch(a){try{wx[b]({})}catch(a){k(d,a)}}}}catch(a){k(d,a)}if(typeof wx[f]!==c)return;try{wx[f](function(){var a=cA,b=a[9][0];if(p[b]&&p[b][a[0][0]]!=null){return e(p[b])}return e(null)})}catch(b){k(a[20][0],b)}};continue}else if(6==a){f=function(a){var b=cA,c=cD;var d,e;if(!a||!/^\d{8}$/[b[2][2]](String(a)))return false;d=logic[b[11][2]](String(a));if(!d||d[cv]<1||d[cv]>c[2]||d[cp]<1||d[cp]>c[3])return false;e=new Date(d[b[1][5]]*c[4]);return e[b[12][0]]()===d[cw]&&e[b[9][2]]()+1===d[cv]&&e[b[8][1]]()===d[cp]};continue}}var k=a[b[1][6]],l=a[c[2]],m=a[b[4][7]],n=a[b[15][1]],o=a[c[3]],p=a[b[3][8]];for(let a of cL){if(-1==a){}else if(0==a){continue}else if(1==a){continue}else if(2==a){continue}else if(3==a){continue}else if(4==a){continue}}var q=null;for(let e of cM){if(-1==e){}else if(0==e){continue}else if(1==e){a[b[13][1]]=i;continue}if(2==e){a[c[4]]=h;continue}else if(3==e){a[c[5]]=d;continue}else if(4==e){a[b[19][0]]=j;continue}else if(5==e){continue}}};//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Mywib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNjozMDowMSJ9)
-//# sourceMappingURL=share.js.map
+/**
+ * Daily share card + share-entry handling (wx share APIs, launch / show queries).
+ * (Split out of the former js/main.js createGame closure; code unchanged.)
+ */
+var logic = require('../core/index.js');
+// Default share card (500×400, 5:4). Packaged; copied from promo/share/转发图1.jpg.
+var DEFAULT_SHARE_IMAGE = 'images/share/share-default.jpg';
+
+module.exports = function install(G) {
+  var log = G.log, mascotView = G.mascotView, render = G.render,
+      saveBoardProgress = G.saveBoardProgress, startDaily = G.startDaily, state = G.state;
+
+  /**
+   * Shared share-card payload for button share and capsule「转发」.
+   * result: dailyResult-like object → personal clear card; omit → friendly invite.
+   * No share-for-reward — player-initiated only.
+   */
+  function buildDailySharePayload(result) {
+    var today = logic.dailyKey();
+    var key = (result && result.key) ? String(result.key) : today;
+    if (!/^\d{8}$/.test(key)) key = today;
+    var title;
+    if (result && result.ms != null) {
+      var when = (key === today) ? '今天' : (' ' + (result.label || logic.dailyLabel(key)) + ' ');
+      title = '我用 ' + logic.formatDurationCn(result.ms) + ' 解开了' + when + '的动物方格挑战，你呢？';
+      if ((result.streak | 0) >= 2 && key === today) {
+        title = '已连续打卡 ' + result.streak + ' 天！' + title;
+      }
+    } else {
+      title = '来玩动物方格！今日挑战等你来解～';
+    }
+    var payload = { title: title, query: 'from=daily&d=' + key };
+    if (result && result.ms != null) {
+      try {
+        var img = render.makeDailyShareImage(result, mascotView());
+        if (img) payload.imageUrl = img;
+      } catch (e) { log('share image fail', e); }
+    }
+    // Invite share (or clear-card render failed) → fixed packaged 5:4 card, not a screenshot.
+    if (!payload.imageUrl) payload.imageUrl = DEFAULT_SHARE_IMAGE;
+    return payload;
+  }
+
+  /** Player-initiated share only (no share-for-reward, no forced share). */
+  function shareDaily() {
+    var r = state.dailyResult;
+    if (!r) return;
+    if (typeof wx === 'undefined' || typeof wx.shareAppMessage !== 'function') {
+      render.showToast('请在微信中分享', true);
+      return;
+    }
+    try { wx.shareAppMessage(buildDailySharePayload(r)); } catch (e2) { log('shareAppMessage fail', e2); }
+  }
+
+  /** Enable capsule「··· → 转发」and supply title/query (WeChat mini-game). */
+  function setupShare() {
+    if (typeof wx === 'undefined') return;
+    try {
+      if (typeof wx.showShareMenu === 'function') {
+        try {
+          wx.showShareMenu({ menus: ['shareAppMessage'] });
+        } catch (eMenus) {
+          try { wx.showShareMenu({}); } catch (eBare) { log('showShareMenu fail', eBare); }
+        }
+      }
+    } catch (eShow) { log('showShareMenu fail', eShow); }
+    if (typeof wx.onShareAppMessage !== 'function') return;
+    try {
+      wx.onShareAppMessage(function () {
+        // Prefer personal clear card when the player just finished today's daily.
+        if (state.dailyResult && state.dailyResult.ms != null) {
+          return buildDailySharePayload(state.dailyResult);
+        }
+        return buildDailySharePayload(null);
+      });
+    } catch (eOn) { log('onShareAppMessage fail', eOn); }
+  }
+
+  /** Normalize launch/onShow query (object or "a=b&c=d" string) → plain map. */
+  function normalizeQuery(raw) {
+    if (!raw) return {};
+    if (typeof raw === 'string') {
+      var out = {};
+      var s = raw.charAt(0) === '?' ? raw.slice(1) : raw;
+      if (!s) return out;
+      s.split('&').forEach(function (pair) {
+        if (!pair) return;
+        var i = pair.indexOf('=');
+        var k = i < 0 ? pair : pair.slice(0, i);
+        var v = i < 0 ? '' : pair.slice(i + 1);
+        try { k = decodeURIComponent(k); } catch (e1) {}
+        try { v = decodeURIComponent(v); } catch (e2) {}
+        if (k) out[k] = v;
+      });
+      return out;
+    }
+    if (typeof raw === 'object') return raw;
+    return {};
+  }
+
+  function isValidDailyKey(d) {
+    if (!d || !/^\d{8}$/.test(String(d))) return false;
+    var p = logic.dailyKeyParts(String(d));
+    if (!p || p.m < 1 || p.m > 12 || p.d < 1 || p.d > 31) return false;
+    // dailyKeyParts uses Date.UTC which normalizes overflow; reject rolled dates.
+    var t = new Date(p.day * 86400000);
+    return t.getUTCFullYear() === p.y && (t.getUTCMonth() + 1) === p.m && t.getUTCDate() === p.d;
+  }
+
+  var lastHandledShareFp = null;
+
+  /**
+   * Friend opened a share card with from=daily&d=YYYYMMDD.
+   * Today → startDaily(); past/future → friendly toast, no old board.
+   * Dedupes the same query within a session so cold-start + onShow don't double-jump.
+   */
+  function handleDailyShareEntry(rawQuery) {
+    var q = normalizeQuery(rawQuery);
+    if (String(q.from || '') !== 'daily') return false;
+    var d = String(q.d || '');
+    if (!isValidDailyKey(d)) return false;
+    var fp = 'from=daily&d=' + d;
+    if (lastHandledShareFp === fp) return false;
+    lastHandledShareFp = fp;
+
+    var today = logic.dailyKey();
+    if (d === today) {
+      // Don't yank the player if they're already on today's daily play/win.
+      if (state.mode === 'daily' && state.dailyKey === today &&
+          (state.screen === 'play' || state.screen === 'win')) {
+        return true;
+      }
+      // Preserve in-progress main-line board before switching.
+      if ((state.screen === 'play' || state.screen === 'win') && state.mode === 'main' && !state.solved) {
+        saveBoardProgress();
+      }
+      startDaily();
+      return true;
+    }
+
+    // Past (or unexpected future) share — don't open that day's board (streak semantics).
+    var label = logic.dailyLabel(d);
+    render.showToast('这是 ' + label + ' 的挑战，今日挑战在首页', true, 2800);
+    return true;
+  }
+
+  function readLaunchQuery() {
+    if (typeof wx === 'undefined') return null;
+    try {
+      if (typeof wx.getLaunchOptionsSync === 'function') {
+        var lo = wx.getLaunchOptionsSync();
+        if (lo && lo.query) return lo.query;
+      }
+    } catch (e1) {}
+    try {
+      if (typeof wx.getEnterOptionsSync === 'function') {
+        var eo = wx.getEnterOptionsSync();
+        if (eo && eo.query) return eo.query;
+      }
+    } catch (e2) {}
+    return null;
+  }
+
+  G.handleDailyShareEntry = handleDailyShareEntry;
+  G.readLaunchQuery = readLaunchQuery;
+  G.setupShare = setupShare;
+  G.shareDaily = shareDaily;
+};

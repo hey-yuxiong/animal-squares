@@ -1,2 +1,65 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=13,p=65,q=17,r=63,s=34,t=83,u=67,v=53,w=24,x=9,y=96,z=13,A=98,B=91,C=14,D=95,E=60,F=78,G=55,H=89,I=76,J=60,K=67,L=86,M=47,N=26,O=96,P=12,Q=46,R=67,S=12,T=52,U=17,V=14,W=17,X=3,Y=48,Z=84,_0=1,_1=83,_2=7,_3=45,_4=8,_5=4,_6=77,_7=31,_8=46,_9=49,ba=13,bb=48,bc=28,bd=81,be=19,bf=52,bg=55,bh=6,bi=64,bj=98,bk=77,bl=56,bm=29,bn=54,bo=72,bp=97,bq=23,br=15,bs=2,bt=66,bu=74,bv=81,bw=68,bx=69,by=59,bz=31,bA=22,bB=75,bC=84,bD=44,bE=49,bF=2;var bG=o*o+v*53+48*bb+br*br>=48*53+o*48+br*o+v*br,bH=g(2*a(f(be*be+X*o)))>g(a(be*19+3*X)+a(be*be+o*o)),bI=g(2*a(f(12*98+_5*br)))<=g(a(S*12+4*4)+a(98*A+15*br)),bJ=bE*bE+V*14+68*68>=68*14+49*68+14*bE,bK=g(2*a(f(12*bj+bm*bm)))<=g(a(S*S+29*bm)+a(bj*bj+bm*29)),bL=g(2*a(f(67*bd+76*17)))<=g(a(76*I+67*67)+a(81*81+U*17)),bM=c((83+45+_2)/3)<c(e((a(7)+a(_3)+a(83))/3)),bN=c((23+53+97+u)/4)>=c(e((a(53)+a(23)+a(67)+a(97))/4)),bO=g(2*a(f(C*ba+13*13)))>g(a(14*14+13*o)+a(13*13+13*o)),bP=g(2*a(f(bD*_8+Y*bn)))>g(a(bD*bD+Y*48)+a(46*_8+bn*bn)),bQ=24*24+48*bb+_1*_1+bi*64>=_1*64+48*24+w*_1+64*48,bR=bv*81+be*be+77*bk>=19*77+bk*81+bv*19,bS=c((bD+S+s+_8)/4)<c(e((a(46)+a(S)+a(bD)+a(34))/4)),bT=c((bw+55+3+19)/4)>=c(e((a(19)+a(55)+a(68)+a(3))/4)),bU=g(2*a(f(47*V+59*13)))>g(a(M*M+59*by)+a(14*14+o*13)),bV=o*o+28*28+bg*55+_4*8>=28*55+o*8+55*13+8*bc,bW=c((3+19+_1)/3)>=c(e((a(19)+a(83)+a(X))/3)),bX=g(2*a(f(48*bt+u*_0)))>g(a(Y*48+67*u)+a(_0*_0+66*bt)),bY=g(2*a(f(81*81+br*bf)))<=g(a(br*br+bd*81)+a(81*bd+52*bf)),bZ=56*56+60*60+96*96>=bl*60+y*56+60*y,b0=13*13+60*J+_1*_1>=o*J+_1*13+J*_1,b1=c((bE+83+14)/3)<c(e((a(bE)+a(_1)+a(14))/3)),b2=g(2*a(f(74*_5+63*bq)))<=g(a(74*bu+r*r)+a(23*bq+_5*4)),b3=c((53+64+22)/3)>=c(e((a(22)+a(64)+a(53))/3)),b4=be*be+O*96+bq*23+17*17>=96*bq+W*O+bq*be+be*W,b5=g(2*a(f(64*q+L*2)))<=g(a(64*bi+86*86)+a(bs*bs+q*q)),b6=bp*bp+_4*_4+52*T<97*_4+8*T+T*97,b7=g(2*a(f(52*52+13*53)))>g(a(52*52+13*13)+a(v*v+52*52)),b8=bE*bE+66*66+3*X<49*bt+3*49+bt*3,b9=g(2*a(f(Q*13+22*65)))<=g(a(Q*46+bA*22)+a(p*65+z*13)),ca=g(2*a(f(bb*60+bg*55)))>g(a(55*55+48*48)+a(60*60+55*bg)),cb=49*49+M*47+14*14<M*14+14*bE+49*M,cc=81*81+12*P+46*Q+N*N>=N*46+81*P+Q*81+12*26,cd=g(2*a(f(bd*bB+81*bf)))>g(a(bd*bd+81*bv)+a(52*52+bB*bB)),ce=g(2*a(f(28*w+L*98)))>g(a(bc*bc+L*86)+a(24*w+98*98)),cf=c((19+bs+w)/3)<c(e((a(w)+a(2)+a(19))/3)),cg=2*bF+45*45+bd*bd+bA*bA<22*bd+2*22+81*45+_3*bF,ch=g(2*a(f(S*bE+_8*_8)))>g(a(12*S+46*_8)+a(_8*_8+49*bE)),ci=c((_5+bd+_9+Q)/4)<c(e((a(Q)+a(49)+a(_5)+a(81))/4)),cj=g(2*a(f(17*17+bt*29)))>g(a(66*66+17*U)+a(U*17+29*bm));var ck;var cl=+!b1;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cm={e:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cn="";var co=new Array(16);cn=cm.e("xam",3);co[0]=cn.s(3);cn=cm.e("tnihniamedomgard",4);co[1]=cn.s(4);cn=cm.e("etatsyliadegdun_tnihlevelytpmeremitstatsladom",5);co[2]=cn.s(5);cn=cm.e("puemitlaminakcolnu_yliad_egdunTsserpdItxendevlosdecalpyalperneercstellaw",6);co[3]=cn.s(6);cn=cm.e("niwylop_puemittnairav_lamina_kcolnu_ortnidycavirppaTylopdIsserpdetratsateMniwyrotsihdehcaerderaelcstropxeemoclew",7);co[4]=cn.s(7);cn=cm.e("_niwylopllacllor_tnairav_ycavirpsgnittesyeKyliadyarTylop",8);co[5]=cn.s(8);cn=cm.e("ediugylop_llacllor_sgnittesxednIylop",9);co[6]=cn.s(9);cn=cm.e("_ediugyloportniyliadstniHyliadsMccAyliadnoitisnarttiHgnidnepesahPsserpkaertSliafnruteRyalpemaNkcolnu",10);co[7]=cn.s(10);cn=cm.e("tluseRyliadsMleveLtsalxednIelzzupkaertSyliadeluRtnairav",11);co[8]=cn.s(11);cn=cm.e("XIFERP_LADOMsMkcolCyliaddetceleSylop",12);co[9]=cn.s(12);cn=cm.e("tAemuseRyliadpetSediuGylopnoitcAgnidnepedoMteehStnih",13);co[10]=cn.s(13);cn=cm.e("dniKortnIyliadtAdetratSlevelgnidnePtnairav",14);co[11]=cn.s(14);cn=cm.e("gnidnePllacllor",15);co[12]=cn.s(15);cn=cm.e("elzzuPsihTdegdunnruteRnoitcelloc",16);co[13]=cn.s(16);cn=cm.e("elzzuPsihTtniHdesu",18);co[14]=cn.s(18);cn=cm.e("eunitnoCretfAkcolnu",19);co[15]=cn.s(19);var cp="undefined,";function cq(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cs=cq(cp);if(cl){ck=co[4][1]}cl=0;cn=null;cp=null;module[ck]=function a(a){var b=co,c=b[3],d=b[4],e=b[2],f=b[11],g=b[8],h=b[7],i=b[13],j=b[10],k=b[1],l=b[6],m=b[5],n=b[9],o=b[4][0];var p=a[c[0]];var q={[c[1]]:o,[e[0]]:null,[c[2]]:false,[e[1]]:null,[e[2]]:null,[f[0]]:null,[g[0]]:null,[b[12][0]]:false,[h[0]]:null,[i[0]]:o,[h[1]]:o,[g[1]]:0,[j[0]]:e[3],[g[2]]:Math[b[0][0]](p[d[2]]||0,p[d[3]]||0),[e[4]]:null,[c[3]]:[],[d[4]]:[],[k[0]]:null,[c[4]]:false,[c[5]]:1,[h[2]]:0,[i[1]]:false,[b[14][0]]:false,[d[5]]:null,[b[15][0]]:false,[d[6]]:false,[f[1]]:0,[g[3]]:null,[d[7]]:null,[h[3]]:null,[c[6]]:0,[h[4]]:null,[j[1]]:null,[h[5]]:null,[k[1]]:k[2],[l[0]]:0,[m[0]]:[],[n[0]]:null,[d[8]]:null,[j[2]]:0,[m[1]]:null,[h[6]]:0,[j[3]]:0,[h[7]]:0,[n[1]]:0,[g[4]]:null,[f[2]]:null};var r={[k[3]]:e[5],[e[6]]:c[7],[m[2]]:l[1],[d[9]]:m[3],[e[7]]:c[8],[h[8]]:d[10],[c[9]]:d[11],[c[10]]:d[12],[d[13]]:m[4],[m[5]]:l[2],[c[11]]:d[14],[d[15]]:m[6],[l[3]]:h[9]};a[n[2]]=r;a[e[8]]=q};//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Miwib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNjoyOTo0OCJ9)
-//# sourceMappingURL=state.js.map
+/**
+ * Live game state object shared by every scene + the modal hit-id prefixes.
+ * (Split out of the former js/main.js createGame closure; code unchanged.)
+ */
+
+module.exports = function install(G) {
+  var wallet = G.wallet;
+
+  var state = {
+    screen: 'welcome', // welcome | play | win | finale | collection | levels
+    modal: null, // hint | nudge | settings | privacy | daily | unlock | variant | rollcall | timeup
+    replay: false,         // 选关重玩: stars only, never touches progress / wallet / ads
+    stats: null,           // { mistakes, combo, maxCombo, activeMs, relaxed } (main line)
+    timer: null,           // 限时关 { limitMs, leftMs, relaxed, fired }
+    variantPending: null,  // rule whose intro / pill still has to show
+    variantRule: null,     // rule of the open 'variant' card
+    rollcallPending: false, // 点名任务 intro still has to show (first task level only)
+    unlockName: null,      // animal shown in the unlock card
+    collectionReturn: 'welcome',
+    playReturn: 'welcome', // where the play-screen home button goes: welcome | levels
+    dailyStreak: 0,
+    hintSheetMode: 'empty', // empty（提示用完）| info（首页查看）
+    puzzleIndex: Math.max(wallet.cleared || 0, wallet.reached || 0),
+    level: null,
+    placed: [],
+    history: [],
+    drag: null,
+    solved: false,
+    nextId: 1,
+    failStreak: 0,
+    nudgedThisPuzzle: false,
+    usedHintThisPuzzle: false,
+    winMeta: null,
+    unlockAfterContinue: false,
+    started: false,
+    levelStartedAt: 0,
+    lastLevelMs: null,
+    // UI polish
+    pressId: null,
+    pressPhase: null, // down | bounce | null
+    pressT: 0,
+    pendingHit: null,
+    pendingAction: null,
+    transition: null,
+    // 每日挑战
+    mode: 'main', // main | daily | poly
+    polyIndex: 0,
+    polyTray: [],
+    polySelected: null,
+    polyTap: null,
+    polyGuideStep: 0,
+    dailyKey: null,
+    dailyAccMs: 0,       // elapsed play time banked before the current run
+    dailyResumeAt: 0,    // Date.now() when the clock last resumed (0 = paused)
+    dailyHints: 0,
+    dailyClockMs: 0,     // per-frame snapshot for the level tag
+    dailyResult: null,   // { key, ms, hints, streak, best, label, size, diff }
+    dailyIntroKind: null // howto | ready | resume — set while modal === 'dailyintro'
+  };
+
+  var MODAL_PREFIX = { hint: 'hint_', nudge: 'nudge_', settings: 'settings_', privacy: 'privacy_', daily: 'daily_', dailyintro: 'dintro_', unlock: 'unlock_', animal: 'animal_', variant: 'variant_', rollcall: 'rollcall_', timeup: 'timeup_', polywin: 'polywin_', polyguide: 'polyguide_' };
+
+  G.MODAL_PREFIX = MODAL_PREFIX;
+  G.state = state;
+};

@@ -1,2 +1,126 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=29,p=76,q=19,r=93,s=43,t=79,u=46,v=35,w=34,x=63,y=47,z=49,B=26,C=6,D=24,E=73,F=83,G=33,H=14,I=60,J=81,K=98,L=77,M=34,N=7,O=68,P=88,Q=79,R=43,S=56,T=18,U=20,V=17,W=85,X=56,Y=28,Z=24,_0=21,_1=78,_2=58,_3=44,_4=33,_5=41,_6=60,_7=5,_8=38,_9=34,ba=36,bb=22,bc=86,bd=26,be=77,bf=99,bg=67,bh=71,bi=79,bj=18,bk=88,bl=98,bm=8,bn=95,bo=9,bp=35,bq=30,br=29,bs=94,bt=22,bu=39,bv=20,bw=82,bx=27,by=31,bz=8,bA=27,bB=82,bC=74,bD=41,bE=88,bF=83,bG=13;var bH=c((88+21+W)/3)>=c(e((a(bk)+a(85)+a(21))/3)),bI=c((39+V+bG+82)/4)<c(e((a(39)+a(bw)+a(13)+a(V))/4)),bJ=83*83+58*58+30*30+33*G<83*bq+58*83+bq*33+33*58,bK=c((x+bd+H)/3)>=c(e((a(14)+a(x)+a(bd))/3)),bL=g(2*a(f(H*8+63*bb)))<=g(a(x*x+14*H)+a(22*bb+8*bm)),bM=U*20+22*bb+71*bh+bs*94<94*22+20*bs+bh*20+22*bh,bN=be*be+94*94+bq*30+B*26<B*94+be*26+94*30+bq*77,bO=98*K+t*t+ba*ba<79*ba+36*K+K*79,bP=43*43+17*17+28*Y+71*bh<28*43+V*28+bh*17+s*71,bQ=r*r+by*by+18*T>=r*31+31*18+T*93,bR=g(2*a(f(56*o+u*u)))<=g(a(56*56+u*46)+a(29*o+46*u)),bS=g(2*a(f(33*18+44*bv)))>g(a(_3*_3+G*33)+a(18*18+20*20)),bT=g(2*a(f(bt*T+43*o)))<=g(a(bt*22+s*s)+a(T*T+o*29)),bU=T*18+78*78+K*K>=98*_1+78*T+18*K,bV=g(2*a(f(35*82+bG*8)))>g(a(13*bG+v*35)+a(82*bw+8*bz)),bW=c((95+br+bd+bs)/4)>=c(e((a(bs)+a(26)+a(br)+a(bn))/4)),bX=g(2*a(f(F*98+74*_4)))>g(a(F*83+74*74)+a(_4*_4+98*bl)),bY=g(2*a(f(bm*bn+71*71)))>g(a(71*bh+8*bm)+a(bh*bh+bn*95)),bZ=w*w+94*bs+79*79+39*39>=bs*w+w*79+39*94+Q*39,b0=85*W+93*r+O*68>=O*r+85*O+r*85,b1=g(2*a(f(36*ba+17*30)))<=g(a(17*17+ba*ba)+a(bq*bq+ba*36)),b2=bB*bB+bb*bb+41*41+T*T>=82*22+18*_5+bb*18+41*bB,b3=g(2*a(f(74*bz+95*81)))>g(a(95*95+bC*74)+a(bz*bz+J*J)),b4=c((94+74+20+_2)/4)>=c(e((a(74)+a(_2)+a(20)+a(bs))/4)),b5=w*34+U*U+I*60+79*Q>=w*79+79*U+I*w+20*I,b6=7*7+bl*98+41*41+x*x<63*41+bl*7+N*x+_5*98,b7=g(2*a(f(86*18+88*bb)))<=g(a(bc*bc+88*bE)+a(18*18+bb*bb)),b8=c((76+bF+35+I)/4)>=c(e((a(76)+a(35)+a(60)+a(83))/4)),b9=c((_6+bv+bz)/3)<c(e((a(bz)+a(60)+a(20))/3)),ca=g(2*a(f(88*bE+K*r)))<=g(a(bE*bE+98*K)+a(r*r+bE*88)),cb=43*R+bD*bD+bx*27+77*L>=43*L+bD*43+77*bx+27*41,cc=bA*bA+83*bF+21*21+26*B>=26*_0+_0*bF+27*26+bF*27,cd=98*98+bc*86+79*79<79*98+bc*bi+K*bc,ce=86*86+_6*60+73*73+27*27<bc*bx+73*60+60*bc+27*73,cf=26*B+R*R+u*46<43*u+u*B+B*R,cg=c((X+bi+24+82)/4)<c(e((a(79)+a(24)+a(X)+a(82))/4)),ch=c((79+78+41)/3)>=c(e((a(_1)+a(bi)+a(41))/3)),ci=c((bF+bk+bf)/3)<c(e((a(88)+a(99)+a(bF))/3)),cj=g(2*a(f(w*V+43*88)))>g(a(34*w+R*R)+a(V*17+bE*88)),ck=c((H+v+43)/3)<c(e((a(H)+a(R)+a(35))/3));var cl,cm,A,cn,co,cp,cq,cs,ct,cV;var cu=+bZ,cv=+bZ,cw=+bZ;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cx={l:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cy="";var cz=new Array(13);cy=cx.l("师大难困难较等中单简松轻",2);cz[0]=cy.s(2);cy=cx.l(" → nimxam",3);cz[1]=cy.s(3);cy=cx.l("ezisstpoffidweksslocswor",4);cz[2]=cy.s(4);cy=cx.l("dnuorlebalecilsylppatrats",5);cz[3]=cy.s(5);cy=cx.l("htgnel",6);cz[4]=cy.s(6);cy=cx.l("stropxeaerAnimaerAxam",7);cz[5]=cy.s(7);cy=cx.l("rehtaerbhtpeDxam",8);cz[6]=cy.s(8);cy=cx.l("lebaLffiderahSpeek",9);cz[7]=cy.s(9);cy=cx.l("SREIT_EZISroFstpOnegecnahCpots",10);cz[8]=cy.s(10);cy=cx.l("xednIroFreit",12);cz[9]=cy.s(12);cy=cx.l("xednIrehtaerBsieulaVytluciffid",15);cz[10]=cy.s(15);cy=cx.l("SLEVEL_GNIDRAOBNOytluciffiDretpahc",17);cz[11]=cy.s(17);cy=cx.l("waReulaVytluciffidxednIroFytluciffid",18);cz[12]=cy.s(18);var cA="11,A,1,B,H,R,D,d,m,E,v";function cB(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cC=cB(cA);if(cu){cl=cC[0];cm=cz[3][2];A="d";cn=cz[3][4];co=cC[2];cp=cz[3][1];cq="×";cs=cC[9];ct=cz[5][2];cV=""}cu=0;cy=null;cA=null;function cD(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var cE=[2];var cF=0;var cG=0;var cH=[9];if(b2)cE=[6,3,1,8,4,5,2,0,7];if(bU)cF=2;if(g(2*a(f(H*br+v*y)))<=g(a(H*H+v*v)+a(y*y+br*br)))cG=1;if(c((bA+bp+H+bq)/4)>=c(e((a(bp)+a(bq)+a(bA)+a(H))/4)))cH=[3,8,6,5,7,4,9,1,10,0,2,cl];var cI=cE[cm](0);var cJ=cF;var cK=cG;var cL=cH[cm](0);let genOptsFor,tierForIndex,difficultyValue,diffLabel,difficultyForIndex,isBreatherIndex,chapterDifficulty,difficultyValueRaw,clamp01;w0_b:for(let a of cI){switch(a){case 0:genOptsFor=function(a,b,c,d){var e;e=a*b;return function(){var a=cz,b=cC,f=a[5],dk=f[1],dl=f[0],dm=a[6][0],dn=a[8][0],dp=a[2][2],dq=a[7][0];let g;g={[dk]:0,[dl]:0,[dm]:0,[dn]:0,[dp]:0,[dq]:0,[A]:0};g[dk]=2;g[dl]=c+Math[a[3][4]](d*(e>=b[1]?4:2));g[dm]=b[2];g[dn]=.34+.14*d;g[dp]=.08+.3*d;g[dq]=.15-.08*d;g[A]=d;return g}[cz[3][1]]()};break;case 1:isBreatherIndex=function(a){return a>=ONBOARDING_LEVELS&&(a+1)%BREATHER_EVERY===0};break;case 2:difficultyForIndex=function(a){var b=cz;var c,d,e;a=Math[b[1][0]](0,a|0);c=SIZE_TIERS[tierForIndex(a)];d=difficultyValue(a);e=isBreatherIndex(a);return function(){var a=cz,b=a[2],du=b[0],dv=b[1],dw=b[3],dx=b[4],dy=a[6][1];let f;f={[du]:0,[dv]:0,[dw]:0,[dx]:0,[A]:0,[dy]:0};f[du]=c[du];f[dv]=c[dv];f[dw]=diffLabel(d,e);f[dx]=genOptsFor(c[du],c[dv],c[a[5][0]],d);f[A]=d;f[dy]=e;return f}[b[3][1]]()};break;case 3:tierForIndex=function(a){var b=cz;var c;c=0;for(var d=0;d<SIZE_TIERS[b[4][0]];d++)if(a>=SIZE_TIERS[d][b[3][0]])c=d;return c};break;case 4:difficultyValue=function(a){var b=cz,c=b[1][1];var d,e;a=Math[b[1][0]](0,a|0);if(a<ONBOARDING_LEVELS)return difficultyValueRaw(a);if(_diffMemo[a]!=null)return _diffMemo[a];d=null;for(var f=a-1;f>=ONBOARDING_LEVELS-1;f--)if(!isBreatherIndex(f)){d=f;break}e=difficultyValueRaw(a);if(isBreatherIndex(a)){e=Math[c](e,DIFF_CAP-.26)}else{if(d!=null)e=Math[c](e,difficultyValue(d)+DIFF_STEP_MAX);e=Math[c](e,DIFF_CAP)}_diffMemo[a]=e;return e};break;case 5:diffLabel=function(a,b){var c=cz,d=c[0];if(b)return d[0];if(a<.2)return d[1];if(a<.42)return d[2];if(a<.65)return d[3];if(a<.88)return d[4];return d[5]};break;case 6:clamp01=function(a){return a<0?0:a>1?1:a};break;case 7:chapterDifficulty=function(a,b){var c=cz,d=c[1],e=c[2],f=e[1],g=e[0];var h,i,j,k;k=difficultyForIndex(a),i=difficultyForIndex(a+b-1);h=k[f]+cq+k[g];if(i[g]!==k[g]||i[f]!==k[f])h+=d[2]+i[f]+cq+i[g];j=0;for(var l=a;l<a+b;l++)j=Math[d[0]](j,difficultyValue(l));return function(){var a=cz,dK=a[2][5],dL=a[3][3];let b;b={[dK]:0,[dL]:0};b[dK]=h;b[dL]=diffLabel(j,false);return b}[c[3][1]]()};break;case 8:difficultyValueRaw=function(a){var b=cz,c=b[3][0];var d,e,f,g,h,i;if(a<ONBOARDING_LEVELS)return.04*a;i=tierForIndex(a),f=SIZE_TIERS[i];d=i+1<SIZE_TIERS[b[4][0]]?SIZE_TIERS[i+1][c]-f[c]:ENDLESS_SPAN;h=clamp01((a-f[c])/Math[b[1][0]](1,d-1));g=clamp01((a-ONBOARDING_LEVELS)/(RAMP_SPAN-ONBOARDING_LEVELS));e=.18+.42*g+(.22+.18*g)*h;if(isBreatherIndex(a))e-=.32;return clamp01(e)};break;default:break}}var SIZE_TIERS=[function(){var a=cz,b=a[2],dQ=a[3][0],dR=b[0],dS=b[1],dT=a[5][0];let c={[dQ]:0,[dR]:0,[dS]:0,[dT]:0};c[dQ]=0;c[dR]=4;c[dS]=4;c[dT]=6;return c}[cp](),function(){var a=cz,b=a[2],dW=a[3][0],dX=b[0],dY=b[1],dZ=a[5][0];let c={[dW]:0,[dX]:0,[dY]:0,[dZ]:0};c[dW]=2;c[dX]=5;c[dY]=5;c[dZ]=8;return c}[cp](),function(){var a=cz,b=a[2],d2=a[3][0],d3=b[0],d4=b[1],d5=a[5][0];let c={[d2]:0,[d3]:0,[d4]:0,[d5]:0};c[d2]=5;c[d3]=6;c[d4]=6;c[d5]=9;return c}[cp](),function(){var a=cz,b=a[2],d8=a[3][0],d9=b[0],ea=b[1],eb=a[5][0];let c={[d8]:0,[d9]:0,[ea]:0,[eb]:0};c[d8]=10;c[d9]=7;c[ea]=7;c[eb]=10;return c}[cp](),function(){var a=cz,b=cC,c=a[2],ee=a[3][0],ef=c[0],eg=c[1],eh=a[5][0];let d={[ee]:0,[ef]:0,[eg]:0,[eh]:0};d[ee]=b[3];d[ef]=8;d[eg]=8;d[eh]=b[2];return d}[cp](),function(){var a=cz,b=cC,c=a[2],ek=a[3][0],el=c[0],em=c[1],en=a[5][0];let d={[ek]:0,[el]:0,[em]:0,[en]:0};d[ek]=b[4];d[el]=9;d[em]=9;d[en]=b[5];return d}[cp](),function(){var a=cz,b=cC,c=a[2],eq=a[3][0],er=c[0],es=c[1],et=a[5][0];let d={[eq]:0,[er]:0,[es]:0,[et]:0};d[eq]=b[6];d[er]=10;d[es]=9;d[et]=b[5];return d}[cp](),function(){var a=cz,b=cC,c=a[2],ew=a[3][0],ex=c[0],ey=c[1],ez=a[5][0];let d={[ew]:0,[ex]:0,[ey]:0,[ez]:0};d[ew]=b[7];d[ex]=b[0];d[ey]=9;d[ez]=b[8];return d}[cp](),function(){var a=cz,b=cC,c=a[2],eC=a[3][0],eD=c[0],eE=c[1],eF=a[5][0];let d={[eC]:0,[eD]:0,[eE]:0,[eF]:0};d[eC]=b[9];d[eD]=b[2];d[eE]=9;d[eF]=b[8];return d}[cp]()];var ONBOARDING_LEVELS=5;var BREATHER_EVERY=5;var RAMP_SPAN=cs;var ENDLESS_SPAN=co;let cM=0,cN=cJ;w0_d:while(cM<4){++cM;switch(cN){case 3:;cN=2;break;case 1:;cN=0;break;case 2:;cN=1;break;case 0:;cN=3;break;default:break}}var DIFF_STEP_MAX=.055;var DIFF_CAP=.94;var _diffMemo=[];let cO=0,cP=cK;w0_f:while(cO<6){if(cw&&bY){cV+=cn}cw=0;++cO;switch(cP){case 4:;cP=3;break;case 0:;cP=5;break;case 2:;cP=4;break;case 3:module[ct]=function(){if(cv&&b7){cV="difficultyForIndex"}if(cv&&cd){cV+=cn}cv=0;var a=cz,b=cC,c=a[8],d=a[10],e=a[11],eK=c[1],eL=c[2],eM=a[9][0],eN=d[0],eO=a[12][1],eP=e[0],eQ=e[1],eR=d[1],eS=a[7][1];let f;for(let a of cL){if(-1==a){}else if(0==a){f[eK]=genOptsFor;continue}if(1==a){f[eL]=SIZE_TIERS;continue}if(2==a){f[eM]=tierForIndex;continue}else if(3==a){f={[cV]:0,[eN]:0,[eO]:0,[eP]:0,[eQ]:0,[eR]:0,[eL]:0,[eS]:0,[eK]:0,[eM]:0};continue}else if(4==a){f[eQ]=ONBOARDING_LEVELS;continue}else if(5==a){f[eO]=difficultyValueRaw;continue}else if(6==a){f[eN]=difficultyValue;continue}else if(7==a){f[eP]=chapterDifficulty;continue}else if(8==a){f[cV]=difficultyForIndex;continue}else if(9==a){f[eR]=isBreatherIndex;continue}else if(10==a){f[eS]=diffLabel;continue}else if(b[0]==a){return f;continue}}}[cp]();cP=1;break;case 5:;cP=2;break;case 1:;cP=0;break;default:break}}//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Mywib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNjozMDowNSJ9)
-//# sourceMappingURL=difficulty.js.map
+/**
+ * Difficulty curve: size tiers, onboarding, breathers, smoothed difficulty value + labels.
+ * (Split out of the former js/logic.js — pure, no wx / canvas unless noted.)
+ */
+/* ---- Difficulty curve ----
+ * Board size grows slowly and never shrinks; within each size the puzzles get
+ * harder (bigger pieces, long strips, fewer forced starts, more clue interplay).
+ * Levels 1-5 are onboarding; every 5th level after that is a lighter "breather".
+ */
+var SIZE_TIERS = [
+  // start = 0-based index where this size begins (level = start + 1)
+  { start: 0,  rows: 4,  cols: 4, maxArea: 6 },   // 第 1-2 关
+  { start: 2,  rows: 5,  cols: 5, maxArea: 8 },   // 第 3-5 关
+  { start: 5,  rows: 6,  cols: 6, maxArea: 9 },   // 第 6-10 关
+  { start: 10, rows: 7,  cols: 7, maxArea: 10 },  // 第 11-18 关
+  { start: 18, rows: 8,  cols: 8, maxArea: 12 },  // 第 19-28 关
+  { start: 28, rows: 9,  cols: 9, maxArea: 14 },  // 第 29-40 关
+  { start: 40, rows: 10, cols: 9, maxArea: 14 },  // 第 41-49 关
+  { start: 49, rows: 11, cols: 9, maxArea: 15 },  // 第 50-58 关
+  { start: 58, rows: 12, cols: 9, maxArea: 15 }   // 第 59 关起
+];
+var ONBOARDING_LEVELS = 5;
+var BREATHER_EVERY = 5;
+var RAMP_SPAN = 58;      // global ramp reaches full strength at the last tier
+var ENDLESS_SPAN = 12;   // last tier: in-tier ramp length, then plateau
+
+function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+
+function tierForIndex(n) {
+  var t = 0;
+  for (var i = 0; i < SIZE_TIERS.length; i++) if (n >= SIZE_TIERS[i].start) t = i;
+  return t;
+}
+
+function isBreatherIndex(n) {
+  return n >= ONBOARDING_LEVELS && (n + 1) % BREATHER_EVERY === 0;
+}
+
+/** 0..1 difficulty for a 0-based level index (smoothed: see difficultyValue). */
+function difficultyValueRaw(n) {
+  if (n < ONBOARDING_LEVELS) return 0.04 * n;              // 0 .. 0.16, gentle
+  var ti = tierForIndex(n), tier = SIZE_TIERS[ti];
+  var len = ti + 1 < SIZE_TIERS.length ? SIZE_TIERS[ti + 1].start - tier.start : ENDLESS_SPAN;
+  var inTier = clamp01((n - tier.start) / Math.max(1, len - 1));
+  var g = clamp01((n - ONBOARDING_LEVELS) / (RAMP_SPAN - ONBOARDING_LEVELS));
+  // Each new size starts a bit easier than the end of the previous one.
+  var d = 0.18 + 0.42 * g + (0.22 + 0.18 * g) * inTier;
+  if (isBreatherIndex(n)) d -= 0.32;
+  return clamp01(d);
+}
+
+/* Smoothing (难度曲线细调): a regular level may rise at most DIFF_STEP_MAX above the previous
+ * regular level (breathers are skipped), and the endless plateau tops out at DIFF_CAP, so no
+ * level-to-level spike is bigger than a small step. A new board size still starts easier. */
+var DIFF_STEP_MAX = 0.055;
+var DIFF_CAP = 0.94;
+var _diffMemo = [];
+function difficultyValue(n) {
+  n = Math.max(0, n | 0);
+  if (n < ONBOARDING_LEVELS) return difficultyValueRaw(n);
+  if (_diffMemo[n] != null) return _diffMemo[n];
+  var prev = null;
+  for (var k = n - 1; k >= ONBOARDING_LEVELS - 1; k--) if (!isBreatherIndex(k)) { prev = k; break; }
+  var d = difficultyValueRaw(n);
+  if (isBreatherIndex(n)) {
+    d = Math.min(d, DIFF_CAP - 0.26);
+  } else {
+    if (prev != null) d = Math.min(d, difficultyValue(prev) + DIFF_STEP_MAX);
+    d = Math.min(d, DIFF_CAP);
+  }
+  _diffMemo[n] = d;
+  return d;
+}
+
+function diffLabel(d, breather) {
+  if (breather) return '轻松';
+  if (d < 0.2) return '简单';
+  if (d < 0.42) return '中等';
+  if (d < 0.65) return '较难';
+  if (d < 0.88) return '困难';
+  return '大师';
+}
+
+function difficultyForIndex(n) {
+  n = Math.max(0, n | 0);
+  var tier = SIZE_TIERS[tierForIndex(n)];
+  var d = difficultyValue(n);
+  var breather = isBreatherIndex(n);
+  return { rows: tier.rows, cols: tier.cols, diff: diffLabel(d, breather), opts: genOptsFor(tier.rows, tier.cols, tier.maxArea, d), d: d, breather: breather };
+}
+
+function genOptsFor(rows, cols, baseMaxArea, d) {
+  var cells = rows * cols;
+  return {
+    minArea: 2,
+    maxArea: baseMaxArea + Math.round(d * (cells >= 64 ? 4 : 2)),
+    maxDepth: 12,
+    stopChance: 0.34 + 0.14 * d,       // bigger pieces as d rises
+    skew: 0.08 + 0.3 * d,              // more edge cuts → long thin strips
+    keepShare: 0.15 - 0.08 * d,        // fewer 1/2 pieces
+    d: d
+  };
+}
+
+/* ---- 章节难度提示 ---- (one chapter = meta.SCENE_SPAN levels; pure, no meta dependency) */
+function chapterDifficulty(startIndex, span) {
+  var a = difficultyForIndex(startIndex), b = difficultyForIndex(startIndex + span - 1);
+  var size = a.cols + '×' + a.rows;
+  if (b.rows !== a.rows || b.cols !== a.cols) size += ' → ' + b.cols + '×' + b.rows;
+  var peak = 0;
+  for (var i = startIndex; i < startIndex + span; i++) peak = Math.max(peak, difficultyValue(i));
+  return { size: size, label: diffLabel(peak, false) };
+}
+
+module.exports = {
+  difficultyForIndex: difficultyForIndex,
+  difficultyValue: difficultyValue,
+  difficultyValueRaw: difficultyValueRaw,
+  chapterDifficulty: chapterDifficulty,
+  ONBOARDING_LEVELS: ONBOARDING_LEVELS,
+  isBreatherIndex: isBreatherIndex,
+  SIZE_TIERS: SIZE_TIERS,
+  diffLabel: diffLabel,
+  genOptsFor: genOptsFor,
+  tierForIndex: tierForIndex
+};

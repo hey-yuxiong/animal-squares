@@ -1,2 +1,278 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=41,p=68,q=31,r=25,s=37,t=91,u=78,v=38,w=87,x=90,y=27,z=41,A=96,B=29,C=55,D=91,E=67,F=66,G=7,H=71,I=84,J=65,K=12,L=19,M=19,N=85,O=9,P=53,Q=16,R=5,S=69,T=39,U=59,V=12,W=32,X=42,Y=51,Z=52,_0=3,_1=33,_2=42,_3=28,_4=82,_5=74,_6=29,_7=77,_8=58,_9=8,ba=64,bb=52,bc=90,bd=60,be=52,bf=18,bg=16,bh=89,bi=24,bj=33,bk=40,bl=89,bm=30,bn=43,bo=20,bp=15,bq=5,br=25,bs=6,bt=13,bu=47,bv=32,bw=80,bx=77,by=53,bz=65,bA=82,bB=94,bC=14,bD=4,bE=17,bF=35;var bG=g(2*a(f(v*v+U*bx)))>g(a(v*38+59*U)+a(77*77+v*38)),bH=C*55+32*32+w*w+59*U>=59*W+C*87+32*C+87*59,bI=c((bD+41+W+U)/4)<c(e((a(bD)+a(41)+a(W)+a(59))/4)),bJ=c((bw+bt+bB+_1)/4)<c(e((a(_1)+a(bt)+a(94)+a(bw))/4)),bK=c((14+5+r+by)/4)>=c(e((a(bC)+a(5)+a(by)+a(r))/4)),bL=s*s+15*bp+V*12>=bp*12+s*15+12*37,bM=c((90+52+30)/3)<c(e((a(bm)+a(bc)+a(bb))/3)),bN=I*I+bv*32+bz*bz+bA*82>=bA*bv+84*82+32*65+65*I,bO=27*y+89*bl+v*38<y*89+v*y+bl*38,bP=G*G+bD*4+bo*20+65*65>=G*bo+bo*bz+65*4+bD*7,bQ=g(2*a(f(_2*_2+ba*M)))>g(a(64*ba+_2*_2)+a(42*_2+M*M)),bR=_3*_3+66*66+bs*6<6*28+F*bs+28*66,bS=x*90+82*bA+S*S>=82*90+90*69+69*bA,bT=g(2*a(f(5*bf+29*_6)))>g(a(29*29+bq*bq)+a(29*_6+bf*bf)),bU=15*15+y*27+I*84>=I*15+27*I+15*27,bV=g(2*a(f(bx*96+29*F)))<=g(a(29*29+77*77)+a(F*F+96*A)),bW=c((bl+be+bf)/3)>=c(e((a(52)+a(bf)+a(bl))/3)),bX=bv*bv+6*bs+bo*20+bz*bz>=32*bo+bo*6+6*bz+bz*bv,bY=c((5+41+80+58)/4)>=c(e((a(58)+a(z)+a(80)+a(bq))/4)),bZ=g(2*a(f(27*y+31*G)))<=g(a(y*27+q*q)+a(7*G+y*27)),b0=c((5+15+33+_0)/4)<c(e((a(33)+a(bp)+a(_0)+a(bq))/4)),b1=g(2*a(f(r*r+F*bv)))>g(a(66*F+25*25)+a(bv*32+25*25)),b2=35*35+18*bf+_8*_8+40*40>=_8*18+bk*35+18*40+bF*58,b3=_3*28+47*47+S*S>=bu*_3+_3*69+S*bu,b4=g(2*a(f(37*_4+25*br)))>g(a(s*s+25*25)+a(br*25+_4*82)),b5=g(2*a(f(bf*82+V*V)))>g(a(bf*18+V*V)+a(V*V+82*_4)),b6=c((19+89+17)/3)>=c(e((a(M)+a(bl)+a(17))/3)),b7=c((x+T+15)/3)<c(e((a(39)+a(90)+a(15))/3)),b8=c((bE+89+bx+94)/4)<c(e((a(bx)+a(89)+a(17)+a(bB))/4)),b9=c((29+bD+59+K)/4)<c(e((a(K)+a(B)+a(4)+a(59))/4)),ca=17*17+32*32+24*bi+20*bo<bi*bo+20*W+32*bE+bE*24,cb=C*C+q*31+bD*bD+91*t>=31*55+t*4+bD*q+C*91,cc=W*W+bd*60+29*29+bv*bv>=60*W+32*29+32*bd+29*bv,cd=c((bf+I+9)/3)>=c(e((a(O)+a(bf)+a(84))/3)),ce=g(2*a(f(32*bE+18*A)))>g(a(bf*bf+32*bv)+a(bE*17+A*96)),cf=be*be+12*K+bq*5+41*z<z*5+be*K+bq*be+K*41,cg=c((bl+82+90)/3)>=c(e((a(90)+a(82)+a(bl))/3)),ch=c((bi+16+bj+4)/4)<c(e((a(bj)+a(4)+a(bi)+a(Q))/4)),ci=g(2*a(f(19*67+bk*bk)))>g(a(40*bk+L*L)+a(40*40+E*E)),cj=bD*4+13*bt+B*B>=bD*bt+29*4+13*B;var ck,cl,cq,cs,ct,cu;var cm,cn,co,cp;var cv,cw;var cx=+cg,cy=+cg;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cz={h:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cA="";var cB=new Array(26);cA=cz.h("ko:xampotgolsba",3);cB[0]=cA.s(3);cA=cz.h("epytedihedaf户用信微llactxettfelwohsdnikgnalnrawliaf",4);cB[1]=cA.s(4);cA=cz.h("roloceergateehs位就已像头ecilsetatspaTnohtdiwNC_hzylppaonrretneveladomelytsdnuor",5);cB[2]=cA.s(5);cA=cz.h("wodniwretnecysuBsineercslecnactacnocrednertocsamthgiehgsMrre",6);cB[3]=cA.s(6);cA=cz.h("yortsedffffff#emoclewgnineporrEtsalstropxeycavirpdetaercsseccusegassemfOxedni",7);cB[4]=cA.s(7);cA=cz.h("eziStnofeergasidnoitarudrerrefersj.sda/.ofnIresuemaNkcin",8);cB[5]=cA.s(8);cA=cz.h("ngilAtxettocsaMtesyned htuayfignirtsdenifednulrUratavatsaoTwohs",9);cB[6]=cA.s(9);cA=cz.h("thgieHenilweiVtocsamladoMesolctocsaMevassj.gubed/.noitisnartgnitteSteg",10);cB[7]=cA.s(10);cA=cz.h("htdiWredrob权授像头击点中信微在请deined htuaofnIresUteggnitteShtuarorrEetaerc",11);cB[8]=cA.s(11);cA=cz.h("ycavirPputessuidaRredrob蛋脸爱可用先，权授消取已",12);cB[9]=cA.s(12);cA=cz.h(")0,0,0,0(abgr权授像头持支不本版信微前当试试再后稍，功成没认确私隐",13);cB[10]=cA.s(13);cA=cz.h("ycavirPevloserofnIresu.epocsgnitteSycavirp蛋脸爱可用先，到不拿时暂像头nottuBofnIresu",14);cB[11]=cA.s(14);cA=cz.h("roloCdnuorgkcab蛋脸爱可用先，用可不暂权授像头liaf gnitteSteg哦像头用能才后引指护保私隐意同noitisnarTnigebslaitnederChtiwtceRntBhtuAtsal",15);cB[12]=cA.s(15);cA=cz.h("试再后稍，开不打时暂引指护保私隐liaf ofnIresUteg]serauqS laminA[",16);cB[13]=cA.s(16);cA=cz.h("tceRratavAemoclew蛋脸爱可用先，像头名匿了回返只信微gnitteSycavirPteg",17);cB[14]=cA.s(17);cA=cz.h("ntBofnIresUyortsedsj.tocsam/erots/..",18);cB[15]=cA.s(18);cA=cz.h("tcartnoCycavirPnepo",19);cB[16]=cA.s(19);cA=cz.h("nottuBhtuAtocsaMcnysrre evloser erusopxenottuBofnIresUetaerc",20);cB[17]=cA.s(20);cA=cz.h("retnEnOofnIresUtpmorpnoitazirohtuAerusopxe",21);cB[18]=cA.s(21);cA=cz.h("ezirohtuAratavAtseuqerdetaerc nottuBofnIresUliaf gnitteSycavirPteg",22);cB[19]=cA.s(22);cA=cz.h("noitazirohtuAycavirPdeeNno",26);cB[20]=cA.s(26);cA=cz.h("rre noitazirohtuAycavirPdeeNno",30);cB[21]=cA.s(30);cA=cz.h("rre evloser ycavirp ]serauqS laminA[dezirohtua ton si noissimrep ycavirp",36);cB[22]=cA.s(36);cA=cz.h("liaf tcartnoCycavirPnepo ]serauqS laminA[",41);cB[23]=cA.s(41);cA=cz.h(":liaf nottuBofnIresU ]htua[]serauqS laminA[",43);cB[24]=cA.s(43);cA=cz.h("werht nottuBofnIresUetaerc ]htua[]serauqS laminA[",49);cB[25]=cA.s(49);var cC="12,BB,BC,c),Cc,A";function cD(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cE=cD(cC);if(cx){ck=cB[7][2];cl=cB[5][2];cq=cB[15][0];cs=cB[7][3];ct=cB[4][5];cu=cB[7][4];cm="x";cn="y";co="w";cp="h";cv="W";cw=""}if(cx&&cd){cw="H"}if(cx&&ca){cw+=cu}cx=0;cA=null;cC=null;var dbg=require(ck);var ads=require(cl);var saveMascot=require(cq)[cs];module[ct]=function a(a){if(cy&&bM){cw+=cu}cy=0;var b=cB,c=b[12],d=b[7],e=b[3],f=b[11],g=b[4];var h=a[c[2]],i=a[d[4]],j=a[e[2]],k=a[d[5]],l=a[e[3]],m=a[b[2][9]];a[f[0]]=null;a[c[0]]=null;var n=false;var o=null;var p={[g[3]]:false,[b[8][0]]:null,[g[6]]:null};function q(){var a=cB,b=a[2];dbg[a[0][1]][b[5]](null,[a[13][0]][a[3][4]]([][b[10]][a[1][7]](arguments)))}function r(a,b){var c=cB,d=cE,e=c[4][0];a=String(a||"");if(a[e](c[6][4])>=0||a[e](c[8][3])>=0||a[e](c[3][5])>=0||b===d[0]){return c[9][0]}if(b===d[1]||a[e](c[22][0])>=0){return c[12][3]}return c[11][1]}function s(a){var b=cB;return!!a&&a[b[5][0]]===b[1][8]}function t(a,b){var c=cB,d=c[6],e=d[0],f=d[1],g=c[5][0];if(!a)return;if(s(a)){l[e](c[14][1],true,cE[2]);return}if(a[f])j[f]=a[f];if(a[g])j[g]=a[g];saveMascot(j);l[c[6][5]](k());if(b&&a[f])l[e](c[2][11],true);C()}function u(){var a=cB,b=a[1],c=a[8][2];if(typeof wx===a[6][2]||!wx[c])return;try{wx[c]({[a[12][1]]:false,[b[2]]:a[2][6],[a[4][2]]:function(a){t(a[cB[5][1]],false)},[b[0]]:function(a){var b=cB;q(b[13][1],a&&a[b[3][0]])}})}catch(a){}}function v(){var a=cB,b=a[20][0],c=a[14][0];if(typeof wx===a[6][2])return;if(wx[b]){try{wx[b](function(a,b){var c=cB,d=c[5],e=c[2],f=c[4];q(c[20][0],b&&b[d[3]]);o=a;m[e[2]]=f[4];h({[c[1][3]]:e[12],[f[7]]:true,[e[5]]:null,[d[4]]:cE[3]});try{a({[e[3]]:c[18][0]})}catch(a){q(c[17][1],a)}})}catch(b){q(a[21][0],b)}}if(wx[c]){try{wx[c]({[a[4][2]]:function(a){var b=cB;q(b[11][2],JSON[b[6][3]](a))},[a[1][0]]:function(a){var b=cB;q(b[19][0],a&&a[b[3][0]])}})}catch(a){}}}function w(a){var b=cB,eX=b[2][3];var c=o;o=null;i();if(!c)return;try{if(a)c({[eX]:b[2][13]});else c({[eX]:b[5][5]})}catch(a){dbg[b[1][1]](b[22][1],a&&a[b[4][1]]);l[b[6][0]](b[10][0],false,cE[2])}}function x(){var a=cB,b=a[16][0];if(typeof wx===a[6][2]||!wx[b])return;wx[b]({[a[1][0]]:function(a){var b=cB,c=b[1],d=b[3][0];var e=a&&a[d]?a[d]:c[0];dbg[c[1]](b[23][0],e);l[b[6][0]](b[13][2],false,cE[2])}})}function y(){var a=cB,b=a[7][0];if(typeof wx===a[6][2])return;try{if(wx[b]){wx[b]({[a[4][2]]:function(a){var b=cB,c=b[8][1];q(c,JSON[b[6][3]](a[c]||{}));if(a[c]&&a[c][b[11][3]])u()},[a[1][0]]:function(a){var b=cB;q(b[12][4],a&&a[b[3][0]])}})}}catch(a){}}function z(){var b=cB,c=cE,d=b[6],e=b[8],f=c[2],g=b[6][0];if(j[d[1]])return;if(typeof wx===d[2]){l[g](e[4],true);return}if(!wx[b[17][0]]){l[g](b[10][1],false,f);return}if(p[e[0]]){l[g](b[12][5],false,f);return}if(!a[b[11][0]])B(true)}function A(a,b){var c=cB,d=c[0][0];if(!a||!b)return false;return Math[d](a[cm]-b[cm])<1&&Math[d](a[cn]-b[cn])<1&&Math[d](a[co]-b[co])<1&&Math[d](a[cp]-b[cp])<1}function B(b){var c=cB,d=cE,e=c[6],f=c[3],g=c[4],h=c[2],i=c[1],k=c[12],o=c[0],s=c[17][0],v=h[2],w=c[7][1],x=c[11][0],y=i[4],z=c[12][0],fv=h[1],fw=i[5],B=h[0],fy=o[2],fz=h[7],fA=c[3][1],D=o[3],fC=i[6],E=c[8][0],F=c[4][1];if(j[e[1]]||m[f[6]]!==g[8]){C();return}if(typeof wx===e[2]||!wx[s])return;var G=l[c[14][2]];if(!G||!(G[co]>0)||!(G[cp]>0))return;var H=!!(m[v]&&m[v]!==g[4]||m[w]&&m[w][i[3]]===i[9]||ads[f[7]]());if(a[x]){if(H&&!n){try{a[x][i[10]]()}catch(a){}n=true}else if(!H&&n){try{a[x][y]()}catch(a){}n=false}}if(a[x]&&!b&&A(G,a[z]))return;if(H)return;if(a[x]&&!b&&a[x][fv]){try{a[x][fv][fw]=Math[B](G[cm]);a[x][fv][fy]=Math[B](G[cn]);a[x][fv][fz]=Math[B](G[co]);a[x][fv][fA]=Math[B](G[cp]);a[z]={[cm]:G[cm],[cn]:G[cn],[co]:G[co],[cp]:G[cp]};return}catch(a){}}C();var I=Math[D](0,Math[B](G[cm]));var J=Math[D](0,Math[B](G[cn]));var K=Math[B](G[co]);var L=Math[B](G[cp]);try{a[x]=wx[s]({[i[11]]:fC,[fC]:"",[k[1]]:false,[i[2]]:h[6],[fv]:{[fw]:I,[fy]:J,[fz]:K,[fA]:L,[c[7][6]]:L,[k[6]]:c[10][2],[h[14]]:g[9],[e[6]]:f[8],[c[5][6]]:d[4],[c[9][1]]:Math[B](K/2),[c[8][5]]:0}});p[g[3]]=!!a[x];p[E]=null;n=false;a[z]={[cm]:G[cm],[cn]:G[cn],[co]:G[co],[cp]:G[cp]};q(c[19][1],I,J,K,L,f[9],l[cv],l[cw]);try{a[x][y]()}catch(a){}a[x][h[8]](function(a){var b=cB,c=cE,d=b[3][0],e=b[2][4],f=b[5][1],g=b[4][0],h=b[1][0];var i=a&&a[d]?String(a[d]):"";q(b[2][8],i,a&&a[e]);if(a&&a[f]&&i[g](h)<0){t(a[f],true);return}if(i[g](h)>=0){dbg[b[1][1]](b[24][0],i,a&&a[e]);l[b[6][0]](r(i,a&&a[e]),false,c[2])}else if(i[g](b[0][4])>=0){u()}})}catch(b){a[x]=null;p[E]=b&&b[F]?b[F]:String(b);dbg[i[1]](c[25][0],b&&b[F])}}function C(){var b=cB,c=b[11][0];a[b[12][0]]=null;n=false;if(!a[c])return;try{a[c][b[4][10]]()}catch(a){}a[c]=null}a[b[15][1]]=C;a[b[0][1]]=q;a[b[16][0]]=x;a[b[18][1]]=y;a[b[19][2]]=z;a[f[4]]=w;a[b[9][2]]=v;a[b[17][2]]=B};//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Miwib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNjozMDoyMCJ9)
-//# sourceMappingURL=user-info.js.map
+/**
+ * WeChat avatar / nickname authorization + privacy contract (wx APIs).
+ * (Split out of the former js/main.js createGame closure; code unchanged.)
+ */
+var dbg = require('./debug.js');
+var ads = require('./ads.js');
+var saveMascot = require('../store/mascot.js').saveMascot;
+
+module.exports = function install(G) {
+  var beginTransition = G.beginTransition, closeModal = G.closeModal, mascot = G.mascot,
+      mascotView = G.mascotView, render = G.render, state = G.state;
+
+  G.userInfoButton = null;
+
+  /* ---- Avatar / nick (WeChat mini-GAME userInfo) ----
+   * Mini-game rules (developers.weixin.qq.com/minigame/dev/guide/open-ability/user-info):
+   *   - wx.getUserProfile is a mini-PROGRAM API (no mini-game doc page) → never used.
+   *   - wx.authorize({scope:'scope.userInfo'}) never pops a dialog.
+   *   - The ONLY first-grant path is a native wx.createUserInfoButton the user taps.
+   *   - Since base lib 2.32.3 user-info is a privacy API: needs 用户隐私保护指引 declared
+   *     in MP admin + a privacy popup (custom via wx.onNeedPrivacyAuthorization, or the
+   *     official 隐私授权弹窗 component). Otherwise onTap returns errno 112 / 1025 / 1026.
+   * Flow here:
+   *   1) getSetting → scope.userInfo true → wx.getUserInfo silently.
+   *   2) Else a transparent UserInfoButton sits exactly over the mascot (CSS px,
+   *      same space as canvas touches; NOT multiplied by pixelRatio). Created when
+   *      the welcome screen shows, hidden under modals, destroyed when leaving.
+   *   3) Canvas taps on the mascot never touch the native button (both receive the
+   *      tap; old code destroyed/recreated the button mid-tap → dialog never opened).
+   *   4) Failures: details only via dbg.warn (DEBUG builds); players see a friendly toast.
+   */
+  G.lastAuthBtnRect = null;
+  var authBtnHidden = false;
+  var privacyResolve = null;
+  var authDiag = { created: false, createError: null, lastErr: null };
+
+  function log() {
+    dbg.log.apply(null, ['[Animal Squares]'].concat([].slice.call(arguments)));
+  }
+
+  /** Player-facing, friendly copy only — never echoes errMsg / exception text. */
+  function explainErr(msg, errno) {
+    msg = String(msg || '');
+    if (msg.indexOf('auth deny') >= 0 || msg.indexOf('auth denied') >= 0 || msg.indexOf('cancel') >= 0 || errno === 103) {
+      return '已取消授权，先用可爱脸蛋';
+    }
+    if (errno === 104 || msg.indexOf('privacy permission is not authorized') >= 0) {
+      return '同意隐私保护指引后才能用头像哦';
+    }
+    return '头像暂时拿不到，先用可爱脸蛋';
+  }
+
+  function isAnonymous(userInfo) {
+    return !!userInfo && userInfo.nickName === '微信用户';
+  }
+
+  function applyUserInfo(userInfo, fromTap) {
+    if (!userInfo) return;
+    if (isAnonymous(userInfo)) {
+      // Newer WeChat may hand back the anonymous profile (微信用户 + gray avatar).
+      render.showToast('微信只返回了匿名头像，先用可爱脸蛋', true, 2600);
+      return;
+    }
+    if (userInfo.avatarUrl) mascot.avatarUrl = userInfo.avatarUrl;
+    if (userInfo.nickName) mascot.nickName = userInfo.nickName;
+    saveMascot(mascot);
+    render.setMascot(mascotView());
+    if (fromTap && userInfo.avatarUrl) render.showToast('头像已就位', true);
+    destroyUserInfoBtn();
+  }
+
+  function tryGetUserInfoSilent() {
+    if (typeof wx === 'undefined' || !wx.getUserInfo) return;
+    try {
+      wx.getUserInfo({
+        withCredentials: false,
+        lang: 'zh_CN',
+        success: function (r) { applyUserInfo(r.userInfo, false); },
+        fail: function (e) { log('getUserInfo fail', e && e.errMsg); }
+      });
+    } catch (e) {}
+  }
+
+  /** Register the custom privacy popup (mini-game, base lib ≥ 2.32.3). */
+  function setupPrivacy() {
+    if (typeof wx === 'undefined') return;
+    if (wx.onNeedPrivacyAuthorization) {
+      try {
+        wx.onNeedPrivacyAuthorization(function (resolve, eventInfo) {
+          log('onNeedPrivacyAuthorization', eventInfo && eventInfo.referrer);
+          privacyResolve = resolve;
+          state.modal = 'privacy';
+          beginTransition({ kind: 'sheet', opening: true, apply: null, duration: 220 });
+          try { resolve({ event: 'exposureAuthorization' }); } catch (e) { log('exposure resolve err', e); }
+        });
+      } catch (e) { log('onNeedPrivacyAuthorization err', e); }
+    }
+    if (wx.getPrivacySetting) {
+      try {
+        wx.getPrivacySetting({
+          success: function (r) { log('privacySetting', JSON.stringify(r)); },
+          fail: function (e) { log('getPrivacySetting fail', e && e.errMsg); }
+        });
+      } catch (e2) {}
+    }
+  }
+
+  function resolvePrivacy(agree) {
+    var r = privacyResolve;
+    privacyResolve = null;
+    closeModal();
+    if (!r) return;
+    try {
+      if (agree) r({ event: 'agree' }); // mini-game guide form
+      else r({ event: 'disagree' });
+    } catch (e) {
+      dbg.warn('[Animal Squares] privacy resolve err', e && e.message);
+      render.showToast('隐私确认没成功，稍后再试试', false, 2600);
+    }
+  }
+
+  function openPrivacyContract() {
+    if (typeof wx === 'undefined' || !wx.openPrivacyContract) return;
+    wx.openPrivacyContract({
+      fail: function (e) {
+        var m = e && e.errMsg ? e.errMsg : 'fail';
+        dbg.warn('[Animal Squares] openPrivacyContract fail', m);
+        render.showToast('隐私保护指引暂时打不开，稍后再试', false, 2600);
+      }
+    });
+  }
+
+  /** Enter: restore cache / silent refresh only. Never auto-prompt. */
+  function promptUserInfoOnEnter() {
+    if (typeof wx === 'undefined') return;
+    try {
+      if (wx.getSetting) {
+        wx.getSetting({
+          success: function (res) {
+            log('authSetting', JSON.stringify(res.authSetting || {}));
+            if (res.authSetting && res.authSetting['scope.userInfo']) tryGetUserInfoSilent();
+          },
+          fail: function (e) { log('getSetting fail', e && e.errMsg); }
+        });
+      }
+    } catch (e) {}
+  }
+
+  /** Canvas tap on the mascot. The native button (on top) does the real work. */
+  function requestAvatarAuthorize() {
+    if (mascot.avatarUrl) return;
+    if (typeof wx === 'undefined') {
+      render.showToast('请在微信中点击头像授权', true);
+      return;
+    }
+    if (!wx.createUserInfoButton) {
+      render.showToast('当前微信版本不支持头像授权', false, 2600);
+      return;
+    }
+    if (authDiag.createError) {
+      render.showToast('头像授权暂不可用，先用可爱脸蛋', false, 2600);
+      return;
+    }
+    // Native button exists → it receives this same tap; do NOT recreate it here.
+    if (!G.userInfoButton) syncMascotAuthButton(true);
+  }
+
+  function rectsClose(a, b) {
+    if (!a || !b) return false;
+    return Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1
+      && Math.abs(a.w - b.w) < 1 && Math.abs(a.h - b.h) < 1;
+  }
+
+  /** Transparent UserInfoButton exactly over the welcome mascot (CSS px). */
+  function syncMascotAuthButton(forceRecreate) {
+    if (mascot.avatarUrl || state.screen !== 'welcome') {
+      destroyUserInfoBtn();
+      return;
+    }
+    if (typeof wx === 'undefined' || !wx.createUserInfoButton) return;
+    var rect = render.welcomeAvatarRect;
+    if (!rect || !(rect.w > 0) || !(rect.h > 0)) return;
+
+    // Hide (not destroy) under a modal / fade so it can't steal taps; keep the
+    // instance alive while a privacy popup is pending for its tap.
+    var shouldHide = !!((state.modal && state.modal !== 'privacy') || (state.transition && state.transition.kind === 'fade') || ads.isBusy());
+    if (G.userInfoButton) {
+      if (shouldHide && !authBtnHidden) {
+        try { G.userInfoButton.hide(); } catch (e) {}
+        authBtnHidden = true;
+      } else if (!shouldHide && authBtnHidden) {
+        try { G.userInfoButton.show(); } catch (e) {}
+        authBtnHidden = false;
+      }
+    }
+    if (G.userInfoButton && !forceRecreate && rectsClose(rect, G.lastAuthBtnRect)) return;
+    if (shouldHide) return; // create once things settle
+    // Layout moved (e.g. resize/font load) → move the existing button instead of recreating.
+    if (G.userInfoButton && !forceRecreate && G.userInfoButton.style) {
+      try {
+        G.userInfoButton.style.left = Math.round(rect.x);
+        G.userInfoButton.style.top = Math.round(rect.y);
+        G.userInfoButton.style.width = Math.round(rect.w);
+        G.userInfoButton.style.height = Math.round(rect.h);
+        G.lastAuthBtnRect = { x: rect.x, y: rect.y, w: rect.w, h: rect.h };
+        return;
+      } catch (e0) {}
+    }
+    destroyUserInfoBtn();
+    var left = Math.max(0, Math.round(rect.x));
+    var top = Math.max(0, Math.round(rect.y));
+    var width = Math.round(rect.w);
+    var height = Math.round(rect.h);
+    try {
+      G.userInfoButton = wx.createUserInfoButton({
+        type: 'text',
+        text: '',
+        withCredentials: false,
+        lang: 'zh_CN',
+        style: {
+          left: left,
+          top: top,
+          width: width,
+          height: height,
+          lineHeight: height,
+          backgroundColor: 'rgba(0,0,0,0)',
+          color: '#ffffff', // docs: 6-digit hex only
+          textAlign: 'center',
+          fontSize: 12,
+          borderRadius: Math.round(width / 2),
+          borderWidth: 0
+        }
+      });
+      authDiag.created = !!G.userInfoButton;
+      authDiag.createError = null;
+      authBtnHidden = false;
+      G.lastAuthBtnRect = { x: rect.x, y: rect.y, w: rect.w, h: rect.h };
+      log('UserInfoButton created', left, top, width, height, 'window', render.W, render.H);
+      try { G.userInfoButton.show(); } catch (eShow) {}
+      G.userInfoButton.onTap(function (res) {
+        var msg = res && res.errMsg ? String(res.errMsg) : '';
+        log('onTap', msg, res && res.errno);
+        if (res && res.userInfo && msg.indexOf('fail') < 0) {
+          applyUserInfo(res.userInfo, true);
+          return;
+        }
+        if (msg.indexOf('fail') >= 0) {
+          dbg.warn('[Animal Squares][auth] UserInfoButton fail:', msg, res && res.errno);
+          render.showToast(explainErr(msg, res && res.errno), false, 2600);
+        } else if (msg.indexOf(':ok') >= 0) {
+          tryGetUserInfoSilent();
+        }
+        // Button stays in place for another try — no destroy/recreate.
+      });
+    } catch (e2) {
+      G.userInfoButton = null;
+      authDiag.createError = (e2 && e2.message) ? e2.message : String(e2);
+      dbg.warn('[Animal Squares][auth] createUserInfoButton threw', e2 && e2.message);
+    }
+  }
+
+  function destroyUserInfoBtn() {
+    G.lastAuthBtnRect = null;
+    authBtnHidden = false;
+    if (!G.userInfoButton) return;
+    try { G.userInfoButton.destroy(); } catch (e) {}
+    G.userInfoButton = null;
+  }
+
+  G.destroyUserInfoBtn = destroyUserInfoBtn;
+  G.log = log;
+  G.openPrivacyContract = openPrivacyContract;
+  G.promptUserInfoOnEnter = promptUserInfoOnEnter;
+  G.requestAvatarAuthorize = requestAvatarAuthorize;
+  G.resolvePrivacy = resolvePrivacy;
+  G.setupPrivacy = setupPrivacy;
+  G.syncMascotAuthButton = syncMascotAuthButton;
+};

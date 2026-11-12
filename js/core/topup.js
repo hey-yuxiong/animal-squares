@@ -1,2 +1,63 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,m=Math.PI,n=Math.SQRT1_2,o=Math.SQRT2;var p=41,q=20,r=34,s=51,t=58,u=39,v=65,w=79,x=93,y=11,z=65,A=31,B=79,C=46,D=57,E=93,F=20,G=30,H=41,I=95,J=75,K=38,L=29,M=13,N=16,O=77,P=46,Q=99,R=22,S=30,T=30,U=91,V=11,W=99,X=12,Y=20,Z=76,_0=73,_1=33,_2=81,_3=8,_4=18,_5=37,_6=8,_7=24,_8=37,_9=71,ba=90,bb=55,bc=54,bd=45,be=70,bf=2,bg=83,bh=60,bi=21,bj=93,bk=62,bl=32,bm=32,bn=14,bo=57,bp=6,bq=82,br=33,bs=30,bt=74,bu=45,bv=34,bw=23,bx=41,by=76,bz=8,bA=17,bB=75,bC=71,bD=89,bE=15,bF=8,bG=90;var bH=c((31+83+51)/3)>=c(e((a(s)+a(83)+a(31))/3)),bI=2*bf+16*16+bk*62+J*75<J*bk+N*2+2*J+bk*16,bJ=90*90+q*q+bu*45+bA*17>=90*17+bA*45+45*20+q*bG,bK=c((81+51+62)/3)<c(e((a(62)+a(s)+a(_2))/3)),bL=_6*_6+_7*24+t*t+33*33>=_6*58+_7*8+_1*_7+58*_1,bM=93*93+33*_1+55*55>=bb*33+33*93+93*55,bN=bn*bn+B*79+41*bx<79*14+bx*B+bn*41,bO=g(2*a(f(u*65+54*54)))<=g(a(bc*bc+39*u)+a(54*bc+65*z)),bP=70*70+11*11+H*41+A*31<31*70+11*31+H*11+70*41,bQ=r*34+24*_7+33*_1+30*T<_7*r+r*_1+T*_7+_1*T,bR=bE*15+L*29+R*R>=29*15+22*29+bE*R,bS=c((bF+M+73+8)/4)<c(e((a(bF)+a(M)+a(_0)+a(8))/4)),bT=g(2*a(f(bb*bn+_9*bF)))>g(a(_9*71+bb*bb)+a(8*8+14*bn)),bU=c((11+79+20)/3)<c(e((a(w)+a(F)+a(11))/3)),bV=c((_2+38+B)/3)<c(e((a(81)+a(79)+a(K))/3)),bW=bf*2+bG*90+_6*_6>=bG*_6+2*bG+8*2,bX=g(2*a(f(57*93+X*12)))<=g(a(57*57+X*X)+a(93*x+12*X)),bY=g(2*a(f(bg*83+M*D)))>g(a(M*M+bg*83)+a(D*57+83*83)),bZ=bt*bt+93*93+bv*34<74*bv+bv*x+x*bt,b0=g(2*a(f(x*75+_3*65)))<=g(a(_3*8+93*93)+a(bB*75+v*v)),b1=g(2*a(f(bm*71+q*q)))>g(a(32*bm+20*q)+a(_9*71+q*20)),b2=g(2*a(f(6*79+8*31)))<=g(a(bz*8+bp*6)+a(79*w+A*31)),b3=g(2*a(f(_6*_0+Q*95)))>g(a(Q*Q+_6*8)+a(I*I+_0*_0)),b4=c((70+18+89+32)/4)>=c(e((a(bD)+a(be)+a(32)+a(_4))/4)),b5=c((55+51+N)/3)>=c(e((a(bb)+a(51)+a(N))/3)),b6=g(2*a(f(41*93+q*bd)))>g(a(20*q+41*H)+a(93*93+bd*bd)),b7=g(2*a(f(br*_6+17*77)))>g(a(33*33+bA*17)+a(O*77+_6*8)),b8=39*39+U*91+55*bb+t*58>=55*U+91*u+58*55+u*t,b9=g(2*a(f(G*6+s*bj)))<=g(a(51*51+G*G)+a(bj*93+6*6)),ca=8*_3+W*W+M*13+q*20>=8*W+20*M+M*8+99*q,cb=c((99+77+p+bp)/4)<c(e((a(41)+a(W)+a(6)+a(O))/4)),cc=P*P+22*22+21*21>=P*R+R*21+bi*P,cd=g(2*a(f(bG*51+T*41)))<=g(a(T*30+90*bG)+a(s*51+41*41)),ce=g(2*a(f(G*34+_7*_7)))<=g(a(30*G+_7*24)+a(_7*_7+34*bv)),cf=c((93+br+21)/3)>=c(e((a(x)+a(33)+a(bi))/3)),cg=23*bw+13*13+p*41+91*U<13*U+23*p+U*bw+p*13,ch=g(2*a(f(x*79+Q*30)))>g(a(93*x+99*Q)+a(w*79+30*30)),ci=g(2*a(f(s*51+br*38)))<=g(a(s*s+br*br)+a(38*38+s*51)),cj=g(2*a(f(24*_2+54*_4)))>g(a(bc*54+_7*24)+a(_2*81+18*18)),ck=c((62+83+_6)/3)<c(e((a(_6)+a(83)+a(62))/3));var l,cl,cm,cn,co;var cp=+!bN;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cq={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cs="";var ct=new Array(12);cs=cq.f("nimyad",3);ct[0]=cs.s(3);cs=cq.f("llufdnikeerf",4);ct[1]=cs.s(4);cs=cq.f("oedivroolfylppastnih",5);ct[2]=cs.s(5);cs=cq.f("rebmuntcejbotnuoma",6);ct[3]=cs.s(6);cs=cq.f("stropxedemialc",7);ct[4]=cs.s(7);cs=cq.f("PAC_TNIH",8);ct[5]=cs.s(8);cs=cq.f("dniKpupot",9);ct[6]=cs.s(9);cs=cq.f("sj.stnih/.delbanEsda",10);ct[7]=cs.s(10);cs=cq.f("pupoTeerFmialcpupoTezilamron",14);ct[8]=cs.s(14);cs=cq.f("pupoToediVtnarg",15);ct[9]=cs.s(15);cs=cq.f("TNUOMA_EERF_PUPOT",17);ct[10]=cs.s(17);cs=cq.f("TNUOMA_OEDIV_PUPOTYAD_REP_EERF_PUPOT",18);ct[11]=cs.s(18);var cu="undefined,";function cv(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cw=cv(cu);if(cp){l="v";cl=ct[2][1];cm=ct[7][1];cn=ct[5][0];co=ct[4][1]}cp=0;cs=null;cu=null;function cx(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}let topupKind,normalizeTopup,grantVideoTopup,claimFreeTopup;normalizeTopup=function(a,b){var c=ct,d=c[2],e=c[3],f=c[1][0];var g;g=function(){var a=ct,bl=a[0][0],bm=a[1][0];let c;c={[l]:0,[bl]:0,[bm]:0};c[l]=1;c[bl]=b;c[bm]=0;return c}[d[1]]();if(a&&typeof a===e[1]&&a[c[0][0]]===b&&typeof a[f]===e[2]&&a[f]>=0){g[f]=Math[d[2]](a[f])}return g};topupKind=function(a,b){var c=ct,d=c[2][1];var e;e=b&&b[c[2][0]]||0;if(e>=HINT_CAP)return function(){var a=ct,bu=a[1][1],bv=a[3][0];let b;b={[bu]:0,[bv]:0};b[bu]=a[1][2];b[bv]=0;return b}[d]();if((a[c[1][0]]||0)<TOPUP_FREE_PER_DAY)return function(){var a=ct,bx=a[1][1],by=a[3][0];let b;b={[bx]:0,[by]:0};b[bx]=a[1][0];b[by]=TOPUP_FREE_AMOUNT;return b}[d]();if(b&&b[c[7][0]])return function(){var a=ct,bA=a[1][1],bB=a[3][0];let b;b={[bA]:0,[bB]:0};b[bA]=a[2][3];b[bB]=TOPUP_VIDEO_AMOUNT;return b}[d]();return function(){var a=ct,bD=a[1][1],bE=a[3][0];let b;b={[bD]:0,[bE]:0};b[bD]=a[4][0];b[bE]=0;return b}[d]()};claimFreeTopup=function(a,b){var c=ct,d=c[2][0],e=c[1][0];var f;f=b[d]||0;if(f>=HINT_CAP||(a[e]||0)>=TOPUP_FREE_PER_DAY)return 0;b[d]=Math[c[0][1]](HINT_CAP,f+TOPUP_FREE_AMOUNT);a[e]=(a[e]||0)+1;return b[d]-f};grantVideoTopup=function(a){var b=ct,c=b[2][0];var d;d=a[c]||0;a[c]=Math[b[0][1]](HINT_CAP,d+TOPUP_VIDEO_AMOUNT);return a[c]-d};var HINT_CAP=require(cm)[cn];var TOPUP_FREE_PER_DAY=1;var TOPUP_FREE_AMOUNT=1;var TOPUP_VIDEO_AMOUNT=1;module[co]=function(){var a=ct,b=a[11],c=a[8],bN=b[0],bO=a[10][0],bP=b[1],bQ=c[0],bR=a[6][0],bS=c[1],bT=a[9][0];let d;d={[bN]:0,[bO]:0,[bP]:0,[bQ]:0,[bR]:0,[bS]:0,[bT]:0};d[bN]=TOPUP_FREE_PER_DAY;d[bO]=TOPUP_FREE_AMOUNT;d[bP]=TOPUP_VIDEO_AMOUNT;d[bQ]=normalizeTopup;d[bR]=topupKind;d[bS]=claimFreeTopup;d[bT]=grantVideoTopup;return d}[cl]();//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Mywib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNjoyOToyMSJ9)
-//# sourceMappingURL=topup.js.map
+/**
+ * 提示补给（两阶段，纯逻辑，无 wx / canvas）。持久化见 js/scenes/hints.js（key HINT_TOPUP_KEY）。
+ *
+ *   阶段一（未开流量主，ads.js CONFIG.REWARDED_AD_UNIT_ID 为空）：
+ *     每个日历日可「今日免费领取」1 次（+1）；领过后显示「今日已领取，明天再来」，没有视频入口。
+ *   阶段二（填了激励视频广告位 ID）：
+ *     每天第 1 次仍免费（+1，不看广告）；之后变成「看视频领 1 次提示」，不限次数。
+ *   两个阶段都绝不超过 HINT_CAP；满了显示「提示已满」。
+ *   不与分享挂钩（微信禁止诱导分享）。
+ */
+var HINT_CAP = require('./hints.js').HINT_CAP;
+
+var TOPUP_FREE_PER_DAY = 1;   // 每天免费领取次数
+var TOPUP_FREE_AMOUNT = 1;    // 每次免费领取 +1
+var TOPUP_VIDEO_AMOUNT = 1;   // 阶段二每看完一次视频 +1
+
+/** Normalize the stored record { v: 1, day: 'YYYYMMDD', free: n } for `today` (new day → free reset). */
+function normalizeTopup(raw, today) {
+  var rec = { v: 1, day: today, free: 0 };
+  if (raw && typeof raw === 'object' && raw.day === today && typeof raw.free === 'number' && raw.free >= 0) {
+    rec.free = Math.floor(raw.free);
+  }
+  return rec;
+}
+
+/**
+ * What the top-up button should offer now.
+ * opts: { hints, adsEnabled } → { kind: 'full' | 'free' | 'claimed' | 'video', amount }
+ *   adsEnabled = 阶段二（配置了激励视频广告位）。
+ */
+function topupKind(rec, opts) {
+  var hints = (opts && opts.hints) || 0;
+  if (hints >= HINT_CAP) return { kind: 'full', amount: 0 };
+  if ((rec.free || 0) < TOPUP_FREE_PER_DAY) return { kind: 'free', amount: TOPUP_FREE_AMOUNT };
+  if (opts && opts.adsEnabled) return { kind: 'video', amount: TOPUP_VIDEO_AMOUNT };
+  return { kind: 'claimed', amount: 0 };
+}
+
+/** Claim today's free top-up in place. Returns gained (0 when not allowed / full). */
+function claimFreeTopup(rec, wallet) {
+  var before = wallet.hints || 0;
+  if (before >= HINT_CAP || (rec.free || 0) >= TOPUP_FREE_PER_DAY) return 0;
+  wallet.hints = Math.min(HINT_CAP, before + TOPUP_FREE_AMOUNT);
+  rec.free = (rec.free || 0) + 1;
+  return wallet.hints - before;
+}
+
+/** Grant a finished rewarded video (阶段二). Returns gained, never above HINT_CAP. */
+function grantVideoTopup(wallet) {
+  var before = wallet.hints || 0;
+  wallet.hints = Math.min(HINT_CAP, before + TOPUP_VIDEO_AMOUNT);
+  return wallet.hints - before;
+}
+
+module.exports = {
+  TOPUP_FREE_PER_DAY: TOPUP_FREE_PER_DAY,
+  TOPUP_FREE_AMOUNT: TOPUP_FREE_AMOUNT,
+  TOPUP_VIDEO_AMOUNT: TOPUP_VIDEO_AMOUNT,
+  normalizeTopup: normalizeTopup,
+  topupKind: topupKind,
+  claimFreeTopup: claimFreeTopup,
+  grantVideoTopup: grantVideoTopup
+};

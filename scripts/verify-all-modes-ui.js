@@ -102,10 +102,10 @@ test('Classic Mode step-by-step solver: hintRect solves and clears cleanly', fun
   }
 });
 
-// 2. Polyomino Mode 16 Levels
-test('Polyomino Mode: all 16 levels have valid configurations and pass polyIsSolved', function () {
+// 2. Polyomino Mode 50 Levels
+test('Polyomino Mode: all 50 levels have valid configurations and pass polyIsSolved', function () {
   var count = core.polySampleCount();
-  assert.strictEqual(count, 16, 'Exactly 16 polyomino levels');
+  assert.ok(count >= 50, 'At least 50 polyomino levels');
   for (var i = 0; i < count; i++) {
     var lvl = core.polySample(i);
     assert.ok(lvl, 'Poly level ' + (i + 1) + ' exists');
@@ -116,7 +116,7 @@ test('Polyomino Mode: all 16 levels have valid configurations and pass polyIsSol
   }
 });
 
-test('Polyomino Mode step-by-step solver: polyNextSolutionPiece solves all 16 levels', function () {
+test('Polyomino Mode step-by-step solver: polyNextSolutionPiece solves all 50 levels', function () {
   for (var i = 0; i < core.polySampleCount(); i++) {
     var lvl = core.polySample(i);
     var placed = [];

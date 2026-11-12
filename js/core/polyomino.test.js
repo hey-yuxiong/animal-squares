@@ -33,7 +33,7 @@ function normSig(cells) {
 
 check('inventory is a fixed list inside the poly mode only', function () {
   var n = poly.polySampleCount();
-  assert.ok(n >= 10 && n <= 24, 'count ' + n);
+  assert.ok(n >= 10 && n <= 60, 'count ' + n);
   assert.strictEqual(poly.POLY_LEVELS.length, n);
   var ids = {};
   poly.POLY_LEVELS.forEach(function (level, i) {

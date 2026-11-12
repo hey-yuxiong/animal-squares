@@ -9,6 +9,7 @@
 var boost = require('../../boost.js');
 var modeHelper = require('../mode-helper.js');
 var safeShowRewarded = require('./hint-handler.js').safeShowRewarded;
+var toastHelper = require('../toast-helper.js');
 
 function registerChestHandlers(G) {
   if (!G || !G.hitHandlers) return;
@@ -26,7 +27,7 @@ function registerChestHandlers(G) {
         name: '🐾 伙伴亲密度 +2',
         desc: '离结识下一位神秘伙伴更近一步啦！'
       });
-    }, '视频未播放完毕，暂未加速');
+    }, '视频未播放完毕，暂未加速', G);
   };
 
   // 2. 结算页开幸运百宝箱
@@ -40,7 +41,7 @@ function registerChestHandlers(G) {
         var audio = require('../../../platform/audio.js');
         if (audio && audio.playSparkleSound) audio.playSparkleSound();
       } catch (e) {}
-    }, '视频未播放完毕，暂未开启');
+    }, '视频未播放完毕，暂未开启', G);
   };
 
   // 3. 检查是否有未展示的新伙伴解锁
@@ -111,9 +112,7 @@ function registerChestHandlers(G) {
   function handlePolywinDouble() {
     var polyIndex = (G.state && G.state.polyIndex != null) ? G.state.polyIndex : 0;
     if (boost.isPolyChestClaimed(polyIndex) || (G.state && G.state.polyDoubleClaimed)) {
-      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-        wx.showToast({ title: '本关百宝箱已开启过啦', icon: 'none' });
-      }
+      toastHelper.showGameToast(G, '本关百宝箱已开启过啦');
       return;
     }
 
@@ -124,20 +123,55 @@ function registerChestHandlers(G) {
         var audio = require('../../../platform/audio.js');
         if (audio && audio.playSparkleSound) audio.playSparkleSound();
       } catch (e) {}
-    }, '视频未播放完毕，暂未开启');
+    }, '视频未播放完毕，暂未开启', G);
   }
 
   G.hitHandlers.polywin_double = handlePolywinDouble;
 
-  // 6. 星级里程碑宝箱领取
+  // 6. 经典模式结算页看视频“再领 2 次提示”：严格保持弹窗开启，留待用户自主点击「下一关」
+  function handleClassicWinDouble() {
+    var state = G.state;
+    var winObj = (state && state.win) || state;
+    if (winObj && (winObj.doubled || winObj.doubleClaimed || (state && state.doubleClaimed))) {
+      toastHelper.showGameToast(G, '本关提示奖励已领取过啦');
+      return;
+    }
+
+    safeShowRewarded('win_double_hints', function () {
+      var wallet = G.wallet || (state && state.wallet);
+      if (wallet) {
+        boost.addHintsToWallet(2, G, wallet);
+      }
+      if (state && state.win) {
+        state.win.doubled = true;
+        state.win.doubleClaimed = true;
+        if (wallet) state.win.hints = wallet.hints;
+      }
+      if (state) state.doubleClaimed = true;
+
+      try {
+        var audio = require('../../../platform/audio.js');
+        if (audio && audio.playSparkleSound) audio.playSparkleSound();
+      } catch (e) {}
+
+      toastHelper.showGameToast(G, '已补充 2 次提示！');
+
+      // 核心预期：弹窗绝不自动关闭、绝不自动跳转下一关，留待用户自主点击「下一关」
+      if (typeof G.render === 'function') {
+        try { G.render(); } catch (e) {}
+      }
+    }, '视频未播放完毕，暂未获得提示', G);
+  }
+
+  G.hitHandlers.win_double = handleClassicWinDouble;
+
+  // 7. 星级里程碑宝箱领取
   G.hitHandlers.star_chest_claim = function () {
     var stars = G.stars || (G.state && G.state.stars);
     var prog = boost.getStarMilestoneProgress(stars);
     if (!prog.canClaim) {
       if (prog.nextTarget == null && prog.isMaxClaimed) {
-        if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-          wx.showToast({ title: '已领完所有星级宝箱，太棒啦！', icon: 'none' });
-        }
+        toastHelper.showGameToast(G, '已领完所有星级宝箱，太棒啦！');
       }
       return;
     }

@@ -1,2 +1,115 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=74,p=45,q=32,v=20,w=99,x=47,y=64,z=78,A=83,B=32,C=85,D=77,E=49,F=93,G=97,H=79,I=69,J=95,K=28,L=97,M=5,N=47,O=31,P=91,Q=49,R=21,S=57,T=11,U=52,V=45,W=35,X=70,Y=86,Z=7,_0=43,_1=29,_2=34,_3=73,_4=92,_5=41,_6=74,_7=93,_8=25,_9=88,ba=77,bb=35,bc=3,bd=80,be=82,bf=22,bg=65,bh=97,bi=73,bj=89,bk=45,bl=77,bm=6,bn=98,bo=53,bp=91,bq=38,br=91,bs=14,bt=13,bu=67,bv=11,bw=79,bx=41,by=34,bz=15,bA=97,bB=50,bC=61,bD=4,bE=13,bF=56,bG=3,bH=39,bI=91,bJ=51;var bK=c((K+11+32)/3)>=c(e((a(11)+a(B)+a(28))/3)),bL=45*45+K*28+D*D+B*B<77*28+32*D+45*B+K*bk,bM=M*5+32*32+82*82+bD*4<4*32+32*82+82*5+5*bD,bN=g(2*a(f(70*70+50*bk)))<=g(a(50*bB+70*X)+a(bk*bk+70*X)),bO=29*_1+97*G+_3*73+91*br>=br*73+97*br+_1*G+_3*29,bP=c((B+_7+bA)/3)>=c(e((a(93)+a(bA)+a(32))/3)),bQ=g(2*a(f(5*85+bG*Y)))<=g(a(M*M+bG*3)+a(Y*Y+C*C)),bR=g(2*a(f(br*bA+65*be)))<=g(a(91*br+65*65)+a(be*be+97*97)),bS=7*Z+be*be+6*bm+13*13<be*bE+bE*6+7*82+6*7,bT=g(2*a(f(99*bk+bI*bG)))<=g(a(91*91+w*w)+a(bk*45+bG*bG)),bU=c((74+by+G+R)/4)<c(e((a(34)+a(97)+a(21)+a(74))/4)),bV=c((91+bH+Z)/3)<c(e((a(91)+a(39)+a(7))/3)),bW=g(2*a(f(79*_5+31*70)))>g(a(31*O+79*bw)+a(70*X+41*41)),bX=o*74+Z*Z+be*82>=7*82+o*7+be*74,bY=67*67+97*G+U*U+bI*bI<bI*67+bu*52+G*bI+52*97,bZ=bm*bm+x*47+J*95+bb*bb>=bb*47+x*J+95*bm+bm*35,b0=7*Z+bv*bv+_3*73<7*bv+_3*Z+11*_3,b1=c((bx+97+52+bs)/4)>=c(e((a(bx)+a(G)+a(U)+a(bs))/4)),b2=g(2*a(f(73*_3+H*43)))>g(a(H*79+_3*73)+a(73*_3+43*43)),b3=ba*ba+4*4+A*A+6*6>=6*bD+A*6+ba*83+bD*ba,b4=c((53+49+56)/3)<c(e((a(bF)+a(Q)+a(bo))/3)),b5=c((X+34+bk)/3)>=c(e((a(by)+a(bk)+a(70))/3)),b6=bl*bl+bq*bq+89*89+82*be<bq*89+77*82+be*bq+bj*77,b7=c((P+bI+z)/3)<c(e((a(91)+a(bI)+a(78))/3)),b8=c((Y+_6+28)/3)>=c(e((a(28)+a(Y)+a(_6))/3)),b9=13*13+6*6+_1*29+82*be<6*13+be*bm+13*_1+_1*82,ca=c((bb+51+82+bE)/4)<c(e((a(82)+a(13)+a(bJ)+a(bb))/4)),cb=g(2*a(f(U*52+47*_5)))>g(a(U*52+N*47)+a(52*52+_5*41)),cc=bJ*bJ+bk*bk+15*15>=bk*15+51*45+bz*bJ,cd=g(2*a(f(56*22+K*bA)))>g(a(56*56+K*28)+a(22*bf+bA*bA)),ce=11*11+bC*bC+H*H>=H*bC+61*T+T*H,cf=c((11+85+bt+77)/4)<c(e((a(ba)+a(13)+a(T)+a(85))/4)),cg=_9*_9+J*J+47*47>=J*_9+N*95+88*47,ch=93*_7+bs*14+O*O+bv*11<bs*O+31*_7+_7*11+11*14,ci=A*A+15*15+91*91<83*bI+bz*83+91*15,cj=g(2*a(f(78*bk+34*by)))<=g(a(by*by+z*z)+a(bk*45+by*by)),ck=15*15+bB*bB+_9*88+q*32>=88*q+q*50+bz*88+50*15,cl=g(2*a(f(51*14+78*z)))<=g(a(z*78+51*51)+a(bs*14+78*78)),cm=g(2*a(f(92*32+77*V)))>g(a(77*77+92*92)+a(32*32+45*V)),cn=c((bF+_8+99)/3)>=c(e((a(bF)+a(99)+a(25))/3));var co,r,s,t,u,cp;var cq=+bK;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cs={i:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var ct="";var cu=new Array(17);ct=cs.i("ntbxampotgolsba",3);cu[0]=ct.s(3);ct=cs.i("tcerepyttxettfelwohsedih",4);cu[1]=ct.s(4);ct=cs.i("rolocladometatspaTnohtdiwelytsdnuor",5);cu[2]=ct.s(5);ct=cs.i("deliafneddihretnecrednerthgiehysuBsi",6);cu[3]=ct.s(6);ct=cs.i("egassemffffff#yortsedstropxe",7);cu[4]=ct.s(7);ct=cs.i("eziStnofsgnittessj.sda/.noitcnuf",8);cu[5]=ct.s(8);ct=cs.i("tsaoTwohsngilAtxetdenifednu",9);cu[6]=ct.s(9);ct=cs.i("noitisnartthgieHenil",10);cu[7]=ct.s(10);ct=cs.i("sreldnaHtihhtdiWredrobroloCredrob",11);cu[8]=ct.s(11);ct=cs.i("pat kcabdeefsuidaRredrobtceRkcabdeef",12);cu[9]=ct.s(12);ct=cs.i("gaiDkcabdeef_)0,0,0,0(abgr",13);cu[10]=ct.s(13);ct=cs.i("roloCdnuorgkcab",15);cu[11]=ct.s(15);ct=cs.i("detroppuSkcabdeefkcabdeef_sgnittes",17);cu[12]=ct.s(17);ct=cs.i("ntBkcabdeeFyortsednottuBkcabdeeFcnys",18);cu[13]=ct.s(18);ct=cs.i("nottuBkcabdeeFetaerc",20);cu[14]=ct.s(20);ct=cs.i("deliaf nottuBkcabdeeFetaerc",27);cu[15]=ct.s(27);ct=cs.i("诉投与馈反 → ··· 角上右点可，持支不暂本版信微前当",28);cu[16]=ct.s(28);var cv="14,C,A,c&";function cw(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cx=cw(cv);if(cq){co=cu[5][1];r="x";s="y";t="w";u="h";cp=cu[4][0]}cq=0;ct=null;cv=null;var ads=require(co);function isSupported(){var a=cu;return typeof wx!==a[6][0]&&typeof wx[a[14][0]]===a[5][0]}function rectsClose(a,b){var c=cu,d=c[0][0];if(!a||!b)return false;return Math[d](a[r]-b[r])<1&&Math[d](a[s]-b[s])<1&&Math[d](a[t]-b[t])<1&&Math[d](a[u]-b[u])<1}module[cp]=function a(a){var b=cu,c=b[12],d=b[13];var e=a[b[2][4]],f=a[b[3][2]];var g=null,h=null,i=false,j=false;function k(){var a=cu;if(g){try{g[a[1][0]]()}catch(a){}try{g[a[4][1]]()}catch(a){}}g=null;h=null;i=false}function l(){var a=cu;return e[a[2][5]]===a[5][2]}function m(){var b=cu,c=cx,d=b[9],m=b[1],n=b[8],o=b[4],p=b[5],q=b[3],v=b[2],w=b[0],x=q[0],y=m[1],cf=v[1],cg=m[2],z=v[0],ci=w[2],cj=v[2],ck=q[1],cl=b[7][0],cm=m[3],A=w[3],B=b[10][0],C=v[3],D=w[1];if(!l()){if(g)k();return}if(!isSupported()||j)return;var E=f[d[0]];if(!E||!(E[t]>0)||!(E[u]>0))return;var F=!!(e[b[7][1]]||ads[x]&&ads[x]());if(g){if(F&&!i){try{g[m[0]]()}catch(a){}i=true}else if(!F&&i){try{g[y]()}catch(a){}i=false}}if(F)return;if(g&&rectsClose(E,h))return;if(g&&g[cf]){try{g[cf][cg]=Math[z](E[r]);g[cf][ci]=Math[z](E[s]);g[cf][cj]=Math[z](E[t]);g[cf][ck]=Math[z](E[u]);g[cf][cl]=Math[z](E[u]);h={[r]:E[r],[s]:E[s],[t]:E[t],[u]:E[u]};return}catch(a){}}k();try{var G=Math[z](E[u]);g=wx[b[14][0]]({[m[4]]:cm,[cm]:"",[cf]:{[cg]:Math[A](0,Math[z](E[r])),[ci]:Math[A](0,Math[z](E[s])),[cj]:Math[z](E[t]),[ck]:G,[cl]:G,[b[11][0]]:B,[n[0]]:B,[n[1]]:0,[d[1]]:c[0],[b[2][6]]:o[2],[b[6][1]]:b[3][3],[p[3]]:c[1]}});if(!g){j=true;return}h={[r]:E[r],[s]:E[s],[t]:E[t],[u]:E[u]};i=false;try{g[y]()}catch(a){}if(typeof g[C]===p[0]){g[C](function(){var b=cu,c=b[0][1];if(a[c])a[c](b[9][2])})}}catch(c){g=null;j=true;if(a[D])a[D](b[15][0],c&&c[o[3]])}}a[b[8][2]][c[0]]=function(){var a=cu;if(g)return;f[a[6][2]](a[16][0],false,cx[2])};a[d[0]]=m;a[d[1]]=k;a[c[1]]=isSupported;a[b[10][1]]=function(){var a=cu,b=a[3];return{[a[0][4]]:g,[a[1][5]]:h,[b[4]]:i,[b[5]]:j}}};//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Miwib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNjozMDoxNCJ9)
-//# sourceMappingURL=feedback.js.map
+/**
+ * 意见反馈: WeChat's official feedback page (无法打开小程序 / 闪退 / 卡顿 / 黑屏白屏 / 死机 / 界面错位 / …).
+ *
+ * WeChat only opens that page from a native FeedbackButton the user taps (wx.createFeedbackButton,
+ * base library ≥ 2.1.2) — there is no programmatic "open feedback" call. So we draw the 「意见反馈」
+ * row on the canvas and lay a transparent native button exactly over it:
+ *   - exists only while the settings sheet is fully open (no sheet animation running);
+ *   - covers only the row rect (render.feedbackRect), so 关闭 / toggles stay tappable;
+ *   - hidden during sheet transitions / fades / ads, destroyed when settings closes or the window resizes.
+ * Older clients (no wx.createFeedbackButton, or it returns undefined): the canvas row stays, and its
+ * canvas hit shows a toast pointing to the capsule menu (··· → 反馈与投诉).
+ * Submissions show up in 微信公众平台 → 管理 → 用户反馈.
+ */
+var ads = require('./ads.js');
+
+function isSupported() {
+  return typeof wx !== 'undefined' && typeof wx.createFeedbackButton === 'function';
+}
+
+function rectsClose(a, b) {
+  if (!a || !b) return false;
+  return Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1
+    && Math.abs(a.w - b.w) < 1 && Math.abs(a.h - b.h) < 1;
+}
+
+module.exports = function install(G) {
+  var state = G.state, render = G.render;
+  var btn = null, btnRect = null, hidden = false, failed = false;
+
+  function destroyFeedbackBtn() {
+    if (btn) {
+      try { btn.hide(); } catch (e0) {}
+      try { btn.destroy(); } catch (e1) {}
+    }
+    btn = null;
+    btnRect = null;
+    hidden = false;
+  }
+
+  function wanted() {
+    return state.modal === 'settings';
+  }
+
+  /** Called every frame after the modal layer is drawn (render.feedbackRect is fresh). */
+  function syncFeedbackButton() {
+    if (!wanted()) { if (btn) destroyFeedbackBtn(); return; }
+    if (!isSupported() || failed) return;
+    var rect = render.feedbackRect;
+    if (!rect || !(rect.w > 0) || !(rect.h > 0)) return;
+    // Hide while the sheet slides (rect is moving) or anything covers the card.
+    var busy = !!(state.transition || (ads.isBusy && ads.isBusy()));
+    if (btn) {
+      if (busy && !hidden) { try { btn.hide(); } catch (e) {} hidden = true; }
+      else if (!busy && hidden) { try { btn.show(); } catch (e2) {} hidden = false; }
+    }
+    if (busy) return;
+    if (btn && rectsClose(rect, btnRect)) return;
+    if (btn && btn.style) {
+      // Layout moved (safe area / font) → move instead of recreate.
+      try {
+        btn.style.left = Math.round(rect.x);
+        btn.style.top = Math.round(rect.y);
+        btn.style.width = Math.round(rect.w);
+        btn.style.height = Math.round(rect.h);
+        btn.style.lineHeight = Math.round(rect.h);
+        btnRect = { x: rect.x, y: rect.y, w: rect.w, h: rect.h };
+        return;
+      } catch (eMove) {}
+    }
+    destroyFeedbackBtn();
+    try {
+      var h = Math.round(rect.h);
+      btn = wx.createFeedbackButton({
+        type: 'text',
+        text: '',
+        style: {
+          left: Math.max(0, Math.round(rect.x)),
+          top: Math.max(0, Math.round(rect.y)),
+          width: Math.round(rect.w),
+          height: h,
+          lineHeight: h,
+          backgroundColor: 'rgba(0,0,0,0)', // transparent: the canvas row shows through
+          borderColor: 'rgba(0,0,0,0)',
+          borderWidth: 0,
+          borderRadius: 16,
+          color: '#ffffff', // docs: 6-digit hex
+          textAlign: 'center',
+          fontSize: 14
+        }
+      });
+      if (!btn) { failed = true; return; } // base lib < 2.1.2 returns undefined
+      btnRect = { x: rect.x, y: rect.y, w: rect.w, h: rect.h };
+      hidden = false;
+      try { btn.show(); } catch (eShow) {}
+      if (typeof btn.onTap === 'function') {
+        btn.onTap(function () { if (G.log) G.log('feedback tap'); });
+      }
+    } catch (e3) {
+      btn = null;
+      failed = true;
+      if (G.log) G.log('createFeedbackButton failed', e3 && e3.message);
+    }
+  }
+
+  // Canvas hit under the native button: only reached when there is no native button.
+  G.hitHandlers.settings_feedback = function () {
+    if (btn) return;
+    render.showToast('当前微信版本暂不支持，可点右上角 ··· → 反馈与投诉', false, 2600);
+  };
+
+  G.syncFeedbackButton = syncFeedbackButton;
+  G.destroyFeedbackBtn = destroyFeedbackBtn;
+  G.feedbackSupported = isSupported;
+  G._feedbackDiag = function () { return { btn: btn, rect: btnRect, hidden: hidden, failed: failed }; };
+};

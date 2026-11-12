@@ -1,2 +1,91 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=24,p=90,q=63,r=82,s=50,t=66,u=42,v=17,w=2,x=15,y=95,z=81,A=28,B=90,C=21,D=18,E=92,F=74,G=36,H=22,I=35,J=14,K=47,L=90,M=12,N=30,O=90,P=77,Q=51,R=36,S=71,T=92,U=83,V=68,W=87,X=94,Y=50,Z=98,_0=60,_1=32,_2=3,_3=86,_4=91,_5=29,_6=42,_7=65,_8=92,_9=18,ba=15,bb=17,bc=64,bd=72,be=81,bf=71,bg=50,bh=65,bi=60,bj=76,bk=64,bl=34,bm=88,bn=80,bo=6,bp=24,bq=82,br=53,bs=21,bt=42,bu=14,bv=93,bw=43,bx=45,by=18,bz=79,bA=46,bB=84,bC=28,bD=4,bE=76,bF=67;var bG=76*bE+47*K+O*90>=47*76+bE*O+O*K,bH=g(2*a(f(65*bh+bp*bc)))<=g(a(65*bh+bp*bp)+a(65*bh+bc*64)),bI=c((36+V+bc+bC)/4)>=c(e((a(28)+a(V)+a(G)+a(bc))/4)),bJ=c((93+P+72)/3)>=c(e((a(93)+a(bd)+a(P))/3)),bK=c((_4+E+65+u)/4)>=c(e((a(91)+a(42)+a(bh)+a(E))/4)),bL=g(2*a(f(84*x+64*bd)))>g(a(bB*bB+64*bk)+a(72*72+15*x)),bM=c((q+G+W)/3)>=c(e((a(q)+a(G)+a(87))/3)),bN=c((G+50+83+80)/4)<c(e((a(36)+a(bn)+a(s)+a(U))/4)),bO=g(2*a(f(E*18+29*42)))>g(a(_5*_5+92*E)+a(18*by+bt*bt)),bP=g(2*a(f(18*D+t*Z)))>g(a(t*t+D*D)+a(98*Z+D*D)),bQ=g(2*a(f(65*18+S*bC)))<=g(a(65*65+71*71)+a(28*bC+18*_9)),bR=bm*bm+bl*bl+q*q>=88*63+34*bm+q*34,bS=18*18+98*98+R*R<98*_9+_9*R+36*Z,bT=be*81+71*71+6*6+U*U>=83*bo+6*71+S*81+81*83,bU=50*50+72*bd+15*ba+be*be<15*bd+50*81+bd*50+be*ba,bV=g(2*a(f(95*v+90*90)))>g(a(90*L+y*95)+a(L*90+17*17)),bW=bb*bb+bg*bg+64*64+bf*71>=bg*64+64*71+17*bg+71*17,bX=c((76+bz+I)/3)>=c(e((a(79)+a(bE)+a(I))/3)),bY=bp*24+15*ba+47*47<K*ba+ba*bp+bp*K,bZ=g(2*a(f(3*bD+P*P)))<=g(a(77*P+_2*_2)+a(P*P+4*4)),b0=Y*Y+88*bm+bo*bo>=6*88+bm*50+50*6,b1=c((_1+18+be+L)/4)<c(e((a(be)+a(32)+a(90)+a(_9))/4)),b2=94*X+bE*76+82*82>=bE*X+bq*76+X*bq,b3=c((bA+28+be+_9)/4)>=c(e((a(18)+a(28)+a(81)+a(46))/4)),b4=g(2*a(f(r*93+79*H)))>g(a(82*r+bz*bz)+a(bv*bv+H*22)),b5=g(2*a(f(76*_9+51*36)))<=g(a(51*51+76*76)+a(18*18+R*R)),b6=c((X+q+M+ba)/4)<c(e((a(X)+a(15)+a(M)+a(q))/4)),b7=c((_4+67+z+bC)/4)<c(e((a(91)+a(z)+a(bC)+a(67))/4)),b8=60*_0+17*bb+24*o+bw*bw<43*o+24*bb+bb*60+60*43,b9=c((81+90+r+B)/4)>=c(e((a(r)+a(B)+a(90)+a(81))/4)),ca=_3*86+F*74+32*_1<_3*74+32*_3+F*32,cb=c((bz+29+43+82)/4)>=c(e((a(82)+a(79)+a(29)+a(bw))/4)),cc=c((15+L+65)/3)<c(e((a(65)+a(90)+a(15))/3)),cd=g(2*a(f(p*U+43*M)))>g(a(bw*43+p*90)+a(12*M+83*83)),ce=c((92+76+V+36)/4)<c(e((a(76)+a(68)+a(92)+a(R))/4)),cf=c((I+bj+80)/3)<c(e((a(I)+a(bn)+a(76))/3)),cg=bc*bc+42*_6+J*14<42*J+64*42+J*bc,ch=g(2*a(f(14*43+71*71)))>g(a(14*14+S*71)+a(S*71+bw*bw)),ci=c((92+ba+81+14)/4)>=c(e((a(92)+a(z)+a(15)+a(J))/4)),cj=46*46+86*86+14*bu+q*63>=14*63+86*bA+46*bu+63*86;var ck,cl,cm;var cn=+bT;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var co={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cp="";var cq=new Array(14);cp=co.f("xamnim",3);cq[0]=cp.s(3);cp=co.f("wohs",4);cq[1]=cp.s(4);cp=co.f("ytpmeecilsylppastnih",5);cq[2]=cp.s(5);cp=co.f("kaertsdeknabdeppacnosaerdeniag",6);cq[3]=cp.s(6);cp=co.f("stropxederaelc",7);cq[4]=cp.s(7);cp=co.f("PAC_TNIHknaBtnih",8);cq[5]=cp.s(8);cp=co.f("reffOdAniw",10);cq[6]=cp.s(10);cp=co.f("PAC_KNAB_TNIHknaBtniHhsulf",13);cq[7]=cp.s(13);cp=co.f("tniHraelCtnargDRAWER_DA_TNIH",14);cq[8]=cp.s(14);cp=co.f("YREVE_ENOTSELIMEERF_YLIAD_TNIH",15);cq[9]=cp.s(15);cp=co.f("YREVE_RAELC_TNIHstniHdeknaBtnarg",16);cq[10]=cp.s(16);cp=co.f("EGDUN_KAERTS_LIAFDRAWER_RAELC_TNIH",17);cq[11]=cp.s(17);cp=co.f("SRAELC_PUMRAW_TNIHesUtniHecniSsraelc",18);cq[12]=cp.s(18);cp=co.f("YREVE_SUNOB_KAERTS_TNIH",23);cq[13]=cp.s(23);var cs="11,F,B,D,C,A,E";function ct(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cu=ct(cs);if(cn){ck=cq[2][2];cl=cq[2][1];cm=cq[4][1]}cn=0;cp=null;cs=null;function cv(a,b,c){let d=a[b];a[b]=a[c];a[c]=d}var cw=[2,0,4,3,1];var cx=[0];var cy=[2,0,1];var cz=[0];var cA=1;if(bJ)cv(cw,1,2);if(X*X+bu*bu+J*J+_7*_7>=X*J+_7*X+J*bu+bu*_7)cv(cw,4,3);if(Q*Q+bh*bh+bu*bu+q*q<bh*Q+bu*bh+Q*q+q*bu)cv(cw,2,1);if(b4)cv(cx,0,0);if(c((I+bz+L)/3)>=c(e((a(L)+a(I)+a(bz))/3)))cv(cy,2,1);if(cd)cv(cy,0,2);if(bX)cz=[1,0,2,3];if(bH)cA=10;var cB=cz[ck](0);var cC=cA;var FAIL_STREAK_NUDGE,HINT_DAILY_FREE,MILESTONE_EVERY,HINT_AD_REWARD;let grantClearHint,flushHintBank,grantBankedHints,winAdOffer;for(let a of cw){if(-1==a){}else if(0==a){flushHintBank=function(a){var b=cq,c=b[0],d=b[5][0],e=b[2][0];var f,g,h;f=a[d]||0;if(f<=0)return 0;h=Math[c[1]](0,HINT_CAP-(a[e]||0));g=Math[c[0]](h,f);if(g<=0)return 0;a[e]=(a[e]||0)+g;a[d]=f-g;return g};continue}else if(1==a){winAdOffer=function(a,b){var c=cq,d=c[2][1],e=c[12][0];var f,g;f=a[c[4][0]]||0;g=a[c[2][0]]||0;if(g<=0&&f>=HINT_WARMUP_CLEARS){return function(){var a=cq,b9=a[1][0],ca=a[3][1];let b;b={[b9]:0,[ca]:0};b[b9]=true;b[ca]=a[2][3];return b}[d]()}if(!b&&a[e]>0&&a[e]%HINT_STREAK_BONUS_EVERY===0){return function(){var a=cq,cc=a[1][0],cd=a[3][1];let b;b={[cc]:0,[cd]:0};b[cc]=true;b[cd]=a[3][4];return b}[d]()}return function(){var a=cq,cf=a[1][0],cg=a[3][1];let b;b={[cf]:0,[cg]:0};b[cf]=false;b[cg]=null;return b}[d]()};continue}else if(2==a){grantClearHint=function(a){var b=cq,c=b[2],d=c[0],e=c[1];var f,g,h;f=a[d]||0;g=a[b[4][0]]||0;h=g>0&&g%HINT_CLEAR_EVERY===0;if(!h){return function(){var a=cq,b=a[3],cn=b[0],co=b[2],cp=a[2][0];let c;c={[cn]:0,[co]:0,[cp]:0};c[cn]=0;c[co]=f>=HINT_CAP;c[cp]=f;return c}[e]()}if(f>=HINT_CAP){return function(){var a=cq,b=a[3],ct=b[0],cu=b[2],cv=a[2][0];let c;c={[ct]:0,[cu]:0,[cv]:0};c[ct]=0;c[cu]=true;c[cv]=f;return c}[e]()}a[d]=Math[b[0][0]](HINT_CAP,f+HINT_CLEAR_REWARD);return function(){var b=cq,c=b[3],cy=c[0],cz=c[2],cA=b[2][0];let d;d={[cy]:0,[cz]:0,[cA]:0};d[cy]=a[cA]-f;d[cz]=a[cA]>=HINT_CAP;d[cA]=a[cA];return d}[e]()};continue}else if(3==a){HINT_DAILY_FREE=2;continue}else if(4==a){grantBankedHints=function(a,b){var c=cq,d=c[0],e=c[2][0],f=d[1],g=d[0],h=c[5][0];var i,j,k,l,m,n;n=a[e]||0;i=Math[f](0,HINT_CAP-n);k=Math[g](i,b);a[e]=n+k;j=b-k;m=a[h]||0;l=Math[g](j,Math[f](0,HINT_BANK_CAP-m));a[h]=m+l;return function(){var a=cq,b=a[3],cJ=b[0],cK=b[3];let c;c={[cJ]:0,[cK]:0};c[cJ]=k;c[cK]=l;return c}[c[2][1]]()};continue}}var HINT_CLEAR_REWARD=1;var HINT_CLEAR_EVERY=5;w0_b:for(let a of cx){switch(a){case 0:HINT_AD_REWARD=1;break;default:break}}var HINT_CAP=5;var HINT_WARMUP_CLEARS=5;var HINT_STREAK_BONUS_EVERY=3;w0_d:for(let a of cy){switch(a){case 0:;break;case 1:FAIL_STREAK_NUDGE=6;break;case 2:MILESTONE_EVERY=10;break;default:break}}var HINT_BANK_CAP=5;w0_f:for(let a of cB){switch(a){case 0:;break;case 1:;break;case 2:;break;case 3:module[cm]=function(){var a=cq,b=cu,c=a[10],d=a[7],e=a[9],f=a[11],g=a[8],h=b[1],i=b[2],j=b[3],k=b[4],l=b[5],cR=c[0],cS=d[0],cT=d[1],cU=e[0],cV=f[0],cW=c[1],cX=g[0],cY=a[5][1],cZ=a[12][1],c0=a[13][0],c1=e[1],c2=f[1],c3=g[1],c4=a[6][0];let m;let n=0,o=cC;w0_h:while(n<b[0]){++n;switch(o){case 10:m={[cR]:0,[cS]:0,[cT]:0,[cU]:0,[cV]:0,[cW]:0,[cX]:0,[cY]:0,[cZ]:0,[c0]:0,[c1]:0,[c2]:0,[c3]:0,[c4]:0};o=5;break;case h:m[cS]=flushHintBank;o=i;break;case 8:m[cU]=HINT_DAILY_FREE;o=9;break;case 2:m[cX]=HINT_AD_REWARD;o=j;break;case 9:m[cV]=HINT_CLEAR_REWARD;o=3;break;case 6:return m;o=10;break;case 7:m[c2]=FAIL_STREAK_NUDGE;o=k;break;case 0:m[cZ]=HINT_WARMUP_CLEARS;o=1;break;case 4:m[c4]=winAdOffer;o=6;break;case i:m[cT]=HINT_BANK_CAP;o=8;break;case l:m[c1]=MILESTONE_EVERY;o=7;break;case 3:m[cW]=HINT_CLEAR_EVERY;o=2;break;case 1:m[c0]=HINT_STREAK_BONUS_EVERY;o=l;break;case 5:m[cR]=grantBankedHints;o=h;break;case k:m[c3]=grantClearHint;o=4;break;case j:m[cY]=HINT_CAP;o=0;break;default:break}}}[cl]();break;default:break}}//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Mywib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNjoyOToyMCJ9)
-//# sourceMappingURL=hints.js.map
+/**
+ * Hint wallet rules (pure, mutate a wallet object in place; persistence is js/store/wallet.js).
+ * (Split out of the former js/logic.js — pure, no wx / canvas unless noted.)
+ */
+/* ---- Hint wallet (soft F2P) ----
+ * Daily free tops up lightly; every HINT_CLEAR_EVERY clears grant +1;
+ * optional top-up: once-a-day free +1, then (ads enabled only) rewarded video +1. Never hard-locks the board. Cap keeps inventory from exploding.
+ */
+var HINT_DAILY_FREE = 2;
+var HINT_CLEAR_REWARD = 1;
+var HINT_CLEAR_EVERY = 5;        // main-line: +1 hint every N clears (not per clear)
+var HINT_AD_REWARD = 1;          // 完整看完一次激励视频 +1（阶段二，见 js/core/topup.js）
+var HINT_CAP = 5;
+var HINT_WARMUP_CLEARS = 5;       // after this many clears, empty wallet on win emphasizes ad
+var HINT_STREAK_BONUS_EVERY = 3;  // N clears without spending a hint → optional ad offer on win
+var MILESTONE_EVERY = 10;
+var FAIL_STREAK_NUDGE = 6;
+
+/** Grant clear reward every HINT_CLEAR_EVERY clears; returns { gained, capped }.
+ * Call after wallet.cleared has been incremented for this clear.
+ */
+function grantClearHint(wallet) {
+  var before = wallet.hints || 0;
+  var cleared = wallet.cleared || 0;
+  var milestone = cleared > 0 && cleared % HINT_CLEAR_EVERY === 0;
+  if (!milestone) {
+    return { gained: 0, capped: before >= HINT_CAP, hints: before };
+  }
+  if (before >= HINT_CAP) {
+    return { gained: 0, capped: true, hints: before };
+  }
+  wallet.hints = Math.min(HINT_CAP, before + HINT_CLEAR_REWARD);
+  return { gained: wallet.hints - before, capped: wallet.hints >= HINT_CAP, hints: wallet.hints };
+}
+
+/** Streak rewards: fill up to HINT_CAP, bank the overflow (never lost). Returns { gained, banked }. */
+var HINT_BANK_CAP = 5;
+function grantBankedHints(wallet, amount) {
+  var before = wallet.hints || 0;
+  var room = Math.max(0, HINT_CAP - before);
+  var gained = Math.min(room, amount);
+  wallet.hints = before + gained;
+  var over = amount - gained;
+  var bank = wallet.hintBank || 0;
+  var banked = Math.min(over, Math.max(0, HINT_BANK_CAP - bank));
+  wallet.hintBank = bank + banked;
+  return { gained: gained, banked: banked };
+}
+
+/** Move banked hints into the wallet when there is room. Returns how many were moved. */
+function flushHintBank(wallet) {
+  var bank = wallet.hintBank || 0;
+  if (bank <= 0) return 0;
+  var room = Math.max(0, HINT_CAP - (wallet.hints || 0));
+  var n = Math.min(room, bank);
+  if (n <= 0) return 0;
+  wallet.hints = (wallet.hints || 0) + n;
+  wallet.hintBank = bank - n;
+  return n;
+}
+
+/** Soft win CTA: empty wallet after warmup, or streak bonus every N hint-free clears. */
+function winAdOffer(wallet, usedHintThisPuzzle) {
+  var cleared = wallet.cleared || 0;
+  var hints = wallet.hints || 0;
+  if (hints <= 0 && cleared >= HINT_WARMUP_CLEARS) {
+    return { show: true, reason: 'empty' };
+  }
+  if (!usedHintThisPuzzle && wallet.clearsSinceHintUse > 0 &&
+      wallet.clearsSinceHintUse % HINT_STREAK_BONUS_EVERY === 0) {
+    return { show: true, reason: 'streak' };
+  }
+  return { show: false, reason: null };
+}
+
+module.exports = {
+  grantBankedHints: grantBankedHints,
+  flushHintBank: flushHintBank,
+  HINT_BANK_CAP: HINT_BANK_CAP,
+  HINT_DAILY_FREE: HINT_DAILY_FREE,
+  HINT_CLEAR_REWARD: HINT_CLEAR_REWARD,
+  HINT_CLEAR_EVERY: HINT_CLEAR_EVERY,
+  HINT_AD_REWARD: HINT_AD_REWARD,
+  HINT_CAP: HINT_CAP,
+  HINT_WARMUP_CLEARS: HINT_WARMUP_CLEARS,
+  HINT_STREAK_BONUS_EVERY: HINT_STREAK_BONUS_EVERY,
+  MILESTONE_EVERY: MILESTONE_EVERY,
+  FAIL_STREAK_NUDGE: FAIL_STREAK_NUDGE,
+  grantClearHint: grantClearHint,
+  winAdOffer: winAdOffer
+};

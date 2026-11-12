@@ -1,2 +1,351 @@
-var a=Math.log,b=Math.pow,c=Math.floor,d=Math.random,e=Math.exp,f=Math.abs,g=Math.round,h=Math.E,i=Math.LN10,j=Math.LN2,k=Math.LOG10E,l=Math.PI,m=Math.SQRT1_2,n=Math.SQRT2;var o=45,p=45,q=61,r=90,s=26,t=82,u=79,v=43,w=92,x=23,y=34,z=78,A=49,B=31,C=84,D=70,E=28,F=31,G=12,H=88,I=29,J=2,K=22,L=93,M=27,N=96,O=13,P=64,Q=8,R=97,S=30,T=34,U=73,V=67,W=99,X=35,Y=37,Z=28,_0=28,_1=5,_2=41,_3=33,_4=83,_5=54,_6=55,_7=90,_8=80,_9=14,ba=49,bb=19,bc=84,bd=72,be=65,bf=81,bg=6,bh=32,bi=29,bj=99,bk=77,bl=9,bm=56,bn=72,bo=81,bp=89,bq=48,br=31,bs=79,bt=24,bu=15,bv=82,bw=11,bx=1,by=57,bz=98,bA=75,bB=88,bC=42,bD=12,bE=51,bF=77;var bG=F*31+34*y+12*12+U*73<34*G+F*73+G*F+73*y,bH=c((89+bn+F)/3)>=c(e((a(F)+a(bp)+a(bn))/3)),bI=c((bs+77+90+_3)/4)>=c(e((a(_7)+a(_3)+a(79)+a(bk))/4)),bJ=c((bt+y+75)/3)<c(e((a(bA)+a(y)+a(24))/3)),bK=c((82+90+24+v)/4)>=c(e((a(43)+a(82)+a(24)+a(r))/4)),bL=c((bj+F+51+R)/4)<c(e((a(F)+a(bE)+a(97)+a(99))/4)),bM=B*31+_6*55+92*92+bD*bD<31*_6+55*92+12*31+w*12,bN=W*99+82*82+51*51>=bv*99+W*bE+51*bv,bO=Z*Z+z*z+99*W>=78*Z+28*W+99*z,bP=bC*42+bh*bh+V*67+55*_6<bC*32+32*V+V*_6+55*bC,bQ=g(2*a(f(29*bq+O*93)))<=g(a(29*I+13*O)+a(L*L+48*bq)),bR=g(2*a(f(bm*ba+9*51)))>g(a(bm*56+bl*9)+a(ba*ba+51*bE)),bS=c((34+81+U)/3)<c(e((a(73)+a(T)+a(81))/3)),bT=c((_5+77+M)/3)>=c(e((a(bk)+a(_5)+a(27))/3)),bU=g(2*a(f(F*31+30*_7)))>g(a(31*F+S*30)+a(31*31+90*_7)),bV=g(2*a(f(w*C+55*_6)))>g(a(_6*55+w*92)+a(55*_6+C*84)),bW=c((72+28+N)/3)<c(e((a(96)+a(28)+a(72))/3)),bX=c((_8+_4+75+32)/4)<c(e((a(_4)+a(32)+a(bA)+a(80))/4)),bY=c((bw+67+48)/3)>=c(e((a(48)+a(11)+a(67))/3)),bZ=c((bs+Z+24)/3)>=c(e((a(Z)+a(79)+a(24))/3)),b0=g(2*a(f(49*A+43*43)))<=g(a(43*43+ba*49)+a(49*A+v*43)),b1=c((30+N+56+V)/4)>=c(e((a(bm)+a(96)+a(V)+a(30))/4)),b2=G*G+Z*28+31*31>=28*12+G*F+31*28,b3=A*49+bi*bi+z*z<78*29+49*78+bi*A,b4=c((82+48+99)/3)>=c(e((a(99)+a(bv)+a(bq))/3)),b5=g(2*a(f(bo*bo+bx*_0)))<=g(a(81*bo+bx*1)+a(bo*bo+28*28)),b6=bf*bf+E*28+bq*bq+92*92>=81*92+E*48+w*28+bq*bf,b7=g(2*a(f(_0*H+32*67)))>g(a(bh*bh+28*_0)+a(V*V+H*H)),b8=g(2*a(f(x*L+13*bl)))<=g(a(23*23+13*O)+a(L*93+9*bl)),b9=X*X+82*82+bm*56>=35*bv+56*X+bv*bm,ca=c((75+28+8+I)/4)<c(e((a(_0)+a(8)+a(75)+a(29))/4)),cb=c((bk+M+61)/3)<c(e((a(q)+a(M)+a(77))/3)),cc=be*65+54*54+72*72+56*56<65*56+bm*72+bd*_5+_5*be,cd=c((28+B+bm+bk)/4)<c(e((a(_0)+a(56)+a(77)+a(B))/4)),ce=g(2*a(f(6*72+W*19)))<=g(a(W*99+bg*6)+a(19*19+72*72)),cf=g(2*a(f(31*31+_2*bm)))>g(a(41*_2+F*31)+a(56*bm+31*F)),cg=c((U+45+81+o)/4)>=c(e((a(73)+a(81)+a(o)+a(p))/4)),ch=_0*28+D*70+26*s>=D*s+_0*D+26*28,ci=g(2*a(f(15*65+V*_3)))>g(a(15*15+67*V)+a(_3*33+be*be)),cj=c((49+77+L)/3)<c(e((a(49)+a(bF)+a(93))/3));var ck,cl,cm,cn,co,cp,cq,cs,ct,cu,cv,cw;var cx,cy,cz;var dR,cA,ef,eg,eh,ei,cB,cC;var cD=+b5;String.prototype.s=function(a){let b=[];for(let c=0;c<this.length;c+=a){b.push(this.slice(c,c+a))}return b};var cE={f:function(a){let b=Array.from(a);for(let c=0,d=a.length-1;c<d;c++,d--){let a=b[c];b[c]=b[d];b[d]=a}return b.join("")}};var cF="";var cG=new Array(19);cF=cE.f("dinoycxcgbIP",2);cG[0]=cF.s(2);cF=cE.f("006sbacraxtc007nimxam",3);cG[1]=cF.s(3);cF=cE.f("liecllactnihodnuyalpEPYTtfeltxetdraclliflaetevasfff#tnof",4);cG[2]=cF.s(4);cF=cE.f("eltitemehtepahstsohgynnusegdabelacshtdiwdnuor",5);cG[3]=cF.s(5);cF=cE.f("elcricekortsoTevomSROLOCredneRoTenilelpruptneccahtgnelretnectiHddaelddimegnaro",6);cG[4]=cF.s(6);cF=cE.f("00A408#020BFF#01E58E#70259D#3358FF#02275F#776BFF#A50AFF#5023A8#A0548B#997AB1#C89961#FBBCC2#AAAB22#8D5E75#6C4DE3#B425A0#A637F0#6DFD8E#6E1FFF#A6984D#A70BFF#4EDE5F#4CDDFF#00E4A7#A61DFF#758CFF#82870F#25A9FF#FFB95B#8A5B62#8C4DD4#87552F#0BB9FF#69A7FF#A8B6FF#yramirpabgRxeh2F8FFF#8B9DFF#A80EFF#FFB7B9#6B4CE2#FFFFFF#D3A8FF#erotserdIsserp",7);cG[5]=cF.s(7);cF=cE.f("tniaFknipeeDlaetcepStnofeltitbusdelbasidtxeTllif",8);cG[6]=cF.s(8);cF=cE.f("htdiWenilhtaPesolctceRdnuorhtaPnigebetalsnartepytotorpngilAtxetdnuoRllifelytSllif",9);cG[7]=cF.s(9);cF=cE.f("thgirBlaetnottuBwardtfoSegnaropeeDtneccaelacSsserppeeDegnarosj.emeht/.",10);cG[8]=cF.s(10);cF=cE.f("woRkniLwardelytSekortstxeTerusaem",11);cG[9]=cF.s(11);cF=cE.f("thgirBegnaroenilesaBtxetpotSroloCdda",12);cG[10]=cF.s(12);cF=cE.f("woRelggoTwardwolGtfoStniapsj.reredner/.",13);cG[11]=cF.s(13);cF=cE.f("nottuBemaGwardnottuBnocIwarddecapStxeTllif",14);cG[12]=cF.s(14);cF=cE.f("nocIworrAodnUward",17);cG[13]=cF.s(17);cF=cE.f("nocIkcaBtneulFward",18);cG[14]=cF.s(18);cF=cE.f(")22.0 ,0 ,0 ,0(abgr",19);cG[15]=cF.s(19);cF=cE.f("tneidarGraeniLetaerc",20);cG[16]=cF.s(20);cF=cE.f(")24.0,552,552,552(abgrnocIsulPbluBtneulFward)82.0,552,552,552(abgr)23.0,552,552,552(abgr)53.0,552,552,552(abgr",22);cG[17]=cF.s(22);cF=cE.f(")09.0 ,552 ,552 ,552(abgr)20.0 ,552 ,552 ,552(abgr)81.0 ,552 ,552 ,552(abgr)64.0 ,552 ,552 ,552(abgr",25);cG[18]=cF.s(25);var cH="11,J,D,E,B,F,P,p,T,N,L,b,H,t,I,M,A,C,O";function cI(a){let b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+./:;<=>?@[]^_`{|}~"',c={};for(let a=0;a<b.length;++a){c[b[a]]=a}function d(a){let d=b.length,e=0,f=a.length,g=1;for(let b=f-1;b>=0;b--){let f=c[a[b]];e+=f*g;g*=d}return e}let e=",",f=a.split(e),g=Number(f[0]),h=[];for(let a=1;a<f.length;++a){let b=d(f[a]);h.push(b+g)}return h}var cJ=cI(cH);if(cD){ck=cG[11][0];cl=cG[4][8];cm=cG[8][0];cn=cG[4][9];co=cG[12][0];cp=cG[6][3];cq=cG[2][8];cs=cG[5][9];ct=cG[11][1];cu=cG[7][3];cv=cG[8][5];cw="";cx=cG[2][4];cy=cG[12][1];cz=cJ[1];dR="r";cA=cG[9][2];ef="x";eg="y";eh="w";ei="h";cB=cG[11][2];cC=cG[12][2]}if(cD&&bO){cw="max"}if(cD&&bS){cw+=cx}if(cD&&bJ){cw+=cz}cD=0;cF=null;cH=null;var Render=require(ck)[cl];var COLORS=require(cm)[cn];var fillTextSpaced=require(cm)[co];var fontSpec=require(cm)[cp];var TYPE=require(cm)[cq];var hexRgba=require(cm)[cs];var paintSoftGlow=require(cm)[ct];Render[cu][cv]=function(a,b,c,d,e,f,g,h,i){var j=cG,k=j[1],l=j[5],m=j[2],n=j[7],o=j[3],p=j[10],q=j[4],r=j[17],s=j[6],t=j[8],u=t[2],v=j[1][1],w=n[4],x=j[16][0],y=j[10][0],z=t[3],A=n[1],B=r[0],C=n[0],D=m[1],E=m[3],F=r[1],G=q[6],H=l[5],I=q[0],J=l[2],K=t[1],L=o[4],M=t[4],N=j[6][1],O=l[7],P=j[9][0],Q=o[1],R=q[4],S=o[0],T=n[5],U=m[4],V=q[7];var W=this[k[3]];var X=this;var Y=d/2;var Z=g&&this[l[0]]===g;var _0=Z?this[u]==null?.92:this[u]:1;var _1=a+c/2;var _2=b+d/2;var _3=Z?.4+.35*Math[cw](0,Math[v](1,(_0-.88)/.16)):1;function _4(a,b,c,d,e){X[cG[7][6]](a,b,c,d,e)}W[m[2]]();if(Z&&Math[k[5]](_0-1)>.001){W[w](_1,_2+(1-_0)*d*.08);W[o[2]](_0,_0);W[w](-_1,-_2)}if(f===l[10]){paintSoftGlow(W,_4,a,b,c,d,Y,l[11],_3*1.1,.25);var _5=W[x](a,b,a,b+d);_5[y](0,Z?l[12]:l[13]);_5[y](.55,Z?l[14]:COLORS[q[5]]);_5[y](1,COLORS[z]);this[A](a,b,c,d,Y,_5,B,1.25);W[C]=D}else if(f===E){paintSoftGlow(W,_4,a,b,c,d,Y,l[4],_3,.2);var _6=W[x](a,b,a,b+d);_6[y](0,Z?l[15]:COLORS[j[8][6]]);_6[y](.55,Z?l[16]:COLORS[E]);_6[y](1,COLORS[s[4]]);this[A](a,b,c,d,Y,_6,F,1.25);W[C]=D}else if(f===G){paintSoftGlow(W,_4,a,b,c,d,Y,H,_3,.2);var _7=W[x](a,b,a,b+d);_7[y](0,Z?H:l[17]);_7[y](1,COLORS[G]);this[A](a,b,c,d,Y,_7,F,1.25);W[C]=D}else if(f===I){paintSoftGlow(W,_4,a,b,c,d,Y,J,_3*1.15,.25);var _8=W[x](a,b,a,b+d);_8[y](0,Z?l[18]:COLORS[p[2]]);_8[y](.55,Z?l[19]:COLORS[I]);_8[y](1,COLORS[K]);this[A](a,b,c,d,Y,_8,B,1.25);W[C]=D}else if(f===L){paintSoftGlow(W,_4,a,b,c,d,Y,l[20],_3,.2);var _9=W[x](a,b,a,b+d);_9[y](0,Z?l[21]:l[6]);_9[y](1,COLORS[L]);this[A](a,b,c,d,Y,_9,B,1.25);W[C]=l[22]}else if(f===M){paintSoftGlow(W,_4,a,b,c,d,Y,J,_3*.55,.15);this[A](a,b,c,d,Y,Z?l[23]:COLORS[M],hexRgba(COLORS[I],.4),1.25);W[C]=COLORS[K]}else if(f===o[5]){W[C]=COLORS[z]}else if(f===N){this[A](a,b,c,d,Y,l[24],hexRgba(O,.55),1);W[C]=COLORS[s[5]]}else{paintSoftGlow(W,_4,a,b,c,d,Y,l[25],_3*.75,.15);this[A](a,b,c,d,Y,Z?l[8]:COLORS[m[5]],hexRgba(O,.7),1.25);W[C]=COLORS[K]}var ba=h||Math[v](d*.38,cJ[0]);W[m[0]]=fontSpec(ba,k[2]);W[n[2]]=q[3];W[p[1]]=q[1];var bb=h?3:1.2;var bc=a+c/2;if(i===m[9]){var bd=W[P](e)[Q]+bb*Math[cw](0,e[R]-1);var be=Math[S](ba*.62);var bf=be*2+8+bd;var bg=a+c/2-bf/2+be;var bh=b+d/2;var bi=W[C];W[T]();W[k[4]](bg,bh,be,0,Math[j[0][0]]*2);W[C]=f===N?hexRgba(l[26],.18):r[2];W[U]();W[T]();W[q[10]](bg-be*.32,bh-be*.48);W[V](bg+be*.52,bh);W[V](bg-be*.32,bh+be*.48);W[n[7]]();W[C]=bi;W[U]();bc=bg+be+8+bd/2}else if(i===m[10]){var bj=W[P](e)[Q]+bb*Math[cw](0,e[R]-1);var bk=Math[S](ba*1.05);var bl=Math[cw](5,Math[S](ba*.28));var bm=bk+bl+bj;var bn=b+d/2;var bo=a+c/2-bm/2;var bp=W[C];this[j[13][0]](bo+bk/2,bn,bk*.92,bp);W[C]=bp;bc=bo+bk+bl+bj/2}else if(i===m[11]){var bq=W[P](e)[Q]+bb*Math[cw](0,e[R]-1);var br=Math[S](ba*1.1);var bs=Math[cw](4,Math[S](ba*.22));var bt=br+bs+bq;var bu=b+d/2;var bv=a+c/2-bt/2;var bw=W[C];this[r[3]](bv+br/2,bu,br*.95,bw,COLORS[I]);W[C]=bw;bc=bv+br+bs+bq/2}fillTextSpaced(W,e,bc,b+d/2+1,bb);W[l[1]]();if(g)this[q[2]](g,a,b,c,d)};Render[cu][cy]=function(a,b,c,d,e,f,g){var h=cG,i=cJ,j=h[1],k=h[5],l=h[2],m=h[7],n=h[3],o=h[0],p=h[9],q=h[4],r=i[3],s=h[8][2],t=m[4],u=m[5],v=h[1][4],w=h[0][0],x=m[0],y=l[4],z=h[10][0],A=l[6],B=l[1];var C=this[j[3]];var D=e&&this[k[0]]===e;var E=D?this[s]==null?.92:this[s]:1;var F=a+c/2;var G=b+c/2;var H=c/2;C[l[2]]();if(D&&Math[j[5]](E-1)>.001){C[t](F,G+(1-E)*c*.06);C[n[2]](E,E);C[t](-F,-G)}var I=D?.5:.95;var J=i[1];var K=(i[2]+.2*4)*I;var L=.09*I;var M,N,O,P;for(M=J;M>=1;M--){N=M/J;O=K*N;P=L*(1-N)*(1-N);if(P<.006)continue;C[u]();C[v](F,G,H+O,0,Math[w]*2);C[x]=hexRgba(d,P);C[y]()}var Q=C[h[16][0]](a,b,a,b+c);Q[z](0,k[3]);Q[z](1,D?k[27]:k[8]);C[u]();C[v](F,G,H,0,Math[w]*2);C[x]=Q;C[y]();C[p[1]]=hexRgba(d,.35);C[m[8]]=1.5;C[q[11]]();f[l[12]](this,F,G,c*.5);if(g!=null){var R=i[0];C[l[0]]=fontSpec(TYPE[n[3]],j[2]);var S=Math[cw](R,Math[l[13]](C[p[0]](String(g[A]))[n[1]])+10);var T=a+c-R+5-(S-R)/2;var U=b-5;this[m[1]](T,U,S,R,R/2,g[o[1]]||COLORS[q[5]],B,2);C[x]=B;C[m[2]]=q[3];C[h[10][1]]=q[1];C[h[6][0]](String(g[A]),T+S/2,U+R/2+1)}C[k[1]]();if(e)this[q[2]](e,a-6,b-6,c+r,c+r,{[n[6]]:q[12],[o[2]]:F,[o[3]]:G,[dR]:H+6})};Render[cu][cA]=function(a,b,c,d,e,f){var g=cG,h=cJ,i=g[1],j=g[7],k=g[2],l=g[4],m=h[4],n=g[8][1];var o=this[i[3]];this[j[1]](a,b,c,d,m,COLORS[k[5]],hexRgba(COLORS[l[0]],.4),2);o[j[0]]=COLORS[n];o[k[0]]=fontSpec(h[2],i[2]);o[j[2]]=k[7];o[g[10][1]]=l[1];o[g[6][0]](e,a+m,b+d/2);o[k[2]]();o[j[4]](a+c-h[5],b+d/2);o[g[3][2]](-1,1);this[g[14][0]](0,0,m,COLORS[n]);o[g[5][1]]();this[l[2]](f,a,b,c,d);return{[ef]:a,[eg]:b,[eh]:c,[ei]:d}};Render[cu][cB]=function(a,b,c,d,e,f,g){var h=cG,i=cJ,j=h[1],k=h[5],l=h[7],m=h[2],n=h[4],o=i[4],p=h[7][1];var q=this[j[3]];var r=g&&this[k[0]]===g;this[p](a,b,c,d,o,COLORS[m[5]],hexRgba(COLORS[n[0]],r?.75:.4),r?2.5:2);q[l[0]]=COLORS[h[8][1]];q[m[0]]=fontSpec(i[2],j[2]);q[l[2]]=m[7];q[h[10][1]]=n[1];q[h[6][0]](e,a+o,b+d/2);var s=i[6],t=i[7];var u=a+c-s-i[1];var v=b+(d-t)/2;this[p](u,v,s,t,t/2,f?COLORS[m[3]]:k[28]);var w=i[8];var x=f?u+s-w-3:u+3;this[p](x,v+3,w,w,w/2,m[1]);this[n[2]](g,a,b,c,d,{[h[0][4]]:f})};Render[cu][cC]=function(a,b,c,d,e){var f=cG,g=cJ,h=f[1],i=f[5],j=f[3],k=f[4],l=f[2],m=f[18],n=f[7],o=h[1],p=j[0],q=n[1],r=f[16][0],s=f[10][0],t=j[3],u=n[0],v=f[2][0],w=h[2],x=n[2],y=f[4][3],z=f[6][2],A=f[15][0],B=f[5][3];e=e||{};var C=this[h[3]];var D=this;var E=e[f[0][5]];var F=E&&this[i[0]]===E;var G=e[j[7]]||k[0];var H=Math[o](g[9],Math[p](d*.34));var I=Math[cw](4,Math[o](6,Math[p](d*.09)));var J=F?Math[p](I*.75):0;var K=d-I;function L(a,b,c,d,e){D[cG[7][6]](a,b,c,d,e)}C[l[2]]();var M,N,O,P,Q,R;if(G===l[3]){M=i[4];N=i[29];O=i[30];P=F?i[31]:i[32];Q=F?i[33]:i[34];R=F?i[35]:i[36]}else{M=i[2];N=i[37];O=i[38];P=F?i[39]:i[40];Q=F?i[41]:i[42];R=F?i[43]:i[44]}paintSoftGlow(C,L,a,b+2,c,d,H,M,F?.45:.95,.22);this[q](a,b+I,c,K,H,N,O,1.25);var S=b+J;var T=C[r](a,S,a,S+K);T[s](0,P);T[s](.45,Q);T[s](1,R);this[q](a,S,c,K,H,T,f[17][4],1.5);var U=Math[cw](10,Math[p](K*.38));var V=C[r](a,S+2,a,S+2+U);V[s](0,m[0]);V[s](.65,m[1]);V[s](1,m[2]);this[q](a+3,S+2,c-6,U,Math[cw](6,H-3),V);if(e[t]){var W=g[10],X=g[11];var Y=a+c-W-10;var Z=S+8;this[q](Y,Z,W,X,9,i[6],i[45],1.2);C[u]=i[46];C[v]=fontSpec(10,w);C[x]=y;C[f[10][1]]=k[1];C[f[6][0]](String(e[t]),Y+W/2,Z+X/2+.5)}var _0=a+c/2;C[x]=y;var _1=e[j[8]]||"";var _2=!!(e[z]&&d>=g[12]);if(_2){var _3=Math[cw](g[13],Math[o](g[14],Math[p](K*.38)));var _4=Math[cw](g[15],Math[o](g[16],Math[p](K*.21)));var _5=_3+_4+4;var _6=S+(K-_5)/2+_3/2;var _7=_6+_3/2+4+_4/2;C[v]=fontSpec(_3,w);C[u]=A;fillTextSpaced(C,_1,_0,_6+1.2,1.8);C[u]=B;fillTextSpaced(C,_1,_0,_6,1.8);C[v]=fontSpec(_4,h[6]);C[u]=m[3];fillTextSpaced(C,e[z],_0,_7,.8)}else{var _8=Math[cw](g[0],Math[o](g[17],Math[p](K*.46)));var _9=S+K/2;C[v]=fontSpec(_8,w);C[u]=A;fillTextSpaced(C,_1,_0,_9+1.2,2.2);C[u]=B;fillTextSpaced(C,_1,_0,_9,2.2)}C[i[1]]();if(E)this[k[2]](E,a,b,c,d)};//WXAG_OBF_PLUGIN_BY_(eyJhbGdvX3ZlcnNpb24iOjEsIm9iZl9sZXZlbCI6Miwib2JmX3N1Yl9sZXZlbCI6MCwid2F0ZXJtYXJrX2xldmVsIjowLCJwbHVnaW5fcHJvdGVjdF9sZXZlbCI6MCwic2tpcF9yZW5hbWVfdmFyX2luX3RvcF9zY29wZSI6dHJ1ZSwiaXNfZGVidWciOjAsInRpbWVfc3RyIjoiMjAyNi0xMS0xMSAxNjoyOToyNiJ9)
-//# sourceMappingURL=buttons.js.map
+/**
+ * Buttons, icon buttons and toggle rows (Render mixin).
+ * (Split out of the former js/render.js; code unchanged.)
+ */
+var Render = require('./renderer.js').Render;
+var COLORS = require('./theme.js').COLORS;
+var fillTextSpaced = require('./theme.js').fillTextSpaced;
+var fontSpec = require('./theme.js').fontSpec;
+var TYPE = require('./theme.js').TYPE;
+var hexRgba = require('./theme.js').hexRgba;
+var paintSoftGlow = require('./theme.js').paintSoftGlow;
+
+Render.prototype.drawButton = function (x, y, w, h, label, style, id, fontPx, icon) {
+  var ctx = this.ctx;
+  var self = this;
+  var r = h / 2;
+  var pressed = id && this.pressId === id;
+  var scale = pressed ? (this.pressScale == null ? 0.92 : this.pressScale) : 1;
+  var cx = x + w / 2;
+  var cy = y + h / 2;
+  var glowStrength = pressed ? (0.4 + 0.35 * Math.max(0, Math.min(1, (scale - 0.88) / 0.16))) : 1;
+  function rr(rx, ry, rw, rh, rad) { self.roundRect(rx, ry, rw, rh, rad); }
+  ctx.save();
+  if (pressed && Math.abs(scale - 1) > 0.001) {
+    ctx.translate(cx, cy + (1 - scale) * h * 0.08);
+    ctx.scale(scale, scale);
+    ctx.translate(-cx, -cy);
+  }
+  if (style === 'primary') {
+    paintSoftGlow(ctx, rr, x, y, w, h, r, '#FF6B8A', glowStrength * 1.1, 0.25);
+    var g = ctx.createLinearGradient(x, y, x, y + h);
+    g.addColorStop(0, pressed ? '#FF7A96' : '#FF9BB0');
+    g.addColorStop(0.55, pressed ? '#F25578' : COLORS.accent);
+    g.addColorStop(1, COLORS.accentDeep);
+    this.fillRound(x, y, w, h, r, g, 'rgba(255,255,255,0.35)', 1.25);
+    ctx.fillStyle = '#fff';
+  } else if (style === 'teal') {
+    paintSoftGlow(ctx, rr, x, y, w, h, r, '#2EC4B6', glowStrength, 0.2);
+    var gt = ctx.createLinearGradient(x, y, x, y + h);
+    gt.addColorStop(0, pressed ? '#4DD4C8' : COLORS.tealBright);
+    gt.addColorStop(0.55, pressed ? '#26B5A8' : COLORS.teal);
+    gt.addColorStop(1, COLORS.tealDeep);
+    this.fillRound(x, y, w, h, r, gt, 'rgba(255,255,255,0.32)', 1.25);
+    ctx.fillStyle = '#fff';
+  } else if (style === 'purple') {
+    paintSoftGlow(ctx, rr, x, y, w, h, r, '#9B7BFF', glowStrength, 0.2);
+    var gp = ctx.createLinearGradient(x, y, x, y + h);
+    gp.addColorStop(0, pressed ? '#9B7BFF' : '#B59BFF');
+    gp.addColorStop(1, COLORS.purple);
+    this.fillRound(x, y, w, h, r, gp, 'rgba(255,255,255,0.32)', 1.25);
+    ctx.fillStyle = '#fff';
+  } else if (style === 'orange') {
+    paintSoftGlow(ctx, rr, x, y, w, h, r, '#FF8A3D', glowStrength * 1.15, 0.25);
+    var go = ctx.createLinearGradient(x, y, x, y + h);
+    go.addColorStop(0, pressed ? '#FF9A52' : COLORS.orangeBright);
+    go.addColorStop(0.55, pressed ? '#F07828' : COLORS.orange);
+    go.addColorStop(1, COLORS.orangeDeep);
+    this.fillRound(x, y, w, h, r, go, 'rgba(255,255,255,0.35)', 1.25);
+    ctx.fillStyle = '#fff';
+  } else if (style === 'sunny') {
+    paintSoftGlow(ctx, rr, x, y, w, h, r, '#FFC857', glowStrength, 0.2);
+    var gs = ctx.createLinearGradient(x, y, x, y + h);
+    gs.addColorStop(0, pressed ? '#FFD16A' : '#FFE08A');
+    gs.addColorStop(1, COLORS.sunny);
+    this.fillRound(x, y, w, h, r, gs, 'rgba(255,255,255,0.35)', 1.25);
+    ctx.fillStyle = '#7A4E00';
+  } else if (style === 'orangeSoft') {
+    // 柔和次要入口：浅橙底 + 橙字 + 轻光晕，不抢「开始游戏」的视觉
+    paintSoftGlow(ctx, rr, x, y, w, h, r, '#FF8A3D', glowStrength * 0.55, 0.15);
+    this.fillRound(x, y, w, h, r, pressed ? '#FFDDC4' : COLORS.orangeSoft, hexRgba(COLORS.orange, 0.4), 1.25);
+    ctx.fillStyle = COLORS.orangeDeep;
+  } else if (style === 'ghost') {
+    ctx.fillStyle = COLORS.accentDeep;
+  } else if (style === 'disabled') {
+    this.fillRound(x, y, w, h, r, '#F5EDE4', hexRgba('#FFD9B8', 0.55), 1);
+    ctx.fillStyle = COLORS.inkFaint;
+  } else {
+    // secondary / settings-style pill — soft warm halo, orange text (no purple)
+    paintSoftGlow(ctx, rr, x, y, w, h, r, '#FFB07A', glowStrength * 0.75, 0.15);
+    this.fillRound(x, y, w, h, r, pressed ? '#FFF8F2' : COLORS.card, hexRgba('#FFD9B8', 0.7), 1.25);
+    ctx.fillStyle = COLORS.orangeDeep;
+  }
+  var fpx = fontPx || Math.min(h * 0.38, 20);
+  ctx.font = fontSpec(fpx, '700');
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  var gapPx = fontPx ? 3 : 1.2;
+  var textX = x + w / 2;
+  if (icon === 'play') {
+    // 小播放图标：明确告诉玩家「点这里会播放视频」
+    var tw = ctx.measureText(label).width + gapPx * Math.max(0, label.length - 1);
+    var ir = Math.round(fpx * 0.62);
+    var total = ir * 2 + 8 + tw;
+    var icx = x + w / 2 - total / 2 + ir;
+    var icy = y + h / 2;
+    var txtColor = ctx.fillStyle;
+    ctx.beginPath();
+    ctx.arc(icx, icy, ir, 0, Math.PI * 2);
+    ctx.fillStyle = style === 'disabled' ? hexRgba('#D4896A', 0.18) : 'rgba(255,255,255,0.28)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(icx - ir * 0.32, icy - ir * 0.48);
+    ctx.lineTo(icx + ir * 0.52, icy);
+    ctx.lineTo(icx - ir * 0.32, icy + ir * 0.48);
+    ctx.closePath();
+    ctx.fillStyle = txtColor;
+    ctx.fill();
+    textX = icx + ir + 8 + tw / 2;
+  } else if (icon === 'undo') {
+    // 弯形撤销箭头：跟「撤销」二字一起居中，尺寸随按钮字号缩放
+    var twU = ctx.measureText(label).width + gapPx * Math.max(0, label.length - 1);
+    var isU = Math.round(fpx * 1.05);
+    var gapU = Math.max(5, Math.round(fpx * 0.28));
+    var totalU = isU + gapU + twU;
+    var icyU = y + h / 2;
+    var ix0 = x + w / 2 - totalU / 2;
+    var txtColorU = ctx.fillStyle;
+    this.drawUndoArrowIcon(ix0 + isU / 2, icyU, isU * 0.92, txtColorU);
+    ctx.fillStyle = txtColorU;
+    textX = ix0 + isU + gapU + twU / 2;
+  } else if (icon === 'hint') {
+    // 小灯泡：跟「提示」一起居中，暖橙区分功能
+    var twH = ctx.measureText(label).width + gapPx * Math.max(0, label.length - 1);
+    var isH = Math.round(fpx * 1.1);
+    var gapH = Math.max(4, Math.round(fpx * 0.22));
+    var totalH = isH + gapH + twH;
+    var icyH = y + h / 2;
+    var ixH = x + w / 2 - totalH / 2;
+    var txtColorH = ctx.fillStyle;
+    this.drawFluentBulbPlusIcon(ixH + isH / 2, icyH, isH * 0.95, txtColorH, COLORS.orange);
+    ctx.fillStyle = txtColorH;
+    textX = ixH + isH + gapH + twH / 2;
+  }
+  fillTextSpaced(ctx, label, textX, y + h / 2 + 1, gapPx);
+  ctx.restore();
+  if (id) this.addHit(id, x, y, w, h);
+};
+
+/** Round sticker icon button (white disc + soft colored glow), press-scales. */
+Render.prototype.drawIconButton = function (x, y, size, glowHex, id, drawGlyph, badge) {
+  var ctx = this.ctx;
+  var pressed = id && this.pressId === id;
+  var scale = pressed ? (this.pressScale == null ? 0.92 : this.pressScale) : 1;
+  var cx = x + size / 2;
+  var cy = y + size / 2;
+  var r = size / 2;
+  ctx.save();
+  if (pressed && Math.abs(scale - 1) > 0.001) {
+    ctx.translate(cx, cy + (1 - scale) * size * 0.06);
+    ctx.scale(scale, scale);
+    ctx.translate(-cx, -cy);
+  }
+  // True circular soft glow (arc layers — not rounded-square expand)
+  var strength = pressed ? 0.5 : 0.95;
+  var layers = 14;
+  var maxExpand = (15 + 0.2 * 4) * strength;
+  var peak = 0.09 * strength;
+  var i, t, expand, a;
+  for (i = layers; i >= 1; i--) {
+    t = i / layers;
+    expand = maxExpand * t;
+    a = peak * (1 - t) * (1 - t);
+    if (a < 0.006) continue;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + expand, 0, Math.PI * 2);
+    ctx.fillStyle = hexRgba(glowHex, a);
+    ctx.fill();
+  }
+  // Circular white sticker body
+  var g = ctx.createLinearGradient(x, y, x, y + size);
+  g.addColorStop(0, '#FFFFFF');
+  g.addColorStop(1, pressed ? '#FFF1E6' : '#FFF8F2');
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.strokeStyle = hexRgba(glowHex, 0.35);
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  drawGlyph.call(this, cx, cy, size * 0.5);
+  if (badge != null) {
+    var bs = 20;
+    ctx.font = fontSpec(TYPE.badge, '700');
+    var bwid = Math.max(bs, Math.ceil(ctx.measureText(String(badge.text)).width) + 10);
+    var bx = x + size - bs + 5 - (bwid - bs) / 2;
+    var by = y - 5;
+    this.fillRound(bx, by, bwid, bs, bs / 2, badge.bg || COLORS.accent, '#fff', 2);
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(badge.text), bx + bwid / 2, by + bs / 2 + 1);
+  }
+  ctx.restore();
+  // Circular hit target (AABB pad for touch comfort; shape marks circle for hitTest)
+  if (id) this.addHit(id, x - 6, y - 6, size + 12, size + 12, { shape: 'circle', cx: cx, cy: cy, r: r + 6 });
+};
+
+/** Settings-style row with a label and a trailing soft › (same card look as drawToggleRow). */
+Render.prototype.drawLinkRow = function (x, y, w, h, label, id) {
+  var ctx = this.ctx;
+  this.fillRound(x, y, w, h, 16, COLORS.card, hexRgba(COLORS.orange, 0.4), 2);
+  ctx.fillStyle = COLORS.orangeDeep;
+  ctx.font = fontSpec(15, '700');
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, x + 16, y + h / 2);
+  // trailing › : the soft back chevron mirrored (same stroke family as the corner icons)
+  ctx.save();
+  ctx.translate(x + w - 26, y + h / 2);
+  ctx.scale(-1, 1);
+  this.drawFluentBackIcon(0, 0, 16, COLORS.orangeDeep);
+  ctx.restore();
+  this.addHit(id, x, y, w, h);
+  return { x: x, y: y, w: w, h: h };
+};
+
+Render.prototype.drawToggleRow = function (x, y, w, h, label, on, id) {
+  var ctx = this.ctx;
+  var pressed = id && this.pressId === id;
+  this.fillRound(x, y, w, h, 16, COLORS.card, hexRgba(COLORS.orange, pressed ? 0.75 : 0.4), pressed ? 2.5 : 2);
+  ctx.fillStyle = COLORS.orangeDeep;
+  ctx.font = fontSpec(15, '700');
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, x + 16, y + h / 2);
+  var tw = 52, th = 30;
+  var tx = x + w - tw - 14;
+  var ty = y + (h - th) / 2;
+  this.fillRound(tx, ty, tw, th, th / 2, on ? COLORS.teal : '#E8DFD6');
+  var knob = 24;
+  var kx = on ? (tx + tw - knob - 3) : (tx + 3);
+  this.fillRound(kx, ty + 3, knob, knob, knob / 2, '#fff');
+  this.addHit(id, x, y, w, h, { on: on });
+};
+
+/**
+ * Arcade/candy style game action button with 3D bevel depth, glossy highlight,
+ * physical push-down feedback, strictly centered typography and optional corner badge.
+ */
+Render.prototype.drawGameButton = function (x, y, w, h, opts) {
+  opts = opts || {};
+  var ctx = this.ctx;
+  var self = this;
+  var id = opts.id;
+  var pressed = id && this.pressId === id;
+  var theme = opts.theme || 'orange';
+  var r = Math.min(22, Math.round(h * 0.34));
+  var depth = Math.max(4, Math.min(6, Math.round(h * 0.09)));
+
+  // Physical press-down: surface shifts downward, leaving only thin base visible
+  var pushY = pressed ? Math.round(depth * 0.75) : 0;
+  var capH = h - depth;
+
+  function rr(rx, ry, rw, rh, rad) { self.roundRect(rx, ry, rw, rh, rad); }
+
+  ctx.save();
+
+  // Glow colors & palette
+  var glowHex, baseColor, strokeColor, grad0, gradMid, grad1;
+  if (theme === 'teal') {
+    glowHex = '#2EC4B6';
+    baseColor = '#0F736A';
+    strokeColor = '#0A524B';
+    grad0 = pressed ? '#3ED4C6' : '#57E5D8';
+    gradMid = pressed ? '#22BAAA' : '#2CCBBF';
+    grad1 = pressed ? '#16998C' : '#1BA799';
+  } else { // orange (default)
+    glowHex = '#FF8A3D';
+    baseColor = '#B8450A';
+    strokeColor = '#8A3205';
+    grad0 = pressed ? '#FFA05A' : '#FFB677';
+    gradMid = pressed ? '#F57220' : '#FF8533';
+    grad1 = pressed ? '#D95207' : '#E85E10';
+  }
+
+  // 1. Soft bottom ambient glow
+  paintSoftGlow(ctx, rr, x, y + 2, w, h, r, glowHex, pressed ? 0.45 : 0.95, 0.22);
+
+  // 2. 3D Bevel Base (bottom extrusion)
+  this.fillRound(x, y + depth, w, capH, r, baseColor, strokeColor, 1.25);
+
+  // 3. Top Face (moves down by pushY on press)
+  var faceY = y + pushY;
+  var g = ctx.createLinearGradient(x, faceY, x, faceY + capH);
+  g.addColorStop(0, grad0);
+  g.addColorStop(0.45, gradMid);
+  g.addColorStop(1, grad1);
+  this.fillRound(x, faceY, w, capH, r, g, 'rgba(255,255,255,0.42)', 1.5);
+
+  // 4. Glossy Specular Arc (upper highlight)
+  var specH = Math.max(10, Math.round(capH * 0.38));
+  var specGrad = ctx.createLinearGradient(x, faceY + 2, x, faceY + 2 + specH);
+  specGrad.addColorStop(0, 'rgba(255, 255, 255, 0.46)');
+  specGrad.addColorStop(0.65, 'rgba(255, 255, 255, 0.18)');
+  specGrad.addColorStop(1, 'rgba(255, 255, 255, 0.02)');
+  this.fillRound(x + 3, faceY + 2, w - 6, specH, Math.max(6, r - 3), specGrad);
+
+  // 5. Right-hand feature badge / tag (pinned to right side, does not disturb center alignment)
+  if (opts.badge) {
+    var bw = 38, bh = 18;
+    var bx = x + w - bw - 10;
+    var by = faceY + 8;
+    this.fillRound(bx, by, bw, bh, 9, '#FFE08A', '#FFB020', 1.2);
+    ctx.fillStyle = '#804A00';
+    ctx.font = fontSpec(10, '700');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(opts.badge), bx + bw / 2, by + bh / 2 + 0.5);
+  }
+
+  // 6. Typography: Strictly centered on the button
+  var titleX = x + w / 2;
+  ctx.textAlign = 'center';
+  var title = opts.title || '';
+  var hasSubtitle = !!(opts.subtitle && h >= 56);
+
+  if (hasSubtitle) {
+    var titleFpx = Math.max(19, Math.min(23, Math.round(capH * 0.38)));
+    var subFpx = Math.max(11, Math.min(13, Math.round(capH * 0.21)));
+    var totalTextH = titleFpx + subFpx + 4;
+    var titleY = faceY + (capH - totalTextH) / 2 + titleFpx / 2;
+    var subY = titleY + titleFpx / 2 + 4 + subFpx / 2;
+
+    // Title shadow for 3D crispness
+    ctx.font = fontSpec(titleFpx, '700');
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+    fillTextSpaced(ctx, title, titleX, titleY + 1.2, 1.8);
+    ctx.fillStyle = '#FFFFFF';
+    fillTextSpaced(ctx, title, titleX, titleY, 1.8);
+
+    // Subtitle
+    ctx.font = fontSpec(subFpx, '600');
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+    fillTextSpaced(ctx, opts.subtitle, titleX, subY, 0.8);
+  } else {
+    // Single compact title
+    var singleFpx = Math.max(20, Math.min(25, Math.round(capH * 0.46)));
+    var midY = faceY + capH / 2;
+    ctx.font = fontSpec(singleFpx, '700');
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+    fillTextSpaced(ctx, title, titleX, midY + 1.2, 2.2);
+    ctx.fillStyle = '#FFFFFF';
+    fillTextSpaced(ctx, title, titleX, midY, 2.2);
+  }
+
+  ctx.restore();
+
+  // 7. Register hit zone for touch interaction
+  if (id) this.addHit(id, x, y, w, h);
+};
+

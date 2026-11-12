@@ -10,8 +10,9 @@
 var modeHelper = require('../mode-helper.js');
 var polyAutoPlace = require('./poly-auto-place.js');
 var boost = require('../../boost.js');
+var toastHelper = require('../toast-helper.js');
 
-function safeShowRewarded(source, onReward, failMsg) {
+function safeShowRewarded(source, onReward, failMsg, G) {
   try {
     var ads = require('../../../platform/ads.js');
     if (ads && typeof ads.showRewarded === 'function' && ads.rewardedConfigured && ads.rewardedConfigured() && typeof wx !== 'undefined' && typeof wx.createRewardedVideoAd === 'function') {
@@ -19,9 +20,7 @@ function safeShowRewarded(source, onReward, failMsg) {
         source: source,
         onReward: onReward,
         onFail: function () {
-          if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-            wx.showToast({ title: failMsg || '视频未播放完毕', icon: 'none' });
-          }
+          toastHelper.showGameToast(G, failMsg || '视频未播放完毕');
         }
       });
       return;
@@ -56,17 +55,13 @@ function registerHintHandlers(G) {
         var audio = require('../../../platform/audio.js');
         if (audio && audio.playSparkleSound) audio.playSparkleSound();
       } catch (e) {}
-      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-        wx.showToast({ title: '已补充 2 次提示！', icon: 'none' });
-      }
-      if (G.hitHandlers && typeof G.hitHandlers.hint === 'function') {
-        try { G.hitHandlers.hint(); } catch (e) {}
-      }
+      toastHelper.showGameToast(G, '已补充 2 次提示！');
+      // 全模式统一：说明为“+2次提示”，实打实增加 2 次提示到钱包，绝不静默自动消耗 1 次
       var s = G && G.state;
       if (s && s.drag) s.drag = null;
       if (typeof G.render === 'function') { try { G.render(); } catch (e) {} }
       else if (G && G.render && typeof G.render.drawPlay === 'function') { try { G.render.drawPlay(s); } catch (e) {} }
-    }, '视频未播放完毕，暂未获得提示');
+    }, '视频未播放完毕，暂未获得提示', G);
   };
 
   G.hitHandlers.hint_later = closeHintModal;
@@ -97,10 +92,7 @@ function registerHintHandlers(G) {
           if (store && store.saveWallet) store.saveWallet(wallet);
         } catch (e) {}
       }
-      var toastTarget = (G && G.render && typeof G.render.showToast === 'function') ? G.render : (G && G.renderer);
-      if (toastTarget && typeof toastTarget.showToast === 'function') {
-        toastTarget.showToast(placedSuccess ? '💡 已精准拼入 1 块骨牌' : '已全部拼完啦～', true, 2200);
-      }
+      toastHelper.showGameToast(G, placedSuccess ? '💡 已精准拼入 1 块骨牌' : '已全部拼完啦～', true, 2200);
       return;
     }
 
@@ -116,7 +108,7 @@ function registerHintHandlers(G) {
   function handlePolyRevivePlace() {
     safeShowRewarded('poly_rescue_place', function () {
       polyAutoPlace.autoPlacePolyPiece(G);
-    }, '视频未播放完毕，暂未摆放');
+    }, '视频未播放完毕，暂未摆放', G);
   }
 
   G.hitHandlers.polyguide_revive_place = handlePolyRevivePlace;
