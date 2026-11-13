@@ -1,6 +1,7 @@
 /**
- * Settings-aware audio: BGM playlist (InnerAudio, soft crossfade), SFX (Web Audio), vibrate.
- * BGM: 3 CC0 tracks in shuffled rotation; respects mute / ad pause / lifecycle.
+ * Settings-aware audio: BGM playlist (InnerAudio / HTML5 Audio, soft crossfade), SFX (Web Audio), vibrate.
+ * BGM: 6 CC0 loops in shuffled rotation; respects mute / ad pause / lifecycle.
+ * WeChat & Web / TapTap H5 dual-target compatible.
  */
 
 var dbg = require('./debug.js');
@@ -30,7 +31,7 @@ var BGM_TRACKS = [
 var adPaused = false;
 var fadeTimer = null;
 
-/** Dual InnerAudio slots for soft crossfade between tracks. */
+/** Dual audio slots for soft crossfade between tracks. */
 var slots = [null, null];
 var activeSlot = 0;
 var playlist = [];
@@ -47,13 +48,11 @@ function storageGet(key) {
       }
       return v;
     }
-  } catch (e) {}
-  try {
-    if (typeof localStorage !== 'undefined') {
+    if (typeof localStorage !== 'undefined' && localStorage.getItem) {
       var raw = localStorage.getItem(key);
       return raw ? JSON.parse(raw) : null;
     }
-  } catch (e2) {}
+  } catch (e) {}
   return null;
 }
 
@@ -63,12 +62,10 @@ function storageSet(key, value) {
       wx.setStorageSync(key, value);
       return;
     }
-  } catch (e) {}
-  try {
-    if (typeof localStorage !== 'undefined') {
+    if (typeof localStorage !== 'undefined' && localStorage.setItem) {
       localStorage.setItem(key, JSON.stringify(value));
     }
-  } catch (e2) {}
+  } catch (e) {}
 }
 
 function loadSettings() {
@@ -89,9 +86,7 @@ function saveSettings() {
   });
 }
 
-function getSettings() {
-  return settings;
-}
+function getSettings() { return settings; }
 
 function setSetting(key, value) {
   if (key !== 'bgm' && key !== 'sfx' && key !== 'vibrate') return settings;
@@ -144,7 +139,6 @@ function ensurePlaylist() {
 function nextTrackSrc() {
   ensurePlaylist();
   playlistPos = (playlistPos + 1) % playlist.length;
-  // reshuffle when a full cycle ends so the same order does not repeat forever
   if (playlistPos === 0) playlist = shuffleCopy(BGM_TRACKS);
   return playlist[playlistPos];
 }
@@ -159,36 +153,66 @@ function clearFade() {
 }
 
 function makeSlot(index) {
-  if (typeof wx === 'undefined' || !wx.createInnerAudioContext) return null;
-  try {
-    var a = wx.createInnerAudioContext();
-    a.loop = false; // rotate on end → soft crossfade to next
-    a.volume = BGM_VOLUME;
-    a.obeyMuteSwitch = true;
-    a.onError(function (err) {
-      dbg.warn('[Animal Squares] BGM error', err && err.errMsg);
-    });
-    a.onEnded(function () {
-      if (index !== activeSlot) return;
-      if (!settings.bgm || adPaused) return;
-      softCrossfadeTo(nextTrackSrc());
-    });
-    return a;
-  } catch (e) {
-    return null;
+  // WeChat native InnerAudioContext
+  if (typeof wx !== 'undefined' && wx.createInnerAudioContext) {
+    try {
+      var a = wx.createInnerAudioContext();
+      a.loop = false;
+      a.volume = BGM_VOLUME;
+      a.obeyMuteSwitch = true;
+      a.onError(function (err) { dbg.warn('[Animal Squares] BGM error', err && err.errMsg); });
+      a.onEnded(function () {
+        if (index !== activeSlot || !settings.bgm || adPaused) return;
+        softCrossfadeTo(nextTrackSrc());
+      });
+      return a;
+    } catch (e) { return null; }
   }
+  // Standard Web / TapTap H5 HTML5 Audio fallback
+  if (typeof Audio !== 'undefined') {
+    try {
+      var el = new Audio();
+      el.loop = false;
+      el.volume = BGM_VOLUME;
+      var wrapper = {
+        _el: el,
+        play: function () {
+          var p = el.play();
+          if (p && p.catch) p.catch(function () {});
+        },
+        pause: function () { try { el.pause(); } catch (e) {} },
+        stop: function () { try { el.pause(); el.currentTime = 0; } catch (e) {} }
+      };
+      Object.defineProperty(wrapper, 'src', {
+        get: function () { return el.src; },
+        set: function (v) { el.src = v; }
+      });
+      Object.defineProperty(wrapper, 'volume', {
+        get: function () { return el.volume; },
+        set: function (v) { el.volume = Math.max(0, Math.min(1, v)); }
+      });
+      Object.defineProperty(wrapper, 'loop', {
+        get: function () { return el.loop; },
+        set: function (v) { el.loop = !!v; }
+      });
+      el.addEventListener('error', function (err) { dbg.warn('[Animal Squares] HTML5 Audio error', err); });
+      el.addEventListener('ended', function () {
+        if (index !== activeSlot || !settings.bgm || adPaused) return;
+        softCrossfadeTo(nextTrackSrc());
+      });
+      return wrapper;
+    } catch (e2) { return null; }
+  }
+  return null;
 }
 
 function ensureSlots() {
-  if (typeof wx === 'undefined' || !wx.createInnerAudioContext) return false;
   if (!slots[0]) slots[0] = makeSlot(0);
   if (!slots[1]) slots[1] = makeSlot(1);
   return !!(slots[0] && slots[1]);
 }
 
-function activeBgm() {
-  return slots[activeSlot];
-}
+function activeBgm() { return slots[activeSlot]; }
 
 function softCrossfadeTo(src) {
   if (!ensureSlots() || !src) return;
@@ -197,15 +221,12 @@ function softCrossfadeTo(src) {
   var toIdx = 1 - activeSlot;
   var to = slots[toIdx];
   if (!from || !to) return;
-  try {
-    to.stop();
-  } catch (e0) {}
+  try { to.stop(); } catch (e0) {}
   try {
     to.src = src;
     to.volume = 0;
     to.play();
   } catch (e1) {
-    // fallback: hard-switch on the active slot
     try { from.src = src; from.volume = BGM_VOLUME; from.play(); } catch (e2) {}
     return;
   }
@@ -290,207 +311,111 @@ function stopBgm() {
 
 /* ---------------- SFX (Web Audio, soft & short) ---------------- */
 
-function playPlaceSound() {
+function playTone(type, fStart, fEnd, rampMs, peakGain, dur) {
   if (!settings.sfx || adPaused) return;
   try {
     var ctx = ensureAudio(); if (!ctx) return;
     var t = ctx.currentTime;
-    var o = ctx.createOscillator();
-    var g = ctx.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(620, t);
-    o.frequency.exponentialRampToValueAtTime(880, t + 0.07);
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(fStart, t);
+    o.frequency.exponentialRampToValueAtTime(fEnd, t + rampMs);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.11, t + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
-    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.14);
+    g.gain.exponentialRampToValueAtTime(peakGain, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur - 0.01);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + dur);
   } catch (e) {}
 }
 
-/** Clear / win: soft major triad arpeggio. */
-function playWinSound() {
+function playNotes(type, freqs, stepInterval, noteDur, gainLevel) {
   if (!settings.sfx || adPaused) return;
   try {
     var ctx = ensureAudio(); if (!ctx) return;
     var t = ctx.currentTime;
-    [523.25, 659.25, 783.99, 1046.5].forEach(function (freq, i) {
-      var o = ctx.createOscillator();
-      var g = ctx.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(freq, t);
-      var start = t + i * 0.065;
-      g.gain.setValueAtTime(0.0001, start);
-      g.gain.exponentialRampToValueAtTime(i === 3 ? 0.1 : 0.13, start + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.36);
-      o.connect(g); g.connect(ctx.destination); o.start(start); o.stop(start + 0.38);
-    });
-  } catch (e) {}
-}
-
-/** Soft descending “oops” — wrong placement. */
-function playErrorSound() {
-  if (!settings.sfx || adPaused) return;
-  try {
-    var ctx = ensureAudio(); if (!ctx) return;
-    var t = ctx.currentTime;
-    var o = ctx.createOscillator();
-    var g = ctx.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(320, t);
-    o.frequency.exponentialRampToValueAtTime(180, t + 0.16);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.09, t + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
-    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.22);
-  } catch (e) {}
-}
-
-/** New animal unlock: warm rising chime (distinct from shiny / win). */
-function playUnlockSound() {
-  if (!settings.sfx || adPaused) return;
-  try {
-    var ctx = ensureAudio(); if (!ctx) return;
-    var t = ctx.currentTime;
-    [392, 523.25, 659.25, 784].forEach(function (freq, i) {
-      var o = ctx.createOscillator();
-      var g = ctx.createGain();
-      o.type = 'sine';
-      var start = t + i * 0.08;
+    freqs.forEach(function (freq, i) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type;
+      var start = t + i * stepInterval;
       o.frequency.setValueAtTime(freq, start);
       g.gain.setValueAtTime(0.0001, start);
-      g.gain.exponentialRampToValueAtTime(0.11, start + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.32);
-      o.connect(g); g.connect(ctx.destination); o.start(start); o.stop(start + 0.34);
+      g.gain.exponentialRampToValueAtTime(gainLevel || 0.1, start + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + noteDur - 0.02);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(start); o.stop(start + noteDur);
     });
   } catch (e) {}
 }
 
-/** First shiny discovery: quick high twinkles. */
-function playShinySound() {
-  if (!settings.sfx || adPaused) return;
-  try {
-    var ctx = ensureAudio(); if (!ctx) return;
-    var t = ctx.currentTime;
-    [1174.7, 1480, 1760, 2349, 2794].forEach(function (freq, i) {
-      var o = ctx.createOscillator();
-      var g = ctx.createGain();
-      o.type = 'sine';
-      var start = t + i * 0.038;
-      o.frequency.setValueAtTime(freq, start);
-      g.gain.setValueAtTime(0.0001, start);
-      g.gain.exponentialRampToValueAtTime(0.065, start + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.18);
-      o.connect(g); g.connect(ctx.destination); o.start(start); o.stop(start + 0.2);
-    });
-  } catch (e) {}
-}
+function playPlaceSound() { playTone('sine', 620, 880, 0.07, 0.11, 0.14); }
+function playClickSound() { playTone('triangle', 880, 520, 0.06, 0.08, 0.10); }
+function playErrorSound() { playTone('sine', 320, 180, 0.16, 0.09, 0.22); }
+function playWinSound() { playNotes('triangle', [523.25, 659.25, 783.99, 1046.5], 0.065, 0.38, 0.12); }
+function playUnlockSound() { playNotes('sine', [392, 523.25, 659.25, 784], 0.08, 0.34, 0.11); }
+function playShinySound() { playNotes('sine', [1174.7, 1480, 1760, 2349, 2794], 0.038, 0.20, 0.065); }
+function playSparkleSound() { playNotes('sine', [1046.5, 1318.5, 1568, 2093], 0.045, 0.24, 0.07); }
 
-/** Legacy sparkle (companion pick / parade) — mid twinkle, kept soft. */
-function playSparkleSound() {
-  if (!settings.sfx || adPaused) return;
-  try {
-    var ctx = ensureAudio(); if (!ctx) return;
-    var t = ctx.currentTime;
-    [1046.5, 1318.5, 1568, 2093].forEach(function (freq, i) {
-      var o = ctx.createOscillator();
-      var g = ctx.createGain();
-      o.type = 'sine';
-      var start = t + i * 0.045;
-      o.frequency.setValueAtTime(freq, start);
-      g.gain.setValueAtTime(0.0001, start);
-      g.gain.exponentialRampToValueAtTime(0.07, start + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
-      o.connect(g); g.connect(ctx.destination); o.start(start); o.stop(start + 0.24);
-    });
-  } catch (e) {}
-}
-
-function playClickSound() {
-  if (!settings.sfx || adPaused) return;
-  try {
-    var ctx = ensureAudio(); if (!ctx) return;
-    var t = ctx.currentTime;
-    var o = ctx.createOscillator();
-    var g = ctx.createGain();
-    o.type = 'triangle';
-    o.frequency.setValueAtTime(880, t);
-    o.frequency.exponentialRampToValueAtTime(520, t + 0.06);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.08, t + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.1);
-  } catch (e) {}
-}
-
-/** Light / custom haptic pulse for drag start or snap. */
-function vibrateShort(type) {
-  if (!settings.vibrate || adPaused) return;
-  try {
-    if (typeof wx !== 'undefined' && wx.vibrateShort) {
-      wx.vibrateShort({ type: type || 'light' });
-    }
-  } catch (e) {}
-}
-
-/** One step stronger than light: medium → heavy → short vibrateLong fallback. */
-function vibrateMedium() {
-  if (!settings.vibrate || adPaused) return;
-  try {
-    if (typeof wx !== 'undefined' && wx.vibrateShort) {
-      try {
-        wx.vibrateShort({ type: 'medium' });
-        return;
-      } catch (e0) {}
-      try {
-        wx.vibrateShort({ type: 'heavy' });
-        return;
-      } catch (e1) {}
-      try {
-        wx.vibrateShort({ type: 'light' });
-        return;
-      } catch (e2) {}
-    }
-    if (typeof wx !== 'undefined' && wx.vibrateLong) {
-      wx.vibrateLong();
-    }
-  } catch (e) {}
-}
-
-function feedbackDragGrow() {
-  vibrateMedium();
-}
-
-/**
- * 连击: bright two-note chime that climbs a major scale with the combo count
- * (×2 starts at E5, capped after ~8 steps so it never gets shrill).
- */
 var COMBO_STEPS = [0, 2, 4, 5, 7, 9, 11, 12, 14];
 function comboFreq(n) {
   var step = COMBO_STEPS[Math.max(0, Math.min(COMBO_STEPS.length - 1, (n | 0) - 2))];
   return 659.25 * Math.pow(2, step / 12);
 }
+
 function playComboSound(n) {
   if (!settings.sfx || adPaused) return;
   try {
     var ctx = ensureAudio(); if (!ctx) return;
-    var t = ctx.currentTime;
-    var f = comboFreq(n);
+    var t = ctx.currentTime, f = comboFreq(n);
     var notes = [f, f * 1.5];
     for (var i = 0; i < notes.length; i++) {
-      var o = ctx.createOscillator();
-      var g = ctx.createGain();
+      var o = ctx.createOscillator(), g = ctx.createGain();
       var st = t + i * 0.06;
       o.type = i ? 'sine' : 'triangle';
       o.frequency.setValueAtTime(notes[i], st);
       g.gain.setValueAtTime(0.0001, st);
       g.gain.exponentialRampToValueAtTime(i ? 0.07 : 0.1, st + 0.01);
       g.gain.exponentialRampToValueAtTime(0.0001, st + 0.18);
-      o.connect(g); g.connect(ctx.destination); o.start(st); o.stop(st + 0.2);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(st); o.stop(st + 0.2);
     }
   } catch (e) {}
 }
 
-/** combo ≥ 2 swaps the plain pop for the rising combo chime. */
+function vibrateShort(type) {
+  if (!settings.vibrate || adPaused) return;
+  try {
+    var hostWx = (typeof wx !== 'undefined' && wx) || (typeof window !== 'undefined' && window.__hostWx);
+    if (hostWx && hostWx.vibrateShort) {
+      hostWx.vibrateShort({ type: type || 'light' });
+      return;
+    }
+    if (typeof navigator !== 'undefined' && navigator.vibrate) {
+      navigator.vibrate(15);
+    }
+  } catch (e) {}
+}
+
+function vibrateMedium() {
+  if (!settings.vibrate || adPaused) return;
+  try {
+    var hostWx = (typeof wx !== 'undefined' && wx) || (typeof window !== 'undefined' && window.__hostWx);
+    if (hostWx && hostWx.vibrateShort) {
+      try { hostWx.vibrateShort({ type: 'medium' }); return; } catch (e0) {}
+      try { hostWx.vibrateShort({ type: 'heavy' }); return; } catch (e1) {}
+      try { hostWx.vibrateShort({ type: 'light' }); return; } catch (e2) {}
+    }
+    if (hostWx && hostWx.vibrateLong) {
+      hostWx.vibrateLong();
+      return;
+    }
+    if (typeof navigator !== 'undefined' && navigator.vibrate) {
+      navigator.vibrate(30);
+    }
+  } catch (e) {}
+}
+
+function feedbackDragGrow() { vibrateMedium(); }
+
 function feedbackPlaceSuccess(combo) {
   if ((combo | 0) >= 2) playComboSound(combo);
   else playPlaceSound();
@@ -498,18 +423,31 @@ function feedbackPlaceSuccess(combo) {
 }
 
 function bindLifecycle() {
-  if (typeof wx === 'undefined') return;
-  if (wx.onHide) {
-    wx.onHide(function () { pauseBgm(); });
+  if (typeof wx !== 'undefined') {
+    if (wx.onHide) wx.onHide(function () { pauseBgm(); });
+    if (wx.onShow) wx.onShow(function () { resumeBgmIfEnabled(); });
+    if (wx.onAudioInterruptionBegin) wx.onAudioInterruptionBegin(function () { pauseBgm(); });
+    if (wx.onAudioInterruptionEnd) wx.onAudioInterruptionEnd(function () { resumeBgmIfEnabled(); });
+    return;
   }
-  if (wx.onShow) {
-    wx.onShow(function () { resumeBgmIfEnabled(); });
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) pauseBgm();
+      else resumeBgmIfEnabled();
+    });
   }
-  if (wx.onAudioInterruptionBegin) {
-    wx.onAudioInterruptionBegin(function () { pauseBgm(); });
-  }
-  if (wx.onAudioInterruptionEnd) {
-    wx.onAudioInterruptionEnd(function () { resumeBgmIfEnabled(); });
+  if (typeof window !== 'undefined') {
+    window.addEventListener('pagehide', function () { pauseBgm(); });
+    var unlockAudio = function () {
+      if (audioCtx && audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+      if (settings.bgm && !adPaused) startBgm();
+      window.removeEventListener('touchstart', unlockAudio, true);
+      window.removeEventListener('pointerdown', unlockAudio, true);
+      window.removeEventListener('click', unlockAudio, true);
+    };
+    window.addEventListener('touchstart', unlockAudio, true);
+    window.addEventListener('pointerdown', unlockAudio, true);
+    window.addEventListener('click', unlockAudio, true);
   }
 }
 

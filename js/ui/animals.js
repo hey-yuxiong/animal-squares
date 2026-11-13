@@ -18,7 +18,9 @@ Render.prototype._shinyImg = function (name) {
   if (!img || !img.width) return null; // not loaded yet: retry next frame
   var out = null;
   try {
-    var off = (typeof wx !== 'undefined' && typeof wx.createCanvas === 'function') ? wx.createCanvas() : null;
+    var off = (typeof wx !== 'undefined' && typeof wx.createCanvas === 'function')
+      ? wx.createCanvas()
+      : ((typeof document !== 'undefined' && document.createElement) ? document.createElement('canvas') : null);
     var S = Math.min(256, img.width);
     if (off) { off.width = S; off.height = S; } // size first, then grab the context
     var c = off && off.getContext ? off.getContext('2d') : null;
@@ -72,7 +74,10 @@ Render.prototype._drawAnimalSticker = function (name, x, y, size, shiny) {
     ctx.fillText('🐾', x + size / 2, y + size / 2);
     return;
   }
-  if (!shiny) { ctx.drawImage(img, x, y, size, size); return; }
+  if (!shiny) {
+    try { ctx.drawImage(img, x, y, size, size); } catch (e) {}
+    return;
+  }
   var simg = this._shinyImg(name) || img;
   // soft gold halo (radial gradient — cheaper and more portable than shadowBlur)
   var hcx = x + size / 2, hcy = y + size / 2, pulse = 0.85 + 0.15 * Math.sin(Date.now() / 420);
@@ -83,7 +88,7 @@ Render.prototype._drawAnimalSticker = function (name, x, y, size, shiny) {
   ctx.fillStyle = halo;
   ctx.beginPath(); ctx.arc(hcx, hcy, size * 0.62, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
-  ctx.drawImage(simg, x, y, size, size);
+  try { ctx.drawImage(simg, x, y, size, size); } catch (e2) {}
   this._drawShinySparkles(x + size / 2, y + size / 2, size, Date.now() / 1000);
 };
 

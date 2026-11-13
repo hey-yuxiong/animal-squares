@@ -21,3 +21,8 @@ yarn-error.log*
 .idea/
 *.swp
 *.swo
+
+# Build & local scratch artifacts
+dist/
+artifacts/
+scratch/

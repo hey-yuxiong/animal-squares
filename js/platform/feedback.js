@@ -105,7 +105,11 @@ module.exports = function install(G) {
   // Canvas hit under the native button: only reached when there is no native button.
   G.hitHandlers.settings_feedback = function () {
     if (btn) return;
-    render.showToast('当前微信版本暂不支持，可点右上角 ··· → 反馈与投诉', false, 2600);
+    if (typeof wx !== 'undefined') {
+      if (render && render.showToast) render.showToast('当前微信版本暂不支持，可点右上角 ··· → 反馈与投诉', false, 2600);
+    } else {
+      if (render && render.showToast) render.showToast('可点击右上角 ··· →「问题回传」或在 TapTap 社区反馈', true, 2600);
+    }
   };
 
   G.syncFeedbackButton = syncFeedbackButton;

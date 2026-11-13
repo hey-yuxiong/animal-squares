@@ -226,10 +226,13 @@ Render.prototype.fmtMs = function (ms) { return logic.formatDuration(ms); };
 /** Top-left corner icon slot shared by welcome settings gear and play home button.
  *  +15px below contentTop so home settings/hints and play home/avatar/hints sit a bit lower. */
 Render.prototype.cornerIconPos = function () {
-  var W = this.W;
-  var insets = this.insets;
+  var W = Number(this.W) || (this.canvas && Number(this.canvas.width)) || 375;
+  if (isNaN(W) || W <= 0) W = 375;
+  var insets = this.insets || {};
+  var cTop = Number(insets.contentTop);
+  if (isNaN(cTop) || cTop <= 0) cTop = (Number(insets.statusBarHeight) || 20) + 10;
   var pad = Math.max(20, W * 0.06);
-  return { x: Math.max(16, pad - 4), y: insets.contentTop + 15 };
+  return { x: Math.max(16, pad - 4), y: Math.max(20, cTop + 15) };
 };
 
 Render.prototype.pointerToCell = function (x, y, level) {

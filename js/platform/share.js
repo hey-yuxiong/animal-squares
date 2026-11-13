@@ -46,7 +46,18 @@ module.exports = function install(G) {
     var r = state.dailyResult;
     if (!r) return;
     if (typeof wx === 'undefined' || typeof wx.shareAppMessage !== 'function') {
-      render.showToast('请在微信中分享', true);
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        var payload = buildDailySharePayload(r);
+        navigator.share({
+          title: payload.title,
+          text: payload.title,
+          url: (typeof location !== 'undefined' && location.href) ? location.href : undefined
+        }).then(function () {
+          if (render && render.showToast) render.showToast('分享成功！', true);
+        }).catch(function () {});
+        return;
+      }
+      if (render && render.showToast) render.showToast('截图或保存成绩卡片分享给好友吧～', true);
       return;
     }
     try { wx.shareAppMessage(buildDailySharePayload(r)); } catch (e2) { log('shareAppMessage fail', e2); }
@@ -145,19 +156,26 @@ module.exports = function install(G) {
   }
 
   function readLaunchQuery() {
-    if (typeof wx === 'undefined') return null;
+    if (typeof wx !== 'undefined') {
+      try {
+        if (typeof wx.getLaunchOptionsSync === 'function') {
+          var lo = wx.getLaunchOptionsSync();
+          if (lo && lo.query) return lo.query;
+        }
+      } catch (e1) {}
+      try {
+        if (typeof wx.getEnterOptionsSync === 'function') {
+          var eo = wx.getEnterOptionsSync();
+          if (eo && eo.query) return eo.query;
+        }
+      } catch (e2) {}
+      return null;
+    }
     try {
-      if (typeof wx.getLaunchOptionsSync === 'function') {
-        var lo = wx.getLaunchOptionsSync();
-        if (lo && lo.query) return lo.query;
+      if (typeof window !== 'undefined' && window.location && window.location.search) {
+        return window.location.search;
       }
-    } catch (e1) {}
-    try {
-      if (typeof wx.getEnterOptionsSync === 'function') {
-        var eo = wx.getEnterOptionsSync();
-        if (eo && eo.query) return eo.query;
-      }
-    } catch (e2) {}
+    } catch (e3) {}
     return null;
   }
 

@@ -178,13 +178,21 @@ module.exports = function install(G) {
 
   // Fallbacks for non-WeChat environments or canvas clicks
   G.hitHandlers.welcome_gameclub = function () {
-    render.showToast('请在手机微信真机中体验游戏圈', false, 2200);
+    if (typeof wx !== 'undefined') {
+      if (render && render.showToast) render.showToast('请在手机微信真机中体验游戏圈', false, 2200);
+    } else {
+      if (render && render.showToast) render.showToast('欢迎来到萌宠方块交流社区！', true, 2200);
+    }
   };
   G.hitHandlers.win_gameclub = function () {
     handleGameClubReward('win');
   };
   G.hitHandlers.collection_gameclub = function () {
-    render.showToast('请在手机微信真机中查看图鉴攻略', false, 2200);
+    if (typeof wx !== 'undefined') {
+      if (render && render.showToast) render.showToast('请在手机微信真机中查看图鉴攻略', false, 2200);
+    } else {
+      if (render && render.showToast) render.showToast('图鉴全收集攻略整理中，敬请期待！', true, 2200);
+    }
   };
 
   G.syncGameClubButton = syncGameClubButton;

@@ -12,8 +12,12 @@ var hexRgba = require('../ui/theme.js').hexRgba;
 var paintSoftGlow = require('../ui/theme.js').paintSoftGlow;
 
 Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
-  var ctx = this.ctx, W = this.W, H = this.H;
-  var insets = this.insets;
+  var ctx = this.ctx;
+  var W = Number(this.W) || (this.canvas && Number(this.canvas.width)) || 375;
+  var H = Number(this.H) || (this.canvas && Number(this.canvas.height)) || 667;
+  if (isNaN(W) || W <= 0) W = 375;
+  if (isNaN(H) || H <= 0) H = 667;
+  var insets = this.insets || {};
   this.clearHitZones();
   this.drawBg();
 
@@ -47,12 +51,16 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
       this.drawStar(gx, gy + gs * 0.03, gs * 0.5, true, COLORS.sunny, COLORS.orangeDeep);
     }, { text: lvUi.stars | 0, bg: COLORS.orange });
   }
-  // 游戏圈 entry — right cluster, left of hints (native GameClubButton overlays this rect)
-  var clubX = W - iconX - iconSize - (iconSize + 12);
-  this.drawIconButton(clubX, rowTop, iconSize, COLORS.orange, 'welcome_gameclub', function (gx, gy, gs) {
-    this.drawGameClubIcon(gx, gy, gs * 0.92, COLORS.orangeDeep);
-  });
-  this.gameClubRect = { x: clubX, y: rowTop, w: iconSize, h: iconSize };
+  // 游戏圈 entry — WeChat Mini-Game exclusive (only shown when wx is present)
+  if (typeof wx !== 'undefined') {
+    var clubX = W - iconX - iconSize - (iconSize + 12);
+    this.drawIconButton(clubX, rowTop, iconSize, COLORS.orange, 'welcome_gameclub', function (gx, gy, gs) {
+      this.drawGameClubIcon(gx, gy, gs * 0.92, COLORS.orangeDeep);
+    });
+    this.gameClubRect = { x: clubX, y: rowTop, w: iconSize, h: iconSize };
+  } else {
+    this.gameClubRect = null;
+  }
 
   // Top-right 提示 — same helper as chapters / levels / play (hit: welcome_hints)
   this.drawCornerHintsChip(wallet, 'welcome_hints');
@@ -131,7 +139,7 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   y += logo + 6;
 
   if (!hasAvatarUrl) {
-    var lbl = '点击头像授权';
+    var lbl = (typeof wx !== 'undefined') ? '点击头像授权' : '点击切换伙伴';
     ctx.font = fontSpec(TYPE.caption, '700');
     var lw = ctx.measureText(lbl).width + 26;
     this.fillRound(W / 2 - lw / 2, y, lw, 22, 11, COLORS.orangeSoft);
@@ -139,6 +147,7 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
     ctx.textBaseline = 'middle';
     ctx.fillStyle = COLORS.orangeDeep;
     fillTextSpaced(ctx, lbl, W / 2, y + 11, 1.2);
+    this.addHit('welcome_avatar_pill', W / 2 - lw / 2, y, lw, 22);
     y += authLbl;
   }
   y += gap * 0.6;

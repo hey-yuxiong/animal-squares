@@ -16,14 +16,17 @@
 var dbg = require('./debug.js');
 var logic = require('../core/index.js');
 
-/* ================== 配置（开通流量主后填写） ================== */
+/* ================== 配置（开通微信流量主 / TapTap TapADN 后填写） ================== */
 var CONFIG = {
-  // ★ 提示补给阶段总开关（唯一需要改的地方）★
-  //   留空  = 阶段一：提示用完时每天「今日免费领取」1 次，领完显示「今日已领取，明天再来」，不出现任何视频。
-  //   填 ID = 阶段二：每天第 1 次仍免费；之后变成「看视频领 1 次提示」，看完才发，不限次数。
-  // 开通流量主后，在 mp.weixin.qq.com →「流量主 → 广告管理」创建激励视频广告位，把 ID 粘贴到这里：
-  REWARDED_AD_UNIT_ID: 'adunit-a776d8e197dd3505',  // 激励视频广告位 ID（提示补给）
-  INTERSTITIAL_AD_UNIT_ID: 'adunit-cd9005f0997cfb16',  // 插屏广告位 ID（下一关过场）
+  // ★ 1. 微信小游戏广告位 ID（在 mp.weixin.qq.com →「流量主 → 广告管理」创建）★
+  REWARDED_AD_UNIT_ID: 'adunit-a776d8e197dd3505',      // 微信激励视频广告位 ID
+  INTERSTITIAL_AD_UNIT_ID: 'adunit-cd9005f0997cfb16',  // 微信插屏广告位 ID
+
+  // ★ 2. TapTap 小游戏广告位 ID（在 TapTap 开发者中心 / Dirichlet TapADN 媒体平台创建后填入）★
+  //   留空 = 审核/测试过渡期：未填 TapTap 广告位 ID 时，点击激励按钮将优雅降级直接发放奖励，不报错不卡死；
+  //   填入 = 正式商业化期：自动调用 tap.createRewardedVideoAd 播放 TapTap 官方激励视频，看完(res.isEnded)才发放奖励。
+  TAP_REWARDED_AD_UNIT_ID: '',      // TapTap 激励视频广告位 ID（申请后粘贴至此）
+  TAP_INTERSTITIAL_AD_UNIT_ID: '',  // TapTap 插屏广告位 ID（申请后粘贴至此，选填）
 
   ENABLE_INTERSTITIAL: true,    // 插屏总开关：改成 false 即完全不出插屏
   // 连续打卡「看视频补签」开关：开启后允许自愿看视频补回昨天中断的打卡记录
@@ -50,13 +53,25 @@ function storageGet(key) {
       if (typeof v === 'string') { try { return JSON.parse(v); } catch (e) { return null; } }
       return v;
     }
+    if (typeof localStorage !== 'undefined' && localStorage.getItem) {
+      var v = localStorage.getItem(key);
+      if (v === '' || v == null) return null;
+      if (typeof v === 'string') { try { return JSON.parse(v); } catch (e) { return null; } }
+      return v;
+    }
   } catch (e) {}
   return null;
 }
 
 function storageSet(key, value) {
   try {
-    if (typeof wx !== 'undefined' && wx.setStorageSync) wx.setStorageSync(key, value);
+    if (typeof wx !== 'undefined' && wx.setStorageSync) {
+      wx.setStorageSync(key, value);
+      return;
+    }
+    if (typeof localStorage !== 'undefined' && localStorage.setItem) {
+      localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+    }
   } catch (e) {}
 }
 
@@ -66,6 +81,44 @@ function todayKey() {
 }
 
 function hasWx() { return typeof wx !== 'undefined' && wx; }
+
+/**
+ * 获取当前运行环境的原生广告宿主对象与对应广告位 ID
+ * - 微信小游戏环境：使用全局 wx + REWARDED_AD_UNIT_ID
+ * - TapTap 小游戏环境：优先使用 tap (window.tap / window.__hostTap) 或宿主桥接 __hostWx + TAP_REWARDED_AD_UNIT_ID
+ */
+function getAdPlatform() {
+  if (hasWx()) {
+    return {
+      kind: 'wx',
+      sdk: wx,
+      rewardedUnitId: CONFIG.REWARDED_AD_UNIT_ID,
+      interstitialUnitId: CONFIG.INTERSTITIAL_AD_UNIT_ID
+    };
+  }
+  var tapSdk = (typeof tap !== 'undefined' && tap) ||
+    (typeof window !== 'undefined' && (window.__hostTap || window.tap || window.__hostWx)) ||
+    null;
+  if (tapSdk) {
+    return {
+      kind: 'taptap',
+      sdk: tapSdk,
+      rewardedUnitId: CONFIG.TAP_REWARDED_AD_UNIT_ID,
+      interstitialUnitId: CONFIG.TAP_INTERSTITIAL_AD_UNIT_ID
+    };
+  }
+  return {
+    kind: 'web',
+    sdk: null,
+    rewardedUnitId: '',
+    interstitialUnitId: ''
+  };
+}
+
+function hasNativeAdSdk() {
+  var p = getAdPlatform();
+  return !!(p.sdk && p.rewardedUnitId && typeof p.sdk.createRewardedVideoAd === 'function');
+}
 
 var launchAt = Date.now();
 var stats = null;           // { day, rewardedToday, sessions }
@@ -118,17 +171,24 @@ function endAd() {
 
 /* ---------------- 激励视频 ---------------- */
 function rewardedSupported() {
-  return !!(CONFIG.REWARDED_AD_UNIT_ID && hasWx() && typeof wx.createRewardedVideoAd === 'function');
+  var p = getAdPlatform();
+  if (p.kind === 'wx') {
+    return !!(p.rewardedUnitId && p.sdk && typeof p.sdk.createRewardedVideoAd === 'function');
+  }
+  if (p.kind === 'taptap' && p.rewardedUnitId) {
+    return !!(p.sdk && typeof p.sdk.createRewardedVideoAd === 'function');
+  }
+  // TapTap 尚未填写 TAP_REWARDED_AD_UNIT_ID 或纯 Web 预览时：支持无感降级领取
+  return true;
 }
 
 function initRewarded() {
-  if (!rewardedSupported() || rewarded) return;
+  if (!rewardedSupported() || rewarded || !hasNativeAdSdk()) return;
+  var p = getAdPlatform();
   try {
-    rewarded = wx.createRewardedVideoAd({
-      adUnitId: CONFIG.REWARDED_AD_UNIT_ID,
-      // 关闭 1004 兜底分享页：按钮写的是「看视频」，不让玩家意外进入分享流程
-      disableFallbackSharePage: true
-    });
+    var createOpts = { adUnitId: p.rewardedUnitId };
+    if (p.kind === 'wx') createOpts.disableFallbackSharePage = true;
+    rewarded = p.sdk.createRewardedVideoAd(createOpts);
   } catch (e) {
     rewarded = null;
     return;
@@ -164,7 +224,8 @@ function initRewarded() {
  *   { ok, reason: 'unsupported'|'daily_cap'|'cooling'|null, remaining }
  */
 function rewardedStatus() {
-  if (!rewardedSupported() || !rewarded) return { ok: false, reason: 'unsupported', remaining: 0 };
+  if (!rewardedSupported()) return { ok: false, reason: 'unsupported', remaining: 0 };
+  if (hasNativeAdSdk() && !rewarded) return { ok: false, reason: 'unsupported', remaining: 0 };
   refreshDay();
   var capped = CONFIG.REWARDED_DAILY_CAP > 0;
   var remaining = capped ? Math.max(0, CONFIG.REWARDED_DAILY_CAP - stats.rewardedToday) : Infinity;
@@ -187,6 +248,24 @@ function showRewarded(cb) {
   pending = true;
   rewardCb = cb || null;
   beginAd('rewarded');
+
+  // 当处于纯 Web 或 TapTap 尚未填入 TAP_REWARDED_AD_UNIT_ID 过渡期时：优雅降级为短延时后发放奖励，防止卡死
+  if (!hasNativeAdSdk()) {
+    setTimeout(function () {
+      if (attempt !== rewardAttempt) return;
+      refreshDay();
+      stats.rewardedToday += 1;
+      saveStats();
+      endAd();
+      var c = rewardCb;
+      rewardCb = null;
+      if (c && c.onReward) {
+        try { c.onReward(); } catch (e) {}
+      }
+    }, 300);
+    return true;
+  }
+
   var shown = false;    // 广告已真正展示
   var settled = false;  // 已向玩家报告过失败（含超时）
   function isCurrent() { return attempt === rewardAttempt; }
@@ -233,14 +312,16 @@ function showRewarded(cb) {
 
 /* ---------------- 插屏 ---------------- */
 function interstitialSupported() {
-  return !!(CONFIG.ENABLE_INTERSTITIAL && CONFIG.INTERSTITIAL_AD_UNIT_ID &&
-    hasWx() && typeof wx.createInterstitialAd === 'function');
+  var p = getAdPlatform();
+  return !!(CONFIG.ENABLE_INTERSTITIAL && p.interstitialUnitId &&
+    p.sdk && typeof p.sdk.createInterstitialAd === 'function');
 }
 
 function initInterstitial() {
   if (!interstitialSupported() || interstitial) return;
+  var p = getAdPlatform();
   try {
-    interstitial = wx.createInterstitialAd({ adUnitId: CONFIG.INTERSTITIAL_AD_UNIT_ID });
+    interstitial = p.sdk.createInterstitialAd({ adUnitId: p.interstitialUnitId });
   } catch (e) {
     interstitial = null;
     return;

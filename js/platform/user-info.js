@@ -146,13 +146,15 @@ module.exports = function install(G) {
     } catch (e) {}
   }
 
-  /** Canvas tap on the mascot. The native button (on top) does the real work. */
+  /** Canvas tap on the mascot. The native button (on top) does the real work in WeChat; on TapTap/Web, cycles companion or opens collection. */
   function requestAvatarAuthorize() {
-    if (mascot.avatarUrl) return;
     if (typeof wx === 'undefined') {
-      render.showToast('请在微信中点击头像授权', true);
+      if (typeof G.showCollection === 'function') {
+        G.showCollection('welcome');
+      }
       return;
     }
+    if (mascot.avatarUrl) return;
     if (!wx.createUserInfoButton) {
       render.showToast('当前微信版本不支持头像授权', false, 2600);
       return;

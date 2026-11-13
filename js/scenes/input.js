@@ -232,7 +232,8 @@ module.exports = function install(G) {
   }
 
   function bindInput() {
-    if (typeof wx !== 'undefined' && wx.onTouchStart) {
+    var hasDomCanvas = canvas && typeof canvas.addEventListener === 'function';
+    if (!hasDomCanvas && typeof wx !== 'undefined' && wx.onTouchStart) {
       wx.onTouchStart(function (e) {
         var t = e.touches && e.touches[0];
         if (!t) return;

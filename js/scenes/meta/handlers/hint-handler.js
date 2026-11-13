@@ -15,12 +15,15 @@ var toastHelper = require('../toast-helper.js');
 function safeShowRewarded(source, onReward, failMsg, G) {
   try {
     var ads = require('../../../platform/ads.js');
-    if (ads && typeof ads.showRewarded === 'function' && ads.rewardedConfigured && ads.rewardedConfigured() && typeof wx !== 'undefined' && typeof wx.createRewardedVideoAd === 'function') {
+    if (ads && typeof ads.showRewarded === 'function' && ads.rewardedConfigured && ads.rewardedConfigured()) {
       ads.showRewarded({
         source: source,
         onReward: onReward,
-        onFail: function () {
+        onNotEnded: function () {
           toastHelper.showGameToast(G, failMsg || '视频未播放完毕');
+        },
+        onFail: function () {
+          toastHelper.showGameToast(G, '广告加载中，请稍后再试');
         }
       });
       return;

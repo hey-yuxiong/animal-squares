@@ -39,11 +39,32 @@ function getSystem() {
     safeArea: null,
     menuButton: null
   };
-  if (typeof window !== 'undefined' && window.innerWidth && typeof wx === 'undefined') {
-    m.windowWidth = window.innerWidth;
-    m.windowHeight = window.innerHeight;
-    m.pixelRatio = window.devicePixelRatio || 1;
-    m.statusBarHeight = 20;
+  if (typeof wx === 'undefined' && typeof window !== 'undefined' && typeof document !== 'undefined' && typeof document.getElementById === 'function') {
+    var container = document.getElementById('game-container');
+    var rawW = (container && container.clientWidth) || window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 375;
+    var rawH = (container && container.clientHeight) || window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 667;
+    if (rawW <= 0) rawW = 375;
+    if (rawH <= 0) rawH = 667;
+    m.windowWidth = Math.floor(rawW);
+    m.windowHeight = Math.floor(rawH);
+    m.pixelRatio = window.devicePixelRatio || 2;
+    m.statusBarHeight = 48;
+    var hostMenu = null;
+    try {
+      var hwx = window.__hostWx;
+      if (hwx && typeof hwx.getMenuButtonBoundingClientRect === 'function') {
+        hostMenu = hwx.getMenuButtonBoundingClientRect();
+      }
+    } catch (eMenu) {}
+    var capBot = (hostMenu && hostMenu.bottom > 0) ? Math.max(92, hostMenu.bottom) : 92;
+    m.menuButton = {
+      top: (hostMenu && hostMenu.top > 0) ? hostMenu.top : 54,
+      bottom: capBot,
+      left: (hostMenu && hostMenu.left > 0) ? hostMenu.left : (Math.floor(rawW) - 98),
+      right: Math.floor(rawW) - 10,
+      width: 88,
+      height: 32
+    };
     return m;
   }
   if (typeof wx === 'undefined') return m;
@@ -71,22 +92,34 @@ function getSystem() {
 }
 
 function createCanvasSafe() {
+  if (typeof wx === 'undefined' && typeof document !== 'undefined' && typeof document.createElement === 'function' && typeof document.getElementById === 'function') {
+    var c = document.getElementById('game-canvas') || document.querySelector('canvas');
+    if (c) return c;
+    c = document.createElement('canvas');
+    c.id = 'game-canvas';
+    var container = document.getElementById('game-container');
+    if (container && container.appendChild) container.appendChild(c);
+    else if (document.body && document.body.appendChild) document.body.appendChild(c);
+    return c;
+  }
   if (typeof wx !== 'undefined' && wx.createCanvas) {
     return wx.createCanvas();
   }
-  var c = typeof document !== 'undefined' ? document.createElement('canvas') : null;
-  if (c && typeof document !== 'undefined' && document.body) {
-    document.body.appendChild(c);
-  }
-  return c;
+  return null;
 }
 
 var sys = getSystem();
 fontMod.load();
 var canvas = createCanvasSafe();
+if (typeof window !== 'undefined' && typeof window.__bootLog === 'function') {
+  window.__bootLog('● [Canvas] 画布已获取 (W:' + (canvas ? canvas.width : 'null') + ' H:' + (canvas ? canvas.height : 'null') + ')');
+}
 
 if (!canvas) {
   dbg.error('[Animal Squares] cannot create canvas');
+  if (typeof window !== 'undefined' && typeof window.__bootLog === 'function') {
+    window.__bootLog('<span style="color:#FF6B6B;">[ERR] 无法创建 Canvas</span>');
+  }
 } else {
   var ctx = canvas.getContext('2d');
   (function (_cv, _cx, _sys) {
@@ -120,8 +153,21 @@ if (!canvas) {
   try {
     game = main.createGame(canvas, ctx, sys);
     game.start();
+    if (typeof window !== 'undefined' && typeof window.__bootLog === 'function') {
+      window.__bootLog('● [Game] 主循环已启动 (' + sys.windowWidth + 'x' + sys.windowHeight + ')');
+      setTimeout(function () {
+        var p = document.getElementById('boot-probe');
+        if (p) {
+          p.style.transition = 'opacity 0.6s';
+          p.style.opacity = '0';
+        }
+      }, 1200);
+    }
   } catch (launchErr) {
     console.error('[Launch Crash Guard] game start failed:', launchErr);
+    if (typeof window !== 'undefined' && typeof window.__showLaunchError === 'function') {
+      window.__showLaunchError(launchErr);
+    }
   }
 
   var clearAllData = function () {
@@ -137,14 +183,17 @@ if (!canvas) {
   if (typeof wx !== 'undefined') wx.__clearData = clearAllData;
   if (typeof globalThis !== 'undefined') globalThis.clearAllData = clearAllData;
   if (typeof window !== 'undefined') window.clearAllData = clearAllData;
-  if (typeof window !== 'undefined' && typeof wx === 'undefined') {
+  if (typeof window !== 'undefined') {
     window.__animalSquares = game;
-    window.addEventListener('resize', function () {
-      sys.windowWidth = window.innerWidth || sys.windowWidth;
-      sys.windowHeight = window.innerHeight || sys.windowHeight;
-      sys.pixelRatio = window.devicePixelRatio || sys.pixelRatio;
-      game.resize();
-    });
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', function () {
+        var s = getSystem();
+        sys.windowWidth = s.windowWidth;
+        sys.windowHeight = s.windowHeight;
+        sys.pixelRatio = s.pixelRatio;
+        game.resize();
+      });
+    }
   }
   dbg.log('[Animal Squares] mini-game started');
 }

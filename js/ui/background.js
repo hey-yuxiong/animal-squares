@@ -7,28 +7,44 @@ var COLORS = require('./theme.js').COLORS;
 var hexRgba = require('./theme.js').hexRgba;
 
 Render.prototype.drawBg = function (theme) {
-  var ctx = this.ctx, W = this.W, H = this.H;
+  var ctx = this.ctx;
+  var W = Number(this.W) || (this.canvas && Number(this.canvas.width)) || 375;
+  var H = Number(this.H) || (this.canvas && Number(this.canvas.height)) || 667;
+  if (isNaN(W) || W <= 0) W = 375;
+  if (isNaN(H) || H <= 0) H = 667;
+
   var blobs = theme ? theme.blobs : ['#FFC857', '#9B7BFF', '#2EC4B6'];
   var blobA = theme ? [0.38, 0.26, 0.24] : [0.35, 0.22, 0.16];
   ctx.fillStyle = theme ? theme.bg : COLORS.bg;
   ctx.fillRect(0, 0, W, H);
-  // soft blobs
-  var g1 = ctx.createRadialGradient(W * 0.12, 0, 0, W * 0.12, 0, W * 0.55);
-  g1.addColorStop(0, hexRgba(blobs[0], blobA[0]));
-  g1.addColorStop(1, hexRgba(blobs[0], 0));
-  ctx.fillStyle = g1;
-  ctx.fillRect(0, 0, W, H);
-  var g2 = ctx.createRadialGradient(W * 0.88, H * 0.08, 0, W * 0.88, H * 0.08, W * 0.5);
-  g2.addColorStop(0, hexRgba(blobs[1], blobA[1]));
-  g2.addColorStop(1, hexRgba(blobs[1], 0));
-  ctx.fillStyle = g2;
-  ctx.fillRect(0, 0, W, H);
-  var g3 = ctx.createRadialGradient(W * 0.5, H, 0, W * 0.5, H, W * 0.55);
-  g3.addColorStop(0, hexRgba(blobs[2], blobA[2]));
-  g3.addColorStop(1, hexRgba(blobs[2], 0));
-  ctx.fillStyle = g3;
-  ctx.fillRect(0, 0, W, H);
-  if (theme && theme.motif) this.drawSceneMotif(theme);
+
+  // soft blobs (safe against non-finite or zero-radius errors on iOS WebKit)
+  try {
+    var r1 = Math.max(1, W * 0.55);
+    var g1 = ctx.createRadialGradient(W * 0.12, 0, 0, W * 0.12, 0, r1);
+    g1.addColorStop(0, hexRgba(blobs[0], blobA[0]));
+    g1.addColorStop(1, hexRgba(blobs[0], 0));
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, W, H);
+
+    var r2 = Math.max(1, W * 0.5);
+    var g2 = ctx.createRadialGradient(W * 0.88, H * 0.08, 0, W * 0.88, H * 0.08, r2);
+    g2.addColorStop(0, hexRgba(blobs[1], blobA[1]));
+    g2.addColorStop(1, hexRgba(blobs[1], 0));
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, W, H);
+
+    var r3 = Math.max(1, W * 0.55);
+    var g3 = ctx.createRadialGradient(W * 0.5, H, 0, W * 0.5, H, r3);
+    g3.addColorStop(0, hexRgba(blobs[2], blobA[2]));
+    g3.addColorStop(1, hexRgba(blobs[2], 0));
+    ctx.fillStyle = g3;
+    ctx.fillRect(0, 0, W, H);
+  } catch (eGrad) {}
+
+  if (theme && theme.motif) {
+    try { this.drawSceneMotif(theme); } catch (eMotif) {}
+  }
 };
 
 /* Fixed (deterministic) motif spots, normalized; kept near edges so the board stays clean. */

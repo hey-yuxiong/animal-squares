@@ -32,7 +32,7 @@ var TYPES = {
 
 var server = http.createServer(function (req, res) {
   var url = decodeURIComponent((req.url || '/').split('?')[0]);
-  if (url === '/web/bundle.js') {
+  if (url === '/web/bundle.js' || url === '/bundle.js') {
     res.writeHead(200, {
       'Content-Type': 'text/javascript; charset=utf-8',
       'Cache-Control': 'no-store'
@@ -40,7 +40,7 @@ var server = http.createServer(function (req, res) {
     res.end(script);
     return;
   }
-  if (url === '/') url = '/web/play.html';
+  if (url === '/' || url === '/index.html') url = '/web/index.html';
   var file = path.normalize(path.join(ROOT, url));
   if (file.indexOf(ROOT) !== 0) {
     res.writeHead(403);

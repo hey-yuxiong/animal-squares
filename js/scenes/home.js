@@ -73,6 +73,7 @@ module.exports = function install(G) {
   on.welcome_collection = function () { G.showCollection('welcome'); };
   on.welcome_levels = function () { G.showChapters('welcome'); };
   on.welcome_avatar = function () { G.requestAvatarAuthorize(); };
+  on.welcome_avatar_pill = function () { G.requestAvatarAuthorize(); };
   on.home = function () { G.navigateUp(); };
 
 

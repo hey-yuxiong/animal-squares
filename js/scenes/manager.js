@@ -22,6 +22,34 @@ module.exports = function install(G) {
   var PRESS_BOUNCE_MS = 0.22;
 
   function refreshSys() {
+    if (typeof wx === 'undefined' && typeof window !== 'undefined' && typeof document !== 'undefined' && typeof document.getElementById === 'function') {
+      var container = document.getElementById('game-container');
+      var rawW = (container && container.clientWidth) || window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 0;
+      var rawH = (container && container.clientHeight) || window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 0;
+      if (rawW > 0 && rawH > 0) {
+        sys.windowWidth = Math.floor(rawW);
+        sys.windowHeight = Math.floor(rawH);
+        sys.pixelRatio = window.devicePixelRatio || sys.pixelRatio || 2;
+        sys.statusBarHeight = 48;
+        var hostMenu = null;
+        try {
+          var hwx = window.__hostWx;
+          if (hwx && typeof hwx.getMenuButtonBoundingClientRect === 'function') {
+            hostMenu = hwx.getMenuButtonBoundingClientRect();
+          }
+        } catch (eMenu) {}
+        var capBot = (hostMenu && hostMenu.bottom > 0) ? Math.max(92, hostMenu.bottom) : 92;
+        sys.menuButton = {
+          top: (hostMenu && hostMenu.top > 0) ? hostMenu.top : 54,
+          bottom: capBot,
+          left: (hostMenu && hostMenu.left > 0) ? hostMenu.left : (Math.floor(rawW) - 98),
+          right: Math.floor(rawW) - 10,
+          width: 88,
+          height: 32
+        };
+      }
+      return;
+    }
     if (typeof wx === 'undefined') return;
     try {
       var info = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync();
@@ -43,9 +71,11 @@ module.exports = function install(G) {
   function resize() {
     refreshSys();
     var info = sys || {};
-    var w = info.windowWidth || canvas.width || 375;
-    var h = info.windowHeight || canvas.height || 667;
-    var dpr = info.pixelRatio || 1;
+    var w = info.windowWidth || (canvas && canvas.clientWidth) || 375;
+    var h = info.windowHeight || (canvas && canvas.clientHeight) || 667;
+    if (w <= 0) w = 375;
+    if (h <= 0) h = 667;
+    var dpr = info.pixelRatio || (typeof window !== 'undefined' ? window.devicePixelRatio : 1) || 1;
     canvas.width = Math.floor(w * dpr);
     canvas.height = Math.floor(h * dpr);
     if (canvas.style) {
@@ -289,12 +319,44 @@ module.exports = function install(G) {
     if (suppressedErrs) dbg.error('[Animal Squares] previous error repeated ' + suppressedErrs + ' more time(s)');
     lastErrKey = key; lastErrAt = now; suppressedErrs = 0;
     dbg.error('[Animal Squares] ' + where + ': ' + msg);
+    if (typeof window !== 'undefined' && typeof window.__showLaunchError === 'function') {
+      window.__showLaunchError(new Error('[' + where + '] ' + msg));
+    }
+    try {
+      if (ctx) {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = 'rgba(230, 40, 40, 0.9)';
+        ctx.fillRect(10, 100, (canvas.width || 375) - 20, 140);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 14px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('【启动/渲染报错】 ' + where, 20, 110);
+        ctx.font = '11px sans-serif';
+        var chunks = String(msg).match(/.{1,32}/g) || [msg];
+        for (var ci = 0; ci < Math.min(5, chunks.length); ci++) {
+          ctx.fillText(chunks[ci], 20, 135 + ci * 18);
+        }
+        ctx.restore();
+      }
+    } catch (_) {}
   }
 
   function tick(ts) {
     if (!running) return;
     // Queue the next frame first so a throw below can never stop the loop.
     scheduleNext();
+    if (typeof wx === 'undefined' && typeof window !== 'undefined' && typeof document !== 'undefined' && typeof document.getElementById === 'function') {
+      var cEl = document.getElementById('game-container');
+      var cw = (cEl && cEl.clientWidth) || window.innerWidth || 0;
+      var ch = (cEl && cEl.clientHeight) || window.innerHeight || 0;
+      if (cw > 0 && ch > 0 && (Math.abs(cw - render.W) > 2 || Math.abs(ch - render.H) > 2)) {
+        resize();
+      }
+    }
+    var curDpr = (render && render.dpr) || 1;
+    ctx.setTransform(curDpr, 0, 0, curDpr, 0, 0);
     try {
       if (!G.lastTs) G.lastTs = ts;
       var dt = Math.min(0.05, Math.max(0, (ts - G.lastTs) / 1000));
