@@ -101,6 +101,8 @@ module.exports = function install(G) {
     state.mode = 'daily';
     state.dailyKey = key;
     state.level = cloneLevel(raw.level);
+    state.level.dailyKey = key;
+    state.level._isDaily = true;
     state.placed = clonePlacedList(raw.placed);
     state.history = (raw.history || []).map(clonePlacedList);
     state.nextId = typeof raw.nextId === 'number' ? raw.nextId : 1;
@@ -120,6 +122,8 @@ module.exports = function install(G) {
     state.mode = 'daily';
     state.dailyKey = key;
     state.level = cloneLevel(logic.generateDaily(key));
+    state.level.dailyKey = key;
+    state.level._isDaily = true;
     state.dailyAccMs = 0;
     resetPlayStats();
     state.dailyResumeAt = 0; // wait for intro / 开始挑战
@@ -227,6 +231,8 @@ module.exports = function install(G) {
     state.modal = null;
     state.transition = null;
     if (G.render && G.render.setTransition) G.render.setTransition(null);
+    // Clear active daily board before switching mode so showWelcome/startGame cannot save it into BOARD_KEY
+    resetBoardState();
     state.mode = 'main';
     state.dailyKey = null;
     state.dailyResumeAt = 0;

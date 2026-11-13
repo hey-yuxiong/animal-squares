@@ -54,7 +54,9 @@ module.exports = function install(G) {
       seeds: level.seeds ? level.seeds.map(function (s) { return { r: s.r, c: s.c, h: s.h, w: s.w }; }) : null,
       ice: level.ice ? level.ice.map(function (b) { return { r: b.r, c: b.c }; }) : null,
       timeLimit: level.timeLimit || null,
-      rollcall: cloneRollcall(level.rollcall)
+      rollcall: cloneRollcall(level.rollcall),
+      dailyKey: level.dailyKey || null,
+      _isDaily: !!level._isDaily
     };
   }
 
@@ -63,6 +65,7 @@ module.exports = function install(G) {
     if (state.mode === 'poly') return; // sample boards must not overwrite the main-line save
     if (state.mode === 'daily') { G.saveDailyProgress(); return; }
     if (!state.level || state.solved || state.replay) return;
+    if (state.dailyKey != null || state.level._isDaily || state.level.dailyKey || state.level.name === '每日挑战') return;
     // Only keep a save for the player's current uncleared index
     if (state.puzzleIndex !== progressIndex()) return;
     try {
@@ -99,6 +102,10 @@ module.exports = function install(G) {
       return false;
     }
     if (!raw.level || !raw.level.rows || !raw.level.cols || !raw.level.clues) {
+      clearBoardProgress();
+      return false;
+    }
+    if (raw.level._isDaily || raw.level.dailyKey || raw.level.name === '每日挑战') {
       clearBoardProgress();
       return false;
     }

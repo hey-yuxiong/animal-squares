@@ -27,6 +27,30 @@
         "type": "glob"
       },
       {
+        "value": "dist",
+        "type": "folder"
+      },
+      {
+        "value": "dist/**",
+        "type": "glob"
+      },
+      {
+        "value": "artifacts",
+        "type": "folder"
+      },
+      {
+        "value": "artifacts/**",
+        "type": "glob"
+      },
+      {
+        "value": "scratch",
+        "type": "folder"
+      },
+      {
+        "value": "scratch/**",
+        "type": "glob"
+      },
+      {
         "value": "node_modules",
         "type": "folder"
       },
