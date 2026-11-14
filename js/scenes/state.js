@@ -8,7 +8,7 @@ module.exports = function install(G) {
 
   var state = {
     screen: 'welcome', // welcome | play | win | finale | collection | levels
-    modal: null, // hint | nudge | settings | privacy | daily | unlock | variant | rollcall | timeup
+    modal: null, // hint | nudge | settings | privacy | daily | unlock | variant | rollcall | timeup | limitup
     replay: false,         // 选关重玩: stars only, never touches progress / wallet / ads
     stats: null,           // { mistakes, combo, maxCombo, activeMs, relaxed } (main line)
     timer: null,           // 限时关 { limitMs, leftMs, relaxed, fired }
@@ -58,7 +58,7 @@ module.exports = function install(G) {
     dailyIntroKind: null // howto | ready | resume — set while modal === 'dailyintro'
   };
 
-  var MODAL_PREFIX = { hint: 'hint_', nudge: 'nudge_', settings: 'settings_', privacy: 'privacy_', daily: 'daily_', dailyintro: 'dintro_', unlock: 'unlock_', animal: 'animal_', variant: 'variant_', rollcall: 'rollcall_', timeup: 'timeup_', polywin: 'polywin_', polyguide: 'polyguide_' };
+  var MODAL_PREFIX = { hint: 'hint_', nudge: 'nudge_', settings: 'settings_', privacy: 'privacy_', daily: 'daily_', dailyintro: 'dintro_', unlock: 'unlock_', animal: 'animal_', variant: 'variant_', rollcall: 'rollcall_', timeup: 'timeup_', limitup: 'limitup_', polywin: 'polywin_', polyguide: 'polyguide_' };
 
   G.MODAL_PREFIX = MODAL_PREFIX;
   G.state = state;

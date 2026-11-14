@@ -276,6 +276,7 @@ module.exports = function install(G) {
     else if (state.modal === 'variant') render.drawVariantIntro(state.variantRule);
     else if (state.modal === 'rollcall') render.drawRollcallIntro(state.level && state.level.rollcall);
     else if (state.modal === 'timeup') render.drawTimeUpSheet();
+    else if (state.modal === 'limitup') render.drawLimitUpSheet();
     else if (state.modal === 'polywin') render.drawPolyWin(state);
     else if (state.modal === 'polyguide') render.drawPolyGuide(state.polyGuideStep || 0);
     else if (state.modal === 'unlock') {

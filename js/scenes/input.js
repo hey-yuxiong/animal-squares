@@ -70,10 +70,16 @@ module.exports = function install(G) {
       G.removeRectAtIndex(existing);
       return;
     }
-    if (state.level.blocked && logic.isBlockedCell(state.level, cell.r, cell.c)) return; // 石头格不能起拖
+    if (state.level.blocked && logic.isBlockedCell(state.level, cell.r, cell.c)) return; // 石头/空缺格不能起拖
     // 冰格: first tap melts (undo-free); do not start a drag on a still-frozen cell
     if (logic.isFrozenCell(state.level, cell.r, cell.c, state.melted || {})) {
       G.meltIceAt(cell.r, cell.c);
+      return;
+    }
+    // 锁格: locked until an orthogonally adjacent block is placed
+    if (logic.isLockedCellAt(state.level, cell.r, cell.c, state.placed)) {
+      audio.playErrorSound();
+      render.showToast('先在相邻格放好方块解锁', true);
       return;
     }
     state.drag = {

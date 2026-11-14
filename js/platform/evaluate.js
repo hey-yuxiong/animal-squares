@@ -105,7 +105,7 @@ function showRecommend(opts) {
     if (opts.source === 'manual') {
       try {
         if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-          wx.showToast({ title: '点右上角···推荐给好友', icon: 'none', duration: 2000 });
+          wx.showToast({ title: '点右上角···推荐给好友', icon: 'none', duration: 5000 });
         }
       } catch (e) {}
     }
@@ -154,7 +154,7 @@ function openManualRecommend() {
   if (isDevtools()) {
     try {
       if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-        wx.showToast({ title: '开发者工具不支持推荐组件，请在真机预览', icon: 'none', duration: 2500 });
+        wx.showToast({ title: '开发者工具不支持推荐组件，请在真机预览', icon: 'none', duration: 5000 });
       }
     } catch (e) {}
     return false;

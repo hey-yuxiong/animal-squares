@@ -56,8 +56,8 @@ console.log('====================================================\n');
 // 场景 2: 🐢 小海龟 ·【慢工细活】
 (function testTurtle() {
   console.log('▶ [场景 2/4] 测试 🐢 小海龟【慢工细活】...');
-  // 第 23 关 (index 22) 是限时挑战关 (timed)
-  var timedIdx = 22;
+  // 第 24 关 (index 23) 是限时挑战关 (timed)
+  var timedIdx = 23;
   var timedLevel = core.generateVariantLevel(timedIdx, 'timed');
   var baseLimitMs = core.timeLimitFor(timedLevel) || 45000;
 
@@ -80,23 +80,22 @@ console.log('====================================================\n');
 // 场景 3: 🐧 小企鹅 ·【破冰先锋】
 (function testPenguin() {
   console.log('▶ [场景 3/4] 测试 🐧 小企鹅【破冰先锋】...');
-  // 第 38 关 (index 37) 是冰格关 (ice)
-  var iceIdx = 37;
+  // 第 44 关 (index 43) 是冰格关 (ice)
+  var iceIdx = 43;
   var iceLevel = core.generateVariantLevel(iceIdx, 'ice');
 
-  // 构建模拟冰格盘面
-  var iceGrid = [
-    [true, true, false, false],
-    [false, true, true, false],
-    [false, false, true, true]
-  ];
+  // 适配真实生成的 iceLevel 尺寸构建 melted 表
+  var meltedGrid = [];
+  for (var mr = 0; mr < iceLevel.rows; mr++) {
+    meltedGrid.push(new Array(iceLevel.cols).fill(false));
+  }
   var state = {
     screen: 'play',
     rule: 'ice',
-    rows: 3,
-    cols: 4,
-    ice: iceGrid,
-    melted: [[false, false, false, false], [false, false, false, false], [false, false, false, false]],
+    rows: iceLevel.rows,
+    cols: iceLevel.cols,
+    ice: iceLevel.ice,
+    melted: meltedGrid,
     level: iceLevel,
     placed: []
   };
@@ -106,8 +105,8 @@ console.log('====================================================\n');
   // 检查是否恰好有 1 个格子被融化
   var meltedCount = 0;
   var meltedPos = null;
-  for (var r = 0; r < 3; r++) {
-    for (var c = 0; c < 4; c++) {
+  for (var r = 0; r < iceLevel.rows; r++) {
+    for (var c = 0; c < iceLevel.cols; c++) {
       if (state.melted[r] && state.melted[r][c]) {
         meltedCount++;
         meltedPos = { r: r, c: c };

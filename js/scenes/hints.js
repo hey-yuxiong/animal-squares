@@ -26,7 +26,7 @@ module.exports = function install(G) {
 
   function applyHintPlacement() {
     var level = state.level;
-    var h = logic.hintRect(level, state.placed);
+    var h = logic.hintRect(level, state.placed, { melted: state.melted || {}, checkLocks: true });
     if (h) {
       G.hintPlacing = true;
       try { placeRect(h); } finally { G.hintPlacing = false; }

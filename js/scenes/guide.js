@@ -43,27 +43,107 @@ function setStorage(key, val) {
 }
 
 /**
- * 判断是否应向玩家展示经典关卡新手引导
+ * 判断是否应向玩家展示棋盘新手交互引导（经典第 1 关 + 未掌握玩法直入今日挑战）
  */
 function shouldShowGuide(state) {
   if (!state || !state.level) return false;
-  // 异形关卡自有 polyGuide，经典关卡仅在非 poly 规则下生效
-  if (state.level.rule === 'poly') return false;
+  // 任何弹窗遮罩（如 dailyintro 开局说明）覆盖棋盘时不提前播放动画
+  if (state.modal) return false;
+  // 异形关卡自有 polyGuide，经典引导仅在非 poly 规则下生效
+  if (state.level.rule === 'poly' || state.mode === 'poly') return false;
 
-  // 仅在第 1 关（索引为 0）或初次进入时触发
-  var puzzleIndex = state.puzzleIndex != null ? state.puzzleIndex : (state.levelIndex || 0);
-  if (puzzleIndex !== 0) return false;
+  var isDaily = state.mode === 'daily';
+  if (!isDaily) {
+    // 主线模式仅在第 1 关（索引为 0）触发
+    var puzzleIndex = state.puzzleIndex != null ? state.puzzleIndex : (state.levelIndex || 0);
+    if (puzzleIndex !== 0) return false;
+  }
 
   // 玩家当前正在拖拽划线，立即隐藏引导，避免遮挡玩家手势
   if (state.drag && (state.drag.w > 0 || state.drag.h > 0 || state.drag.active)) return false;
 
-  // 如果已经放置了矩形，说明已掌握规则，温和退场
+  // 如果已经放置了矩形，说明已上手，温和退场
   if (state.placed && state.placed.length > 0) return false;
 
-  // 已经通关过第 1 关并持久化记录，不再打扰
+  // 已经完成过新手引导并持久化记录，不再打扰
   if (getStorage(STORAGE_KEY_GUIDED)) return false;
 
   return true;
+}
+
+/**
+ * 从棋盘解中挑出一块最适合示范拖动的矩形，并精确读取数字线索坐标与拖拽方向
+ */
+function pickGuideTarget(level, preferBest) {
+  var sol = (level && level.solution && level.solution.length) ? level.solution : [{ r: 0, c: 0, w: 2, h: 2 }];
+  var clues = level && level.clues;
+  var rows = (level && level.rows) || 4;
+  var cols = (level && level.cols) || 4;
+
+  function inspectPiece(piece) {
+    var r = piece.r || 0;
+    var c = piece.c || 0;
+    var w = piece.w || 1;
+    var h = piece.h || 1;
+    var clueR = r, clueC = c, clueNum = null;
+    if (clues) {
+      for (var rr = r; rr < r + h && clueNum == null; rr++) {
+        if (!clues[rr]) continue;
+        for (var cc = c; cc < c + w; cc++) {
+          if (clues[rr][cc] > 0) {
+            clueR = rr;
+            clueC = cc;
+            clueNum = clues[rr][cc];
+            break;
+          }
+        }
+      }
+    }
+    if (clueNum == null) clueNum = w * h;
+
+    var startR = r, startC = c, endR = r + h - 1, endC = c + w - 1;
+    var dirText = '向右下拖拽';
+    var atCorner = false;
+    var cornerRank = 0;
+
+    if (clueR === r && clueC === c) {
+      atCorner = true; cornerRank = 3;
+      startR = r; startC = c; endR = r + h - 1; endC = c + w - 1;
+      dirText = (w > 1 && h > 1) ? '向右下拖拽' : (w > 1 ? '向右拖拽' : '向下拖拽');
+    } else if (clueR === r && clueC === c + w - 1) {
+      atCorner = true; cornerRank = 2;
+      startR = r; startC = c + w - 1; endR = r + h - 1; endC = c;
+      dirText = (w > 1 && h > 1) ? '向左下拖拽' : (w > 1 ? '向左拖拽' : '向下拖拽');
+    } else if (clueR === r + h - 1 && clueC === c) {
+      atCorner = true; cornerRank = 2;
+      startR = r + h - 1; startC = c; endR = r; endC = c + w - 1;
+      dirText = (w > 1 && h > 1) ? '向右上拖拽' : (w > 1 ? '向右拖拽' : '向上拖拽');
+    } else if (clueR === r + h - 1 && clueC === c + w - 1) {
+      atCorner = true; cornerRank = 2;
+      startR = r + h - 1; startC = c + w - 1; endR = r; endC = c;
+      dirText = (w > 1 && h > 1) ? '向左上拖拽' : (w > 1 ? '向左拖拽' : '向上拖拽');
+    }
+
+    var touchesEdge = (r === 0 || c === 0 || r + h === rows || c + w === cols) ? 1 : 0;
+    var isStrip = (w === 1 || h === 1) ? 1 : 0;
+    var score = cornerRank * 1000 + touchesEdge * 200 + isStrip * 80 - (w * h) * 12 - r * 2 - c;
+
+    return {
+      r: r, c: c, w: w, h: h,
+      startR: startR, startC: startC, endR: endR, endC: endC,
+      clueR: clueR, clueC: clueC, clueNum: clueNum,
+      atCorner: atCorner, dirText: dirText, score: score
+    };
+  }
+
+  if (!preferBest) return inspectPiece(sol[0]);
+
+  var best = null;
+  for (var i = 0; i < sol.length; i++) {
+    var cand = inspectPiece(sol[i]);
+    if (!best || cand.score > best.score) best = cand;
+  }
+  return best || inspectPiece(sol[0]);
 }
 
 /**
@@ -84,17 +164,16 @@ function attachToRender(Render) {
     var boardX = layout.x;
     var boardY = layout.y;
 
-    // 针对第 1 关的经典 4x4 目标矩形：左上角 (0, 0) 覆盖面积为 4 的 2x2 矩形
-    var targetRect = (level.solution && level.solution[0]) || { r: 0, c: 0, w: 2, h: 2 };
-    var r = targetRect.r || 0;
-    var c = targetRect.c || 0;
-    var w = targetRect.w || 2;
-    var h = targetRect.h || 2;
+    var targetRect = pickGuideTarget(level, state.mode === 'daily');
+    var r = targetRect.r;
+    var c = targetRect.c;
+    var w = targetRect.w;
+    var h = targetRect.h;
 
-    var startCellX = boardX + (c + 0.5) * cellSize;
-    var startCellY = boardY + (r + 0.5) * cellSize;
-    var targetCellX = boardX + (c + w - 0.5) * cellSize;
-    var targetCellY = boardY + (r + h - 0.5) * cellSize;
+    var startCellX = boardX + (targetRect.startC + 0.5) * cellSize;
+    var startCellY = boardY + (targetRect.startR + 0.5) * cellSize;
+    var targetCellX = boardX + (targetRect.endC + 0.5) * cellSize;
+    var targetCellY = boardY + (targetRect.endR + 0.5) * cellSize;
 
     var targetBoxX = boardX + c * cellSize + 3;
     var targetBoxY = boardY + r * cellSize + 3;
@@ -194,22 +273,31 @@ function attachToRender(Render) {
       ctx.fillText('拖动', currX, currY + 0.5);
     }
 
-    // 5. 顶部新手提示气泡与指示文字
-    var clueNum = (level.clues && level.clues[r] && level.clues[r][c]) || 4;
-    var tipText = '按住数字 ' + clueNum + ' 向右下拖拽，框出 2×2 矩形';
-    var tipW = Math.min(this.W - 30, 270);
+    // 5. 顶部新手提示气泡与指示文字（按真实线索数字、方向与矩形宽高动态生成）
+    var tipText = targetRect.atCorner
+      ? ('按住数字 ' + targetRect.clueNum + ' ' + targetRect.dirText + '，框出 ' + w + '×' + h + ' 矩形')
+      : ('拖动框出含数字 ' + targetRect.clueNum + ' 的 ' + w + '×' + h + ' 矩形');
+    ctx.font = fontSpec(12, 'bold');
+    var tipW = ctx.measureText
+      ? Math.min(this.W - 24, Math.max(220, Math.ceil(ctx.measureText(tipText).width) + 28))
+      : Math.min(this.W - 30, 270);
     var tipH = 28;
     var tipX = (this.W - tipW) / 2;
-    var tipY = Math.max(layout.headerTop + layout.headerH + 8, boardY - tipH - 12);
+    var aboveBoardY = boardY - tipH - 12;
+    var tagBottom = layout.levelTagY != null ? (layout.levelTagY + (layout.levelTagH || 34) + 4) : 0;
+    var inHeaderGap = layout.levelTagY != null && aboveBoardY < tagBottom;
+    var tipY = inHeaderGap
+      ? (layout.headerTop + layout.headerH + 6)
+      : Math.max(layout.headerTop + layout.headerH + 8, aboveBoardY);
 
     ctx.globalAlpha = 1;
     // 气泡卡片
     this.fillRound(tipX, tipY, tipW, tipH, tipH / 2, hexRgba(COLORS.tealDeep || '#028090', 0.95), null, 0);
 
-    // 气泡向下小三角指示箭头
+    // 气泡向下小三角指示箭头（仅在紧贴棋盘上方且不跨过关卡胶囊时绘制）
     var arrowX = startCellX;
     var arrowY = tipY + tipH;
-    if (arrowX >= tipX + 16 && arrowX <= tipX + tipW - 16) {
+    if (!inHeaderGap && arrowX >= tipX + 16 && arrowX <= tipX + tipW - 16) {
       ctx.beginPath();
       ctx.moveTo(arrowX - 5, arrowY);
       ctx.lineTo(arrowX + 5, arrowY);
@@ -266,6 +354,14 @@ function install(G) {
         prevFinale();
       };
     }
+
+    var prevDailyWinHome = G.hitHandlers.dailywin_home;
+    if (typeof prevDailyWinHome === 'function') {
+      G.hitHandlers.dailywin_home = function () {
+        setStorage(STORAGE_KEY_GUIDED, true);
+        prevDailyWinHome();
+      };
+    }
   }
 
   // 暴露控制台调试命令
@@ -281,6 +377,7 @@ module.exports = install;
 module.exports.install = install;
 module.exports.attachToRender = attachToRender;
 module.exports.shouldShowGuide = shouldShowGuide;
+module.exports.pickGuideTarget = pickGuideTarget;
 module.exports.STORAGE_KEY_GUIDED = STORAGE_KEY_GUIDED;
 module.exports.getStorage = getStorage;
 module.exports.setStorage = setStorage;

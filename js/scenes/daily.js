@@ -203,6 +203,7 @@ module.exports = function install(G) {
 
   /** 「开始挑战」/「继续」— dismiss intro and start the stopwatch. */
   function confirmDailyIntro() {
+    var wasHowto = state.dailyIntroKind === 'howto';
     state.modal = null;
     state.dailyIntroKind = null;
     if (state.transition && state.transition.kind === 'sheet') {
@@ -211,6 +212,9 @@ module.exports = function install(G) {
     }
     resumeDailyClock();
     saveDailyProgress();
+    if (wasHowto && state.placed && state.placed.length === 0 && render && render.showToast) {
+      render.showToast('跟着虚线框画出第一块，不会可点下方提示', true);
+    }
   }
 
   /**

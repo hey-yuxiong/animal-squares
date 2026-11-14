@@ -205,43 +205,104 @@ Render.prototype.drawBoard = function (level, placed, drag, melted) {
   var cs = bl.cell;
   var inset = 3;
   var th = this.theme || null; // scene theme (main line only); null = default warm look
-  var cellA = th ? th.cellA : '#FFF9F3';
-  var cellB = th ? th.cellB : '#FFF4E8';
-  var lineCol = th ? th.line : COLORS.line;
+  var cellA = th ? th.cellA : '#FFFBF6';
+  var cellB = th ? th.cellB : '#F6F8EA';
+  var lineCol = th ? th.line : '#ECD9B8';
+  var frameHex = th ? th.frame : '#FFB07A';
+  var motif = th && th.motif ? th.motif : 'grass';
 
-  // frame — soft warm halo instead of hard ring outline
+  // 2.5D biscuit tray frame — soft halo + 6px bottom lip + warm tray + recessed inner bed
   paintSoftGlow(ctx, function (rx, ry, rw, rh, rr) {
     selfBoard.roundRect(rx, ry, rw, rh, rr);
-  }, bl.x - 6, bl.y - 6, bl.w + 12, bl.h + 12, 16, th ? th.frame : '#FFB07A', 0.65, 0.1);
-  this.fillRound(bl.x - 10, bl.y - 10, bl.w + 20, bl.h + 20, 18, COLORS.card, hexRgba(th ? th.frame : '#FFC28A', 0.55), 1.5);
+  }, bl.x - 8, bl.y - 6, bl.w + 16, bl.h + 18, 19, frameHex, 0.65, 0.1);
+  // 3D bottom lip
+  this.fillRound(bl.x - 10, bl.y - 4, bl.w + 20, bl.h + 20, 19, hexRgba(frameHex, 0.72), hexRgba(frameHex, 0.48), 1);
+  // Top tray body
+  this.fillRound(bl.x - 10, bl.y - 10, bl.w + 20, bl.h + 20, 18, '#FFFBF7', hexRgba(frameHex, 0.68), 1.6);
+  // Recessed inner tray bed (gives micro-gaps between tiles a soft warm floor)
+  this.fillRound(bl.x - 3, bl.y - 3, bl.w + 6, bl.h + 6, 13, hexRgba(lineCol, 0.36), hexRgba(frameHex, 0.34), 1);
 
-  // cells
+  // cells — rounded mini-tiles with soft micro-gaps, clipped at outer board corners
+  var tileGap = cs >= 44 ? 1.6 : 1.1;
+  var tileR = Math.max(4, Math.min(8, cs * 0.16));
+  ctx.save();
+  this.roundRect(bl.x - 1, bl.y - 1, bl.w + 2, bl.h + 2, 11);
+  if (ctx.clip) ctx.clip();
   var r, c;
   for (r = 0; r < level.rows; r++) {
     for (c = 0; c < level.cols; c++) {
       var x = bl.x + c * cs;
       var y = bl.y + r * cs;
-      ctx.fillStyle = (r + c) % 2 === 0 ? cellA : cellB;
-      ctx.fillRect(x, y, cs, cs);
-      ctx.strokeStyle = lineCol;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(x, y, cs, cs);
-      if (level.blocked && logic.isBlockedCell(level, r, c)) { this._drawStoneCell(x, y, cs); continue; }
-      var frozen = logic.isFrozenCell(level, r, c, melted || {});
-      if (frozen) this._drawIceCell(x, y, cs, true);
-      else if (logic.isIceCell(level, r, c)) this._drawIceCell(x, y, cs, false);
-      var v = level.clues[r][c];
-      if (v != null) {
-        ctx.fillStyle = COLORS.inkBoard;
-        ctx.font = fontSpec(cs * 0.44, '700');
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(String(v), x + cs / 2, y + cs / 2 + 1);
+      var tx0 = x + tileGap;
+      var ty0 = y + tileGap;
+      var tw0 = Math.max(2, cs - tileGap * 2);
+      var th0 = Math.max(2, cs - tileGap * 2);
+      var tileFill = (r + c) % 2 === 0 ? cellA : cellB;
+      this.fillRound(tx0, ty0, tw0, th0, tileR, tileFill, hexRgba(lineCol, 0.55), 0.9);
+      // Subtle top gloss on each empty tile
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      this.fillRound(tx0 + 2, ty0 + 1.2, Math.max(1, tw0 - 4), Math.max(1.5, th0 * 0.14), tileR * 0.6, 'rgba(255,255,255,0.45)');
+      if (level.blocked && logic.isBlockedCell(level, r, c)) {
+        if (level.rule === 'shape') this._drawShapeCutCell(x, y, cs);
+        else this._drawStoneCell(x, y, cs);
+        continue;
       }
+      var meltedVal = melted && melted[r + ',' + c];
+      var frozen = logic.isFrozenCell(level, r, c, melted || {});
+      if (frozen) {
+        this._drawIceCell(x, y, cs, true, 0);
+      } else if (logic.isIceCell(level, r, c)) {
+        this._drawIceCell(x, y, cs, false, 0);
+        var meltAge = (typeof meltedVal === 'number' && meltedVal > 1000) ? (Date.now() - meltedVal) : 9999;
+        if (meltAge >= 0 && meltAge < 220) {
+          this._drawIceCell(x, y, cs, true, meltAge / 220);
+        }
+      }
+      if (logic.isLockCell(level, r, c)) this._drawLockCell(x, y, cs, logic.isLockUnlocked(level, r, c, placed));
+      var v = level.clues[r][c];
       var dir = logic.dirAt(level, r, c);
+      if (v != null) {
+        var isMys = level.rule === 'mystery' && logic.isMysteryCell(level, r, c);
+        if (isMys) {
+          var bm = Math.max(4, cs * 0.16);
+          this.fillRound(x + bm, y + bm, cs - bm * 2, cs - bm * 2, (cs - bm * 2) * 0.35, COLORS.purpleSoft, hexRgba(COLORS.purpleDeep, 0.45), 1.4);
+          ctx.fillStyle = COLORS.purpleDeep;
+          ctx.font = fontSpec(cs * 0.44, '700');
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('?', x + cs / 2, y + cs / 2 + 1);
+        } else {
+          // Soft white sticker pad behind clue number (keeps clarity even on snow white tiles)
+          var cyClue = dir ? (y + cs * 0.43) : (y + cs / 2);
+          var padR = Math.max(9, cs * (dir ? 0.28 : 0.33));
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x + cs / 2, cyClue + 1.2, padR, 0, Math.PI * 2);
+          ctx.fillStyle = hexRgba(lineCol, 0.45);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(x + cs / 2, cyClue, padR, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.95)';
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = hexRgba(lineCol, 0.72);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = COLORS.inkBoard;
+          ctx.font = fontSpec(cs * (dir ? 0.38 : 0.42), '700');
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(v), x + cs / 2, cyClue + 1);
+        }
+      }
       if (dir) this._drawDirArrow(x, y, cs, dir, v != null);
     }
   }
+  ctx.restore();
+
+  // Subtle corner frame accents matching the active chapter theme
+  this._drawBoardFrameAccents(bl, frameHex, motif);
 
   if (level.rule === 'poly') {
     this.drawPolyLayer(level, placed, drag, this.polyHint);
@@ -304,6 +365,18 @@ Render.prototype.drawBoard = function (level, placed, drag, melted) {
     }
     // 点名任务: a block holding token animals shows those (drawn below), not a random mascot
     if (!tokenInRect(level, rect)) this._drawAnimalInRect(rect, rx, ry, rw, rh, cs);
+    // 问号盲盒: show revealed clue count badge once solved into a placed block
+    if (level.rule === 'mystery' && logic.rectHasMystery(level, rect)) {
+      var mArea = String(logic.rectArea(rect));
+      var mbS = Math.max(15, Math.round(cs * 0.34));
+      var mbX = rx + rw - mbS - 3, mbY = ry + 3;
+      this.fillRound(mbX, mbY, mbS, mbS, mbS / 2, COLORS.purpleSoft, hexRgba(COLORS.purpleDeep, 0.5), 1.2);
+      ctx.fillStyle = COLORS.purpleDeep;
+      ctx.font = fontSpec(Math.max(10, Math.round(mbS * 0.62)), '700');
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(mArea, mbX + mbS / 2, mbY + mbS / 2 + 0.5);
+    }
   }
   this._drawRollcallTokens(level, cs);
 
@@ -333,7 +406,10 @@ Render.prototype.drawBoard = function (level, placed, drag, melted) {
   // drag preview — magnetic snap + elastic squash; next-cell shadow (no fusion blob)
   if (drag) {
     var pr = logic.normalizeRect(drag.startR, drag.startC, drag.endR, drag.endC);
-    var ok = logic.validatePlacement(level, pr, placed).ok;
+    var chk = logic.validatePlacement(level, pr, placed, { melted: melted, checkLocks: true });
+    var isMysteryNeutral = level.rule === 'mystery' && logic.rectHasMystery(level, pr) && (chk.ok || chk.reason === '面积不符');
+    var ok = isMysteryNeutral ? true : chk.ok;
+    var area = logic.rectArea(pr);
     var tx = bl.x + pr.c * cs + inset;
     var ty = bl.y + pr.r * cs + inset;
     var tw = pr.w * cs - inset * 2;
@@ -389,17 +465,47 @@ Render.prototype.drawBoard = function (level, placed, drag, melted) {
         var sy0 = bl.y + er * cs + inset;
         var sw0 = ew * cs - inset * 2;
         var sh0 = eh * cs - inset * 2;
-        // Validate ghost against placement so color matches
-        var ghostOk = logic.validatePlacement(level, { r: er, c: ec, h: eh, w: ew }, placed).ok;
+        // Validate ghost against placement so color matches (keep mystery unspoiled)
+        var ghostRect = { r: er, c: ec, h: eh, w: ew };
+        var ghostChk = logic.validatePlacement(level, ghostRect, placed, { melted: melted, checkLocks: true });
+        var ghostOk = (level.rule === 'mystery' && logic.rectHasMystery(level, ghostRect) && (ghostChk.ok || ghostChk.reason === '面积不符'))
+          ? true : ghostChk.ok;
         this.drawNextCellShadow(sx0, sy0, sw0, sh0, ghostOk, aShadow);
       }
     }
     this.drawMagneticOverlay(px, py, pw, ph, ok, sx, sy, snapPulse);
-    ctx.fillStyle = ok ? COLORS.tealDeep : COLORS.danger;
+    ctx.fillStyle = isMysteryNeutral ? COLORS.purpleDeep : (ok ? COLORS.tealDeep : COLORS.danger);
     ctx.font = fontSpec(cs * 0.38, '700');
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(String(logic.rectArea(pr)), px + pw / 2, py + ph / 2);
+    ctx.fillText(String(area), px + pw / 2, py + ph / 2);
+
+    // Floating badge above the dragged box so thumb never hides the count and invalid reasons are clear
+    var badgeTxt = null;
+    if (isMysteryNeutral) {
+      badgeTxt = area + '格 · 松手验证';
+    } else if (!ok && chk.reason && !(area === 1 && chk.reason === '无数字')) {
+      badgeTxt = area + '格 · ' + chk.reason;
+    } else if (ok && (pr.w === 1 || pr.h === 1 || cs < 48)) {
+      badgeTxt = area + '格 ✓';
+    }
+    if (badgeTxt) {
+      ctx.save();
+      ctx.font = fontSpec(12, '700');
+      var bw = Math.min(bl.w - 8, ctx.measureText(badgeTxt).width + 18);
+      var bh = 22;
+      var bx = Math.max(bl.x + 4, Math.min(bl.x + bl.w - bw - 4, px + pw / 2 - bw / 2));
+      var by = (py - bh - 6 >= bl.y - 12) ? (py - bh - 6) : (py + ph + 6);
+      this.fillRound(bx, by, bw, bh, bh / 2,
+        isMysteryNeutral ? COLORS.purpleSoft : (ok ? '#E6FAF7' : '#FFF1F0'),
+        isMysteryNeutral ? hexRgba(COLORS.purpleDeep, 0.45) : (ok ? hexRgba(COLORS.teal, 0.55) : hexRgba(COLORS.danger, 0.5)),
+        1.5);
+      ctx.fillStyle = isMysteryNeutral ? COLORS.purpleDeep : (ok ? COLORS.tealDeep : COLORS.danger);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(badgeTxt, bx + bw / 2, by + bh / 2 + 0.5);
+      ctx.restore();
+    }
   }
   }
 
@@ -573,6 +679,7 @@ Render.prototype.drawPlay = function (state, wallet) {
     this.drawPolyInteractiveGuide(state);
   }
   this.drawComboPops();
+  if (this.drawIceBreaks) this.drawIceBreaks();
   this.drawToolbar(state, wallet);
   this.drawScenePill();
   this.drawRollcallLine(state);
@@ -584,7 +691,7 @@ Render.prototype.drawPlay = function (state, wallet) {
 
 /** Brief, unobtrusive「新场景」pill in the 40px gap between header and level tag. */
 Render.prototype.showScenePill = function (text, life) {
-  this.scenePill = { text: String(text || ''), born: Date.now(), life: life || 2600 };
+  this.scenePill = { text: String(text || ''), born: Date.now(), life: Math.max(5000, life || 5000) };
 };
 
 Render.prototype.drawScenePill = function () {
@@ -645,7 +752,7 @@ Render.prototype.drawLevelTag = function (state) {
     stTxt = String(streakN);
     flameW = gap + Math.round(14 * sc) + 2 + ctx.measureText(stTxt).width;
   }
-  // 特别关: small rule chip (限时 shows the countdown; "不限时" after the soft fail)
+  // 特别关: small rule chip (限时 shows countdown; 精准 shows remaining hearts)
   var ruleTxt = '', ruleW = 0, ruleUrgent = false;
   if (!daily && state.level.rule && logic.VARIANT_INFO[state.level.rule]) {
     ruleTxt = logic.VARIANT_INFO[state.level.rule].tag;
@@ -656,9 +763,20 @@ Render.prototype.drawLevelTag = function (state) {
         ruleTxt = '限时 ' + logic.formatDuration(Math.ceil(left / 1000) * 1000);
         ruleUrgent = left <= 10000;
       }
+    } else if (state.level.rule === 'limit') {
+      if (state.stats && state.stats.relaxed) ruleTxt = '自由模式';
+      else {
+        var mLim = state.level.mistakeLimit || logic.mistakeLimitFor();
+        var mLeft = Math.max(0, mLim - (state.stats ? (state.stats.mistakes | 0) : 0));
+        ruleTxt = '红心 ' + mLeft + '/' + mLim;
+        ruleUrgent = mLeft <= 1;
+      }
     }
     ctx.font = fontSpec(Math.round(TYPE.micro * sc), '700');
-    ruleW = gap + Math.max(ctx.measureText(ruleTxt).width, state.level.rule === 'timed' ? ctx.measureText('限时 00:00').width : 0) + Math.round(16 * sc);
+    var minTagW = state.level.rule === 'timed'
+      ? ctx.measureText('限时 00:00').width
+      : (state.level.rule === 'limit' ? ctx.measureText('红心 3/3').width : 0);
+    ruleW = gap + Math.max(ctx.measureText(ruleTxt).width, minTagW) + Math.round(16 * sc);
     ctx.font = fontSpec(fontSub, '700');
   }
   var pw = tw1 + gap + clockW + tw2 + flameW + ruleW + padX * 2;
@@ -710,6 +828,51 @@ Render.prototype.drawLevelTag = function (state) {
   ctx.textAlign = 'center';
 };
 
+/** Recessed meadow cutout tile for 异形棋盘 (cannot be covered). */
+Render.prototype._drawShapeCutCell = function (x, y, cs) {
+  var ctx = this.ctx;
+  var m = Math.max(2, cs * 0.09);
+  ctx.save();
+  this.fillRound(x + m, y + m, cs - m * 2, cs - m * 2, (cs - m * 2) * 0.28, 'rgba(220, 200, 178, 0.38)', 'rgba(195, 168, 140, 0.45)', 1.2);
+  ctx.strokeStyle = 'rgba(195, 168, 140, 0.42)';
+  ctx.lineWidth = Math.max(1.2, cs * 0.04);
+  ctx.lineCap = 'round';
+  var d = cs * 0.18;
+  ctx.beginPath();
+  ctx.moveTo(x + cs / 2 - d, y + cs / 2 - d);
+  ctx.lineTo(x + cs / 2 + d, y + cs / 2 + d);
+  ctx.moveTo(x + cs / 2 + d, y + cs / 2 - d);
+  ctx.lineTo(x + cs / 2 - d, y + cs / 2 + d);
+  ctx.stroke();
+  ctx.restore();
+};
+
+/** Lock cell: amber cage/padlock until an adjacent block is placed, soft green halo once open. */
+Render.prototype._drawLockCell = function (x, y, cs, unlocked) {
+  var ctx = this.ctx;
+  var m = Math.max(2, cs * 0.08);
+  ctx.save();
+  if (!unlocked) {
+    this.fillRound(x + m, y + m, cs - m * 2, cs - m * 2, (cs - m * 2) * 0.28, 'rgba(255, 224, 158, 0.58)', 'rgba(218, 145, 36, 0.65)', 1.5);
+    var lw = Math.max(10, cs * 0.3);
+    var lh = lw * 0.78;
+    var lx = x + (cs - lw) / 2;
+    var ly = y + cs * 0.46;
+    ctx.strokeStyle = '#B87212';
+    ctx.lineWidth = Math.max(1.5, cs * 0.06);
+    ctx.beginPath();
+    ctx.arc(x + cs / 2, ly, lw * 0.3, Math.PI, 0, false);
+    ctx.stroke();
+    this.fillRound(lx, ly, lw, lh, 3, '#F4A62A', '#B87212', 1.2);
+    ctx.fillStyle = '#FFF7E6';
+    ctx.beginPath(); ctx.arc(x + cs / 2, ly + lh * 0.46, Math.max(1.5, lw * 0.13), 0, Math.PI * 2); ctx.fill();
+  } else {
+    ctx.globalAlpha = 0.32;
+    this.fillRound(x + m, y + m, cs - m * 2, cs - m * 2, (cs - m * 2) * 0.28, 'rgba(170, 232, 210, 0.5)', 'rgba(46, 196, 182, 0.45)', 1);
+  }
+  ctx.restore();
+};
+
 /** Grey pebble tile for 障碍格 (no clue, cannot be covered). */
 Render.prototype._drawStoneCell = function (x, y, cs) {
   var ctx = this.ctx;
@@ -725,24 +888,171 @@ Render.prototype._drawStoneCell = function (x, y, cs) {
   ctx.restore();
 };
 
-/** Ice cell: frosty when frozen, soft blue tint after melt. */
-Render.prototype._drawIceCell = function (x, y, cs, frozen) {
+/** Ice cell: glossy frosted crystal cube when frozen (plus 0..1 shatter-fade transition), soft icy tint after melt. */
+Render.prototype._drawIceCell = function (x, y, cs, frozen, breakProg) {
   var ctx = this.ctx;
-  var m = Math.max(2, cs * 0.08);
+  var m = Math.max(2.5, cs * 0.08);
+  var ix = x + m, iy = y + m, isz = Math.max(4, cs - m * 2);
+  var rad = isz * 0.26;
   ctx.save();
   if (frozen) {
-    this.fillRound(x + m, y + m, cs - m * 2, cs - m * 2, (cs - m * 2) * 0.28, 'rgba(190, 230, 255, 0.72)', 'rgba(120, 180, 220, 0.55)', 1.4);
-    ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-    ctx.lineWidth = Math.max(1, cs * 0.04);
+    var bp = breakProg || 0;
+    if (bp > 0) {
+      // Quick crack-jiggle then shrink & fade out over 220ms
+      var cx0 = ix + isz / 2, cy0 = iy + isz / 2;
+      var jiggle = bp < 0.35 ? Math.sin(bp * 40) * cs * 0.04 * (1 - bp / 0.35) : 0;
+      var sc = bp < 0.25 ? (1 + bp * 0.16) : Math.max(0.5, 1.04 - (bp - 0.25) * 0.62);
+      ctx.globalAlpha = Math.max(0, 1 - Math.pow(bp, 1.5));
+      ctx.translate(cx0 + jiggle, cy0);
+      ctx.scale(sc, sc);
+      ctx.translate(-cx0, -cy0);
+    }
+    // Cool 3D ice lip at bottom + translucent frosty crystal body
+    this.fillRound(ix, iy + 2, isz, isz, rad, 'rgba(116, 178, 224, 0.42)');
+    var iceFill = 'rgba(182, 226, 255, 0.88)';
+    if (ctx.createLinearGradient) {
+      var grad = ctx.createLinearGradient(ix, iy, ix + isz, iy + isz);
+      grad.addColorStop(0, 'rgba(224, 245, 255, 0.94)');
+      grad.addColorStop(0.55, 'rgba(174, 222, 252, 0.88)');
+      grad.addColorStop(1, 'rgba(136, 198, 244, 0.88)');
+      iceFill = grad;
+    }
+    this.fillRound(ix, iy, isz, isz, rad, iceFill, 'rgba(98, 166, 218, 0.72)', 1.4);
+
+    // Clip inside ice cube for crisp diagonal shine streaks
+    ctx.save();
+    this.roundRect(ix + 1, iy + 1, Math.max(1, isz - 2), Math.max(1, isz - 2), Math.max(2, rad - 1));
+    if (ctx.clip) ctx.clip();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
     ctx.beginPath();
-    ctx.moveTo(x + cs * 0.28, y + cs * 0.35);
-    ctx.lineTo(x + cs * 0.42, y + cs * 0.55);
-    ctx.lineTo(x + cs * 0.55, y + cs * 0.38);
-    ctx.lineTo(x + cs * 0.7, y + cs * 0.62);
-    ctx.stroke();
+    ctx.moveTo(ix + isz * 0.12, iy + isz * 0.55);
+    ctx.lineTo(ix + isz * 0.55, iy + isz * 0.08);
+    ctx.lineTo(ix + isz * 0.74, iy + isz * 0.08);
+    ctx.lineTo(ix + isz * 0.12, iy + isz * 0.74);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
+    ctx.beginPath();
+    ctx.moveTo(ix + isz * 0.36, iy + isz * 0.88);
+    ctx.lineTo(ix + isz * 0.88, iy + isz * 0.32);
+    ctx.lineTo(ix + isz * 0.96, iy + isz * 0.42);
+    ctx.lineTo(ix + isz * 0.48, iy + isz * 0.96);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Top inner rim highlight + two tiny sparkle stars
+    this.fillRound(ix + 3, iy + 2, Math.max(2, isz - 6), Math.max(2, isz * 0.16), rad * 0.5, 'rgba(255,255,255,0.45)');
+    var sparks = [
+      [ix + isz * 0.28, iy + isz * 0.28, Math.max(2.2, isz * 0.09)],
+      [ix + isz * 0.72, iy + isz * 0.68, Math.max(1.8, isz * 0.075)]
+    ];
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.lineWidth = Math.max(1.1, cs * 0.035);
+    ctx.lineCap = 'round';
+    for (var si = 0; si < sparks.length; si++) {
+      var sx0 = sparks[si][0], sy0 = sparks[si][1], sr0 = sparks[si][2];
+      ctx.beginPath();
+      ctx.moveTo(sx0 - sr0, sy0); ctx.lineTo(sx0 + sr0, sy0);
+      ctx.moveTo(sx0, sy0 - sr0); ctx.lineTo(sx0, sy0 + sr0);
+      ctx.stroke();
+    }
+    if (bp > 0) {
+      // Bright white shatter crack lines flashing across the cube while breaking
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+      ctx.lineWidth = Math.max(1.5, cs * 0.05);
+      ctx.beginPath();
+      ctx.moveTo(ix + isz * 0.22, iy + isz * 0.24);
+      ctx.lineTo(ix + isz * 0.48, iy + isz * 0.48);
+      ctx.lineTo(ix + isz * 0.8, iy + isz * 0.34);
+      ctx.moveTo(ix + isz * 0.48, iy + isz * 0.48);
+      ctx.lineTo(ix + isz * 0.36, iy + isz * 0.82);
+      ctx.moveTo(ix + isz * 0.48, iy + isz * 0.48);
+      ctx.lineTo(ix + isz * 0.72, iy + isz * 0.76);
+      ctx.stroke();
+    }
   } else {
     ctx.globalAlpha = 0.35;
-    this.fillRound(x + m, y + m, cs - m * 2, cs - m * 2, (cs - m * 2) * 0.28, 'rgba(180, 220, 245, 0.5)', 'rgba(120, 180, 220, 0.35)', 1);
+    this.fillRound(ix, iy, isz, isz, rad, 'rgba(180, 224, 248, 0.48)', 'rgba(120, 180, 220, 0.36)', 1);
+  }
+  ctx.restore();
+};
+
+/** Subtle theme-adaptive accents tucked onto the outer board frame corners (never occlude tiles). */
+Render.prototype._drawBoardFrameAccents = function (bl, frameHex, motif) {
+  var ctx = this.ctx;
+  ctx.save();
+
+  // Bottom-left embossed little paw print on the tray border
+  var px = bl.x + 12, py = bl.y + bl.h + 1;
+  ctx.fillStyle = hexRgba(frameHex, 0.42);
+  ctx.beginPath();
+  ctx.ellipse ? ctx.ellipse(px, py + 1.5, 4.2, 3.2, 0, 0, Math.PI * 2) : ctx.arc(px, py + 1.5, 3.8, 0, Math.PI * 2);
+  ctx.fill();
+  var toes = [[-4.2, -3], [0, -4.4], [4.2, -3]];
+  for (var ti = 0; ti < toes.length; ti++) {
+    ctx.beginPath();
+    ctx.arc(px + toes[ti][0], py + toes[ti][1], 1.65, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Top-right corner motif accent matching the active chapter
+  var ax = bl.x + bl.w - 10, ay = bl.y - 10;
+  if (motif === 'bubbles') {
+    var bubs = [[ax - 12, ay - 2, 5], [ax - 2, ay - 7, 3.4], [ax + 4, ay + 2, 4.2]];
+    for (var bi = 0; bi < bubs.length; bi++) {
+      ctx.fillStyle = hexRgba(frameHex, 0.48);
+      ctx.strokeStyle = hexRgba(frameHex, 0.78);
+      ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.arc(bubs[bi][0], bubs[bi][1], bubs[bi][2], 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.beginPath(); ctx.arc(bubs[bi][0] - bubs[bi][2] * 0.32, bubs[bi][1] - bubs[bi][2] * 0.32, bubs[bi][2] * 0.28, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (motif === 'snow') {
+    var flakes = [[ax - 6, ay - 3, 6.2], [ax + 4, ay + 4, 4.2]];
+    ctx.strokeStyle = hexRgba(frameHex, 0.85);
+    ctx.lineCap = 'round';
+    for (var fi = 0; fi < flakes.length; fi++) {
+      var fx0 = flakes[fi][0], fy0 = flakes[fi][1], fr0 = flakes[fi][2];
+      ctx.lineWidth = 1.5;
+      for (var k = 0; k < 3; k++) {
+        var ang = k * Math.PI / 3;
+        ctx.beginPath();
+        ctx.moveTo(fx0 - Math.cos(ang) * fr0, fy0 - Math.sin(ang) * fr0);
+        ctx.lineTo(fx0 + Math.cos(ang) * fr0, fy0 + Math.sin(ang) * fr0);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(fx0, fy0, 1.5, 0, Math.PI * 2); ctx.fill();
+    }
+  } else {
+    // Leaves (forest / grass / garden / default) + tiny blossom
+    var leafCol = motif === 'flowers' ? '#88C988' : (motif === 'leaves' ? frameHex : '#7ED49E');
+    ctx.fillStyle = leafCol;
+    ctx.save(); ctx.translate(ax - 12, ay - 3); ctx.rotate(-0.45);
+    ctx.beginPath(); ctx.moveTo(0, -6); ctx.quadraticCurveTo(5, 0, 0, 6); ctx.quadraticCurveTo(-5, 0, 0, -6); ctx.fill();
+    ctx.restore();
+    ctx.save(); ctx.translate(ax - 4, ay - 5); ctx.rotate(0.4);
+    ctx.beginPath(); ctx.moveTo(0, -5); ctx.quadraticCurveTo(4.2, 0, 0, 5); ctx.quadraticCurveTo(-4.2, 0, 0, -5); ctx.fill();
+    ctx.restore();
+
+    // Little daisy / blossom at corner
+    var petalCol = motif === 'flowers' ? '#FFB2C8' : '#FFFFFF';
+    var centerCol = motif === 'flowers' ? '#FFD166' : '#FFC857';
+    var bx0 = ax + 3, by0 = ay + 1;
+    ctx.fillStyle = petalCol;
+    for (var pi = 0; pi < 5; pi++) {
+      var pa = pi * Math.PI * 2 / 5;
+      ctx.beginPath();
+      ctx.arc(bx0 + Math.cos(pa) * 3.6, by0 + Math.sin(pa) * 3.6, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.strokeStyle = hexRgba(frameHex, 0.55);
+    ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.arc(bx0, by0, 5.4, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = centerCol;
+    ctx.beginPath(); ctx.arc(bx0, by0, 2.4, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
 };
@@ -788,6 +1098,14 @@ Render.prototype.drawTimeUpSheet = function () {
   this.drawModalCard('时间到啦', ['别着急，差一点点就好', '不限时完成最高可得 2 星'], [
     { id: 'timeup_retry', label: '再试一次', style: 'orange' },
     { id: 'timeup_relax', label: '不限时继续', style: 'secondary' }
+  ]);
+};
+
+/** 精准挑战 soft fail when 3 hearts are spent. */
+Render.prototype.drawLimitUpSheet = function () {
+  this.drawModalCard('红心用完啦', ['精准挑战的 3 次容错已用完', '重来可冲刺三星，或切到自由模式继续'], [
+    { id: 'limitup_retry', label: '再试一次', style: 'orange' },
+    { id: 'limitup_relax', label: '自由模式继续', style: 'secondary' }
   ]);
 };
 

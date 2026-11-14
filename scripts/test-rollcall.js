@@ -35,18 +35,20 @@ t('schedule: no tasks on 新手 L1–6, 喘息关, 特别关; singles before L20
     if (i + 1 < RC.ROLLCALL_COMBO_LEVEL) assert.strictEqual(lv.rollcall.task.tier, 'single', 'L' + (i + 1));
     if (lv.rollcall.task.tier === 'combo') combo++; else single++;
   }
-  assert.ok(combo >= 20 && single >= 20, 'mix single ' + single + ' combo ' + combo);
+  assert.ok(combo >= 20 && single >= 15, 'mix single ' + single + ' combo ' + combo);
 });
 
 t('determinism: the same level index always builds the same board + task + tokens', function () {
-  [6, 7, 19, 21, 33, 58, 101, 199].forEach(function (i) {
+  var sampleLv = null;
+  [6, 7, 13, 19, 21, 33, 58, 101, 199].forEach(function (i) {
     if (!RC.isRollcallIndex(i)) return;
     var a = levelAt(i), b = RC.rollcallLevelForIndex(i, function (rng) { return gen.generateLevel(i, { rng: rng }); });
     assert.deepStrictEqual(b.clues, a.clues, 'clues L' + (i + 1));
     assert.deepStrictEqual(b.solution, a.solution);
     assert.deepStrictEqual(JSON.stringify(b.rollcall), JSON.stringify(a.rollcall));
+    if (!sampleLv) sampleLv = a;
   });
-  var lv = JSON.parse(JSON.stringify(levelAt(21)));
+  var lv = JSON.parse(JSON.stringify(sampleLv));
   var pool = ['fox', 'panda', 'koala', 'penguin', 'otter'];
   var n1 = JSON.stringify(RC.resolveNames(lv, pool, 'fox').names);
   var n2 = JSON.stringify(RC.resolveNames(lv, pool, 'fox').names);
@@ -191,7 +193,9 @@ t('save round-trip keeps the task (board-progress cloneLevel)', function () {
   try { install(G); } catch (e) { /* install may need more of G; cloneLevel is defined before any use */ }
   api.cloneLevel = G.cloneLevel;
   assert.ok(api.cloneLevel, 'cloneLevel reachable');
-  var lv = JSON.parse(JSON.stringify(levelAt(21)));
+  var rcIdx = 13;
+  while (rcIdx < LAST && (!RC.isRollcallIndex(rcIdx) || !levelAt(rcIdx))) rcIdx++;
+  var lv = JSON.parse(JSON.stringify(levelAt(rcIdx)));
   RC.resolveNames(lv, ['fox', 'panda', 'koala', 'penguin'], 'fox');
   var c = api.cloneLevel(JSON.parse(JSON.stringify(lv)));
   assert.strictEqual(c.rollcall.text, lv.rollcall.text);

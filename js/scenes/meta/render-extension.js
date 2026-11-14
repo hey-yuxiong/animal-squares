@@ -253,14 +253,44 @@ function attachRenderExtensions(Render) {
     };
   }
 
-  // 3. 挂载时间到/零提示/灵感求助挽救弹窗
+  // 3. 挂载时间到/红心用完/零提示/灵感求助挽救弹窗
   wrapModalSheet(target, 'drawTimeUpSheet', 'timeup_scrim_block', '时间到啦',
     ['别着急，差一点点就好', '看视频 +30 秒继续挑战三星！'],
     [{ id: 'timeup_revive', label: '📺 看视频 +30秒', style: 'orange' }, { id: 'timeup_relax', label: '不限时继续 (得2星)', style: 'secondary' }, { id: 'timeup_retry', label: '再试一次', style: 'secondary' }]);
 
-  wrapModalSheet(target, 'drawHintSheet', 'hint_scrim_block', '💡 提示不足',
-    ['遇到难解的瓶颈啦？别着急', '看视频获得提示，轻松破局！'],
-    [{ id: 'hint_revive_ad', label: '📺 看视频 +2次提示', style: 'orange' }, { id: 'hint_later', label: '自己再想想', style: 'secondary' }]);
+  wrapModalSheet(target, 'drawLimitUpSheet', 'limitup_scrim_block', '红心用完啦',
+    ['差一点就零失误通关啦', '看视频补充 2 颗红心继续挑战！'],
+    [{ id: 'limitup_revive', label: '📺 看视频 +2颗红心', style: 'orange' }, { id: 'limitup_relax', label: '自由模式继续 (得2星)', style: 'secondary' }, { id: 'limitup_retry', label: '再试一次', style: 'secondary' }]);
+
+  if (typeof target.drawHintSheet === 'function') {
+    target.drawHintSheet = function (mode, wallet) {
+      if (typeof this.addHit === 'function') this.addHit('hint_scrim_block', 0, 0, this.W, this.H);
+      if (mode === 'info') {
+        var hints = wallet ? (wallet.hints || 0) : 0;
+        var cap = 5;
+        var clearEvery = 5;
+        var clearReward = 1;
+        try {
+          var coreHints = require('../../core/hints.js');
+          if (coreHints && coreHints.HINT_CAP) cap = coreHints.HINT_CAP;
+          if (coreHints && coreHints.HINT_CLEAR_EVERY) clearEvery = coreHints.HINT_CLEAR_EVERY;
+          if (coreHints && coreHints.HINT_CLEAR_REWARD) clearReward = coreHints.HINT_CLEAR_REWARD;
+        } catch (e) {}
+        var full = hints >= cap;
+        var infoLines = full
+          ? ['当前提示储备已满（上限 ' + cap + ' 次）', '每过 ' + clearEvery + ' 关也会自动补充 ' + clearReward + ' 次']
+          : ['每过 ' + clearEvery + ' 关自动补充 ' + clearReward + ' 次，最多存 ' + cap + ' 次', '闯关前也可看视频先备足提示'];
+        var infoButtons = full
+          ? [{ id: 'hint_later', label: '知道了', style: 'orange' }]
+          : [{ id: 'hint_revive_ad', label: '📺 看视频 +2次提示', style: 'orange' }, { id: 'hint_later', label: '知道了', style: 'secondary' }];
+        this.drawModalCard('💡 我的提示（' + hints + ' / ' + cap + '）', infoLines, infoButtons);
+        return;
+      }
+      this.drawModalCard('💡 提示不足',
+        ['遇到难解的瓶颈啦？别着急', '看视频获得提示，轻松破局！'],
+        [{ id: 'hint_revive_ad', label: '📺 看视频 +2次提示', style: 'orange' }, { id: 'hint_later', label: '自己再想想', style: 'secondary' }]);
+    };
+  }
 
   wrapModalSheet(target, 'drawPolyGuide', 'polyguide_scrim_block', '🧩 异形拼图灵感',
     ['托盘里是 L 形和 T 形多联骨牌', '点选旋转，按住拖拽覆盖对应数字', '卡关时看视频可直接精准摆放一块！'],

@@ -173,13 +173,13 @@ Render.prototype.drawDailyIntroSheet = function (info) {
     // howto — first-time / share-card newcomers (elapsed clock only; no deadline)
     title = '每日挑战';
     body = [
-      '棋盘上有数字，把它划成矩形',
-      '数字 = 面积，铺满即过关',
-      '点 开始挑战 后才开始计时' + (sizeLine ? (' · 今日 ' + sizeLine) : '')
+      '框出矩形：面积 = 框内数字',
+      sizeLine ? ('今日 ' + sizeLine + ' 棋盘较大 · 建议先热身') : '今日棋盘较大 · 建议先练第 1 关',
+      '点 开始挑战 后计时，点提示看解法'
     ];
     buttons = [
       { id: 'dintro_start', label: '开始挑战', style: 'orange' },
-      { id: 'dintro_practice', label: '先随便玩玩', style: 'secondary' }
+      { id: 'dintro_practice', label: '先练第 1 关热身', style: 'secondary' }
     ];
   }
   this.drawModalCard(title, body, buttons);

@@ -74,50 +74,43 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   var logo = Math.round(Math.min(96, W * 0.24));
   var authLbl = hasAvatarUrl ? 0 : 24;
   var titleBlock = 40 + 28;
-  var cardH = 154;
-  var rulesMode = 'full'; // full | compact | line
   var showDaily = !!daily;
   var dailyH = showDaily ? 76 : 0;
   var btnH = 66;
   var polyH = btnH;
-  var polyGap = 10;
-  // Extra air between「怎么玩」and「今日挑战」so the two blocks read apart
-  var rulesDailyExtra = showDaily ? 24 : 0;
-  // gaps: after logo/title, after rules, after daily (optional), before start — no hint wallet card
-  var nGaps = showDaily ? 4 : 3;
-  function total(g) {
-    return logo + 6 + authLbl + titleBlock + cardH + dailyH + btnH + polyGap + polyH + rulesDailyExtra + g * nGaps;
-  }
   var gap = 22;
+  var titleGap = 28;
+  var actionGap = 24;
+  var actionGaps = showDaily ? 2 : 1;
+  function total(g, ag, tg) {
+    return logo + 6 + authLbl + Math.round(g * 0.6) + titleBlock + tg + dailyH + btnH + polyH + ag * actionGaps;
+  }
   var avail = bottom - top;
-  // Progressive fit: shrink gaps → smaller mascot/rules → compact rules → one-line rules.
-  if (total(gap) > avail) gap = Math.max(12, (avail - total(0)) / nGaps);
-  if (total(gap) > avail) {
+  // Progressive fit for shorter screens while keeping generous spacing between the 3 action buttons.
+  if (total(gap, actionGap, titleGap) > avail) {
+    gap = 16;
+    titleGap = 22;
+    actionGap = 18;
+  }
+  if (total(gap, actionGap, titleGap) > avail) {
     logo = Math.round(Math.min(80, logo));
-    cardH = 142;
-    gap = Math.max(12, (avail - total(0)) / nGaps);
-  }
-  if (total(gap) > avail) {
-    rulesMode = 'compact';
-    cardH = 112;
-    gap = Math.max(10, (avail - total(0)) / nGaps);
-  }
-  if (total(gap) > avail) {
-    rulesMode = 'line';
-    cardH = 44;
-    logo = Math.round(Math.min(72, logo));
+    dailyH = 68;
     btnH = 58;
     polyH = btnH;
-    gap = Math.max(8, (avail - total(0)) / nGaps);
+    titleGap = 18;
+    actionGap = 14;
   }
-  if (total(gap) > avail) {
+  if (total(gap, actionGap, titleGap) > avail) {
+    logo = Math.round(Math.min(72, logo));
+    dailyH = 62;
     btnH = 52;
     polyH = btnH;
-    gap = Math.max(6, (avail - total(0)) / nGaps);
+    titleGap = 14;
+    actionGap = Math.max(10, Math.floor((avail - total(gap, 0, titleGap)) / Math.max(1, actionGaps)));
   }
-  // Content sits upper: tighter top stack, more slack below start button
-  var slack = Math.max(0, avail - total(gap));
-  var y = top + slack * 0.20;
+  // Keep stack in the upper-middle area now that the how-to-play card is removed
+  var slack = Math.max(0, avail - total(gap, actionGap, titleGap));
+  var y = top + slack * 0.14;
 
   // mascot (body + avatar face) — native UserInfoButton overlays the face circle
   var mascotCx = W / 2;
@@ -166,50 +159,7 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   ctx.font = fontSpec(TYPE.micro, '700');
   ctx.textBaseline = 'middle';
   fillTextSpaced(ctx, 'ANIMAL SQUARES', W / 2, y + 13, 1.5);
-  y += 28 + gap;
-
-  // rules card
-  var i;
-  var rules = [
-    '棋盘上有数字，把它划成矩形',
-    '每个矩形里恰好一个数字',
-    '数字 = 面积（宽×高），铺满即过关'
-  ];
-  if (rulesMode === 'line') {
-    this.fillRound(cx, y, contentW, cardH, cardH / 2, COLORS.card, '#FFE0E8', 2);
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = COLORS.accentDeep;
-    ctx.font = fontSpec(TYPE.label, '700');
-    var lineTxt = '怎么玩：数字 = 矩形面积，每块恰好一个数字';
-    if (ctx.measureText(lineTxt).width > contentW - 28) lineTxt = '数字 = 矩形面积 · 每块一个数字';
-    ctx.fillText(lineTxt, W / 2, y + cardH / 2 + 1);
-  } else {
-    var compact = rulesMode === 'compact';
-    this.fillRound(cx, y, contentW, cardH, 22, COLORS.card, '#FFE0E8', 3);
-    ctx.fillStyle = COLORS.accentDeep;
-    ctx.font = fontSpec(15, '700');
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    fillTextSpaced(ctx, '怎么玩', cx + 16, y + (compact ? 10 : 14), 1.5);
-    var badge = compact ? 20 : 26;
-    var firstY = y + (compact ? 34 : 40);
-    var rowStep = compact ? (cardH - 42) / 3 : (cardH - 50) / 3;
-    for (i = 0; i < rules.length; i++) {
-      var ry = firstY + i * rowStep;
-      this.fillRound(cx + 16, ry, badge, badge, compact ? 8 : 10, COLORS.teal);
-      ctx.fillStyle = '#fff';
-      ctx.font = fontSpec(compact ? 12 : 14, '700');
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(String(i + 1), cx + 16 + badge / 2, ry + badge / 2 + 1);
-      ctx.fillStyle = COLORS.inkBody;
-      ctx.font = fontSpec(compact ? 14 : 15, '600');
-      ctx.textAlign = 'left';
-      fillTextSpaced(ctx, rules[i], cx + 26 + badge, ry + badge / 2 + 1, 0.8);
-    }
-  }
-  y += cardH + gap + rulesDailyExtra;
+  y += 28 + titleGap;
 
   // Unified width for the 3 action elements: 今日挑战, 开始闯关, 异形闯关
   // Takes the golden midpoint between contentW and the compact button width
@@ -220,7 +170,7 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   // 今日挑战 card — same width as the action buttons below
   if (showDaily) {
     this.drawDailyCard(actionX, y, unifiedW, dailyH, daily);
-    y += dailyH + gap;
+    y += dailyH + actionGap;
   }
 
   // Tactile arcade game buttons: 开始闯关 & 异形闯关 (unified width with daily challenge)
@@ -230,7 +180,7 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
     subtitle: '经典矩形 · 轻松益智',
     theme: 'orange'
   });
-  y += btnH + polyGap;
+  y += btnH + actionGap;
   this.drawGameButton(actionX, y, unifiedW, polyH, {
     id: 'welcome_poly',
     title: '异形闯关',

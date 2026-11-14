@@ -355,6 +355,60 @@ function playUnlockSound() { playNotes('sine', [392, 523.25, 659.25, 784], 0.08,
 function playShinySound() { playNotes('sine', [1174.7, 1480, 1760, 2349, 2794], 0.038, 0.20, 0.065); }
 function playSparkleSound() { playNotes('sine', [1046.5, 1318.5, 1568, 2093], 0.045, 0.24, 0.07); }
 
+/** Crisp two-layer ice shatter: brief high-passed crack burst + crystalline sparkle chime. */
+function playIceBreakSound() {
+  if (!settings.sfx || adPaused) return;
+  try {
+    var ctx = ensureAudio(); if (!ctx) return;
+    var t = ctx.currentTime;
+
+    // 1. Short crisp "crack" noise burst (safely guarded if createBuffer is absent)
+    if (ctx.createBuffer && ctx.createBufferSource && ctx.sampleRate) {
+      var len = Math.max(128, Math.floor(ctx.sampleRate * 0.055));
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+      }
+      var src = ctx.createBufferSource();
+      src.buffer = buf;
+      var ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.11, t);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+      if (ctx.createBiquadFilter) {
+        var hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(2400, t);
+        src.connect(hp);
+        hp.connect(ng);
+      } else {
+        src.connect(ng);
+      }
+      ng.connect(ctx.destination);
+      src.start(t);
+    }
+
+    // 2. Two crystalline chime overtones (G6 → D7)
+    var notes = [1567.98, 2349.32];
+    for (var ni = 0; ni < notes.length; ni++) {
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      var st = t + ni * 0.026;
+      o.type = 'sine';
+      o.frequency.setValueAtTime(notes[ni], st);
+      o.frequency.exponentialRampToValueAtTime(notes[ni] * 1.06, st + 0.08);
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.exponentialRampToValueAtTime(0.075, st + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + 0.15);
+      o.connect(g); g.connect(ctx.destination); o.start(st); o.stop(st + 0.16);
+    }
+  } catch (e) {}
+}
+
+/**
+ * 连击: bright two-note chime that climbs a major scale with the combo count
+ * (×2 starts at E5, capped after ~8 steps so it never gets shrill).
+ */
 var COMBO_STEPS = [0, 2, 4, 5, 7, 9, 11, 12, 14];
 function comboFreq(n) {
   var step = COMBO_STEPS[Math.max(0, Math.min(COMBO_STEPS.length - 1, (n | 0) - 2))];
@@ -466,6 +520,7 @@ module.exports = {
   suspendForAd: suspendForAd,
   resumeAfterAd: resumeAfterAd,
   playClickSound: playClickSound,
+  playIceBreakSound: playIceBreakSound,
   playPlaceSound: playPlaceSound,
   playWinSound: playWinSound,
   playErrorSound: playErrorSound,

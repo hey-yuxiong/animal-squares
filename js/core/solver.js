@@ -6,7 +6,7 @@
 
 /** Candidate rectangles per clue (area matches, inside board, no other clue inside). */
 function buildCandidates(rows, cols, clues, rule) {
-  var skip = rule && rule.skip, big = !!(rule && rule.big), dirs = rule && rule.dirs;
+  var skip = rule && rule.skip, big = !!(rule && rule.big), strip = !!(rule && rule.strip), dirs = rule && rule.dirs, wild = rule && rule.wild;
   var list = [], r, c, i;
   var pre = [];   // prefix sums of clue count for O(1) "clues in rect"
   for (r = 0; r <= rows; r++) { pre[r] = []; for (c = 0; c <= cols; c++) pre[r][c] = 0; }
@@ -18,28 +18,35 @@ function buildCandidates(rows, cols, clues, rule) {
   var cands = [];
   for (i = 0; i < list.length; i++) {
     var cl = list[i], out = [];
-    for (var h = 1; h <= cl.v; h++) {
-      if (cl.v % h) continue;
-      var w = cl.v / h;
-      if (h > rows || w > cols) continue;
-      if (big && (h < 2 || w < 2)) continue;
-      for (var r0 = Math.max(0, cl.r - h + 1); r0 <= cl.r && r0 + h <= rows; r0++)
-        for (var c0 = Math.max(0, cl.c - w + 1); c0 <= cl.c && c0 + w <= cols; c0++) {
-          var cnt = pre[r0 + h][c0 + w] - pre[r0][c0 + w] - pre[r0 + h][c0] + pre[r0][c0];
-          if (cnt !== 1) continue;
-          var cellsIdx = [], hitSkip = false, badDir = false;
-          for (var rr = r0; rr < r0 + h && !hitSkip && !badDir; rr++)
-            for (var cc = c0; cc < c0 + w; cc++) {
-              var idx = rr * cols + cc;
-              if (skip && skip[idx]) { hitSkip = true; break; }
-              if (dirs && dirs[idx]) {
-                if (dirs[idx] === 'h' && h !== 1) { badDir = true; break; }
-                if (dirs[idx] === 'v' && w !== 1) { badDir = true; break; }
+    var isWild = !!(wild && wild[cl.r * cols + cl.c]);
+    var maxH = isWild ? rows : cl.v;
+    for (var h = 1; h <= maxH; h++) {
+      if (!isWild && (cl.v % h)) continue;
+      var wMin = isWild ? 1 : (cl.v / h);
+      var wMax = isWild ? cols : wMin;
+      for (var w = wMin; w <= wMax; w++) {
+        if (h > rows || w > cols) continue;
+        if (big && (h < 2 || w < 2)) continue;
+        if (strip && h > 1 && w > 1) continue;
+        if (isWild && rule.maxWildArea && h * w > rule.maxWildArea) continue;
+        for (var r0 = Math.max(0, cl.r - h + 1); r0 <= cl.r && r0 + h <= rows; r0++)
+          for (var c0 = Math.max(0, cl.c - w + 1); c0 <= cl.c && c0 + w <= cols; c0++) {
+            var cnt = pre[r0 + h][c0 + w] - pre[r0][c0 + w] - pre[r0 + h][c0] + pre[r0][c0];
+            if (cnt !== 1) continue;
+            var cellsIdx = [], hitSkip = false, badDir = false;
+            for (var rr = r0; rr < r0 + h && !hitSkip && !badDir; rr++)
+              for (var cc = c0; cc < c0 + w; cc++) {
+                var idx = rr * cols + cc;
+                if (skip && skip[idx]) { hitSkip = true; break; }
+                if (dirs && dirs[idx]) {
+                  if (dirs[idx] === 'h' && h !== 1) { badDir = true; break; }
+                  if (dirs[idx] === 'v' && w !== 1) { badDir = true; break; }
+                }
+                cellsIdx.push(idx);
               }
-              cellsIdx.push(idx);
-            }
-          if (!hitSkip && !badDir) out.push(cellsIdx);
-        }
+            if (!hitSkip && !badDir) out.push(cellsIdx);
+          }
+      }
     }
     cands.push(out);
   }

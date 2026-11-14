@@ -71,6 +71,47 @@ function getCompanionTrait(animalKey) {
   return TRAITS[animalKey] || TRAITS.panda;
 }
 
+/** 重置单局伴侣瞬态状态（切关/重开全清；仅重置棋盘不清时钟时保留 preserveTurtle） */
+function resetCompanionState(state, opts) {
+  if (!state) return;
+  var keepTurtle = opts && opts.preserveTurtle;
+  state._companionInited = false;
+  state._companionLevelRef = null;
+  if (!keepTurtle) state._turtleBonusApplied = false;
+  state._penguinMeltApplied = false;
+  state._foxOpeningHint = null;
+  state._owlConflictHighlight = null;
+  state._penguinMeltHighlight = null;
+  state._companionToast = null;
+  state._companionToastTs = 0;
+}
+
+function countPlayerPlaced(state) {
+  var list = (state && state.placed) || [];
+  var count = 0;
+  for (var i = 0; i < list.length; i++) {
+    if (list[i] && !list[i].locked) count++;
+  }
+  return count;
+}
+
+function isCellCoveredByPlaced(placed, r, c) {
+  if (!placed || !placed.length) return false;
+  for (var i = 0; i < placed.length; i++) {
+    var b = placed[i];
+    if (b && r >= b.r && r < b.r + b.h && c >= b.c && c < b.c + b.w) return true;
+  }
+  return false;
+}
+
+function isGuideBlockingToast(state) {
+  try {
+    var guideMod = require('../guide.js');
+    return !!(guideMod && typeof guideMod.shouldShowGuide === 'function' && guideMod.shouldShowGuide(state));
+  } catch (e) {}
+  return false;
+}
+
 /**
  * 关卡加载开局生命周期注入 (On Play Enter)
  * 负责执行海龟加秒、企鹅破冰、狐狸首步计算
@@ -80,81 +121,81 @@ function onPlayEnter(G, state) {
   var companionKey = getActiveCompanionKey(G);
   state._activeCompanionKey = companionKey;
   state._companionTrait = getCompanionTrait(companionKey);
+  state._companionLevelRef = state.level || null;
 
   // 1. 🐢 海龟特质：限时挑战关卡 (timed) 自动延长 +10 秒 (10000ms)
   var isTimed = state.rule === 'timed' || (state.level && state.level.rule === 'timed');
-  if (companionKey === 'turtle' && isTimed) {
-    if (!state._turtleBonusApplied) {
-      state._turtleBonusApplied = true;
-      if (state.targetMs != null) state.targetMs += 10000;
-      if (state.timeLimitMs != null) state.timeLimitMs += 10000;
-      if (state.timer) {
-        state.timer.limitMs = (state.timer.limitMs || 0) + 10000;
-        state.timer.leftMs = (state.timer.leftMs || 0) + 10000;
-      }
-      state._companionToast = '🐢 小海龟为你从容延长了 10 秒～';
-      state._companionToastTs = Date.now();
+  if (companionKey === 'turtle' && isTimed && !state._turtleBonusApplied) {
+    state._turtleBonusApplied = true;
+    if (state.targetMs != null) state.targetMs += 10000;
+    if (state.timeLimitMs != null) state.timeLimitMs += 10000;
+    if (state.timer) {
+      state.timer.limitMs = (state.timer.limitMs || 0) + 10000;
+      state.timer.leftMs = (state.timer.leftMs || 0) + 10000;
     }
+    state._companionToast = '🐢 小海龟为你从容延长了 10 秒～';
+    state._companionToastTs = Date.now();
   }
 
   // 2. 🐧 企鹅特质：冰格关卡 (ice) 开局自动轻啄融化 1 个冰格
   var isIce = state.rule === 'ice' || (state.level && state.level.rule === 'ice');
-  if (companionKey === 'penguin' && isIce) {
-    if (!state._penguinMeltApplied) {
-      state._penguinMeltApplied = true;
-      var coreLib = null;
-      try { coreLib = require('../../core/index.js'); } catch (e) {}
-      var unmelted = [];
-      var r, c;
-      for (r = 0; r < state.rows; r++) {
-        for (c = 0; c < state.cols; c++) {
-          var isIceCell = coreLib && coreLib.isIceCell ? coreLib.isIceCell(state.level, r, c) : (state.ice && state.ice[r] && state.ice[r][c]);
-          var isMelted = state.melted && (state.melted[r + ',' + c] || (state.melted[r] && state.melted[r][c]));
-          if (isIceCell && !isMelted) unmelted.push({ r: r, c: c });
+  if (companionKey === 'penguin' && isIce && !state._penguinMeltApplied) {
+    state._penguinMeltApplied = true;
+    var coreLib = null;
+    try { coreLib = require('../../core/index.js'); } catch (e) {}
+    var pRows = (state.level && state.level.rows) || state.rows || 0;
+    var pCols = (state.level && state.level.cols) || state.cols || 0;
+    var unmelted = [];
+    var alreadyMelted = false;
+    for (var r = 0; r < pRows; r++) {
+      for (var c = 0; c < pCols; c++) {
+        var isIceCell = coreLib && coreLib.isIceCell ? coreLib.isIceCell(state.level, r, c) : (state.ice && state.ice[r] && state.ice[r][c]);
+        var isMelted = state.melted && (state.melted[r + ',' + c] || (state.melted[r] && state.melted[r][c]));
+        if (isIceCell) {
+          if (isMelted) alreadyMelted = true;
+          else unmelted.push({ r: r, c: c });
         }
       }
-      if (unmelted.length > 0) {
-        var pick = unmelted[Math.floor(Math.random() * unmelted.length)];
-        if (!state.melted) state.melted = {};
-        state.melted[pick.r + ',' + pick.c] = true;
-        if (Array.isArray(state.melted)) {
-          if (!state.melted[pick.r]) state.melted[pick.r] = [];
-          state.melted[pick.r][pick.c] = true;
-        }
-        state._penguinMeltHighlight = { r: pick.r, c: pick.c, ts: Date.now() };
-        state._companionToast = '🐧 企鹅开局轻啄融化了 1 个冰格！';
-        state._companionToastTs = Date.now();
+    }
+    if (!alreadyMelted && countPlayerPlaced(state) === 0 && unmelted.length > 0) {
+      var pick = unmelted[Math.floor(Math.random() * unmelted.length)];
+      if (!state.melted) state.melted = {};
+      state.melted[pick.r + ',' + pick.c] = Date.now();
+      if (Array.isArray(state.melted)) {
+        if (!state.melted[pick.r]) state.melted[pick.r] = [];
+        state.melted[pick.r][pick.c] = true;
       }
+      var rdr = (G && (G.render || G.renderer));
+      if (rdr && typeof rdr.spawnIceBreak === 'function') rdr.spawnIceBreak(pick.r, pick.c);
+      state._penguinMeltHighlight = { r: pick.r, c: pick.c, ts: Date.now() };
+      state._companionToast = '🐧 企鹅开局轻啄融化了 1 个冰格！';
+      state._companionToastTs = Date.now();
     }
   }
 
-  // 3. 🦊 狐狸特质：开局 9 秒内探查边框独占数字，提供微光指引
-  if (companionKey === 'fox' && !state._foxOpeningHint) {
+  // 3. 🦊 狐狸特质：开局 9 秒内探查未被预置块覆盖的边框独占数字，提供微光指引
+  if (companionKey === 'fox' && !state._foxOpeningHint && countPlayerPlaced(state) === 0) {
     var clues = [];
-    var rows = state.rows || (state.level && state.level.rows) || 0;
-    var cols = state.cols || (state.level && state.level.cols) || 0;
-
-    // 兼容二维数组 state.level.clues[r][c] 与对象数组 state.clues
-    if (state.level && state.level.clues && Array.isArray(state.level.clues)) {
-      for (var cr = 0; cr < rows; cr++) {
-        for (var cc = 0; cc < cols; cc++) {
-          var val = state.level.clues[cr] && state.level.clues[cr][cc];
-          if (val > 0) clues.push({ r: cr, c: cc, val: val, v: val });
+    var rows = (state.level && state.level.rows) || state.rows || 0;
+    var cols = (state.level && state.level.cols) || state.cols || 0;
+    var rawClues = (state.level && Array.isArray(state.level.clues)) ? state.level.clues : (Array.isArray(state.clues) ? state.clues : []);
+    for (var cr = 0; cr < rawClues.length; cr++) {
+      var rowOrItem = rawClues[cr];
+      if (Array.isArray(rowOrItem)) {
+        for (var cc = 0; cc < rowOrItem.length; cc++) {
+          if (rowOrItem[cc] > 0 && !isCellCoveredByPlaced(state.placed, cr, cc)) {
+            clues.push({ r: cr, c: cc, val: rowOrItem[cc] });
+          }
         }
-      }
-    } else if (state.clues && Array.isArray(state.clues)) {
-      for (var ci = 0; ci < state.clues.length; ci++) {
-        var it = state.clues[ci];
-        if (Array.isArray(it)) {
-          for (var c2 = 0; c2 < it.length; c2++) if (it[c2] > 0) clues.push({ r: ci, c: c2, val: it[c2], v: it[c2] });
-        } else if (it && typeof it === 'object') {
-          clues.push({ r: it.r || 0, c: it.c || 0, val: it.val || it.v || 2, v: it.v || it.val || 2 });
+      } else if (rowOrItem && typeof rowOrItem === 'object') {
+        var ir = rowOrItem.r || 0, ic = rowOrItem.c || 0;
+        if (!isCellCoveredByPlaced(state.placed, ir, ic)) {
+          clues.push({ r: ir, c: ic, val: rowOrItem.val || rowOrItem.v || 2 });
         }
       }
     }
-
     if (clues.length > 0) {
-      var bestClue = null, bestScore = -1;
+      var bestClue = clues[0], bestScore = -1;
       for (var j = 0; j < clues.length; j++) {
         var cl = clues[j];
         var isCorn = (cl.r === 0 || cl.r === rows - 1) && (cl.c === 0 || cl.c === cols - 1);
@@ -162,42 +203,80 @@ function onPlayEnter(G, state) {
         var sc = isCorn ? 3 : (isEdg ? 2 : 1);
         if (sc > bestScore) { bestScore = sc; bestClue = cl; }
       }
-      if (!bestClue) bestClue = clues[0];
-      if (bestClue) {
-        state._foxOpeningHint = {
-          r: bestClue.r,
-          c: bestClue.c,
-          val: bestClue.val || bestClue.v || 2,
-          startTs: Date.now()
-        };
-        state._companionToast = '💡 狐狸为你锁定了开局边框线索';
-        state._companionToastTs = Date.now();
-      }
+      state._foxOpeningHint = { r: bestClue.r, c: bestClue.c, val: bestClue.val || 2, startTs: Date.now() };
+      state._companionToast = '💡 狐狸为你锁定了开局边框线索';
+      state._companionToastTs = Date.now();
     }
   }
 }
 
 /**
  * 玩家划选冲突感知 (On Conflict - 猫头鹰特质)
+ * 区分真实冲突（重叠、数字过多、障碍/锁格/未破冰、方向限制）与单纯未圈对位置/面积不符
  */
 function onConflictCheck(G, state, placedBlock) {
   if (!state || modeHelper.isPolyMode(state)) return;
   var companionKey = state._activeCompanionKey || getActiveCompanionKey(G);
-  if (companionKey === 'owl' && placedBlock) {
-    var r = placedBlock.r != null ? placedBlock.r : 0;
-    var c = placedBlock.c != null ? placedBlock.c : 0;
-    var w = placedBlock.w != null ? placedBlock.w : (placedBlock.cols || 1);
-    var h = placedBlock.h != null ? placedBlock.h : (placedBlock.rows || 1);
-    state._owlConflictHighlight = {
-      r: r,
-      c: c,
-      w: w,
-      h: h,
-      ts: Date.now()
-    };
-    state._companionToast = '🦉 猫头鹰轻眨眼：这里似乎有冲突哦';
+  if (companionKey !== 'owl' || !placedBlock) return;
+
+  var r = placedBlock.r != null ? placedBlock.r : 0;
+  var c = placedBlock.c != null ? placedBlock.c : 0;
+  var w = placedBlock.w != null ? placedBlock.w : (placedBlock.cols || 1);
+  var h = placedBlock.h != null ? placedBlock.h : (placedBlock.rows || 1);
+
+  // 无意的 1×1 单格轻点直接静默，避免频繁打扰
+  if (w === 1 && h === 1) return;
+
+  var rect = { r: r, c: c, w: w, h: h };
+  var reason = null;
+  var cluesInside = [];
+  try {
+    var coreLib = require('../../core/index.js');
+    if (state.level && state.level.clues && coreLib && typeof coreLib.validatePlacement === 'function') {
+      var chk = coreLib.validatePlacement(state.level, rect, state.placed || [], {
+        melted: state.melted || {},
+        checkLocks: true
+      });
+      if (chk && chk.ok) return;
+      reason = chk ? chk.reason : null;
+      if (typeof coreLib.cluesInRect === 'function') {
+        cluesInside = coreLib.cluesInRect(state.level, rect) || [];
+      }
+    }
+  } catch (e) {}
+
+  // 1. 纯空白区无数字：不是冲突，不标冲突紫框，仅用文字轻柔提醒要包住数字
+  if (reason === '无数字') {
+    state._owlConflictHighlight = null;
+    state._companionToast = '🦉 猫头鹰眨眼：框里要包住一个数字哦';
     state._companionToastTs = Date.now();
+    return;
   }
+
+  // 2. 面积不符：不误报“冲突”，明确告知目标数字与当前格数差
+  if (reason === '面积不符') {
+    state._owlConflictHighlight = { r: r, c: c, w: w, h: h, ts: Date.now(), kind: 'mismatch' };
+    var area = w * h;
+    var targetVal = cluesInside.length === 1 ? cluesInside[0].v : null;
+    state._companionToast = targetVal != null
+      ? ('🦉 猫头鹰提示：数字是 ' + targetVal + '，当前框了 ' + area + ' 格哦')
+      : '🦉 猫头鹰眨眼：格子数量和数字不太一致哦';
+    state._companionToastTs = Date.now();
+    return;
+  }
+
+  // 3. 真正冲突 / 规则阻挡：紫框警示 + 精准说明冲突原因
+  state._owlConflictHighlight = { r: r, c: c, w: w, h: h, ts: Date.now(), kind: 'conflict' };
+  var msg = '🦉 猫头鹰轻眨眼：这里似乎有冲突哦';
+  if (reason === '重叠') msg = '🦉 猫头鹰轻眨眼：这里和已放方块重叠啦';
+  else if (reason === '数字过多') msg = '🦉 猫头鹰洞察：一个框里只能有 1 个数字哦';
+  else if (reason === '冰格未解冻') msg = '🦉 猫头鹰：先点击敲碎冰块再画这里哦';
+  else if (reason === '需先放邻格解锁') msg = '🦉 猫头鹰：先把相邻格铺好解锁这里哦';
+  else if (reason === '障碍格' || reason === '空缺区') msg = '🦉 猫头鹰：这里有障碍/空缺区，需要绕开哦';
+  else if (reason) msg = '🦉 猫头鹰：注意「' + reason + '」规则哦';
+
+  state._companionToast = msg;
+  state._companionToastTs = Date.now();
 }
 
 /**
@@ -223,9 +302,9 @@ function drawCompanionBadge(ctx, G, state, boardRect) {
     }
   };
 
-  // 1. 🦊 狐狸开局首步呼吸光晕 (开局 9 秒内停留，增强外扩散柔光感，落子即隐)
+  // 1. 🦊 狐狸开局首步呼吸光晕 (开局 9 秒内停留，仅在玩家真正落子或覆盖该线索时隐退)
   if (state._foxOpeningHint && now - state._foxOpeningHint.startTs < 9000) {
-    if (state.placed && state.placed.length > 0) {
+    if (countPlayerPlaced(state) > 0 || isCellCoveredByPlaced(state.placed, state._foxOpeningHint.r, state._foxOpeningHint.c)) {
       state._foxOpeningHint = null;
     } else {
       var elapFox = (now - state._foxOpeningHint.startTs) / 1000;
@@ -246,10 +325,10 @@ function drawCompanionBadge(ctx, G, state, boardRect) {
     }
   }
 
-  // 2. 🦉 猫头鹰冲突淡紫光晕 (停留 4.5 秒柔和淡紫扩散警示)
-  if (state._owlConflictHighlight && now - state._owlConflictHighlight.ts < 4500) {
+  // 2. 🦉 猫头鹰冲突淡紫光晕 (停留 5 秒柔和淡紫扩散警示)
+  if (state._owlConflictHighlight && now - state._owlConflictHighlight.ts < 5000) {
     var elapOwl = now - state._owlConflictHighlight.ts;
-    var oAlpha = elapOwl < 3000 ? 1 : Math.max(0, 1 - (elapOwl - 3000) / 1500);
+    var oAlpha = elapOwl < 3500 ? 1 : Math.max(0, 1 - (elapOwl - 3500) / 1500);
     var ox = bx + state._owlConflictHighlight.c * cellS;
     var oy = by + state._owlConflictHighlight.r * cellS;
     var ow = state._owlConflictHighlight.w * cellS;
@@ -267,10 +346,10 @@ function drawCompanionBadge(ctx, G, state, boardRect) {
     ctx.restore();
   }
 
-  // 3. 🐧 企鹅破冰水蓝微光圈 (停留 4.5 秒)
-  if (state._penguinMeltHighlight && now - state._penguinMeltHighlight.ts < 4500) {
+  // 2. 🐧 企鹅破冰水蓝微光圈 (停留 5 秒)
+  if (state._penguinMeltHighlight && now - state._penguinMeltHighlight.ts < 5000) {
     var elapPenguin = now - state._penguinMeltHighlight.ts;
-    var pAlpha = elapPenguin < 3000 ? 1 : Math.max(0, 1 - (elapPenguin - 3000) / 1500);
+    var pAlpha = elapPenguin < 3500 ? 1 : Math.max(0, 1 - (elapPenguin - 3500) / 1500);
     var px = bx + state._penguinMeltHighlight.c * cellS;
     var py = by + state._penguinMeltHighlight.r * cellS;
     ctx.save();
@@ -283,16 +362,23 @@ function drawCompanionBadge(ctx, G, state, boardRect) {
     ctx.restore();
   }
 
-  // 4. 顶部轻量伙伴触发气泡 (Toast 停留 4.5 秒，前 3.5 秒全清晰，后 1 秒柔和淡出)
-  if (state._companionToast && now - (state._companionToastTs || 0) < 4500) {
+  // 4. 顶部轻量伙伴触发气泡 (Toast 停留 5 秒，避开新手引导气泡与关卡标题标签)
+  if (state._companionToast && now - (state._companionToastTs || 0) < 5000 && !isGuideBlockingToast(state)) {
     var elapT = now - state._companionToastTs;
-    var tAlpha = elapT < 3500 ? 1 : Math.max(0, 1 - (elapT - 3500) / 1000);
+    var tAlpha = elapT < 4000 ? 1 : Math.max(0, 1 - (elapT - 4000) / 1000);
     var toastText = state._companionToast;
     ctx.save();
     ctx.font = '700 12px sans-serif';
     var tw = ctx.measureText(toastText).width + 24;
-    var tx = bx + (bw - tw) / 2;
+    var canvasW = boardRect.W || Math.max(bx + bw + 12, 375);
+    var tx = Math.max(12, Math.min(Math.max(12, canvasW - tw - 12), bx + (bw - tw) / 2));
     var ty = by - 32;
+    if (boardRect.levelTagY != null) {
+      var tagBottom = boardRect.levelTagY + (boardRect.levelTagH || 34) + 4;
+      if (ty < tagBottom && boardRect.headerTop != null) {
+        ty = boardRect.headerTop + (boardRect.headerH || 58) + 6;
+      }
+    }
     ctx.globalAlpha = tAlpha;
     ctx.fillStyle = 'rgba(255, 248, 240, 0.94)';
     ctx.strokeStyle = theme.COLORS.lineStrong || '#FFC28A';
@@ -377,7 +463,10 @@ function attachToRender(Render) {
         if (currentG) {
           hookPlaceRect(currentG);
         }
-        if (!state._companionInited || state._companionLevelRef !== state.level) {
+        if (state._companionLevelRef && state._companionLevelRef !== state.level) {
+          resetCompanionState(state);
+        }
+        if (!state.modal && (!state._companionInited || state._companionLevelRef !== state.level)) {
           state._companionInited = true;
           state._companionLevelRef = state.level;
           onPlayEnter(currentG, state);
@@ -391,7 +480,7 @@ function attachToRender(Render) {
 
 function testCompanionScenario(animalKey) {
   var key = (animalKey || 'fox').toLowerCase();
-  var lvlIdx = key === 'turtle' ? 22 : (key === 'penguin' ? 37 : 0);
+  var lvlIdx = key === 'turtle' ? 23 : (key === 'penguin' ? 43 : 0);
   try {
     if (typeof wx !== 'undefined' && typeof wx.setStorageSync === 'function') {
       wx.setStorageSync('animal_squares_companion_v1', JSON.stringify({ animal: key, chosen: true }));
@@ -421,8 +510,8 @@ function testCompanionScenario(animalKey) {
           st.timer = null;
         }
         st.melted = {};
+        resetCompanionState(st);
         st._companionInited = true; st._companionLevelRef = puzzle;
-        st._turtleBonusApplied = false; st._penguinMeltApplied = false; st._foxOpeningHint = null;
         onPlayEnter(G, st);
       }
       if (typeof G.render === 'function') G.render();
@@ -464,6 +553,7 @@ module.exports = {
   TRAITS: TRAITS,
   getActiveCompanionKey: getActiveCompanionKey,
   getCompanionTrait: getCompanionTrait,
+  resetCompanionState: resetCompanionState,
   onPlayEnter: onPlayEnter,
   onConflictCheck: onConflictCheck,
   drawCompanionBadge: drawCompanionBadge,

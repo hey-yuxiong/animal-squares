@@ -77,7 +77,10 @@ Render.prototype.drawWinOverlay = function (winMeta, wallet) {
   }
 
   // sunny pill message
-  var msg = replay ? (winMeta.improved ? '新纪录！星星更多啦' : ('最佳成绩 ' + (winMeta.best | 0) + ' 星')) : '太棒了，动物们都安家啦！';
+  var perfectLimit = !replay && winMeta.rule === 'limit' && (winMeta.mistakes | 0) === 0 && !winMeta.relaxed && !winMeta.hinted;
+  var msg = replay
+    ? (winMeta.improved ? '新纪录！星星更多啦' : ('最佳成绩 ' + (winMeta.best | 0) + ' 星'))
+    : (perfectLimit ? '零失误精准通关，太强啦！' : '太棒了，动物们都安家啦！');
   ctx.fillStyle = COLORS.orangeDeep;
   ctx.font = fontSpec(16, '700');
   ctx.textBaseline = 'top';

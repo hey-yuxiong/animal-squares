@@ -63,14 +63,78 @@ t('shouldShowGuide correctly validates level 0, empty board, and no drag', funct
   assert.strictEqual(guide.shouldShowGuide(state), false, 'hides in poly mode');
   state.level.rule = null;
 
-  // When level is not 0 (e.g. level 1, 2, ...): should hide
+  // When level is not 0 (e.g. level 1, 2, ...): should hide in main mode
   state.puzzleIndex = 1;
   assert.strictEqual(guide.shouldShowGuide(state), false, 'hides on non-zero levels');
   state.puzzleIndex = 0;
 
+  // Daily mode: hides while dailyintro modal covers the board, shows once dismissed
+  state.mode = 'daily';
+  state.modal = 'dailyintro';
+  assert.strictEqual(guide.shouldShowGuide(state), false, 'hides while modal is open over daily board');
+  state.modal = null;
+  assert.strictEqual(guide.shouldShowGuide(state), true, 'shows on daily board for unguided player');
+  state.mode = 'main';
+
   // When marked as completed in storage: should hide
   env.storage[guide.STORAGE_KEY_GUIDED] = true;
   assert.strictEqual(guide.shouldShowGuide(state), false, 'hides when guided flag is true in storage');
+});
+
+// Test 1b: Dynamic daily target selection avoids hardcoded 2x2 / 4 mismatch
+t('pickGuideTarget and render use real clue number, corner, and w×h dimensions in daily mode', function () {
+  var env = makeWxMock();
+  global.wx = env.wx;
+  var guide = loadGuide();
+
+  var calls = [];
+  var mockCtx = {
+    save: function () {}, restore: function () {}, beginPath: function () {},
+    arc: function () {}, fill: function () {}, stroke: function () {},
+    moveTo: function () {}, lineTo: function () {}, closePath: function () {},
+    setLineDash: function () {},
+    measureText: function (txt) { return { width: String(txt).length * 10 }; },
+    fillText: function (txt) { calls.push('fillText:' + txt); }
+  };
+  var Render = function () {
+    this.ctx = mockCtx;
+    this.W = 375;
+    this.H = 667;
+    this.boardLayout = {
+      x: 20, y: 150, w: 320, h: 320, cell: 40,
+      headerTop: 40, headerH: 58, levelTagY: 138, levelTagH: 34
+    };
+  };
+  Render.prototype.fillRound = function () {};
+  Render.prototype.roundRect = function () {};
+  guide.attachToRender(Render);
+
+  // 8x8-like puzzle: first piece has interior clue (hard to guide), second piece is 3x1 with clue at right corner
+  var dailyLevel = {
+    rows: 8,
+    cols: 8,
+    clues: [
+      [null, null, null, null, null, null, null, null],
+      [null, 6, null, null, null, null, null, 3]
+    ],
+    solution: [
+      { r: 0, c: 0, w: 3, h: 2 },
+      { r: 1, c: 5, w: 3, h: 1 }
+    ]
+  };
+  var r = new Render();
+  r.drawClassicInteractiveGuide({
+    mode: 'daily',
+    modal: null,
+    puzzleIndex: 0,
+    level: dailyLevel,
+    placed: [],
+    drag: null
+  });
+  assert.ok(
+    calls.some(function (c) { return c.indexOf('按住数字 3 向左拖拽，框出 3×1 矩形') !== -1; }),
+    'renders exact daily clue (3), direction (向左), and size (3×1) instead of hardcoded 4 / 2×2: ' + JSON.stringify(calls)
+  );
 });
 
 // Test 2: Canvas rendering without errors

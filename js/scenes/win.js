@@ -112,6 +112,7 @@ module.exports = function install(G) {
     m.hinted = info.hinted;
     m.relaxed = info.relaxed;
     m.task = info.task; // true / false / null (no 点名任务)
+    m.rule = state.level ? state.level.rule : null;
     m.at = Date.now() + 180 + TRANS_MS / 2; // stars pop in once the card is visible
   }
 

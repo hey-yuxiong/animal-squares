@@ -156,10 +156,10 @@ test('Daily Challenge mode: 30 consecutive days generate solvable levels', funct
   }
 });
 
-// 4. 6 Variant Types
-test('6 Variant Types: big, block, timed, dir, seed, ice are solvable across levels', function () {
-  var variants = ['big', 'block', 'timed', 'dir', 'seed', 'ice'];
-  assert.deepStrictEqual(core.VARIANT_ORDER, variants, 'Variant order matches expected 6 types');
+// 4. 11 Variant Types
+test('11 Variant Types: all special rules are solvable across levels', function () {
+  var variants = ['big', 'block', 'timed', 'dir', 'seed', 'ice', 'shape', 'strip', 'lock', 'mystery', 'limit'];
+  assert.deepStrictEqual(core.VARIANT_ORDER, variants, 'Variant order matches expected 11 types');
 
   variants.forEach(function (v) {
     [10, 20, 30, 40].forEach(function (idx) {
@@ -169,14 +169,22 @@ test('6 Variant Types: big, block, timed, dir, seed, ice are solvable across lev
       assert.strictEqual(core.isSolved(lvl, lvl.solution), true, 'Variant ' + v + ' level ' + idx + ' isSolved is true');
 
       // Variant-specific properties check
-      if (v === 'block') {
-        assert.ok(core.blockedCount(lvl) > 0, 'block variant has blocked cells');
+      if (v === 'block' || v === 'shape') {
+        assert.ok(core.blockedCount(lvl) > 0, v + ' variant has blocked cells');
       } else if (v === 'ice') {
         assert.ok(lvl.ice, 'ice variant has ice property');
       } else if (v === 'dir') {
         assert.ok(lvl.dirs, 'dir variant has dirs property');
       } else if (v === 'seed') {
         assert.ok(core.initialSeedPlaced(lvl).length > 0, 'seed variant has initial placed seed');
+      } else if (v === 'strip') {
+        lvl.solution.forEach(function (s) { assert.ok(s.h === 1 || s.w === 1, 'strip piece 1-cell thin'); });
+      } else if (v === 'lock') {
+        assert.ok(lvl.locks && lvl.locks.length > 0, 'lock variant has locks');
+      } else if (v === 'mystery') {
+        assert.ok(lvl.mystery && lvl.mystery.length > 0, 'mystery variant has mystery clues');
+      } else if (v === 'limit') {
+        assert.strictEqual(lvl.mistakeLimit, 3, 'limit variant has 3 hearts');
       }
     });
   });
