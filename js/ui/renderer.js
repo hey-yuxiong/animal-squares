@@ -146,7 +146,7 @@ Render.prototype.setInsets = function (sys) {
 };
 
 Render.prototype.showToast = function (msg, soft, ms) {
-  var dur = ms === 0 ? 0 : Math.max(5000, ms || 5000);
+  var dur = ms === 0 ? 0 : 3500;
   this.toast = { text: String(msg || ''), until: Date.now() + dur, soft: !!soft };
 };
 

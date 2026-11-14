@@ -11138,7 +11138,7 @@ Render.prototype.setInsets = function (sys) {
 };
 
 Render.prototype.showToast = function (msg, soft, ms) {
-  var dur = ms === 0 ? 0 : Math.max(5000, ms || 5000);
+  var dur = ms === 0 ? 0 : 3500;
   this.toast = { text: String(msg || ''), until: Date.now() + dur, soft: !!soft };
 };
 
@@ -13300,28 +13300,38 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   var faceCy = mascotCy + logo * 0.12;
   var facePad = Math.max(4, Math.round(logo * 0.04));
   var faceBox = faceR + facePad;
-  this.welcomeAvatarRect = {
-    x: mascotCx - faceBox,
-    y: faceCy - faceBox,
-    w: faceBox * 2,
-    h: faceBox * 2
-  };
-  this.addHit('welcome_avatar', this.welcomeAvatarRect.x, this.welcomeAvatarRect.y,
-    this.welcomeAvatarRect.w, this.welcomeAvatarRect.h);
+  // Expand interactive hit & UserInfoButton rect to cover both the mascot face and the「点击头像授权」pill
+  var faceLeft = mascotCx - faceBox;
+  var faceTop = faceCy - faceBox;
+  var faceRight = mascotCx + faceBox;
+  var faceBottom = faceCy + faceBox;
   y += logo + 6;
 
   if (!hasAvatarUrl) {
     var lbl = (typeof wx !== 'undefined') ? '点击头像授权' : '点击切换伙伴';
     ctx.font = fontSpec(TYPE.caption, '700');
     var lw = ctx.measureText(lbl).width + 26;
-    this.fillRound(W / 2 - lw / 2, y, lw, 22, 11, COLORS.orangeSoft);
+    var pillX = W / 2 - lw / 2;
+    var pillH = 22;
+    this.fillRound(pillX, y, lw, pillH, 11, COLORS.orangeSoft);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = COLORS.orangeDeep;
     fillTextSpaced(ctx, lbl, W / 2, y + 11, 1.2);
-    this.addHit('welcome_avatar_pill', W / 2 - lw / 2, y, lw, 22);
+    this.addHit('welcome_avatar_pill', pillX, y, lw, pillH);
+    faceLeft = Math.min(faceLeft, pillX);
+    faceRight = Math.max(faceRight, pillX + lw);
+    faceBottom = Math.max(faceBottom, y + pillH);
     y += authLbl;
   }
+  this.welcomeAvatarRect = {
+    x: faceLeft,
+    y: faceTop,
+    w: faceRight - faceLeft,
+    h: faceBottom - faceTop
+  };
+  this.addHit('welcome_avatar', this.welcomeAvatarRect.x, this.welcomeAvatarRect.y,
+    this.welcomeAvatarRect.w, this.welcomeAvatarRect.h);
   y += gap * 0.6;
 
   ctx.textAlign = 'center';
@@ -17666,16 +17676,18 @@ module.exports = function install(G) {
     dbg.log.apply(null, ['[Animal Squares]'].concat([].slice.call(arguments)));
   }
 
+  var FALLBACK_AVATAR_TOAST = '暂时无法获取头像，先用漂亮脸蛋';
+
   /** Player-facing, friendly copy only — never echoes errMsg / exception text. */
   function explainErr(msg, errno) {
     msg = String(msg || '');
     if (msg.indexOf('auth deny') >= 0 || msg.indexOf('auth denied') >= 0 || msg.indexOf('cancel') >= 0 || errno === 103) {
-      return '已取消授权，先用可爱脸蛋';
+      return '已取消授权，先用漂亮脸蛋';
     }
     if (errno === 104 || msg.indexOf('privacy permission is not authorized') >= 0) {
       return '同意隐私保护指引后才能用头像哦';
     }
-    return '头像暂时拿不到，先用可爱脸蛋';
+    return FALLBACK_AVATAR_TOAST;
   }
 
   function isAnonymous(userInfo) {
@@ -17683,30 +17695,46 @@ module.exports = function install(G) {
   }
 
   function applyUserInfo(userInfo, fromTap) {
-    if (!userInfo) return;
-    if (isAnonymous(userInfo)) {
-      // Newer WeChat may hand back the anonymous profile (微信用户 + gray avatar).
-      render.showToast('微信只返回了匿名头像，先用可爱脸蛋', true, 2600);
+    if (!userInfo) {
+      if (fromTap) render.showToast(FALLBACK_AVATAR_TOAST, true, 2600);
       return;
     }
-    if (userInfo.avatarUrl) mascot.avatarUrl = userInfo.avatarUrl;
+    if (isAnonymous(userInfo)) {
+      // Newer WeChat may hand back the anonymous profile (微信用户 + gray avatar).
+      render.showToast('微信只返回了匿名头像，先用漂亮脸蛋', true, 2600);
+      return;
+    }
+    if (!userInfo.avatarUrl) {
+      // MP admin disabled userInfo or returned partial/empty payload without an avatar
+      if (fromTap) render.showToast(FALLBACK_AVATAR_TOAST, true, 2600);
+      return;
+    }
+    mascot.avatarUrl = userInfo.avatarUrl;
     if (userInfo.nickName) mascot.nickName = userInfo.nickName;
     saveMascot(mascot);
     render.setMascot(mascotView());
-    if (fromTap && userInfo.avatarUrl) render.showToast('头像已就位', true);
+    if (fromTap) render.showToast('头像已就位', true);
     destroyUserInfoBtn();
   }
 
-  function tryGetUserInfoSilent() {
-    if (typeof wx === 'undefined' || !wx.getUserInfo) return;
+  function tryGetUserInfoSilent(fromTap) {
+    if (typeof wx === 'undefined' || !wx.getUserInfo) {
+      if (fromTap) render.showToast(FALLBACK_AVATAR_TOAST, true, 2600);
+      return;
+    }
     try {
       wx.getUserInfo({
         withCredentials: false,
         lang: 'zh_CN',
-        success: function (r) { applyUserInfo(r.userInfo, false); },
-        fail: function (e) { log('getUserInfo fail', e && e.errMsg); }
+        success: function (r) { applyUserInfo(r && r.userInfo, !!fromTap); },
+        fail: function (e) {
+          log('getUserInfo fail', e && e.errMsg, e && e.errno);
+          if (fromTap) render.showToast(explainErr(e && e.errMsg, e && e.errno), true, 2600);
+        }
       });
-    } catch (e) {}
+    } catch (e) {
+      if (fromTap) render.showToast(FALLBACK_AVATAR_TOAST, true, 2600);
+    }
   }
 
   /** Register the custom privacy popup (mini-game, base lib ≥ 2.32.3). */
@@ -17774,7 +17802,7 @@ module.exports = function install(G) {
     } catch (e) {}
   }
 
-  /** Canvas tap on the mascot. The native button (on top) does the real work in WeChat; on TapTap/Web, cycles companion or opens collection. */
+  /** Canvas tap on the mascot or auth pill. Native button (when live) does the real work in WeChat; on TapTap/Web, opens collection. */
   function requestAvatarAuthorize() {
     if (typeof wx === 'undefined') {
       if (typeof G.showCollection === 'function') {
@@ -17783,16 +17811,15 @@ module.exports = function install(G) {
       return;
     }
     if (mascot.avatarUrl) return;
+    if (G.userInfoButton && G.userInfoButton.__shieldDestroyed) destroyUserInfoBtn();
     if (!wx.createUserInfoButton) {
-      render.showToast('当前微信版本不支持头像授权', false, 2600);
+      render.showToast('当前微信版本不支持头像授权', true, 2600);
       return;
     }
-    if (authDiag.createError) {
-      render.showToast('头像授权暂不可用，先用可爱脸蛋', false, 2600);
-      return;
-    }
-    // Native button exists → it receives this same tap; do NOT recreate it here.
     if (!G.userInfoButton) syncMascotAuthButton(true);
+    if (!G.userInfoButton || authDiag.createError) {
+      render.showToast(FALLBACK_AVATAR_TOAST, true, 2600);
+    }
   }
 
   function rectsClose(a, b) {
@@ -17801,8 +17828,11 @@ module.exports = function install(G) {
       && Math.abs(a.w - b.w) < 1 && Math.abs(a.h - b.h) < 1;
   }
 
-  /** Transparent UserInfoButton exactly over the welcome mascot (CSS px). */
+  /** Transparent UserInfoButton covering welcome mascot +「点击头像授权」pill (CSS px). */
   function syncMascotAuthButton(forceRecreate) {
+    if (G.userInfoButton && G.userInfoButton.__shieldDestroyed) {
+      destroyUserInfoBtn();
+    }
     if (mascot.avatarUrl || state.screen !== 'welcome') {
       destroyUserInfoBtn();
       return;
@@ -17824,6 +17854,7 @@ module.exports = function install(G) {
       }
     }
     if (G.userInfoButton && !forceRecreate && rectsClose(rect, G.lastAuthBtnRect)) return;
+    if (!G.userInfoButton && !forceRecreate && authDiag.createError) return;
     if (shouldHide) return; // create once things settle
     // Layout moved (e.g. resize/font load) → move the existing button instead of recreating.
     if (G.userInfoButton && !forceRecreate && G.userInfoButton.style) {
@@ -17857,11 +17888,18 @@ module.exports = function install(G) {
           color: '#ffffff', // docs: 6-digit hex only
           textAlign: 'center',
           fontSize: 12,
-          borderRadius: Math.round(width / 2),
+          borderRadius: Math.min(20, Math.round(Math.min(width, height) / 2)),
           borderWidth: 0
         }
       });
-      authDiag.created = !!G.userInfoButton;
+      if (!G.userInfoButton) {
+        var shieldErr = wx.createUserInfoButton && wx.createUserInfoButton.lastError;
+        authDiag.created = false;
+        authDiag.createError = shieldErr ? String(shieldErr.message || shieldErr) : 'createUserInfoButton unavailable';
+        dbg.warn('[Animal Squares][auth] createUserInfoButton returned null:', authDiag.createError);
+        return;
+      }
+      authDiag.created = true;
       authDiag.createError = null;
       authBtnHidden = false;
       G.lastAuthBtnRect = { x: rect.x, y: rect.y, w: rect.w, h: rect.h };
@@ -17869,21 +17907,25 @@ module.exports = function install(G) {
       try { G.userInfoButton.show(); } catch (eShow) {}
       G.userInfoButton.onTap(function (res) {
         var msg = res && res.errMsg ? String(res.errMsg) : '';
-        log('onTap', msg, res && res.errno);
-        if (res && res.userInfo && msg.indexOf('fail') < 0) {
+        var errno = res && res.errno;
+        log('onTap', msg, errno);
+        if (res && res.userInfo && msg.indexOf('fail') < 0 && !(typeof errno === 'number' && errno !== 0)) {
           applyUserInfo(res.userInfo, true);
           return;
         }
-        if (msg.indexOf('fail') >= 0) {
-          dbg.warn('[Animal Squares][auth] UserInfoButton fail:', msg, res && res.errno);
-          render.showToast(explainErr(msg, res && res.errno), false, 2600);
+        if (msg.indexOf('fail') >= 0 || (typeof errno === 'number' && errno !== 0)) {
+          dbg.warn('[Animal Squares][auth] UserInfoButton fail:', msg, errno);
+          render.showToast(explainErr(msg, errno), true, 2600);
         } else if (msg.indexOf(':ok') >= 0) {
-          tryGetUserInfoSilent();
+          tryGetUserInfoSilent(true);
+        } else {
+          render.showToast(FALLBACK_AVATAR_TOAST, true, 2600);
         }
         // Button stays in place for another try — no destroy/recreate.
       });
     } catch (e2) {
       G.userInfoButton = null;
+      authDiag.created = false;
       authDiag.createError = (e2 && e2.message) ? e2.message : String(e2);
       dbg.warn('[Animal Squares][auth] createUserInfoButton threw', e2 && e2.message);
     }
@@ -19283,10 +19325,10 @@ function drawCompanionBadge(ctx, G, state, boardRect) {
     ctx.restore();
   }
 
-  // 4. 顶部轻量伙伴触发气泡 (Toast 停留 5 秒，避开新手引导气泡与关卡标题标签)
-  if (state._companionToast && now - (state._companionToastTs || 0) < 5000 && !isGuideBlockingToast(state)) {
+  // 4. 顶部轻量伙伴触发气泡 (Toast 停留 3.5 秒，避开新手引导气泡与关卡标题标签)
+  if (state._companionToast && now - (state._companionToastTs || 0) < 3500 && !isGuideBlockingToast(state)) {
     var elapT = now - state._companionToastTs;
-    var tAlpha = elapT < 4000 ? 1 : Math.max(0, 1 - (elapT - 4000) / 1000);
+    var tAlpha = elapT < 2600 ? 1 : Math.max(0, 1 - (elapT - 2600) / 900);
     var toastText = state._companionToast;
     ctx.save();
     ctx.font = '700 12px sans-serif';
@@ -22477,7 +22519,7 @@ function showRecommend(opts) {
     if (opts.source === 'manual') {
       try {
         if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-          wx.showToast({ title: '点右上角···推荐给好友', icon: 'none', duration: 5000 });
+          wx.showToast({ title: '点右上角···推荐给好友', icon: 'none', duration: 3500 });
         }
       } catch (e) {}
     }
@@ -22526,7 +22568,7 @@ function openManualRecommend() {
   if (isDevtools()) {
     try {
       if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-        wx.showToast({ title: '开发者工具不支持推荐组件，请在真机预览', icon: 'none', duration: 5000 });
+        wx.showToast({ title: '开发者工具不支持推荐组件，请在真机预览', icon: 'none', duration: 3500 });
       }
     } catch (e) {}
     return false;
@@ -22635,6 +22677,9 @@ function patchNativeComponentSingleton() {
     var tapListeners = [];
 
     var safeCreateUserInfo = function (opts) {
+      if (wx.__lastUserInfoButton && wx.__lastUserInfoButton.__shieldDestroyed) {
+        wx.__lastUserInfoButton = null;
+      }
       if (wx.__lastUserInfoButton) {
         if (opts && opts.style && wx.__lastUserInfoButton.style) {
           try {
@@ -22650,9 +22695,12 @@ function patchNativeComponentSingleton() {
               wx.__lastUserInfoButton.show();
             }
             tapListeners = [];
+            safeCreateUserInfo.lastError = null;
             return wx.__lastUserInfoButton;
           } catch (e) {}
         }
+        tapListeners = [];
+        safeCreateUserInfo.lastError = null;
         return wx.__lastUserInfoButton;
       }
 
@@ -22662,44 +22710,57 @@ function patchNativeComponentSingleton() {
       try {
         var rawBtn = origCreateUserInfo.call(wx, opts);
         tapListeners = [];
+        safeCreateUserInfo.lastError = null;
 
-        if (rawBtn) {
-          if (typeof rawBtn.onTap === 'function') {
-            rawBtn.onTap(function (res) {
-              for (var i = 0; i < tapListeners.length; i++) {
-                try { tapListeners[i](res); } catch (e) {}
-              }
-            });
-          }
-
-          rawBtn.onTap = function (cb) {
-            if (typeof cb === 'function') {
-              tapListeners.push(cb);
-            }
-          };
-
-          if (typeof rawBtn.destroy === 'function') {
-            var origDestroy = rawBtn.destroy;
-            rawBtn.destroy = function () {
-              tapListeners = [];
-              if (wx.__lastUserInfoButton === rawBtn) {
-                wx.__lastUserInfoButton = null;
-              }
-              try { origDestroy.call(rawBtn); } catch (e) {}
-            };
-          }
+        if (!rawBtn) {
+          isCreatingUserBtn = false;
+          return null;
         }
 
-        wx.__lastUserInfoButton = rawBtn;
+        if (typeof rawBtn.onTap === 'function') {
+          rawBtn.onTap(function (res) {
+            for (var i = 0; i < tapListeners.length; i++) {
+              try { tapListeners[i](res); } catch (e) {}
+            }
+          });
+        }
+
+        // Wrapper avoids mutating read-only properties on native iOS/Android JSI bridge buttons
+        var wrapper = {
+          style: rawBtn.style,
+          show: function () {
+            if (typeof rawBtn.show === 'function') return rawBtn.show();
+          },
+          hide: function () {
+            if (typeof rawBtn.hide === 'function') return rawBtn.hide();
+          },
+          onTap: function (cb) {
+            if (typeof cb === 'function') tapListeners.push(cb);
+          },
+          destroy: function () {
+            tapListeners = [];
+            wrapper.__shieldDestroyed = true;
+            if (wx.__lastUserInfoButton === wrapper) {
+              wx.__lastUserInfoButton = null;
+            }
+            if (typeof rawBtn.destroy === 'function') {
+              try { rawBtn.destroy(); } catch (e) {}
+            }
+          }
+        };
+
+        wx.__lastUserInfoButton = wrapper;
         isCreatingUserBtn = false;
-        return rawBtn;
+        return wrapper;
       } catch (err) {
         isCreatingUserBtn = false;
+        safeCreateUserInfo.lastError = err;
         if (wx.__lastUserInfoButton) return wx.__lastUserInfoButton;
         return null;
       }
     };
 
+    safeCreateUserInfo.lastError = null;
     safeCreateUserInfo.__singletonPatched = true;
     wx.createUserInfoButton = safeCreateUserInfo;
   }
@@ -25083,7 +25144,7 @@ module.exports = {
 function showGameToast(G, title, isSoft, duration) {
   if (!title) return false;
   var soft = (isSoft !== false); // 默认均为软气泡风格
-  var d = Math.max(5000, duration || 5000);
+  var d = duration === 0 ? 0 : 3500;
 
   var r = null;
   if (G && G.render && typeof G.render.showToast === 'function') {

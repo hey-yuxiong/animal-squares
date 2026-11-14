@@ -1711,7 +1711,14 @@ t('toast-helper strictly prohibits wx.showToast and routes to canvas soft toast'
   assert.strictEqual(res, true, 'toast was successfully displayed');
   assert.strictEqual(toastReceived.msg, '已补充 2 次提示！');
   assert.strictEqual(toastReceived.soft, true, 'is soft purple pill bubble');
+  assert.strictEqual(toastReceived.duration, 3500, 'toast duration unified to 3500ms (3.5s)');
   assert.strictEqual(nativeToastCalled, false, 'wx.showToast MUST NEVER BE CALLED!');
+
+  var Render = require('../js/ui/renderer.js').Render;
+  var rInst = Object.create(Render.prototype);
+  var tBefore = Date.now();
+  rInst.showToast('测试提示', true, 2600);
+  assert.ok(rInst.toast.until - tBefore >= 3400 && rInst.toast.until - tBefore <= 3600, 'Render.showToast displays for 3.5s');
 
   // Even without G.render, it must return false rather than fallback to wx.showToast
   var noRenderG = {};
@@ -2413,6 +2420,102 @@ t('computeBoardLayout centers classic board vertically on screen while preservin
   var blPolyTall = compact.computeBoardLayout({ rows: 4, cols: 6, rule: 'poly', pieces: ['L3', 'L3', 'L3', 'L3', 'L3', 'L3'] });
   assert.ok(blPolyTall.y - blPolyTall.boardFramePad >= blPolyTall.levelTagY + blPolyTall.levelTagH + blPolyTall.gapTagBoard, 'poly 4x6 board clears levelTag on compact screen');
   assert.ok(blPolyTall.y + blPolyTall.h + blPolyTall.boardBottomPad + blPolyTall.gapBoardBot <= blPolyTall.trayY, 'poly 4x6 3D lip clears tray label on compact screen');
+});
+
+// Test 44: 微信头像授权在后台关闭/返回空信息/只读原生按钮/切后台回收等场景均可靠弹出降级提示
+t('user-info auth always surfaces fallback toast when WeChat avatar is unavailable', function () {
+  var toasts = [];
+  var nativeTapCb = null;
+  var hideCbs = [];
+  var createCalls = 0;
+  var getUserInfoMode = 'fail';
+
+  // 1. native-shield 封装 read-only 原生按钮对象 & onHide 销毁重建
+  var prevWx = global.wx;
+  global.wx = {
+    createUserInfoButton: function (opts) {
+      createCalls++;
+      // 模拟真机原生冻结对象，直接修改属性会抛出 TypeError
+      return Object.freeze({
+        style: { left: opts.style.left, top: opts.style.top },
+        show: function () {},
+        hide: function () {},
+        onTap: function (cb) { nativeTapCb = cb; },
+        destroy: function () {}
+      });
+    },
+    getUserInfo: function (opts) {
+      if (getUserInfoMode === 'fail' && opts.fail) {
+        opts.fail({ errMsg: 'getUserInfo:fail scope unauthorized', errno: 1025 });
+      } else if (getUserInfoMode === 'empty' && opts.success) {
+        opts.success({ userInfo: { avatarUrl: '', nickName: '' } });
+      }
+    },
+    onHide: function (cb) { hideCbs.push(cb); }
+  };
+
+  delete require.cache[require.resolve('../js/scenes/meta/native-shield.js')];
+  var nativeShield = require('../js/scenes/meta/native-shield.js');
+  nativeShield.patchNativeComponentSingleton();
+
+  delete require.cache[require.resolve('../js/platform/user-info.js')];
+  var installUserInfo = require('../js/platform/user-info.js');
+
+  function makeMockG() {
+    toasts = [];
+    return {
+      state: { screen: 'welcome', modal: null, transition: null },
+      mascot: { animal: 'panda', avatarUrl: '', nickName: '' },
+      mascotView: function () { return this.mascot; },
+      beginTransition: function () {},
+      closeModal: function () {},
+      render: {
+        W: 390, H: 844,
+        welcomeAvatarRect: { x: 140, y: 180, w: 110, h: 90 },
+        showToast: function (msg) { toasts.push(msg); },
+        setMascot: function () {}
+      }
+    };
+  }
+
+  var G1 = makeMockG();
+  installUserInfo(G1);
+  G1.syncMascotAuthButton(false);
+  assert.ok(G1.userInfoButton, 'frozen native UserInfoButton wrapped without throwing');
+  assert.strictEqual(createCalls, 1);
+
+  // 场景 A: onTap 返回 :ok 但无 userInfo，且 wx.getUserInfo fail → 弹出降级提示
+  nativeTapCb({ errMsg: 'getUserInfo:ok' });
+  assert.strictEqual(toasts[toasts.length - 1], '暂时无法获取头像，先用漂亮脸蛋');
+
+  // 场景 B: onTap 返回无 avatarUrl 的空 userInfo → 弹出降级提示
+  nativeTapCb({ errMsg: 'getUserInfo:ok', userInfo: { avatarUrl: '', nickName: '' } });
+  assert.strictEqual(toasts[toasts.length - 1], '暂时无法获取头像，先用漂亮脸蛋');
+
+  // 场景 C: onTap 返回空对象或 errno → 弹出降级提示
+  nativeTapCb({});
+  assert.strictEqual(toasts[toasts.length - 1], '暂时无法获取头像，先用漂亮脸蛋');
+  nativeTapCb({ errno: 1025 });
+  assert.strictEqual(toasts[toasts.length - 1], '暂时无法获取头像，先用漂亮脸蛋');
+
+  // 场景 D: 切后台触发 native-shield onHide 销毁按钮，回到前台 syncMascotAuthButton 能识别已销毁并重建
+  hideCbs.forEach(function (fn) { fn(); });
+  G1.syncMascotAuthButton(false);
+  assert.strictEqual(createCalls, 2, 'recreates UserInfoButton after onHide teardown');
+
+  // 场景 E: createUserInfoButton 创建时直接抛异常被盾吞掉返回 null → 点击 welcome_avatar 仍兜底弹提示
+  G1.destroyUserInfoBtn();
+  global.wx = {
+    createUserInfoButton: function () { throw new Error('disabled in console'); }
+  };
+  delete require.cache[require.resolve('../js/scenes/meta/native-shield.js')];
+  require('../js/scenes/meta/native-shield.js').patchNativeComponentSingleton();
+  toasts = [];
+  G1.requestAvatarAuthorize();
+  assert.strictEqual(G1.userInfoButton, null);
+  assert.strictEqual(toasts[toasts.length - 1], '暂时无法获取头像，先用漂亮脸蛋');
+
+  global.wx = prevWx;
 });
 
 console.log('\nAll meta extension tests passed successfully (' + passed + ' tests)!');
