@@ -9,6 +9,7 @@ var audio = require('../platform/audio.js');
 var ads = require('../platform/ads.js');
 var BOARD_HISTORY_CAP = require('../store/keys.js').BOARD_HISTORY_CAP;
 var storageSet = require('../store/storage.js').storageSet;
+var companionTraits = require('./meta/companion-traits.js');
 
 module.exports = function install(G) {
   var VARIANT_SEEN_KEY = G.VARIANT_SEEN_KEY, openModal = G.openModal,
@@ -25,6 +26,7 @@ module.exports = function install(G) {
     }
     state.variantPending = (state.level && state.level.rule && state.mode !== 'daily') ? state.level.rule : null;
     state.rollcallPending = !!(state.level && state.level.rollcall && state.mode !== 'daily');
+    companionTraits.resetCompanionState(state);
   }
 
   function restorePlayStats(raw) {
@@ -97,7 +99,10 @@ module.exports = function install(G) {
       state.variantRule = rule;
       openModal('variant');
     } else {
-      render.showScenePill('特别关 · ' + info.title + (rule === 'timed' && state.timer ? ' · ' + Math.round(state.timer.limitMs / 1000) + ' 秒' : ''));
+      var extra = '';
+      if (rule === 'timed' && state.timer) extra = ' · ' + Math.round(state.timer.limitMs / 1000) + ' 秒';
+      else if (rule === 'limit' && state.level) extra = ' · ' + (state.level.mistakeLimit || logic.mistakeLimitFor()) + ' 颗红心';
+      render.showScenePill('特别关 · ' + info.title + extra);
     }
   }
 
@@ -121,7 +126,15 @@ module.exports = function install(G) {
     prepareSpecialCells(state.level);
     state.solved = false;
     state.stats = { mistakes: 0, combo: 0, maxCombo: 0, activeMs: 0, relaxed: false };
-    if (state.timer) { state.timer.fired = false; state.timer.relaxed = false; state.timer.leftMs = state.timer.limitMs; }
+    if (state.timer && state.level) {
+      var baseSec = state.level.timeLimit || logic.timeLimitFor(state.level.rows, state.level.cols);
+      state.timer.limitMs = baseSec * 1000;
+      state.timer.fired = false;
+      state.timer.relaxed = false;
+      state.timer.leftMs = state.timer.limitMs;
+    }
+    if (state.level && state.level.rule === 'limit') state.level.mistakeLimit = logic.mistakeLimitFor(state.level.rows, state.level.cols);
+    companionTraits.resetCompanionState(state);
     G.saveBoardProgress();
   }
 
@@ -173,8 +186,11 @@ module.exports = function install(G) {
     if (!state.melted) state.melted = {};
     var key = r + ',' + c;
     if (state.melted[key]) return false;
-    state.melted[key] = 1;
-    audio.playClickSound();
+    state.melted[key] = Date.now();
+    if (render && render.spawnIceBreak) render.spawnIceBreak(r, c);
+    if (audio.playIceBreakSound) audio.playIceBreakSound();
+    else audio.playClickSound();
+    if (audio.vibrateShort) audio.vibrateShort('light');
     if (!state.solved) G.saveBoardProgress();
     return true;
   }
@@ -228,14 +244,27 @@ module.exports = function install(G) {
 
   G.hintPlacing = false;
   function placeRect(rect) {
-    var check = logic.validatePlacement(state.level, rect, state.placed, { melted: state.melted || {} });
+    var check = logic.validatePlacement(state.level, rect, state.placed, { melted: state.melted || {}, checkLocks: true });
     if (!check.ok) {
       render.flashInvalid(rect);
       audio.playErrorSound();
       state.failStreak += 1;
       // A stray 1×1 tap is not a real attempt → never costs a star
-      if (!G.hintPlacing && !(rect.h === 1 && rect.w === 1)) noteMistake();
-      else if (!G.hintPlacing) breakCombo();
+      if (!G.hintPlacing && !(rect.h === 1 && rect.w === 1)) {
+        noteMistake();
+        if (state.level && state.level.rule === 'limit' && state.mode !== 'daily' && state.stats && !state.stats.relaxed) {
+          var lim = state.level.mistakeLimit || logic.mistakeLimitFor();
+          if (state.stats.mistakes >= lim) {
+            state.drag = null;
+            G.saveBoardProgress();
+            openModal('limitup');
+            return false;
+          }
+          G.saveBoardProgress();
+        }
+      } else if (!G.hintPlacing) {
+        breakCombo();
+      }
       maybeNudge();
       return false;
     }
@@ -471,6 +500,13 @@ module.exports = function install(G) {
   on.rollcall_ok = function () { G.closeModal(); };
   on.timeup_retry = function () { G.closeModal(); retryTimed(); };
   on.timeup_relax = function () { G.closeModal(); relaxTimed(); };
+  on.limitup_retry = function () { G.closeModal(); retryTimed(); };
+  on.limitup_relax = function () {
+    G.closeModal();
+    if (state.stats) state.stats.relaxed = true;
+    G.saveBoardProgress();
+    render.showToast('已切到自由模式，慢慢拼', true);
+  };
   on.undo = function () {
     if (state.level && state.level.rule === 'poly') { if (G.polyUndo) G.polyUndo(); return; }
     if (!state.history.length) return;
@@ -488,6 +524,7 @@ module.exports = function install(G) {
     pushHistory();
     state.nextId = 1;
     prepareSpecialCells(state.level);
+    companionTraits.resetCompanionState(state, { preserveTurtle: true });
     state.solved = false;
     if (state.screen === 'win') state.screen = 'play';
     G.saveBoardProgress();

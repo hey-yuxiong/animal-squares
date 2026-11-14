@@ -1967,18 +1967,59 @@ t('owl companion triggers night-insight purple halo warning on placement conflic
   assert.ok(strokeColors.some(function (c) { return c && (c.includes('9B7BFF') || c.includes('B99BFF')); }), 'rendered purple strokes');
   assert.ok(fillColors.length >= 2, 'rendered soft purple inner fill and toast background');
 
-  // 5. 验证 4.5 秒内高亮停留，4.5 秒后自然退场
+  // 5. 验证 5 秒内高亮停留，5 秒后自然退场
   var originalNow = Date.now;
-  Date.now = function () { return state._owlConflictHighlight.ts + 1000; };
-  strokeColors = [];
-  companionTraits.drawCompanionBadge(mockCtx, mockG, state, boardLayout);
-  assert.ok(strokeColors.length >= 2, 'owl conflict highlight active at 1.0s');
-
   Date.now = function () { return state._owlConflictHighlight.ts + 4600; };
   strokeColors = [];
   companionTraits.drawCompanionBadge(mockCtx, mockG, state, boardLayout);
-  assert.strictEqual(strokeColors.length, 0, 'owl conflict highlight faded out after 4.5s');
+  assert.ok(strokeColors.length >= 2, 'owl conflict highlight active at 4.6s (>= 5s)');
+
+  Date.now = function () { return state._owlConflictHighlight.ts + 5100; };
+  strokeColors = [];
+  companionTraits.drawCompanionBadge(mockCtx, mockG, state, boardLayout);
+  assert.strictEqual(strokeColors.length, 0, 'owl conflict highlight faded out after 5s');
   Date.now = originalNow;
+
+  // 5b. 验证空白区（无数字）与 1x1 轻点不误报“冲突”，面积不符给出精准格数提示
+  state._owlConflictHighlight = undefined;
+  state._companionToast = null;
+  // 1x1 误触轻点（右下空白格 1x1）静默不触发
+  var strayTap = { r: 2, c: 2, w: 1, h: 1 };
+  assert.strictEqual(mockG.placeRect(strayTap), false);
+  assert.strictEqual(state._owlConflictHighlight, undefined, '1x1 stray tap stays silent');
+  assert.strictEqual(state._companionToast, null, '1x1 stray tap produces no owl toast');
+
+  // 第 2 关同样案例：纯空白 2 格（无数字）不标冲突紫框，且文案不误说“有冲突”
+  var level1 = core.SEED_LEVELS[1];
+  var stateL2 = { screen: 'play', rows: level1.rows, cols: level1.cols, level: level1, placed: [] };
+  var mockGL2 = {
+    companion: { animal: 'owl' },
+    state: stateL2,
+    render: function () {},
+    placeRect: function (rect) { return core.validatePlacement(level1, rect, stateL2.placed).ok; }
+  };
+  companionTraits.hookPlaceRect(mockGL2);
+  companionTraits.onPlayEnter(mockGL2, stateL2);
+  // 找 Level 2 中两个相邻空白格
+  var blankRect = null;
+  for (var br = 0; br < level1.rows && !blankRect; br++) {
+    for (var bc = 0; bc < level1.cols - 1 && !blankRect; bc++) {
+      if (level1.clues[br][bc] == null && level1.clues[br][bc + 1] == null) blankRect = { r: br, c: bc, w: 2, h: 1 };
+    }
+  }
+  if (!blankRect) blankRect = { r: 0, c: 0, w: 1, h: 2 };
+  assert.strictEqual(mockGL2.placeRect(blankRect), false);
+  assert.strictEqual(stateL2._owlConflictHighlight, null, 'blank no-clue drag does not trigger conflict box');
+  assert.ok(stateL2._companionToast && stateL2._companionToast.indexOf('数字') !== -1 && stateL2._companionToast.indexOf('冲突') === -1,
+    'blank no-clue drag prompts to cover a clue instead of saying conflict: ' + stateL2._companionToast);
+
+  // 面积不符：精确指出目标数字与当前格数（level0: (0,0) 为 4，选 1x2 不够 4 格）
+  state._owlConflictHighlight = undefined;
+  state.placed = [];
+  var mismatchRect = { r: 0, c: 0, w: 2, h: 1 };
+  assert.strictEqual(mockG.placeRect(mismatchRect), false);
+  assert.ok(state._companionToast && state._companionToast.indexOf('4') !== -1 && state._companionToast.indexOf('2') !== -1,
+    'area mismatch gives exact clue vs current cell count: ' + state._companionToast);
 
   // 6. 验证出战伙伴为其他动物（如熊猫）时，非法放置不触发猫头鹰警示
   var statePanda = { screen: 'play', rows: 4, cols: 4, level: level0, placed: [] };
@@ -2010,7 +2051,7 @@ t('dev test commands are isolated, do not alter normal gameplay unless invoked, 
   var resTurtle = companionTraits.testCompanionScenario('turtle');
   assert.ok(resTurtle.includes('turtle'), 'returned success message for turtle');
   assert.strictEqual(normalState.screen, 'play', 'screen transitioned to play');
-  assert.strictEqual(normalState.levelIndex, 22, 'levelIndex correctly set to 22 (Level 23)');
+  assert.strictEqual(normalState.levelIndex, 23, 'levelIndex correctly set to 23 (Level 24)');
   assert.strictEqual(normalState.level.timeLimit, 75, 'timed level correctly loaded');
   assert.strictEqual(normalState.won, false, 'won flag clean');
   assert.strictEqual(normalState.placed.length, 0, 'placed array empty and ready for play');
@@ -2020,9 +2061,9 @@ t('dev test commands are isolated, do not alter normal gameplay unless invoked, 
   assert.strictEqual(saved.animal, 'turtle', 'storage synced to turtle');
   assert.strictEqual(saved.chosen, true);
 
-  // 4. 验证企鹅跳至第 38 关 (index: 37) 冰格关卡
+  // 4. 验证企鹅跳至第 44 关 (index: 43) 冰格关卡
   var resPenguin = companionTraits.testCompanionScenario('penguin');
-  assert.strictEqual(normalState.levelIndex, 37, 'levelIndex correctly set to 37 (Level 38)');
+  assert.strictEqual(normalState.levelIndex, 43, 'levelIndex correctly set to 43 (Level 44)');
   assert.ok(normalState.level.ice && normalState.level.ice.length > 0, 'ice grid level correctly loaded');
 });
 
@@ -2055,16 +2096,16 @@ t('in-game pure UI trait test modal and floating button interaction behaves clea
   mockG.hitHandlers.dev_traits_toggle();
   assert.strictEqual(state.modal, 'dev_traits', 'dev trait modal opened');
 
-  // 2. 点击海龟选项，直接换上海龟并进入第 23 关
+  // 2. 点击海龟选项，直接换上海龟并进入第 24 关
   mockG.hitHandlers.dev_pick_turtle();
   assert.strictEqual(state.modal, null, 'modal closed after picking turtle');
   assert.strictEqual(state.screen, 'play', 'transitioned to play');
-  assert.strictEqual(state.levelIndex, 22, 'jumped to Level 23');
+  assert.strictEqual(state.levelIndex, 23, 'jumped to Level 24');
   assert.strictEqual(state.level.timeLimit, 75, 'turtle timed level loaded');
 
-  // 3. 点击企鹅选项，直接换上企鹅并进入第 38 关
+  // 3. 点击企鹅选项，直接换上企鹅并进入第 44 关
   mockG.hitHandlers.dev_pick_penguin();
-  assert.strictEqual(state.levelIndex, 37, 'jumped to Level 38');
+  assert.strictEqual(state.levelIndex, 43, 'jumped to Level 44');
   assert.ok(state.level.ice && state.level.ice.length > 0, 'ice level loaded');
 
   // 4. 点击关闭按钮正常关闭弹窗
@@ -2116,6 +2157,223 @@ t('daily challenge resume confirmation dismisses cleanly without flashing howto/
 
   // 2. 验证每日挑战计时器正确恢复 (dailyResumeAt 记录当前开始时间戳)
   assert.ok(mockState.dailyResumeAt > 0, 'daily clock resumed');
+});
+
+// Test 40: 🐧 企鹅真机 state 结构（无 state.rows/cols）、跨关重置与断点续玩防重复破冰
+t('penguin melts ice on real state without state.rows/cols and resets across levels', function () {
+  var companionTraits = require('../js/scenes/meta/companion-traits.js');
+  var core = require('../js/core');
+  var iceL1 = core.generateVariantLevel(11, 'ice');
+  var iceL2 = core.generateVariantLevel(43, 'ice');
+
+  function makeMockRender(G) {
+    function R() {
+      this.G = G;
+      this.boardLayout = { x: 40, y: 120, w: 280, h: 280, cell: 48 };
+      this.ctx = {
+        save: function () {}, restore: function () {}, beginPath: function () {},
+        roundRect: function () {}, stroke: function () {}, fill: function () {},
+        strokeRect: function () {}, fillRect: function () {},
+        measureText: function () { return { width: 80 }; }, fillText: function () {}
+      };
+    }
+    R.prototype.drawPlay = function () {};
+    companionTraits.attachToRender(R);
+    return new R();
+  }
+
+  // 真机 state 不携带 rows/cols 属性，仅在 level 上
+  var st = {
+    screen: 'play',
+    mode: 'main',
+    modal: null,
+    level: iceL1,
+    placed: [],
+    melted: {}
+  };
+  var iceBreaks = [];
+  var G = {
+    companion: { animal: 'penguin' },
+    state: st,
+    render: { spawnIceBreak: function (r, c) { iceBreaks.push({ r: r, c: c }); } }
+  };
+  var rdr = makeMockRender(G);
+
+  // 第 1 个冰格关：应自动破冰 1 格
+  rdr.drawPlay(st, {});
+  assert.strictEqual(Object.keys(st.melted).length, 1, 'penguin melts 1 ice cell on real state without rows/cols');
+  assert.strictEqual(iceBreaks.length, 1, 'spawnIceBreak called once on level 1');
+
+  // 切到第 2 个冰格关（模拟过关切下一关）：必须清空状态并再次破冰 1 格
+  st.level = iceL2;
+  st.melted = {};
+  st.placed = [];
+  rdr.drawPlay(st, {});
+  assert.strictEqual(Object.keys(st.melted).length, 1, 'penguin also melts 1 ice cell on subsequent ice level');
+  assert.strictEqual(iceBreaks.length, 2, 'spawnIceBreak called again on level 2');
+
+  // 断点续玩已有已融化冰格或已放块时，不应额外白送融化
+  companionTraits.resetCompanionState(st);
+  var firstIceKey = null;
+  for (var ir = 0; ir < iceL2.rows && !firstIceKey; ir++) {
+    for (var ic = 0; ic < iceL2.cols && !firstIceKey; ic++) {
+      if (core.isIceCell(iceL2, ir, ic)) firstIceKey = ir + ',' + ic;
+    }
+  }
+  assert.ok(firstIceKey, 'found a real ice cell in iceL2');
+  st.melted = {};
+  st.melted[firstIceKey] = 12345;
+  rdr.drawPlay(st, {});
+  assert.strictEqual(Object.keys(st.melted).length, 1, 'penguin skips auto-melt when resuming already melted board');
+});
+
+// Test 41: 🐢 海龟跨关、限时失败 retryTimed 与棋盘重置 on.reset 的 +10s 精确语义
+t('turtle applies +10s across levels and on retryTimed without double-adding on board reset', function () {
+  var companionTraits = require('../js/scenes/meta/companion-traits.js');
+  var installLevel = require('../js/scenes/level.js');
+  var core = require('../js/core');
+  var timedL1 = core.generateVariantLevel(23, 'timed');
+  var timedL2 = core.generateVariantLevel(31, 'timed');
+  var baseMs1 = (timedL1.timeLimit || core.timeLimitFor(timedL1.rows, timedL1.cols)) * 1000;
+  var baseMs2 = (timedL2.timeLimit || core.timeLimitFor(timedL2.rows, timedL2.cols)) * 1000;
+
+  var st = {
+    screen: 'play', mode: 'main', modal: null, level: timedL1,
+    placed: [], history: [], melted: {}, solved: false, nextId: 1,
+    stats: null, timer: { limitMs: baseMs1, leftMs: baseMs1, relaxed: false, fired: false }
+  };
+  var G = {
+    VARIANT_SEEN_KEY: 'v_test',
+    variantSeenRec: { seen: {} },
+    state: st,
+    wallet: { cleared: 35, reached: 35 },
+    companion: { animal: 'turtle' },
+    hitHandlers: {},
+    openModal: function (m) { st.modal = m; },
+    closeModal: function () { st.modal = null; },
+    pendingNewAnimals: function () { return []; },
+    pickAnimalIndex: function () { return 0; },
+    pickAnimalIndexFor: function () { return 0; },
+    resolveRollcall: function () {},
+    resetBoardState: function () { st.placed = []; st.history = []; st.melted = {}; },
+    checkWin: function () {},
+    saveBoardProgress: function () {},
+    render: {
+      stopParade: function () {}, showToast: function () {}, showScenePill: function () {},
+      spawnComboPop: function () {}, flashInvalid: function () {}, spawnIceBreak: function () {},
+      G: null
+    }
+  };
+  G.render.G = G;
+  installLevel(G);
+
+  function R() {
+    this.G = G;
+    this.boardLayout = { x: 40, y: 120, w: 280, h: 280, cell: 48 };
+    this.ctx = {
+      save: function () {}, restore: function () {}, beginPath: function () {},
+      roundRect: function () {}, stroke: function () {}, fill: function () {},
+      strokeRect: function () {}, fillRect: function () {},
+      measureText: function () { return { width: 80 }; }, fillText: function () {}
+    };
+  }
+  R.prototype.drawPlay = function () {};
+  companionTraits.attachToRender(R);
+  var rdr = new R();
+
+  // 1. 首次进入限时关 1 -> +10s
+  rdr.drawPlay(st, G.wallet);
+  assert.strictEqual(st.timer.limitMs, baseMs1 + 10000, 'turtle adds +10s on timed level 1');
+
+  // 2. 棋盘重置 (on.reset)：时钟不重置，因此不能重复 +10s
+  st.placed.push({ r: 0, c: 0, w: 1, h: 1 });
+  G.hitHandlers.reset();
+  rdr.drawPlay(st, G.wallet);
+  assert.strictEqual(st.timer.limitMs, baseMs1 + 10000, 'board reset preserves +10s without stacking +20s');
+
+  // 3. 限时失败点击再试一次 (timeup_retry)：时钟回到 base + 10s
+  st.modal = 'timeup';
+  G.hitHandlers.timeup_retry();
+  rdr.drawPlay(st, G.wallet);
+  assert.strictEqual(st.timer.limitMs, baseMs1 + 10000, 'retryTimed restores exactly base + 10s');
+  assert.strictEqual(st.timer.leftMs, baseMs1 + 10000, 'retryTimed restores leftMs to base + 10s');
+
+  // 4. 切换到另一道限时关 2：再次获得 +10s
+  st.level = timedL2;
+  st.timer = { limitMs: baseMs2, leftMs: baseMs2, relaxed: false, fired: false };
+  rdr.drawPlay(st, G.wallet);
+  assert.strictEqual(st.timer.limitMs, baseMs2 + 10000, 'turtle also adds +10s on timed level 2');
+});
+
+// Test 42: 🦊 狐狸跳过 seed 预置块且不在首帧自清、跨关清空残留、弹窗关闭后再启动计时
+t('fox handles seed levels, modal deferral, and cross-level state cleanup properly', function () {
+  var companionTraits = require('../js/scenes/meta/companion-traits.js');
+  var core = require('../js/core');
+
+  function makeMockRender(G) {
+    function R() {
+      this.G = G;
+      this.boardLayout = { x: 40, y: 120, w: 280, h: 280, cell: 48 };
+      this.ctx = {
+        save: function () {}, restore: function () {}, beginPath: function () {},
+        roundRect: function () {}, stroke: function () {}, fill: function () {},
+        strokeRect: function () {}, fillRect: function () {},
+        measureText: function () { return { width: 80 }; }, fillText: function () {}
+      };
+    }
+    R.prototype.drawPlay = function () {};
+    companionTraits.attachToRender(R);
+    return new R();
+  }
+
+  // 构造带预置锁块的关卡，且预置块已经覆盖左上角线索 (0,0)
+  var levelSeed = {
+    rows: 4, cols: 4, rule: 'seed',
+    clues: [
+      [4, null, null, null],
+      [null, null, null, 2],
+      [null, null, null, null],
+      [null, null, 4, null]
+    ],
+    seeds: [{ r: 0, c: 0, h: 2, w: 2 }]
+  };
+  var seedPlaced = core.initialSeedPlaced(levelSeed, 1);
+  var st = {
+    screen: 'play', mode: 'daily', modal: 'dailyintro',
+    level: levelSeed, placed: seedPlaced.slice()
+  };
+  var G = { companion: { animal: 'fox' }, state: st };
+  var rdr = makeMockRender(G);
+
+  // 1. dailyintro 弹窗未关前，狐狸不提前触发计时与光圈
+  rdr.drawPlay(st, {});
+  assert.strictEqual(st._foxOpeningHint || null, null, 'fox waits while dailyintro modal is open');
+
+  // 2. 关闭弹窗后首帧绘制：跳过被 seed 覆盖的 (0,0)，选中未覆盖的线索，且不因 placed 含 locked 块而被首帧抹除
+  st.modal = null;
+  rdr.drawPlay(st, {});
+  assert.ok(st._foxOpeningHint, 'fox hint initialized after modal dismisses');
+  assert.ok(!(st._foxOpeningHint.r === 0 && st._foxOpeningHint.c === 0), 'fox skips clue already covered by seed block');
+  // 再绘制一帧验证光圈仍保持显示
+  rdr.drawPlay(st, {});
+  assert.ok(st._foxOpeningHint, 'fox hint stays alive on seed level before player places own block');
+
+  // 3. 玩家自己落下一块后，狐狸光圈退场
+  st.placed.push({ r: 1, c: 2, w: 2, h: 1, locked: false });
+  rdr.drawPlay(st, {});
+  assert.strictEqual(st._foxOpeningHint, null, 'fox hint retires after player places a non-locked block');
+
+  // 4. 在上一关提示仍激活时直接切关，应清除残留并重新锁定新关卡线索
+  st.placed = seedPlaced.slice();
+  companionTraits.resetCompanionState(st);
+  rdr.drawPlay(st, {});
+  assert.ok(st._foxOpeningHint, 'fox active again before transition');
+  var prevHint = st._foxOpeningHint;
+  var levelNext = core.SEED_LEVELS[0];
+  st.level = levelNext;
+  st.placed = [];
+  rdr.drawPlay(st, {});
+  assert.ok(st._foxOpeningHint && st._foxOpeningHint !== prevHint, 'fox cleanly resets and picks clue for new level');
 });
 
 console.log('\nAll meta extension tests passed successfully (' + passed + ' tests)!');

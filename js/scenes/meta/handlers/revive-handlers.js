@@ -40,6 +40,28 @@ function registerReviveHandlers(G) {
     }, '视频未播放完毕，暂未复活', G);
   };
 
+  // 1b. 精准挑战红心用完视频复活 +2 次容错
+  G.hitHandlers.limitup_revive = function () {
+    safeShowRewarded('limitup_revive', function () {
+      var state = G.state;
+      if (state && state.level) {
+        state.level.mistakeLimit = (state.level.mistakeLimit || 3) + 2;
+        if (state.stats) state.stats.relaxed = false;
+        if (typeof G.closeModal === 'function') G.closeModal();
+        else state.modal = null;
+        if (typeof G.saveBoardProgress === 'function') G.saveBoardProgress();
+      }
+      try {
+        var audio = require('../../../platform/audio.js');
+        if (audio && audio.playSparkleSound) audio.playSparkleSound();
+      } catch (e) {}
+      toastHelper.showGameToast(G, '已补充 2 颗红心，继续精准挑战！');
+      if (typeof G.render === 'function') {
+        try { G.render(); } catch (e) {}
+      }
+    }, '视频未播放完毕，暂未复活', G);
+  };
+
   // 2. 闯关中途退出挽救拦截
   var origHomeHandler = G.hitHandlers.home;
   if (G.MODAL_PREFIX) {
@@ -103,6 +125,7 @@ function registerReviveHandlers(G) {
   // 3. 模态遮罩防点击穿透阻断器与蒙层点击关闭继续游戏
   var noopBlocker = function () {};
   G.hitHandlers.timeup_scrim_block = noopBlocker;
+  G.hitHandlers.limitup_scrim_block = noopBlocker;
   G.hitHandlers.polyguide_scrim_block = noopBlocker;
   G.hitHandlers.quit_scrim_block = function () {
     if (G.state) {

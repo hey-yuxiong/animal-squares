@@ -134,13 +134,15 @@ function validatePlacement(level, rect, placed, opts) {
   if (rect.r < 0 || rect.c < 0 || rect.r + rect.h > level.rows || rect.c + rect.w > level.cols)
     return { ok: false, reason: '超出边界' };
   if (overlapsAny(rect, placed)) return { ok: false, reason: '重叠' };
-  if (rectHitsBlocked(level, rect)) return { ok: false, reason: '障碍格' };
+  if (rectHitsBlocked(level, rect)) return { ok: false, reason: level.rule === 'shape' ? '空缺区' : '障碍格' };
   if (rectHitsFrozen(level, rect, opts.melted)) return { ok: false, reason: '冰格未解冻' };
+  if (opts.checkLocks && rectHitsLocked(level, rect, placed)) return { ok: false, reason: '需先放邻格解锁' };
   var clues = cluesInRect(level, rect);
   if (clues.length === 0) return { ok: false, reason: '无数字' };
   if (clues.length > 1) return { ok: false, reason: '数字过多' };
   if (clues[0].v !== rectArea(rect)) return { ok: false, reason: '面积不符' };
   if (level.rule === 'big' && (rect.h < 2 || rect.w < 2)) return { ok: false, reason: '至少 2×2' };
+  if (level.rule === 'strip' && rect.h > 1 && rect.w > 1) return { ok: false, reason: '只能拼细长条' };
   var dirHit = rectHitsBadDir(level, rect);
   if (dirHit) return { ok: false, reason: dirHit === 'h' ? '只能横着拉' : '只能竖着拉' };
   return { ok: true };
@@ -178,10 +180,10 @@ function findRectAt(placed, r, c) {
   return -1;
 }
 
-function hintRect(level, placed) {
+function hintRect(level, placed, opts) {
   for (var i = 0; i < level.solution.length; i++) {
     var s = level.solution[i];
-    if (validatePlacement(level, s, placed).ok) return { r: s.r, c: s.c, h: s.h, w: s.w };
+    if (validatePlacement(level, s, placed, opts).ok) return { r: s.r, c: s.c, h: s.h, w: s.w };
   }
   return null;
 }
@@ -269,6 +271,55 @@ function initialSeedPlaced(level, nextIdStart) {
 
 function isLockedPlaced(p) { return !!(p && p.locked); }
 
+function lockSet(level) {
+  if (!level || !level.locks || !level.locks.length) return null;
+  if (level._lockSet && level._lockSet.n === level.locks.length) return level._lockSet;
+  var set = { n: level.locks.length };
+  for (var i = 0; i < level.locks.length; i++) set[level.locks[i].r + ',' + level.locks[i].c] = true;
+  try { Object.defineProperty(level, '_lockSet', { value: set, enumerable: false, configurable: true, writable: true }); } catch (e) {}
+  return set;
+}
+function isLockCell(level, r, c) { var s = lockSet(level); return !!(s && s[r + ',' + c]); }
+function isLockUnlocked(level, r, c, placed) {
+  if (!isLockCell(level, r, c)) return true;
+  if (!placed || !placed.length) return false;
+  for (var i = 0; i < placed.length; i++) {
+    var p = placed[i];
+    // Orthogonally adjacent if any cell in p is distance 1 from (r, c)
+    var inRowBand = r >= p.r && r < p.r + p.h;
+    var inColBand = c >= p.c && c < p.c + p.w;
+    if (inRowBand && (c === p.c - 1 || c === p.c + p.w)) return true;
+    if (inColBand && (r === p.r - 1 || r === p.r + p.h)) return true;
+    if (inRowBand && inColBand) return true;
+  }
+  return false;
+}
+function isLockedCellAt(level, r, c, placed) {
+  return isLockCell(level, r, c) && !isLockUnlocked(level, r, c, placed);
+}
+function rectHitsLocked(level, rect, placed) {
+  if (!level || !level.locks || !level.locks.length) return false;
+  for (var r = rect.r; r < rect.r + rect.h; r++)
+    for (var c = rect.c; c < rect.c + rect.w; c++) if (isLockedCellAt(level, r, c, placed)) return true;
+  return false;
+}
+
+function mysterySet(level) {
+  if (!level || !level.mystery || !level.mystery.length) return null;
+  if (level._mysterySet && level._mysterySet.n === level.mystery.length) return level._mysterySet;
+  var set = { n: level.mystery.length };
+  for (var i = 0; i < level.mystery.length; i++) set[level.mystery[i].r + ',' + level.mystery[i].c] = true;
+  try { Object.defineProperty(level, '_mysterySet', { value: set, enumerable: false, configurable: true, writable: true }); } catch (e) {}
+  return set;
+}
+function isMysteryCell(level, r, c) { var s = mysterySet(level); return !!(s && s[r + ',' + c]); }
+function rectHasMystery(level, rect) {
+  var s = mysterySet(level); if (!s) return false;
+  for (var r = rect.r; r < rect.r + rect.h; r++)
+    for (var c = rect.c; c < rect.c + rect.w; c++) if (s[r + ',' + c]) return true;
+  return false;
+}
+
 module.exports = {
   PASTELS: PASTELS,
   SEED_LEVELS: SEED_LEVELS,
@@ -289,5 +340,10 @@ module.exports = {
   isIceCell: isIceCell,
   isFrozenCell: isFrozenCell,
   initialSeedPlaced: initialSeedPlaced,
-  isLockedPlaced: isLockedPlaced
+  isLockedPlaced: isLockedPlaced,
+  isLockCell: isLockCell,
+  isLockUnlocked: isLockUnlocked,
+  isLockedCellAt: isLockedCellAt,
+  isMysteryCell: isMysteryCell,
+  rectHasMystery: rectHasMystery
 };

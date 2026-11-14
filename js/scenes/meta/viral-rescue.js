@@ -10,7 +10,7 @@ var rescueCard = require('./rescue-card.js');
 // 内部统一手绘风格紫色胶囊消息提示 (优先使用引擎内部游戏级手绘紫色胶囊)
 function showGameToast(G, title, duration) {
   if (!title) return;
-  var d = duration || 2800;
+  var d = Math.max(5000, duration || 5000);
   var r = (G && G.renderer) || (G && G.render);
   if (r && typeof r.showToast === 'function') {
     try { r.showToast(title, true, d); return; } catch (e) {}

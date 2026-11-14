@@ -7,7 +7,7 @@
 function showGameToast(G, title, isSoft, duration) {
   if (!title) return false;
   var soft = (isSoft !== false); // 默认均为软气泡风格
-  var d = duration || 2000;
+  var d = Math.max(5000, duration || 5000);
 
   var r = null;
   if (G && G.render && typeof G.render.showToast === 'function') {

@@ -80,17 +80,23 @@ var passed = 0;
 var log = function () { passed++; console.log.apply(console, ['  ✓'].concat([].slice.call(arguments))); };
 
 // ================= A) logic units =================
-// A1 cadence: first at level 13, every 5, rotating big → block → timed → dir → seed → ice
-var seenRules = {};
+// A1 cadence: from L3 onward at least 1 special board in every 3 consecutive levels, never landing on breathers
+var seenRules = {}, lastSpecial = 2;
 for (var i = 0; i < 400; i++) {
   var v = logic.variantForIndex(i);
   var L = i + 1;
-  if (L < 13) assert.strictEqual(v, null, 'no variant before level 13');
-  if (v) { assert.strictEqual((L - 13) % 5, 0); seenRules[v] = (seenRules[v] || 0) + 1; }
-  else if (L >= 13) assert.notStrictEqual((L - 13) % 5, 0);
+  if (L < 3) { assert.strictEqual(v, null); continue; }
+  if (L >= 6 && L % 5 === 0) assert.strictEqual(v, null, 'breather L' + L + ' has no variant');
+  if (v) {
+    assert.ok(L - lastSpecial <= 3, 'gap <= 3 at L' + L);
+    lastSpecial = L;
+    seenRules[v] = (seenRules[v] || 0) + 1;
+  }
 }
-assert.deepStrictEqual([logic.variantForIndex(12), logic.variantForIndex(17), logic.variantForIndex(22), logic.variantForIndex(27), logic.variantForIndex(32), logic.variantForIndex(37)], ['big', 'block', 'timed', 'dir', 'seed', 'ice']);
-log('cadence: levels 13/18/23/28/33/38… = 2×2+ / 障碍 / 限时 / 方向 / 种子 / 冰格, none before 13 (counts ' + JSON.stringify(seenRules) + ')');
+assert.strictEqual(logic.VARIANT_FIRST_LEVEL, 3);
+assert.strictEqual(logic.VARIANT_EVERY, 3);
+assert.deepStrictEqual([logic.variantForIndex(2), logic.variantForIndex(5), logic.variantForIndex(8), logic.variantForIndex(10), logic.variantForIndex(12)], ['ice', 'shape', 'block', 'strip', 'big']);
+log('cadence: L3..29 introduces all 11 rules cleanly, max gap <= 3 (counts ' + JSON.stringify(seenRules) + ')');
 
 // A2 every variant level 13..300 is valid + unique under its own rule, and stable across calls
 function checkVariant(idx) {
@@ -138,12 +144,17 @@ function checkVariant(idx) {
     assert.ok(lv.ice && lv.ice.length >= 2, 'ice cells');
     lv.ice.forEach(function (b) { assert.ok(!lv.clues[b.r][b.c], 'no clue on ice'); });
   }
+  if (rule === 'shape') assert.ok(lv.blocked && lv.blocked.length >= 2, 'shape cutouts');
+  if (rule === 'strip') lv.solution.forEach(function (s) { assert.ok(s.h === 1 || s.w === 1, 'strip #' + (idx + 1)); });
+  if (rule === 'lock') assert.ok(lv.locks && lv.locks.length >= 2, 'lock cells');
+  if (rule === 'mystery') assert.ok(lv.mystery && lv.mystery.length >= 1, 'mystery clues');
+  if (rule === 'limit') assert.strictEqual(lv.mistakeLimit, 3, 'limit 3 hearts');
   var again = logic.makePuzzleForIndex(idx);
   assert.strictEqual(JSON.stringify(again.clues), JSON.stringify(lv.clues), 'deterministic #' + (idx + 1));
   return rule;
 }
 var nVar = 0, fallbacks = 0;
-for (var j = 12; j < 300; j += 5) { var res = checkVariant(j); if (res === 'fallback') fallbacks++; else nVar++; }
+for (var j = 2; j < 300; j++) { if (!logic.variantForIndex(j)) continue; var res = checkVariant(j); if (res === 'fallback') fallbacks++; else nVar++; }
 assert.ok(fallbacks <= 2, 'at most a couple of plain fallbacks (' + fallbacks + ')');
 log('variants 13…298: ' + nVar + ' boards solvable + unique under their rule, deterministic, stones never cover clues (' + fallbacks + ' fallback)');
 

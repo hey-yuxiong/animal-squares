@@ -4,12 +4,13 @@ var logic = require('../js/core/index.js');
 var passed = 0;
 function log() { passed++; console.log.apply(console, ['  ✓'].concat([].slice.call(arguments))); }
 
-assert.deepStrictEqual(logic.VARIANT_ORDER, ['big', 'block', 'timed', 'dir', 'seed', 'ice']);
-log('VARIANT_ORDER has dir/seed/ice');
+assert.deepStrictEqual(logic.VARIANT_ORDER, ['big', 'block', 'timed', 'dir', 'seed', 'ice', 'shape', 'strip', 'lock', 'mystery', 'limit']);
+log('VARIANT_ORDER has all 11 special rules');
 
 var fallbacks = 0, n = 0;
-for (var idx = 12; idx < 200; idx += 5) {
+for (var idx = 0; idx < 200; idx++) {
   var rule = logic.variantForIndex(idx);
+  if (!rule) continue;
   var lv = logic.makePuzzleForIndex(idx);
   assert.ok(logic.isSolved(lv, lv.solution), 'solves #' + (idx + 1));
   if (lv.rule !== rule) { fallbacks++; continue; }
@@ -45,6 +46,14 @@ for (var idx = 12; idx < 200; idx += 5) {
     melted[lv.ice[0].r + ',' + lv.ice[0].c] = 1;
     assert.ok(!logic.isFrozenCell(lv, lv.ice[0].r, lv.ice[0].c, melted));
   }
+  if (rule === 'shape') assert.ok(lv.blocked && lv.blocked.length >= 2);
+  if (rule === 'strip') lv.solution.forEach(function (s) { assert.ok(s.h === 1 || s.w === 1); });
+  if (rule === 'lock') {
+    assert.ok(lv.locks && lv.locks.length >= 1);
+    assert.ok(logic.isLockedCellAt(lv, lv.locks[0].r, lv.locks[0].c, []));
+  }
+  if (rule === 'mystery') assert.ok(lv.mystery && lv.mystery.length >= 1);
+  if (rule === 'limit') assert.strictEqual(lv.mistakeLimit, 3);
 }
 assert.ok(fallbacks <= 3, 'few fallbacks ' + fallbacks);
 log('variants to L200: ' + n + ' ok, ' + fallbacks + ' fallback');

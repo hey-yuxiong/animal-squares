@@ -76,6 +76,96 @@ Render.prototype.drawComboPops = function () {
   this.comboPops = keep;
 };
 
+/** Spawn flying crystal shards, frost ring and sparkle stars when an ice cell breaks. */
+Render.prototype.spawnIceBreak = function (r, c) {
+  if (!this.iceBreaks) this.iceBreaks = [];
+  var shards = [], sparks = [];
+  var palette = ['#FFFFFF', '#E8F7FF', '#B8E5FF', '#82CCF9'];
+  for (var i = 0; i < 10; i++) {
+    var ang = (i / 10) * Math.PI * 2 + (Math.random() - 0.5) * 0.45;
+    shards.push({
+      ang: ang,
+      dist: 0.52 + Math.random() * 0.62,
+      sz: 0.09 + Math.random() * 0.075,
+      rot0: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 9,
+      grav: 0.25 + Math.random() * 0.22,
+      col: palette[i % palette.length]
+    });
+  }
+  for (var s = 0; s < 4; s++) {
+    var sa = (s / 4) * Math.PI * 2 + 0.35 + (Math.random() - 0.5) * 0.4;
+    sparks.push({ ang: sa, dist: 0.48 + Math.random() * 0.36, sz: 0.11 + Math.random() * 0.06 });
+  }
+  this.iceBreaks.push({ r: r, c: c, born: Date.now(), life: 480, shards: shards, sparks: sparks });
+  if (this.iceBreaks.length > 8) this.iceBreaks.shift();
+};
+
+Render.prototype.drawIceBreaks = function () {
+  var list = this.iceBreaks;
+  var bl = this.boardLayout;
+  if (!list || !list.length || !bl || !bl.cell) return;
+  var ctx = this.ctx, cs = bl.cell, now = Date.now(), keep = [];
+  for (var i = 0; i < list.length; i++) {
+    var b = list[i], age = now - b.born;
+    if (age < 0 || age > b.life) continue;
+    keep.push(b);
+    var u = age / b.life;
+    var cx = bl.x + (b.c + 0.5) * cs;
+    var cy = bl.y + (b.r + 0.5) * cs;
+
+    // 1. Frost mist puff + shockwave ring (first 70% of animation)
+    if (u < 0.72) {
+      var ru = u / 0.72;
+      var easeR = 1 - Math.pow(1 - ru, 3);
+      var rad = cs * (0.28 + 0.55 * easeR);
+      ctx.save();
+      ctx.globalAlpha = (1 - ru) * 0.55;
+      ctx.fillStyle = '#E6F7FF';
+      ctx.beginPath(); ctx.arc(cx, cy, rad * 0.78, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#7EC8F5';
+      ctx.lineWidth = Math.max(1.2, cs * 0.06 * (1 - ru));
+      ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 2. Flying triangular ice shards with gentle gravity & spin
+    var easeOut = 1 - Math.pow(1 - u, 2.4);
+    var shardAlpha = u < 0.55 ? 1 : Math.max(0, 1 - (u - 0.55) / 0.45);
+    for (var j = 0; j < b.shards.length; j++) {
+      var sh = b.shards[j];
+      var d = sh.dist * cs * easeOut;
+      var sx = cx + Math.cos(sh.ang) * d;
+      var sy = cy + Math.sin(sh.ang) * d + sh.grav * cs * u * u;
+      var sr = Math.max(2, sh.sz * cs * (1 - u * 0.35));
+      ctx.save();
+      ctx.globalAlpha = shardAlpha * 0.92;
+      ctx.translate(sx, sy);
+      ctx.rotate(sh.rot0 + sh.vr * u);
+      ctx.fillStyle = sh.col;
+      ctx.strokeStyle = 'rgba(110, 182, 232, 0.72)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(0, -sr);
+      ctx.lineTo(sr * 0.85, sr * 0.7);
+      ctx.lineTo(-sr * 0.75, sr * 0.55);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. Sparkle 4-point ice stars
+    for (var k = 0; k < b.sparks.length; k++) {
+      var sp = b.sparks[k];
+      var sd = sp.dist * cs * easeOut;
+      this._drawSparkle(cx + Math.cos(sp.ang) * sd, cy + Math.sin(sp.ang) * sd,
+        Math.max(2, sp.sz * cs * (1 - u * 0.5)), 1 - u, '#FFFFFF');
+    }
+  }
+  this.iceBreaks = keep;
+};
+
 Render.prototype.spawnConfetti = function (n, soft) {
   n = n || 90;
   var W = this.W;

@@ -123,8 +123,8 @@ function drawDevTraitModal(ctx, W, H, state, addHit) {
   // 5 个功能选项按钮
   var options = [
     { id: 'dev_pick_fox', icon: '🦊', title: '小狐狸 · 第 1 关', subtitle: '开局边框独占数字金橙微光', bg: '#FFF7ED', border: '#FDBA74', color: '#C2410C' },
-    { id: 'dev_pick_turtle', icon: '🐢', title: '小海龟 · 第 23 关', subtitle: '限时挑战关自动常驻延长 +10s', bg: '#F0FDF4', border: '#86EFAC', color: '#15803D' },
-    { id: 'dev_pick_penguin', icon: '🐧', title: '小企鹅 · 第 38 关', subtitle: '冰霜障碍关开局轻啄碎 1 块冰', bg: '#F0F9FF', border: '#7DD3FC', color: '#0369A1' },
+    { id: 'dev_pick_turtle', icon: '🐢', title: '小海龟 · 第 24 关', subtitle: '限时挑战关自动常驻延长 +10s', bg: '#F0FDF4', border: '#86EFAC', color: '#15803D' },
+    { id: 'dev_pick_penguin', icon: '🐧', title: '小企鹅 · 第 44 关', subtitle: '冰霜障碍关开局轻啄碎 1 块冰', bg: '#F0F9FF', border: '#7DD3FC', color: '#0369A1' },
     { id: 'dev_pick_owl', icon: '🦉', title: '猫头鹰 · 第 1 关', subtitle: '随手划错方块松手亮淡紫光框', bg: '#FAF5FF', border: '#D8B4FE', color: '#7E22CE' },
     { id: 'dev_pick_unlock', icon: '🔓', title: '一键全解锁 (50关+全图鉴)', subtitle: '解锁全部主线关卡与全量伙伴', bg: '#FEFCE8', border: '#FDE047', color: '#A16207' }
   ];

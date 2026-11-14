@@ -273,7 +273,13 @@ Render.prototype.drawLevelSelect = function (data) {
     }
     if (rule) {
       var dr = Math.max(4, cellW * 0.07);
-      ctx.fillStyle = isCur ? '#FFFFFF' : (rule === 'timed' ? COLORS.danger : (rule === 'block' ? '#B9A291' : (rule === 'ice' ? '#7EC8E8' : (rule === 'seed' ? COLORS.purple : COLORS.teal))));
+      var dotCol = isCur ? '#FFFFFF'
+        : (rule === 'timed' || rule === 'limit' ? COLORS.danger
+          : (rule === 'block' || rule === 'shape' ? '#B9A291'
+            : (rule === 'ice' ? '#7EC8E8'
+              : (rule === 'seed' || rule === 'mystery' ? COLORS.purple
+                : (rule === 'lock' ? COLORS.sunny : COLORS.teal)))));
+      ctx.fillStyle = dotCol;
       ctx.beginPath(); ctx.arc(x0 + cellW - dr - 6, y0 + dr + 6, dr, 0, Math.PI * 2); ctx.fill();
     }
   }
