@@ -362,10 +362,10 @@ function drawCompanionBadge(ctx, G, state, boardRect) {
     ctx.restore();
   }
 
-  // 4. 顶部轻量伙伴触发气泡 (Toast 停留 5 秒，避开新手引导气泡与关卡标题标签)
-  if (state._companionToast && now - (state._companionToastTs || 0) < 5000 && !isGuideBlockingToast(state)) {
+  // 4. 顶部轻量伙伴触发气泡 (Toast 停留 3.5 秒，避开新手引导气泡与关卡标题标签)
+  if (state._companionToast && now - (state._companionToastTs || 0) < 3500 && !isGuideBlockingToast(state)) {
     var elapT = now - state._companionToastTs;
-    var tAlpha = elapT < 4000 ? 1 : Math.max(0, 1 - (elapT - 4000) / 1000);
+    var tAlpha = elapT < 2600 ? 1 : Math.max(0, 1 - (elapT - 2600) / 900);
     var toastText = state._companionToast;
     ctx.save();
     ctx.font = '700 12px sans-serif';

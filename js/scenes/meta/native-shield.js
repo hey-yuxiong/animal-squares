@@ -31,6 +31,9 @@ function patchNativeComponentSingleton() {
     var tapListeners = [];
 
     var safeCreateUserInfo = function (opts) {
+      if (wx.__lastUserInfoButton && wx.__lastUserInfoButton.__shieldDestroyed) {
+        wx.__lastUserInfoButton = null;
+      }
       if (wx.__lastUserInfoButton) {
         if (opts && opts.style && wx.__lastUserInfoButton.style) {
           try {
@@ -46,9 +49,12 @@ function patchNativeComponentSingleton() {
               wx.__lastUserInfoButton.show();
             }
             tapListeners = [];
+            safeCreateUserInfo.lastError = null;
             return wx.__lastUserInfoButton;
           } catch (e) {}
         }
+        tapListeners = [];
+        safeCreateUserInfo.lastError = null;
         return wx.__lastUserInfoButton;
       }
 
@@ -58,44 +64,57 @@ function patchNativeComponentSingleton() {
       try {
         var rawBtn = origCreateUserInfo.call(wx, opts);
         tapListeners = [];
+        safeCreateUserInfo.lastError = null;
 
-        if (rawBtn) {
-          if (typeof rawBtn.onTap === 'function') {
-            rawBtn.onTap(function (res) {
-              for (var i = 0; i < tapListeners.length; i++) {
-                try { tapListeners[i](res); } catch (e) {}
-              }
-            });
-          }
-
-          rawBtn.onTap = function (cb) {
-            if (typeof cb === 'function') {
-              tapListeners.push(cb);
-            }
-          };
-
-          if (typeof rawBtn.destroy === 'function') {
-            var origDestroy = rawBtn.destroy;
-            rawBtn.destroy = function () {
-              tapListeners = [];
-              if (wx.__lastUserInfoButton === rawBtn) {
-                wx.__lastUserInfoButton = null;
-              }
-              try { origDestroy.call(rawBtn); } catch (e) {}
-            };
-          }
+        if (!rawBtn) {
+          isCreatingUserBtn = false;
+          return null;
         }
 
-        wx.__lastUserInfoButton = rawBtn;
+        if (typeof rawBtn.onTap === 'function') {
+          rawBtn.onTap(function (res) {
+            for (var i = 0; i < tapListeners.length; i++) {
+              try { tapListeners[i](res); } catch (e) {}
+            }
+          });
+        }
+
+        // Wrapper avoids mutating read-only properties on native iOS/Android JSI bridge buttons
+        var wrapper = {
+          style: rawBtn.style,
+          show: function () {
+            if (typeof rawBtn.show === 'function') return rawBtn.show();
+          },
+          hide: function () {
+            if (typeof rawBtn.hide === 'function') return rawBtn.hide();
+          },
+          onTap: function (cb) {
+            if (typeof cb === 'function') tapListeners.push(cb);
+          },
+          destroy: function () {
+            tapListeners = [];
+            wrapper.__shieldDestroyed = true;
+            if (wx.__lastUserInfoButton === wrapper) {
+              wx.__lastUserInfoButton = null;
+            }
+            if (typeof rawBtn.destroy === 'function') {
+              try { rawBtn.destroy(); } catch (e) {}
+            }
+          }
+        };
+
+        wx.__lastUserInfoButton = wrapper;
         isCreatingUserBtn = false;
-        return rawBtn;
+        return wrapper;
       } catch (err) {
         isCreatingUserBtn = false;
+        safeCreateUserInfo.lastError = err;
         if (wx.__lastUserInfoButton) return wx.__lastUserInfoButton;
         return null;
       }
     };
 
+    safeCreateUserInfo.lastError = null;
     safeCreateUserInfo.__singletonPatched = true;
     wx.createUserInfoButton = safeCreateUserInfo;
   }

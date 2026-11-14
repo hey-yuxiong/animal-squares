@@ -38,16 +38,18 @@ module.exports = function install(G) {
     dbg.log.apply(null, ['[Animal Squares]'].concat([].slice.call(arguments)));
   }
 
+  var FALLBACK_AVATAR_TOAST = '暂时无法获取头像，先用漂亮脸蛋';
+
   /** Player-facing, friendly copy only — never echoes errMsg / exception text. */
   function explainErr(msg, errno) {
     msg = String(msg || '');
     if (msg.indexOf('auth deny') >= 0 || msg.indexOf('auth denied') >= 0 || msg.indexOf('cancel') >= 0 || errno === 103) {
-      return '已取消授权，先用可爱脸蛋';
+      return '已取消授权，先用漂亮脸蛋';
     }
     if (errno === 104 || msg.indexOf('privacy permission is not authorized') >= 0) {
       return '同意隐私保护指引后才能用头像哦';
     }
-    return '头像暂时拿不到，先用可爱脸蛋';
+    return FALLBACK_AVATAR_TOAST;
   }
 
   function isAnonymous(userInfo) {
@@ -55,30 +57,46 @@ module.exports = function install(G) {
   }
 
   function applyUserInfo(userInfo, fromTap) {
-    if (!userInfo) return;
-    if (isAnonymous(userInfo)) {
-      // Newer WeChat may hand back the anonymous profile (微信用户 + gray avatar).
-      render.showToast('微信只返回了匿名头像，先用可爱脸蛋', true, 2600);
+    if (!userInfo) {
+      if (fromTap) render.showToast(FALLBACK_AVATAR_TOAST, true, 2600);
       return;
     }
-    if (userInfo.avatarUrl) mascot.avatarUrl = userInfo.avatarUrl;
+    if (isAnonymous(userInfo)) {
+      // Newer WeChat may hand back the anonymous profile (微信用户 + gray avatar).
+      render.showToast('微信只返回了匿名头像，先用漂亮脸蛋', true, 2600);
+      return;
+    }
+    if (!userInfo.avatarUrl) {
+      // MP admin disabled userInfo or returned partial/empty payload without an avatar
+      if (fromTap) render.showToast(FALLBACK_AVATAR_TOAST, true, 2600);
+      return;
+    }
+    mascot.avatarUrl = userInfo.avatarUrl;
     if (userInfo.nickName) mascot.nickName = userInfo.nickName;
     saveMascot(mascot);
     render.setMascot(mascotView());
-    if (fromTap && userInfo.avatarUrl) render.showToast('头像已就位', true);
+    if (fromTap) render.showToast('头像已就位', true);
     destroyUserInfoBtn();
   }
 
-  function tryGetUserInfoSilent() {
-    if (typeof wx === 'undefined' || !wx.getUserInfo) return;
+  function tryGetUserInfoSilent(fromTap) {
+    if (typeof wx === 'undefined' || !wx.getUserInfo) {
+      if (fromTap) render.showToast(FALLBACK_AVATAR_TOAST, true, 2600);
+      return;
+    }
     try {
       wx.getUserInfo({
         withCredentials: false,
         lang: 'zh_CN',
-        success: function (r) { applyUserInfo(r.userInfo, false); },
-        fail: function (e) { log('getUserInfo fail', e && e.errMsg); }
+        success: function (r) { applyUserInfo(r && r.userInfo, !!fromTap); },
+        fail: function (e) {
+          log('getUserInfo fail', e && e.errMsg, e && e.errno);
+          if (fromTap) render.showToast(explainErr(e && e.errMsg, e && e.errno), true, 2600);
+        }
       });
-    } catch (e) {}
+    } catch (e) {
+      if (fromTap) render.showToast(FALLBACK_AVATAR_TOAST, true, 2600);
+    }
   }
 
   /** Register the custom privacy popup (mini-game, base lib ≥ 2.32.3). */
@@ -146,23 +164,22 @@ module.exports = function install(G) {
     } catch (e) {}
   }
 
-  /** Canvas tap on the mascot. The native button (on top) does the real work. */
+  /** Canvas tap on the mascot or auth pill. Native button (when live) receives it too. */
   function requestAvatarAuthorize() {
     if (mascot.avatarUrl) return;
+    if (G.userInfoButton && G.userInfoButton.__shieldDestroyed) destroyUserInfoBtn();
     if (typeof wx === 'undefined') {
       render.showToast('请在微信中点击头像授权', true);
       return;
     }
     if (!wx.createUserInfoButton) {
-      render.showToast('当前微信版本不支持头像授权', false, 2600);
+      render.showToast('当前微信版本不支持头像授权', true, 2600);
       return;
     }
-    if (authDiag.createError) {
-      render.showToast('头像授权暂不可用，先用可爱脸蛋', false, 2600);
-      return;
-    }
-    // Native button exists → it receives this same tap; do NOT recreate it here.
     if (!G.userInfoButton) syncMascotAuthButton(true);
+    if (!G.userInfoButton || authDiag.createError) {
+      render.showToast(FALLBACK_AVATAR_TOAST, true, 2600);
+    }
   }
 
   function rectsClose(a, b) {
@@ -171,8 +188,11 @@ module.exports = function install(G) {
       && Math.abs(a.w - b.w) < 1 && Math.abs(a.h - b.h) < 1;
   }
 
-  /** Transparent UserInfoButton exactly over the welcome mascot (CSS px). */
+  /** Transparent UserInfoButton covering welcome mascot +「点击头像授权」pill (CSS px). */
   function syncMascotAuthButton(forceRecreate) {
+    if (G.userInfoButton && G.userInfoButton.__shieldDestroyed) {
+      destroyUserInfoBtn();
+    }
     if (mascot.avatarUrl || state.screen !== 'welcome') {
       destroyUserInfoBtn();
       return;
@@ -194,6 +214,7 @@ module.exports = function install(G) {
       }
     }
     if (G.userInfoButton && !forceRecreate && rectsClose(rect, G.lastAuthBtnRect)) return;
+    if (!G.userInfoButton && !forceRecreate && authDiag.createError) return;
     if (shouldHide) return; // create once things settle
     // Layout moved (e.g. resize/font load) → move the existing button instead of recreating.
     if (G.userInfoButton && !forceRecreate && G.userInfoButton.style) {
@@ -227,11 +248,18 @@ module.exports = function install(G) {
           color: '#ffffff', // docs: 6-digit hex only
           textAlign: 'center',
           fontSize: 12,
-          borderRadius: Math.round(width / 2),
+          borderRadius: Math.min(20, Math.round(Math.min(width, height) / 2)),
           borderWidth: 0
         }
       });
-      authDiag.created = !!G.userInfoButton;
+      if (!G.userInfoButton) {
+        var shieldErr = wx.createUserInfoButton && wx.createUserInfoButton.lastError;
+        authDiag.created = false;
+        authDiag.createError = shieldErr ? String(shieldErr.message || shieldErr) : 'createUserInfoButton unavailable';
+        dbg.warn('[Animal Squares][auth] createUserInfoButton returned null:', authDiag.createError);
+        return;
+      }
+      authDiag.created = true;
       authDiag.createError = null;
       authBtnHidden = false;
       G.lastAuthBtnRect = { x: rect.x, y: rect.y, w: rect.w, h: rect.h };
@@ -239,21 +267,25 @@ module.exports = function install(G) {
       try { G.userInfoButton.show(); } catch (eShow) {}
       G.userInfoButton.onTap(function (res) {
         var msg = res && res.errMsg ? String(res.errMsg) : '';
-        log('onTap', msg, res && res.errno);
-        if (res && res.userInfo && msg.indexOf('fail') < 0) {
+        var errno = res && res.errno;
+        log('onTap', msg, errno);
+        if (res && res.userInfo && msg.indexOf('fail') < 0 && !(typeof errno === 'number' && errno !== 0)) {
           applyUserInfo(res.userInfo, true);
           return;
         }
-        if (msg.indexOf('fail') >= 0) {
-          dbg.warn('[Animal Squares][auth] UserInfoButton fail:', msg, res && res.errno);
-          render.showToast(explainErr(msg, res && res.errno), false, 2600);
+        if (msg.indexOf('fail') >= 0 || (typeof errno === 'number' && errno !== 0)) {
+          dbg.warn('[Animal Squares][auth] UserInfoButton fail:', msg, errno);
+          render.showToast(explainErr(msg, errno), true, 2600);
         } else if (msg.indexOf(':ok') >= 0) {
-          tryGetUserInfoSilent();
+          tryGetUserInfoSilent(true);
+        } else {
+          render.showToast(FALLBACK_AVATAR_TOAST, true, 2600);
         }
         // Button stays in place for another try — no destroy/recreate.
       });
     } catch (e2) {
       G.userInfoButton = null;
+      authDiag.created = false;
       authDiag.createError = (e2 && e2.message) ? e2.message : String(e2);
       dbg.warn('[Animal Squares][auth] createUserInfoButton threw', e2 && e2.message);
     }

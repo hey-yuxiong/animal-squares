@@ -113,27 +113,37 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   var faceCy = mascotCy + logo * 0.12;
   var facePad = Math.max(4, Math.round(logo * 0.04));
   var faceBox = faceR + facePad;
-  this.welcomeAvatarRect = {
-    x: mascotCx - faceBox,
-    y: faceCy - faceBox,
-    w: faceBox * 2,
-    h: faceBox * 2
-  };
-  this.addHit('welcome_avatar', this.welcomeAvatarRect.x, this.welcomeAvatarRect.y,
-    this.welcomeAvatarRect.w, this.welcomeAvatarRect.h);
+  // Expand interactive hit & UserInfoButton rect to cover both the mascot face and the「点击头像授权」pill
+  var faceLeft = mascotCx - faceBox;
+  var faceTop = faceCy - faceBox;
+  var faceRight = mascotCx + faceBox;
+  var faceBottom = faceCy + faceBox;
   y += logo + 6;
 
   if (!hasAvatarUrl) {
     var lbl = '点击头像授权';
     ctx.font = fontSpec(TYPE.caption, '700');
     var lw = ctx.measureText(lbl).width + 26;
-    this.fillRound(W / 2 - lw / 2, y, lw, 22, 11, COLORS.orangeSoft);
+    var pillX = W / 2 - lw / 2;
+    var pillH = 22;
+    this.fillRound(pillX, y, lw, pillH, 11, COLORS.orangeSoft);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = COLORS.orangeDeep;
     fillTextSpaced(ctx, lbl, W / 2, y + 11, 1.2);
+    faceLeft = Math.min(faceLeft, pillX);
+    faceRight = Math.max(faceRight, pillX + lw);
+    faceBottom = Math.max(faceBottom, y + pillH);
     y += authLbl;
   }
+  this.welcomeAvatarRect = {
+    x: faceLeft,
+    y: faceTop,
+    w: faceRight - faceLeft,
+    h: faceBottom - faceTop
+  };
+  this.addHit('welcome_avatar', this.welcomeAvatarRect.x, this.welcomeAvatarRect.y,
+    this.welcomeAvatarRect.w, this.welcomeAvatarRect.h);
   y += gap * 0.6;
 
   ctx.textAlign = 'center';
