@@ -107,33 +107,42 @@ Render.prototype.computeBoardLayout = function (level) {
     ? logic.polyTrayMetrics((level.pieces && level.pieces.length) || 0, W)
     : null;
   var trayH = trayMetrics ? trayMetrics.height : 0;
-  // Capsule fixed 40px under avatar/header row (pass + daily share; not board-hugging)
-  var gapHead = 40;
-  // drawBoard paints the warm card at (bl.y - boardFramePad); keep a small fixed clearance
+  // Capsule fixed 32px under avatar/header row (still fits 26px scenePill / 28px rollcallLine)
+  var gapHead = 32;
+  // drawBoard paints the warm card at (bl.y - boardFramePad), 3D lip down to (bl.y + bl.h + boardBottomPad);
+  // reserve symmetric breathing room above the top frame and below the 3D bottom lip
   var boardFramePad = 10;
+  var boardBottomPad = 16;
   var gapTagBoard = 12;
+  var gapBoardBot = 12;
   // Preferred「每日挑战 / 第 N 关」capsule; shrink only when board needs vertical room
   var prefTagH = 34;
   var minTagH = 22;
   var stageBottom = H - toolbarH - safeBottom - trayH;
+  var gridBottomMax = stageBottom - boardBottomPad - gapBoardBot;
   var pad = 20;
   var availW = Math.min(W - pad * 2, 420);
   var levelTagY = headerBottom + gapHead;
-  // Reserve tag band + clearance + frame overhang above the cell grid origin
+  // Reserve tag band + top clearance/frame overhang above grid, and bottom 3D lip + clearance below grid
   var aboveGrid = gapHead + gapTagBoard + boardFramePad;
-  var rawForBoard = Math.max(80, stageBottom - headerBottom - aboveGrid - minTagH);
-  var csGuess = Math.max(26, Math.min(64, Math.floor(Math.min(availW / level.cols, rawForBoard / level.rows))));
+  var rawForBoard = Math.max(80, gridBottomMax - headerBottom - aboveGrid - minTagH);
+  var csGuess = Math.max(22, Math.min(64, Math.floor(Math.min(availW / level.cols, rawForBoard / level.rows))));
   var boardWant = level.rows * csGuess;
-  var leftover = (stageBottom - headerBottom - aboveGrid) - boardWant;
+  var leftover = (gridBottomMax - headerBottom - aboveGrid) - boardWant;
   var levelTagH = leftover >= prefTagH ? prefTagH : Math.max(minTagH, leftover * 0.9);
   var stageTop = levelTagY + levelTagH + gapTagBoard + boardFramePad;
-  var stageH = Math.max(80, stageBottom - stageTop);
-  var availH = stageH - 4;
-  var cs = Math.max(26, Math.min(64, Math.floor(Math.min(availW / level.cols, availH / level.rows))));
+  var stageH = Math.max(80, gridBottomMax - stageTop);
+  var availH = stageH;
+  var cs = Math.max(22, Math.min(64, Math.floor(Math.min(availW / level.cols, availH / level.rows))));
   var bw = level.cols * cs;
   var bh = level.rows * cs;
   var bx = (W - bw) / 2;
-  var by = stageTop + Math.max(0, (stageH - bh) / 2);
+  // 常规无托盘模式在整屏居中基础上微下移 16px，使上方关卡胶囊与下方上移工具栏之间留白更均衡（并安全钳制）
+  // 异形模式保持在拼块托盘上方舞台区居中
+  var classicCenterY = Math.round((H - bh) / 2) + 16;
+  var by = trayH > 0
+    ? stageTop + Math.max(0, (stageH - bh) / 2)
+    : Math.max(stageTop, Math.min(classicCenterY, Math.max(stageTop, gridBottomMax - bh)));
   // Safety: never let the board card climb into the fixed capsule
   var boardCardTop = by - boardFramePad;
   var tagBottomClear = levelTagY + levelTagH + gapTagBoard;
@@ -141,13 +150,20 @@ Render.prototype.computeBoardLayout = function (level) {
     by += (tagBottomClear - boardCardTop);
   }
   var tagScale = Math.max(0.72, Math.min(1.08, levelTagH / prefTagH));
+  var baseToolbarY = H - toolbarH - safeBottom;
+  // 经典闯关 & 每日挑战（无拼块托盘）底部操作按钮适当上移最多 32px，同时保证距棋盘 3D 底唇留足安全间距、不影响异形模式托盘
+  var toolbarLift = trayH === 0
+    ? Math.min(32, Math.max(0, baseToolbarY - (by + bh + 36)))
+    : 0;
+  var finalToolbarY = baseToolbarY - toolbarLift;
   this.boardLayout = {
     x: bx, y: by, w: bw, h: bh, cell: cs,
     headerH: headerH, headerTop: headerTop, levelTagY: levelTagY,
     levelTagH: levelTagH, levelTagScale: tagScale,
-    boardFramePad: boardFramePad, gapTagBoard: gapTagBoard,
-    toolbarY: H - toolbarH - safeBottom, toolbarH: toolbarH,
-    trayH: trayH, trayY: H - toolbarH - safeBottom - trayH, trayMetrics: trayMetrics
+    boardFramePad: boardFramePad, boardBottomPad: boardBottomPad,
+    gapTagBoard: gapTagBoard, gapBoardBot: gapBoardBot,
+    toolbarY: finalToolbarY, toolbarH: toolbarH,
+    trayH: trayH, trayY: finalToolbarY - trayH, trayMetrics: trayMetrics
   };
   return this.boardLayout;
 };

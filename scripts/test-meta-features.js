@@ -2376,4 +2376,43 @@ t('fox handles seed levels, modal deferral, and cross-level state cleanup proper
   assert.ok(st._foxOpeningHint && st._foxOpeningHint !== prevHint, 'fox cleanly resets and picks clue for new level');
 });
 
+// Test 43: 验证常规模式棋盘垂直居中对齐屏幕中线且上下边界安全，异形模式保底避让拼块托盘
+t('computeBoardLayout centers classic board vertically on screen while preserving safe margins', function () {
+  var Render = require('../js/ui/renderer.js').Render;
+  require('../js/scenes/level-view.js');
+  var rdr = Object.create(Render.prototype);
+  rdr.W = 390;
+  rdr.H = 844;
+  rdr.insets = { contentTop: 44, safeBottom: 34 };
+
+  var bl4 = rdr.computeBoardLayout({ rows: 4, cols: 4 });
+  var mid4 = bl4.y + bl4.h / 2;
+  assert.ok(Math.abs(mid4 - (rdr.H / 2 + 16)) <= 1, '4x4 classic board vertically balanced (+16px from mid): ' + mid4);
+  assert.ok(bl4.y - bl4.boardFramePad >= bl4.levelTagY + bl4.levelTagH + bl4.gapTagBoard, '4x4 board clears levelTag');
+  assert.ok(bl4.y + bl4.h + 36 <= bl4.toolbarY, '4x4 board clears lifted bottom toolbar');
+  assert.strictEqual(bl4.toolbarY, rdr.H - bl4.toolbarH - rdr.insets.safeBottom - 32, 'classic/daily toolbar lifted cleanly by 32px');
+
+  var bl5 = rdr.computeBoardLayout({ rows: 5, cols: 5 });
+  var mid5 = bl5.y + bl5.h / 2;
+  assert.ok(Math.abs(mid5 - (rdr.H / 2 + 16)) <= 1, '5x5 classic board vertically balanced (+16px from mid): ' + mid5);
+  assert.strictEqual(bl5.toolbarY, bl4.toolbarY, 'toolbar position stays consistent across board sizes');
+
+  var blPoly = rdr.computeBoardLayout({ rows: 4, cols: 4, rule: 'poly', pieces: ['L3', 'L3', 'L3', 'L3'] });
+  assert.ok(blPoly.trayH > 0, 'poly board reserves tray height');
+  assert.ok(blPoly.y + blPoly.h + blPoly.boardBottomPad + blPoly.gapBoardBot <= blPoly.trayY, 'poly board 3D lip stays safely above piece tray');
+  assert.strictEqual(blPoly.toolbarY, rdr.H - blPoly.toolbarH - rdr.insets.safeBottom, 'poly toolbar stays anchored at bottom for tray room');
+
+  // 紧凑屏 & 竖长棋盘极值检查：上下外框与立体底唇均需保持 >= 12px 安全间距
+  var compact = Object.create(Render.prototype);
+  compact.W = 320;
+  compact.H = 568;
+  compact.insets = { contentTop: 20, safeBottom: 0 };
+  var blTall = compact.computeBoardLayout({ rows: 12, cols: 9 });
+  assert.ok(blTall.y - blTall.boardFramePad >= blTall.levelTagY + blTall.levelTagH + blTall.gapTagBoard, '12x9 tall classic board clears levelTag on compact screen');
+  assert.ok(blTall.y + blTall.h + blTall.boardBottomPad + blTall.gapBoardBot <= blTall.toolbarY, '12x9 tall classic 3D lip clears toolbar on compact screen');
+  var blPolyTall = compact.computeBoardLayout({ rows: 4, cols: 6, rule: 'poly', pieces: ['L3', 'L3', 'L3', 'L3', 'L3', 'L3'] });
+  assert.ok(blPolyTall.y - blPolyTall.boardFramePad >= blPolyTall.levelTagY + blPolyTall.levelTagH + blPolyTall.gapTagBoard, 'poly 4x6 board clears levelTag on compact screen');
+  assert.ok(blPolyTall.y + blPolyTall.h + blPolyTall.boardBottomPad + blPolyTall.gapBoardBot <= blPolyTall.trayY, 'poly 4x6 3D lip clears tray label on compact screen');
+});
+
 console.log('\nAll meta extension tests passed successfully (' + passed + ' tests)!');
