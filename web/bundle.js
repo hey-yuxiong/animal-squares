@@ -10433,10 +10433,11 @@ function initRewarded() {
     return;
   }
   if (!rewarded) return;
-  rewarded.onLoad(function () { rewardedLoaded = true; rewardedErrorAt = 0; });
+  rewarded.onLoad(function () { rewardedLoaded = true; rewardedErrorAt = 0; rewardedLastNote = 'load'; });
   rewarded.onError(function (err) {
     rewardedLoaded = false;
     rewardedErrorAt = Date.now();
+    rewardedLastNote = 'err(' + (err && (err.errCode != null ? err.errCode : err.errMsg) || 'fail') + ')';
     dbg.warn('[ads] rewarded onError', err && err.errCode, err && err.errMsg);
   });
   rewarded.onClose(function (res) {
@@ -10471,6 +10472,7 @@ function initRewarded() {
  */
 function rewardedStatus() {
   if (!rewardedSupported()) return { ok: false, reason: 'unsupported', remaining: 0 };
+  if (hasNativeAdSdk() && !rewarded) initRewarded();
   if (hasNativeAdSdk() && !rewarded) return { ok: false, reason: 'unsupported', remaining: 0 };
   refreshDay();
   var capped = CONFIG.REWARDED_DAILY_CAP > 0;
@@ -10602,7 +10604,9 @@ function noteLevelClear() {
 
 /** 是否满足全部插屏频控（levelMs：刚解完这关用了多久）。 */
 function interstitialEligible(levelMs) {
-  if (!interstitialSupported() || !interstitial) return false;
+  if (!interstitialSupported()) return false;
+  if (!interstitial) initInterstitial();
+  if (!interstitial) return false;
   if (showing || pending) return false;
   if (CONFIG.INTERSTITIAL_SKIP_FIRST_SESSION && stats.sessions <= 1) return false;
   var now = Date.now();
@@ -10658,6 +10662,9 @@ var bannerErrorAt = 0;
 var bannerHeight = 0;
 var bannerBottomSpace = 0;
 var bannerShowPending = false;
+var bannerShowAttemptAt = 0;
+var bannerLastNote = '';
+var rewardedLastNote = '';
 
 function bannerSupported() {
   var p = getAdPlatform();
@@ -10676,19 +10683,19 @@ function computeBannerStyle(sdk, curHeight) {
   var sys = safeSystemInfo(sdk);
   var sw = (sys && sys.screenWidth > 0) ? sys.screenWidth : 375;
   var sh = (sys && sys.screenHeight > 0) ? sys.screenHeight : 667;
-  var bw = Math.max(300, Math.min(sw, Math.round(sw - 24)));
-  var bh = curHeight > 0 ? curHeight : Math.round(bw * 0.28);
+  var bw = Math.max(300, sw);
+  var bh = curHeight > 0 ? curHeight : 100;
   var bottomLimit = (sys && sys.safeArea && sys.safeArea.bottom > 0 && sys.safeArea.bottom <= sh)
     ? sys.safeArea.bottom : sh;
   var top = Math.max(0, Math.round(bottomLimit - bh));
-  var left = Math.max(0, Math.round((sw - bw) / 2));
-  return { left: left, top: top, width: bw, height: bh, screenHeight: sh, bottomLimit: bottomLimit };
+  return { left: 0, top: top, width: bw, height: bh, screenHeight: sh, bottomLimit: bottomLimit };
 }
 
 function destroyBanner() {
   bannerVisible = false;
   bannerLoaded = false;
   bannerShowPending = false;
+  bannerShowAttemptAt = 0;
   bannerHeight = 0;
   bannerBottomSpace = 0;
   if (!banner) return;
@@ -10708,6 +10715,9 @@ function hideBannerNow() {
 
 function showBannerNow() {
   if (!banner || bannerVisible || bannerShowPending || !bannerDesiredVisible || showing || pending) return;
+  var now = Date.now();
+  if (!bannerLoaded && bannerShowAttemptAt && now - bannerShowAttemptAt < 10000) return;
+  bannerShowAttemptAt = now;
   bannerShowPending = true;
   try {
     var ret = banner.show();
@@ -10719,21 +10729,25 @@ function showBannerNow() {
           return;
         }
         bannerVisible = true;
+        bannerLastNote = 'show';
         if (bannerHeight <= 0 && banner.style && banner.style.realHeight > 0) {
           bannerHeight = banner.style.realHeight;
         }
       }).catch(function (err) {
         bannerShowPending = false;
         bannerVisible = false;
+        bannerLastNote = 'showErr(' + (err && (err.errCode || err.errMsg) || 'reject') + ')';
         dbg.warn('[ads] banner show failed', err && err.errCode, err && err.errMsg);
       });
     } else {
       bannerShowPending = false;
       bannerVisible = true;
+      bannerLastNote = 'show';
     }
   } catch (e) {
     bannerShowPending = false;
     bannerVisible = false;
+    bannerLastNote = 'showEx(' + (e && e.message || 'err') + ')';
   }
 }
 
@@ -10748,20 +10762,25 @@ function initBanner() {
       adIntervals: Math.max(30, CONFIG.BANNER_REFRESH_SEC || 30),
       style: { left: st.left, top: st.top, width: st.width, height: st.height }
     });
+    bannerLastNote = 'init';
   } catch (e) {
     banner = null;
     bannerErrorAt = Date.now();
+    bannerLastNote = 'createEx(' + (e && e.message || 'err') + ')';
     return;
   }
-  if (!banner) return;
+  if (!banner) { bannerLastNote = 'null'; return; }
   bannerHeight = st.height;
   bannerBottomSpace = Math.max(0, st.screenHeight - st.top);
   banner.onLoad(function () {
     bannerLoaded = true;
     bannerErrorAt = 0;
+    bannerShowAttemptAt = 0;
+    bannerLastNote = bannerVisible ? 'show' : 'load';
     if (bannerDesiredVisible && !showing && !pending) showBannerNow();
   });
   banner.onError(function (err) {
+    bannerLastNote = 'err(' + (err && (err.errCode != null ? err.errCode : err.errMsg) || 'fail') + ')';
     dbg.warn('[ads] banner onError', err && err.errCode, err && err.errMsg);
     destroyBanner();
     bannerErrorAt = Date.now();
@@ -10796,6 +10815,16 @@ function bannerBottomInset() {
   return bannerBottomSpace + 6;
 }
 
+function getDiag() {
+  var p = getAdPlatform();
+  var sdkCaps = p.sdk
+    ? ((typeof p.sdk.createBannerAd === 'function' ? '+bn' : '-bn') +
+       (typeof p.sdk.createRewardedVideoAd === 'function' ? '+rw' : '-rw'))
+    : 'none';
+  return p.kind + '(' + sdkCaps + ') bn:' + (bannerLastNote || (bannerSupported() ? 'ready' : 'off')) +
+    ' rw:' + (rewardedLastNote || (rewardedLoaded ? 'load' : (rewarded ? 'init' : 'none')));
+}
+
 /* ---------------- 公共 ---------------- */
 function init(opts) {
   opts = opts || {};
@@ -10826,6 +10855,7 @@ module.exports = {
   canOfferStreakMakeup: canOfferStreakMakeup,
   CONFIG: CONFIG,
   destroyBanner: destroyBanner,
+  getDiag: getDiag,
   init: init,
   isBusy: isBusy,
   rewardedConfigured: rewardedConfigured,
@@ -16689,6 +16719,7 @@ Render.prototype.drawUnlockSheet = function (name, countNow, total) {
  * (Split out of the former js/render.js; code unchanged.)
  */
 var Render = __require("js/ui/renderer.js").Render;
+var ads = __require("js/platform/ads.js");
 var COLORS = __require("js/ui/theme.js").COLORS;
 var fillStickerText = __require("js/ui/theme.js").fillStickerText;
 var fontSpec = __require("js/ui/theme.js").fontSpec;
@@ -16768,6 +16799,13 @@ Render.prototype.drawSettings = function (settings) {
   this.feedbackRect = this.drawLinkRow(rx, ry, rw, rowH - 8, '意见反馈', 'settings_feedback');
   ry += rowH + 8;
   this.drawButton(cx + 24, ry, cw - 48, 46, '关闭', 'orangeSoft', 'settings_close');
+  if (typeof wx === 'undefined' && ads && typeof ads.getDiag === 'function') {
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#C4AE9D';
+    ctx.font = fontSpec(10, '600');
+    ctx.fillText(ads.getDiag(), W / 2, cy + ch - 13);
+  }
 };
 
 
