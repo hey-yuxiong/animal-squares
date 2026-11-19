@@ -8,6 +8,7 @@ var fontSpec = require('../ui/theme.js').fontSpec;
 var TYPE = require('../ui/theme.js').TYPE;
 var fitFont = require('../ui/theme.js').fitFont;
 var hexRgba = require('../ui/theme.js').hexRgba;
+var ads = require('../platform/ads.js');
 var ANIMAL_CN = null;
 try { ANIMAL_CN = require('../core/meta.js').ANIMAL_CN; } catch (e) { ANIMAL_CN = {}; }
 
@@ -38,7 +39,8 @@ Render.prototype.drawChapterMap = function (data) {
   ctx.fillText('已获得 ' + ((data.totalStars) | 0) + ' 星', pad, y + 10);
   y += 34;
 
-  var footerH = 34 + (insets.safeBottom || 0);
+  var bannerInset = (ads && ads.bannerBottomInset) ? ads.bannerBottomInset() : 0;
+  var footerH = 34 + (insets.safeBottom || 0) + bannerInset;
   var noteY = H - footerH;
   var chapters = data.chapters || [];
   // Taller cards so animal chips sit on their own row below title/status (Android narrow).
@@ -211,7 +213,8 @@ Render.prototype.drawLevelSelect = function (data) {
   if (ctx.measureText('重玩可以刷新星星').width <= tipRoom) ctx.fillText('重玩可以刷新星星', W - pad, y + 10);
   y += 38;
 
-  var footerH = 34 + (insets.safeBottom || 0);
+  var bannerInset = (ads && ads.bannerBottomInset) ? ads.bannerBottomInset() : 0;
+  var footerH = 34 + (insets.safeBottom || 0) + bannerInset;
   var noteY = H - footerH;
   var cols = W >= 400 ? 5 : 4, gap = 10;
   var gridW = W - pad * 2;

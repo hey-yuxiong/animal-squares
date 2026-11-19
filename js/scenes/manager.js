@@ -7,6 +7,7 @@ var dbg = require('../platform/debug.js');
 var logic = require('../core/index.js');
 var audio = require('../platform/audio.js');
 var meta = require('../core/meta.js');
+var ads = require('../platform/ads.js');
 
 module.exports = function install(G) {
   var canvas = G.canvas, collection = G.collection, ctx = G.ctx, render = G.render,
@@ -288,6 +289,8 @@ module.exports = function install(G) {
     if (G.syncFeedbackButton) G.syncFeedbackButton();
     // Native 游戏圈 button: only on welcome with no modal covering it (platform/game-club.js)
     if (G.syncGameClubButton) G.syncGameClubButton();
+    // TapTap Banner: only on welcome/collection/levels with no modal/transition/ad covering it
+    if (ads.syncBanner) ads.syncBanner({ screen: state.screen, blocked: !!(state.modal || veil) });
 
     if (veil && veil.alpha > 0.01) {
       ctx.save();

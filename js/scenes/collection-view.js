@@ -10,6 +10,7 @@ var fontSpec = require('../ui/theme.js').fontSpec;
 var TYPE = require('../ui/theme.js').TYPE;
 var fitFont = require('../ui/theme.js').fitFont;
 var hexRgba = require('../ui/theme.js').hexRgba;
+var ads = require('../platform/ads.js');
 
 /**
  * 图鉴页 (secondary screen). data = { order, unlocked, cleared, total }
@@ -87,7 +88,8 @@ Render.prototype.drawCollection = function (data) {
   y += 34;
 
   // footer note
-  var footerH = 34 + (insets.safeBottom || 0);
+  var bannerInset = (ads && ads.bannerBottomInset) ? ads.bannerBottomInset() : 0;
+  var footerH = 34 + (insets.safeBottom || 0) + bannerInset;
   var noteY = H - footerH;
   var nextTxt;
   if (n >= total) nextTxt = '全部集齐啦！小伙伴们都在陪你闯关';

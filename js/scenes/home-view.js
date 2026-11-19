@@ -10,6 +10,7 @@ var fontSpec = require('../ui/theme.js').fontSpec;
 var TYPE = require('../ui/theme.js').TYPE;
 var hexRgba = require('../ui/theme.js').hexRgba;
 var paintSoftGlow = require('../ui/theme.js').paintSoftGlow;
+var ads = require('../platform/ads.js');
 
 Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   var ctx = this.ctx;
@@ -66,7 +67,8 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   this.drawCornerHintsChip(wallet, 'welcome_hints');
 
   // ---- main stack, vertically balanced in the remaining area ----
-  var footerH = 30 + (insets.safeBottom || 0);
+  var bannerInset = (ads && ads.bannerBottomInset) ? ads.bannerBottomInset() : 0;
+  var footerH = 30 + (insets.safeBottom || 0) + bannerInset;
   var top = rowTop + iconSize + 14;
   var bottom = H - footerH - 6;
 
@@ -203,7 +205,7 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   ctx.font = fontSpec(TYPE.micro, '600');
   ctx.textAlign = 'center';
   ctx.textBaseline = 'bottom';
-  ctx.fillText('Fluent 卡通风格 · 无尽谜题', W / 2, H - Math.max(12, insets.safeBottom + 8));
+  ctx.fillText('Fluent 卡通风格 · 无尽谜题', W / 2, H - Math.max(12, insets.safeBottom + 8) - bannerInset);
 };
 
 /** Welcome「今日挑战」card: date, size/difficulty, streak, and state pill. */

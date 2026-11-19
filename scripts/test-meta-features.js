@@ -2518,4 +2518,76 @@ t('user-info auth always surfaces fallback toast when WeChat avatar is unavailab
   global.wx = prevWx;
 });
 
+t('TapTap banner and interstitial preload & scene visibility gating work cleanly', function () {
+  var prevWx = global.wx;
+  var prevTap = global.tap;
+  var created = { rewarded: 0, interstitial: 0, banner: 0 };
+  var bannerState = { shown: 0, hidden: 0, destroyed: 0, loadCb: null, resizeCb: null, opts: null };
+  var fakeBanner = {
+    style: { left: 0, top: 0, width: 351, height: 98 },
+    onLoad: function (fn) { bannerState.loadCb = fn; },
+    onError: function () {},
+    onResize: function (fn) { bannerState.resizeCb = fn; },
+    show: function () {
+      bannerState.shown += 1;
+      return {
+        then: function (fn) { fn(); return { catch: function () {} }; }
+      };
+    },
+    hide: function () { bannerState.hidden += 1; },
+    destroy: function () { bannerState.destroyed += 1; }
+  };
+
+  delete global.wx;
+  global.tap = {
+    getSystemInfoSync: function () { return { screenWidth: 375, screenHeight: 667, safeArea: { bottom: 667 } }; },
+    createRewardedVideoAd: function (opts) {
+      created.rewarded += 1;
+      assert.strictEqual(opts.adUnitId, '1054324');
+      return { onLoad: function () {}, onError: function () {}, onClose: function () {}, load: function () { return Promise.resolve(); } };
+    },
+    createInterstitialAd: function (opts) {
+      created.interstitial += 1;
+      assert.strictEqual(opts.adUnitId, '1054324');
+      return { onLoad: function () {}, onError: function () {}, onClose: function () {}, load: function () { return Promise.resolve(); } };
+    },
+    createBannerAd: function (opts) {
+      created.banner += 1;
+      bannerState.opts = opts;
+      return fakeBanner;
+    }
+  };
+
+  delete require.cache[require.resolve('../js/platform/ads.js')];
+  var ads = require('../js/platform/ads.js');
+  ads.init({});
+  assert.strictEqual(created.rewarded, 1);
+  assert.strictEqual(created.interstitial, 1);
+  assert.strictEqual(ads.CONFIG.INTERSTITIAL_COOLDOWN_MS, 120000);
+
+  // Banner created & shown on welcome
+  ads.syncBanner({ screen: 'welcome', blocked: false });
+  assert.strictEqual(created.banner, 1);
+  assert.strictEqual(bannerState.opts.adUnitId, '1054324');
+  assert.strictEqual(bannerState.opts.adIntervals, 30);
+  if (bannerState.loadCb) bannerState.loadCb();
+  if (bannerState.resizeCb) bannerState.resizeCb({ width: 351, height: 96 });
+  assert.ok(ads.bannerBottomInset() >= 96, 'banner reserves bottom inset once loaded and resized');
+
+  // Entering play hides banner and clears inset
+  ads.syncBanner({ screen: 'play', blocked: false });
+  assert.strictEqual(bannerState.hidden, 1);
+  assert.strictEqual(ads.bannerBottomInset(), 0);
+
+  // Returning to welcome with modal blocked keeps banner hidden
+  ads.syncBanner({ screen: 'welcome', blocked: true });
+  assert.strictEqual(ads.bannerBottomInset(), 0);
+
+  ads.destroyBanner();
+  assert.strictEqual(bannerState.destroyed, 1);
+
+  if (prevWx !== undefined) global.wx = prevWx; else delete global.wx;
+  if (prevTap !== undefined) global.tap = prevTap; else delete global.tap;
+});
+
 console.log('\nAll meta extension tests passed successfully (' + passed + ' tests)!');

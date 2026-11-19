@@ -104,7 +104,16 @@ function createGame(canvas, ctx, sys) {
       G.lastAuthBtnRect = null;
       if (G.destroyFeedbackBtn) G.destroyFeedbackBtn(); // recreated at the new rect next frame
       if (G.destroyGameClubBtn) G.destroyGameClubBtn();
+      if (ads.destroyBanner) ads.destroyBanner();
     });
+  }
+  if (typeof tap !== 'undefined' && tap && typeof tap.onWindowResize === 'function') {
+    try {
+      tap.onWindowResize(function () {
+        resize();
+        if (ads.destroyBanner) ads.destroyBanner();
+      });
+    } catch (eTapRes) {}
   }
   if (typeof wx !== 'undefined' && wx.onHide) {
     wx.onHide(function () {

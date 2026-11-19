@@ -25,10 +25,13 @@ var CONFIG = {
   // ★ 2. TapTap H5 小游戏广告位 ID（由官方 check_ads_status 自动分配，激励/插屏/Banner 共用）★
   //   留空 = 审核/测试过渡期：未填 TapTap 广告位 ID 时，点击激励按钮将优雅降级直接发放奖励，不报错不卡死；
   //   填入 = 正式商业化期：自动调用 tap.createRewardedVideoAd 播放 TapTap 官方激励视频，看完(res.isEnded)才发放奖励。
-  TAP_REWARDED_AD_UNIT_ID: '1054324', // TapTap 激励视频广告位 ID（app 1057706 竖屏自动分配）
-  TAP_INTERSTITIAL_AD_UNIT_ID: '',    // TapTap 插屏广告位 ID（如需开启插屏可同样填 '1054324'）
+  TAP_REWARDED_AD_UNIT_ID: '1054324',     // TapTap 激励视频广告位 ID（app 1057706 竖屏自动分配）
+  TAP_INTERSTITIAL_AD_UNIT_ID: '1054324', // TapTap 插屏广告位 ID（共用 1054324）
+  TAP_BANNER_AD_UNIT_ID: '1054324',       // TapTap Banner 广告位 ID（共用 1054324）
 
-  ENABLE_INTERSTITIAL: false,   // 首发期关闭过场插屏以保护 TapTap 评分，仅保留主动激励视频
+  ENABLE_INTERSTITIAL: true,    // 插屏总开关：改成 false 即完全不出插屏
+  ENABLE_BANNER: true,          // Banner 总开关：仅在非对局页底部展示
+  BANNER_REFRESH_SEC: 30,       // Banner 自动刷新间隔（官方要求 >= 30 秒）
   // 连续打卡「看视频补签」开关：开启后允许自愿看视频补回昨天中断的打卡记录
   ENABLE_STREAK_MAKEUP: true,
 
@@ -37,7 +40,7 @@ var CONFIG = {
 
   // 插屏频控（合理平衡手感与曝光收益）
   INTERSTITIAL_EVERY_CLEARS: 3,            // 每通关 3 关可触发一次（原为5关）
-  INTERSTITIAL_COOLDOWN_MS: 90000,         // 距上次广告 >= 90 秒（原为180秒，平台底线30秒）
+  INTERSTITIAL_COOLDOWN_MS: 120000,        // 距上次广告 >= 120 秒（符合 TapTap 官方 >= 2 分钟建议）
   INTERSTITIAL_MIN_SINCE_LAUNCH_MS: 60000, // 启动后 60 秒内不展示（给玩家留足前两关适应期）
   INTERSTITIAL_SKIP_FIRST_SESSION: false,  // 首次会话正常按频控触发（挽回首日流失玩家曝光）
   INTERSTITIAL_MIN_LEVEL_MS: 12000         // 关卡用时 < 12 秒跳过（过滤极速秒关，原为25秒）
@@ -104,14 +107,16 @@ function getAdPlatform() {
       kind: 'taptap',
       sdk: tapSdk,
       rewardedUnitId: CONFIG.TAP_REWARDED_AD_UNIT_ID,
-      interstitialUnitId: CONFIG.TAP_INTERSTITIAL_AD_UNIT_ID
+      interstitialUnitId: CONFIG.TAP_INTERSTITIAL_AD_UNIT_ID,
+      bannerUnitId: CONFIG.TAP_BANNER_AD_UNIT_ID
     };
   }
   return {
     kind: 'web',
     sdk: null,
     rewardedUnitId: '',
-    interstitialUnitId: ''
+    interstitialUnitId: '',
+    bannerUnitId: ''
   };
 }
 
@@ -158,6 +163,7 @@ function refreshDay() {
 
 function beginAd(kind) {
   showing = kind;
+  hideBannerNow();
   if (hooks.onBegin) { try { hooks.onBegin(kind); } catch (e) {} }
 }
 
@@ -346,6 +352,12 @@ function initInterstitial() {
     endAd();
     if (done) done();
   });
+  if (p.kind === 'taptap' && typeof interstitial.load === 'function') {
+    try {
+      var iload = interstitial.load();
+      if (iload && typeof iload.catch === 'function') iload.catch(function () {});
+    } catch (e) {}
+  }
 }
 
 var interstitialDone = null;
@@ -404,6 +416,153 @@ function maybeInterstitialThen(levelMs, next) {
   } catch (e) { fail(e); }
 }
 
+/* ---------------- Banner（TapTap 非对局页底部展示） ---------------- */
+var banner = null;
+var bannerVisible = false;
+var bannerDesiredVisible = false;
+var bannerLoaded = false;
+var bannerErrorAt = 0;
+var bannerHeight = 0;
+var bannerBottomSpace = 0;
+var bannerShowPending = false;
+
+function bannerSupported() {
+  var p = getAdPlatform();
+  return !!(CONFIG.ENABLE_BANNER && p.kind === 'taptap' && p.bannerUnitId &&
+    p.sdk && typeof p.sdk.createBannerAd === 'function');
+}
+
+function safeSystemInfo(sdk) {
+  try {
+    if (sdk && typeof sdk.getSystemInfoSync === 'function') return sdk.getSystemInfoSync();
+  } catch (e) {}
+  return null;
+}
+
+function computeBannerStyle(sdk, curHeight) {
+  var sys = safeSystemInfo(sdk);
+  var sw = (sys && sys.screenWidth > 0) ? sys.screenWidth : 375;
+  var sh = (sys && sys.screenHeight > 0) ? sys.screenHeight : 667;
+  var bw = Math.max(300, Math.min(sw, Math.round(sw - 24)));
+  var bh = curHeight > 0 ? curHeight : Math.round(bw * 0.28);
+  var bottomLimit = (sys && sys.safeArea && sys.safeArea.bottom > 0 && sys.safeArea.bottom <= sh)
+    ? sys.safeArea.bottom : sh;
+  var top = Math.max(0, Math.round(bottomLimit - bh));
+  var left = Math.max(0, Math.round((sw - bw) / 2));
+  return { left: left, top: top, width: bw, height: bh, screenHeight: sh, bottomLimit: bottomLimit };
+}
+
+function destroyBanner() {
+  bannerVisible = false;
+  bannerLoaded = false;
+  bannerShowPending = false;
+  bannerHeight = 0;
+  bannerBottomSpace = 0;
+  if (!banner) return;
+  try { if (typeof banner.hide === 'function') banner.hide(); } catch (e) {}
+  try { if (typeof banner.destroy === 'function') banner.destroy(); } catch (e) {}
+  banner = null;
+}
+
+function hideBannerNow() {
+  bannerShowPending = false;
+  if (!banner) { bannerVisible = false; return; }
+  if (bannerVisible) {
+    bannerVisible = false;
+    try { if (typeof banner.hide === 'function') banner.hide(); } catch (e) {}
+  }
+}
+
+function showBannerNow() {
+  if (!banner || bannerVisible || bannerShowPending || !bannerDesiredVisible || showing || pending) return;
+  bannerShowPending = true;
+  try {
+    var ret = banner.show();
+    if (ret && typeof ret.then === 'function') {
+      ret.then(function () {
+        bannerShowPending = false;
+        if (!banner || !bannerDesiredVisible || showing || pending) {
+          hideBannerNow();
+          return;
+        }
+        bannerVisible = true;
+        if (bannerHeight <= 0 && banner.style && banner.style.realHeight > 0) {
+          bannerHeight = banner.style.realHeight;
+        }
+      }).catch(function (err) {
+        bannerShowPending = false;
+        bannerVisible = false;
+        dbg.warn('[ads] banner show failed', err && err.errCode, err && err.errMsg);
+      });
+    } else {
+      bannerShowPending = false;
+      bannerVisible = true;
+    }
+  } catch (e) {
+    bannerShowPending = false;
+    bannerVisible = false;
+  }
+}
+
+function initBanner() {
+  if (!bannerSupported() || banner) return;
+  if (bannerErrorAt && Date.now() - bannerErrorAt < 60000) return;
+  var p = getAdPlatform();
+  var st = computeBannerStyle(p.sdk, 0);
+  try {
+    banner = p.sdk.createBannerAd({
+      adUnitId: p.bannerUnitId,
+      adIntervals: Math.max(30, CONFIG.BANNER_REFRESH_SEC || 30),
+      style: { left: st.left, top: st.top, width: st.width, height: st.height }
+    });
+  } catch (e) {
+    banner = null;
+    bannerErrorAt = Date.now();
+    return;
+  }
+  if (!banner) return;
+  bannerHeight = st.height;
+  bannerBottomSpace = Math.max(0, st.screenHeight - st.top);
+  banner.onLoad(function () {
+    bannerLoaded = true;
+    bannerErrorAt = 0;
+    if (bannerDesiredVisible && !showing && !pending) showBannerNow();
+  });
+  banner.onError(function (err) {
+    dbg.warn('[ads] banner onError', err && err.errCode, err && err.errMsg);
+    destroyBanner();
+    bannerErrorAt = Date.now();
+  });
+  banner.onResize(function (res) {
+    if (!res || !(res.height > 0) || !banner) return;
+    bannerHeight = res.height;
+    var pCur = getAdPlatform();
+    var nextSt = computeBannerStyle(pCur.sdk, res.height);
+    bannerBottomSpace = Math.max(0, nextSt.screenHeight - nextSt.top);
+    if (banner.style && Math.abs((banner.style.top || 0) - nextSt.top) > 1) {
+      banner.style.top = nextSt.top;
+    }
+  });
+}
+
+function syncBanner(opts) {
+  opts = opts || {};
+  var allowedScreen = opts.screen === 'welcome' || opts.screen === 'collection' || opts.screen === 'levels';
+  var want = !!(bannerSupported() && allowedScreen && !opts.blocked && !showing && !pending);
+  bannerDesiredVisible = want;
+  if (!want) {
+    hideBannerNow();
+    return;
+  }
+  if (!banner) initBanner();
+  if (banner && !bannerVisible) showBannerNow();
+}
+
+function bannerBottomInset() {
+  if (!bannerVisible || !bannerLoaded || bannerBottomSpace <= 0) return 0;
+  return bannerBottomSpace + 6;
+}
+
 /* ---------------- 公共 ---------------- */
 function init(opts) {
   opts = opts || {};
@@ -430,13 +589,16 @@ function canOfferStreakMakeup() {
 }
 
 module.exports = {
+  bannerBottomInset: bannerBottomInset,
   canOfferStreakMakeup: canOfferStreakMakeup,
   CONFIG: CONFIG,
+  destroyBanner: destroyBanner,
   init: init,
   isBusy: isBusy,
   rewardedConfigured: rewardedConfigured,
   rewardedStatus: rewardedStatus,
   showRewarded: showRewarded,
+  syncBanner: syncBanner,
   noteLevelClear: noteLevelClear,
   maybeInterstitialThen: maybeInterstitialThen
 };
