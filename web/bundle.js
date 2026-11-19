@@ -10255,13 +10255,13 @@ var CONFIG = {
   REWARDED_AD_UNIT_ID: 'adunit-a776d8e197dd3505',      // 微信激励视频广告位 ID
   INTERSTITIAL_AD_UNIT_ID: 'adunit-cd9005f0997cfb16',  // 微信插屏广告位 ID
 
-  // ★ 2. TapTap 小游戏广告位 ID（在 TapTap 开发者中心 / Dirichlet TapADN 媒体平台创建后填入）★
+  // ★ 2. TapTap H5 小游戏广告位 ID（由官方 check_ads_status 自动分配，激励/插屏/Banner 共用）★
   //   留空 = 审核/测试过渡期：未填 TapTap 广告位 ID 时，点击激励按钮将优雅降级直接发放奖励，不报错不卡死；
   //   填入 = 正式商业化期：自动调用 tap.createRewardedVideoAd 播放 TapTap 官方激励视频，看完(res.isEnded)才发放奖励。
-  TAP_REWARDED_AD_UNIT_ID: '',      // TapTap 激励视频广告位 ID（申请后粘贴至此）
-  TAP_INTERSTITIAL_AD_UNIT_ID: '',  // TapTap 插屏广告位 ID（申请后粘贴至此，选填）
+  TAP_REWARDED_AD_UNIT_ID: '1054324', // TapTap 激励视频广告位 ID（app 1057706 竖屏自动分配）
+  TAP_INTERSTITIAL_AD_UNIT_ID: '',    // TapTap 插屏广告位 ID（如需开启插屏可同样填 '1054324'）
 
-  ENABLE_INTERSTITIAL: true,    // 插屏总开关：改成 false 即完全不出插屏
+  ENABLE_INTERSTITIAL: false,   // 首发期关闭过场插屏以保护 TapTap 评分，仅保留主动激励视频
   // 连续打卡「看视频补签」开关：开启后允许自愿看视频补回昨天中断的打卡记录
   ENABLE_STREAK_MAKEUP: true,
 
@@ -10450,6 +10450,13 @@ function initRewarded() {
       cb.onNotEnded();
     }
   });
+  // 按 TapTap H5 官方 AdManager 规范预拉取首条激励视频
+  if (p.kind === 'taptap' && typeof rewarded.load === 'function') {
+    try {
+      var loadRet = rewarded.load();
+      if (loadRet && typeof loadRet.catch === 'function') loadRet.catch(function () {});
+    } catch (e) {}
+  }
 }
 
 /**
