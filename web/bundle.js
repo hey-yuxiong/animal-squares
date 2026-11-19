@@ -10263,7 +10263,7 @@ var CONFIG = {
   TAP_BANNER_AD_UNIT_ID: '1054324',       // TapTap Banner 广告位 ID（共用 1054324）
 
   ENABLE_INTERSTITIAL: true,    // 插屏总开关：改成 false 即完全不出插屏
-  ENABLE_BANNER: true,          // Banner 总开关：仅在非对局页底部展示
+  ENABLE_BANNER: false,         // Banner 总开关：真机实测 TapTap H5 容器暂不支持 (adShow:fail 暂不支持)，默认关闭
   BANNER_REFRESH_SEC: 30,       // Banner 自动刷新间隔（官方要求 >= 30 秒）
   // 连续打卡「看视频补签」开关：开启后允许自愿看视频补回昨天中断的打卡记录
   ENABLE_STREAK_MAKEUP: true,
@@ -16719,7 +16719,6 @@ Render.prototype.drawUnlockSheet = function (name, countNow, total) {
  * (Split out of the former js/render.js; code unchanged.)
  */
 var Render = __require("js/ui/renderer.js").Render;
-var ads = __require("js/platform/ads.js");
 var COLORS = __require("js/ui/theme.js").COLORS;
 var fillStickerText = __require("js/ui/theme.js").fillStickerText;
 var fontSpec = __require("js/ui/theme.js").fontSpec;
@@ -16799,13 +16798,6 @@ Render.prototype.drawSettings = function (settings) {
   this.feedbackRect = this.drawLinkRow(rx, ry, rw, rowH - 8, '意见反馈', 'settings_feedback');
   ry += rowH + 8;
   this.drawButton(cx + 24, ry, cw - 48, 46, '关闭', 'orangeSoft', 'settings_close');
-  if (typeof wx === 'undefined' && ads && typeof ads.getDiag === 'function') {
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#C4AE9D';
-    ctx.font = fontSpec(10, '600');
-    ctx.fillText(ads.getDiag(), W / 2, cy + ch - 13);
-  }
 };
 
 

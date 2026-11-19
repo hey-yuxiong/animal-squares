@@ -2564,8 +2564,15 @@ t('TapTap banner and interstitial preload & scene visibility gating work cleanly
   assert.strictEqual(created.rewarded, 1);
   assert.strictEqual(created.interstitial, 1);
   assert.strictEqual(ads.CONFIG.INTERSTITIAL_COOLDOWN_MS, 120000);
+  assert.strictEqual(ads.CONFIG.ENABLE_BANNER, false);
 
-  // Banner created & shown on welcome
+  // Disabled by default while TapTap H5 returns adShow:fail 暂不支持
+  ads.syncBanner({ screen: 'welcome', blocked: false });
+  assert.strictEqual(created.banner, 0);
+  assert.strictEqual(ads.bannerBottomInset(), 0);
+
+  // When enabled, Banner creates, reserves inset, and hides on play/modal
+  ads.CONFIG.ENABLE_BANNER = true;
   ads.syncBanner({ screen: 'welcome', blocked: false });
   assert.strictEqual(created.banner, 1);
   assert.strictEqual(bannerState.opts.adUnitId, '1054324');

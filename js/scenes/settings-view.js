@@ -3,7 +3,6 @@
  * (Split out of the former js/render.js; code unchanged.)
  */
 var Render = require('../ui/renderer.js').Render;
-var ads = require('../platform/ads.js');
 var COLORS = require('../ui/theme.js').COLORS;
 var fillStickerText = require('../ui/theme.js').fillStickerText;
 var fontSpec = require('../ui/theme.js').fontSpec;
@@ -83,12 +82,5 @@ Render.prototype.drawSettings = function (settings) {
   this.feedbackRect = this.drawLinkRow(rx, ry, rw, rowH - 8, '意见反馈', 'settings_feedback');
   ry += rowH + 8;
   this.drawButton(cx + 24, ry, cw - 48, 46, '关闭', 'orangeSoft', 'settings_close');
-  if (typeof wx === 'undefined' && ads && typeof ads.getDiag === 'function') {
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#C4AE9D';
-    ctx.font = fontSpec(10, '600');
-    ctx.fillText(ads.getDiag(), W / 2, cy + ch - 13);
-  }
 };
 
