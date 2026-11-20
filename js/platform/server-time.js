@@ -77,8 +77,15 @@ function hasRealSync() {
   return !state.provisional && state.lastSyncedServerMs > 0 && state.offsetMs != null;
 }
 
+function hasWxRequest() {
+  return typeof wx !== 'undefined' && !!wx.request;
+}
+
 /** Corrected "now", clamped so the Beijing day never advances past last sync without a new sync. */
 function nowMs() {
+  if (!hasRealSync() && !hasWxRequest()) {
+    return Date.now();
+  }
   if (state.lastSyncedServerMs > 0) {
     var syncedDay = daily.dailyKey(state.lastSyncedServerMs);
     var candidate;
@@ -110,6 +117,9 @@ function dayForGrant() {
   if (state.lastClaimServerDay && day < state.lastClaimServerDay) {
     // Clock set back: keep quota on the later claim day (already claimed).
     return { ok: true, day: state.lastClaimServerDay, reason: 'clock_back', toast: '' };
+  }
+  if (!hasRealSync() && !hasWxRequest()) {
+    return { ok: true, day: day, reason: 'web_local', toast: '' };
   }
   if (!state.lastSyncedServerMs) {
     return {

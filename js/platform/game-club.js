@@ -50,7 +50,7 @@ module.exports = function install(G) {
   function getTargetScene() {
     if (state.modal) return null;
     if (state.screen === 'welcome') return 'welcome';
-    if (state.screen === 'win' && !state.winMeta.replay) return 'win';
+    if (state.screen === 'win' && state.mode !== 'daily' && !(state.winMeta && state.winMeta.replay)) return 'win';
     if (state.screen === 'collection') return 'collection';
     return null;
   }

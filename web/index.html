@@ -102,6 +102,12 @@
   };
   window.__showLaunchError = function (err) {
     try {
+      var detail = err ? ((err.message ? err.message + ' | ' : '') + (err.stack || err.toString())) : 'unknown error';
+      if (typeof console !== 'undefined' && console.error) console.error('[Animal Squares]', detail);
+      var isDebug = /(?:\?|&)debug=1(?:&|$)/.test((typeof location !== 'undefined' && location.search) || '');
+      var loader = document.getElementById('loading-overlay');
+      var booted = !!(loader && loader.style.display === 'none');
+      if (!isDebug && booted) return;
       var box = document.getElementById('err-overlay');
       if (!box) {
         box = document.createElement('div');
@@ -109,7 +115,7 @@
         document.body.appendChild(box);
       }
       box.style.display = 'block';
-      box.innerHTML = '<strong>[运行异常]</strong> ' + (err && (err.stack || err.message || err.toString()));
+      box.innerHTML = '<strong>[运行异常]</strong> ' + detail;
       window.__bootLog('<span style="color:#FF6B6B;">[ERR] ' + (err && err.message) + '</span>');
     } catch (_) {}
   };
