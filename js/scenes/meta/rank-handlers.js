@@ -12,6 +12,29 @@
 
 var boost = require('../boost.js');
 var toastHelper = require('./toast-helper.js');
+var logic = require('../../core/index.js');
+var fontMod = require('../../platform/font.js');
+
+function collectMyScore(G) {
+  var curStars = boost.getTotalStars((G && G.stars) || (G && G.state && G.state.stars));
+  var curCleared = (G && G.wallet && G.wallet.cleared) || (G && G.state && G.state.cleared) || 0;
+  var todayKey = logic.dailyKey();
+  var dailyRec = G && G.dailyRec;
+  var entry = dailyRec ? logic.dailyHistoryEntry(dailyRec, todayKey) : null;
+  var streak = dailyRec ? logic.dailyStreakFor(dailyRec, todayKey) : 0;
+  // 方案 A：单人与双人接力均同步今日速通榜，通过 dailyRelay 字段打标区分
+  var hasDaily = !!(entry && entry.ms > 0);
+  return {
+    stars: curStars,
+    cleared: curCleared,
+    todayKey: todayKey,
+    dailyDay: hasDaily ? todayKey : '',
+    dailyMs: hasDaily ? entry.ms : 0,
+    dailyHints: hasDaily ? (entry.h || 0) : 0,
+    dailyRelay: !!(hasDaily && entry.relay),
+    dailyStreak: streak || 0
+  };
+}
 
 function showGameToast(G, title) {
   return toastHelper.showGameToast(G, title, true);
@@ -43,6 +66,10 @@ function registerRankHandlers(G) {
     }
   }
 
+  if (G.MODAL_PREFIX) {
+    G.MODAL_PREFIX['rank'] = 'rank_';
+  }
+
   if (G.hitHandlers) {
     // 1. 星级里程碑宝箱领取交互
     G.hitHandlers.star_chest_claim = function () {
@@ -61,6 +88,7 @@ function registerRankHandlers(G) {
 
     // 2. 好友排行榜打开与权限检测引导
     G.hitHandlers.rank_open = function () {
+      G._rankTab = G._rankTab || 'daily';
       if (G.state) {
         if (typeof G.openModal === 'function') {
           G.openModal('rank');
@@ -69,12 +97,11 @@ function registerRankHandlers(G) {
         }
       }
 
-      var curStars = boost.getTotalStars((G.state && G.state.stars) || G.stars);
-      var curCleared = (G.state && G.state.cleared) || G.cleared || 0;
+      var score = collectMyScore(G);
 
-      // 实时上报自身最新战绩到微信云存档，确保在好友排行榜中有数据
+      // 实时上报自身最新战绩（含今日速通与连胜）到微信云存档
       try {
-        boost.syncCloudScore({ stars: curStars, cleared: curCleared });
+        boost.syncCloudScore(score);
       } catch (e) {}
 
       // 标准化检测并申请微信好友互动权限 (scope.WxFriendInteraction)，兼顾微信最新隐私协议保护规范
@@ -84,7 +111,12 @@ function registerRankHandlers(G) {
           try {
             var od = wx.getOpenDataContext();
             if (od && typeof od.postMessage === 'function') {
-              od.postMessage({ command: 'refresh' });
+              od.postMessage({
+                command: 'refresh',
+                tab: G._rankTab || 'daily',
+                todayKey: score.todayKey,
+                myScore: score
+              });
             }
           } catch (e) {}
         };
@@ -167,16 +199,17 @@ function registerRankHandlers(G) {
         try {
           var openData = wx.getOpenDataContext();
           if (openData && typeof openData.postMessage === 'function') {
-            openData.postMessage({
+            var msgPayload = {
               command: 'show',
-              myScore: { stars: curStars, cleared: curCleared }
-            });
+              tab: G._rankTab || 'daily',
+              todayKey: score.todayKey,
+              myScore: score,
+              fontFamily: (fontMod && typeof fontMod.getFamily === 'function') ? fontMod.getFamily() : ''
+            };
+            openData.postMessage(msgPayload);
             setTimeout(function () {
               try {
-                openData.postMessage({
-                  command: 'show',
-                  myScore: { stars: curStars, cleared: curCleared }
-                });
+                openData.postMessage(msgPayload);
               } catch (e) {}
             }, 180);
           }
@@ -204,29 +237,71 @@ function registerRankHandlers(G) {
       }
     };
 
-    // 3. 排行榜关闭与弹窗背景遮罩阻断
+    // 3. 排行榜关闭、双 Tab 切换与跳转今日挑战
     G.hitHandlers.rank_close = closeRankModal;
     G.hitHandlers.rank_dismiss = closeRankModal;
     G.hitHandlers.rank_card_block = function () {};
 
+    function switchRankTab(tab) {
+      G._rankTab = tab === 'history' ? 'history' : 'daily';
+      var score = collectMyScore(G);
+      if (typeof wx !== 'undefined' && typeof wx.getOpenDataContext === 'function') {
+        try {
+          var openData = wx.getOpenDataContext();
+          if (openData && typeof openData.postMessage === 'function') {
+            openData.postMessage({
+              command: 'tab',
+              tab: G._rankTab,
+              todayKey: score.todayKey,
+              myScore: score,
+              fontFamily: (fontMod && typeof fontMod.getFamily === 'function') ? fontMod.getFamily() : ''
+            });
+          }
+        } catch (e) {}
+      }
+      if (G && typeof G.render === 'function') {
+        try { G.render(); } catch (e) {}
+      }
+    }
+
+    G.hitHandlers.rank_tab_daily = function () { switchRankTab('daily'); };
+    G.hitHandlers.rank_tab_history = function () { switchRankTab('history'); };
+    G.hitHandlers.rank_go_daily = function () {
+      closeRankModal();
+      if (G && typeof G.startDaily === 'function') {
+        try { G.startDaily(); } catch (e) {}
+      }
+    };
+
     // 4. 排行榜好友比拼邀请分享
     G.hitHandlers.rank_invite = function () {
+      var score = collectMyScore(G);
       if (typeof wx !== 'undefined' && typeof wx.shareAppMessage === 'function') {
         try {
-          var curStars = boost.getTotalStars((G.state && G.state.stars) || G.stars);
-          var shareTitle = curStars > 0
-            ? ('快来和我比拼！我已经在动物方块收集了 ' + curStars + ' 颗星⭐')
-            : '超治愈的动物益智拼图！快来和我一起收集全图鉴小动物 🐾';
+          var shareTitle;
+          var shareQuery;
+          if (G._rankTab !== 'history' && score.dailyMs > 0) {
+            shareTitle = '⚡ 我今天仅用 ' + logic.formatDurationCn(score.dailyMs) + ' 解开了动物方格每日挑战，快来速通榜一较高下！';
+            shareQuery = 'from=daily&d=' + score.todayKey;
+          } else if (G._rankTab !== 'history') {
+            shareTitle = '⚡ 动物方格每日挑战速通榜开了！快来比比谁用时更短～';
+            shareQuery = 'from=daily&d=' + score.todayKey;
+          } else {
+            shareTitle = score.stars > 0
+              ? ('快来和我比拼！我已经在动物方格收集了 ' + score.stars + ' 颗星⭐')
+              : '超治愈的动物益智拼图！快来和我一起收集全图鉴小动物 🐾';
+            shareQuery = 'from=rank&stars=' + score.stars;
+          }
 
           wx.shareAppMessage({
             title: shareTitle,
             imageUrl: 'images/share/share-default.jpg',
-            query: 'from=rank&stars=' + curStars
+            query: shareQuery
           });
         } catch (e) {}
       } else {
         try {
-          showGameToast(G, '快去邀请好友一起玩吧！');
+          showGameToast(G, '快去邀请好友一起挑战速通榜吧！');
         } catch (e) {}
       }
     };
@@ -315,22 +390,14 @@ function registerRankHandlers(G) {
     };
   }
 
-  // 6. 启动即静默同步当前存档至微信云存储
+  // 6. 启动即静默同步当前存档（含今日速通与连胜）至微信云存储（不触发好友授权）
   try {
-    var clearedCount = (G && G.wallet && G.wallet.cleared) || (G && G.state && G.state.cleared) || 0;
-    var currentStars = (G && G.stars) || (G && G.state && G.state.stars);
-    boost.syncCloudScore({ stars: currentStars, cleared: clearedCount });
+    var initScore = collectMyScore(G);
+    boost.syncCloudScore(initScore);
   } catch (e) {}
 
-  // 7. 提前预热开放数据域
-  if (typeof wx !== 'undefined' && typeof wx.getOpenDataContext === 'function') {
-    try {
-      var preloadOD = wx.getOpenDataContext();
-      if (preloadOD && typeof preloadOD.postMessage === 'function') {
-        preloadOD.postMessage({ command: 'preload' });
-      }
-    } catch (e) {}
-  }
+  // 7. 开放数据域采用按需懒加载：仅在用户点击首页「速通榜」时才向开放数据域请求好友列表，
+  //    避免冷启动立刻弹出微信「获取好友信息」授权框。
 
   // 8. 统一微信右上角菜单转发分享与被动转发卡片
   if (typeof wx !== 'undefined' && typeof wx.onShareAppMessage === 'function') {

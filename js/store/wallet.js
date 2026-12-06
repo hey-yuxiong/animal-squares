@@ -31,7 +31,11 @@ function refreshWalletDay(w) {
     saveWallet(w);
     return { changed: true, refilled: 0 };
   }
-  var carry = typeof w.hints === 'number' ? Math.max(0, Math.min(w.hints, HINT_CAP)) : 0;
+  var carry = typeof w.hints === 'number' ? Math.max(0, Math.min(w.hints, 99)) : 0;
+  if (typeof w.hintBank === 'number' && w.hintBank > 0) {
+    carry = Math.min(99, carry + w.hintBank);
+    w.hintBank = 0;
+  }
   var hints = carry >= HINT_DAILY_FREE ? carry : HINT_DAILY_FREE;
   w.day = today;
   w.hints = hints;
@@ -50,7 +54,13 @@ function loadWallet() {
   }
   refreshWalletDay(raw);
   if (typeof raw.clearsSinceHintUse !== 'number') raw.clearsSinceHintUse = 0;
-  if (typeof raw.hintBank !== 'number' || raw.hintBank < 0) raw.hintBank = 0; // streak rewards waiting for room
+  if (typeof raw.hintBank !== 'number' || raw.hintBank < 0) raw.hintBank = 0;
+  // 迁移旧存档中的 hintBank，直接合并进可见的 hints，避免玩家以为提示丢失
+  if (raw.hintBank > 0) {
+    raw.hints = Math.min(99, (raw.hints || 0) + raw.hintBank);
+    raw.hintBank = 0;
+    saveWallet(raw);
+  }
   return raw;
 }
 

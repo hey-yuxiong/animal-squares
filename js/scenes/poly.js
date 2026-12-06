@@ -4,12 +4,32 @@
  */
 var logic = require('../core/index.js');
 var audio = require('../platform/audio.js');
+var analytics = require('../platform/analytics.js');
 var ads = require('../platform/ads.js');
 var store = require('../store/index.js');
+var storageGet = require('../store/storage.js').storageGet;
 var storageSet = require('../store/storage.js').storageSet;
 
+var POLY_PROGRESS_KEY = 'animal_squares_poly_progress_v1';
 var HISTORY_CAP = 40;
 var DRAG_SLOP = 12;
+
+function loadPolyCleared() {
+  try {
+    var raw = storageGet(POLY_PROGRESS_KEY);
+    if (typeof raw === 'number' && raw >= 0) return Math.floor(raw);
+    if (raw && typeof raw === 'object' && typeof raw.cleared === 'number' && raw.cleared >= 0) {
+      return Math.floor(raw.cleared);
+    }
+  } catch (e) {}
+  return 0;
+}
+
+function savePolyCleared(n) {
+  try {
+    storageSet(POLY_PROGRESS_KEY, { cleared: Math.max(0, Math.floor(n || 0)), updatedAt: Date.now() });
+  } catch (e) {}
+}
 
 module.exports = function install(G) {
   var render = G.render, state = G.state;
@@ -26,7 +46,8 @@ module.exports = function install(G) {
     return (list || []).map(function (p) {
       return {
         shape: p.shape, rot: p.rot || 0, r: p.r, c: p.c, uid: p.uid,
-        colorIndex: p.colorIndex || 0, animalIndex: p.animalIndex, id: p.id
+        colorIndex: p.colorIndex || 0, animalIndex: p.animalIndex, id: p.id,
+        relayOwner: p.relayOwner || null
       };
     });
   }
@@ -55,6 +76,7 @@ module.exports = function install(G) {
     state.drag = null;
     state.polyHint = null;
     state.solved = false;
+    state.isRelaySpectator = false;
     state.nextId = 1;
     state.failStreak = 0;
     state.nudgedThisPuzzle = false;
@@ -83,6 +105,7 @@ module.exports = function install(G) {
     } else {
       state.polyGuide = null;
     }
+    analytics.trackLevelStart('poly', index + 1);
   }
 
   function startPoly(index) {
@@ -185,11 +208,17 @@ module.exports = function install(G) {
     state.polyTap = null;
     state.polyHint = null;
     state.solved = false;
+    state.isRelaySpectator = false;
     if (state.modal === 'polywin') state.modal = null;
     updateInteractiveGuide();
+    if (state.isRelayMode && typeof G.saveRelayProgress === 'function') G.saveRelayProgress();
   }
 
   function polyReset() {
+    if (state.isRelayMode && typeof G.resetRelayToInitial === 'function') {
+      G.resetRelayToInitial();
+      return;
+    }
     if (!polyDirty() && !state.history.length) return;
     if (polyDirty()) pushPolyHistory();
     state.placed = [];
@@ -199,6 +228,7 @@ module.exports = function install(G) {
     state.polyTap = null;
     state.polyHint = null;
     state.solved = false;
+    state.isRelaySpectator = false;
     state.nextId = 1;
     if (state.modal === 'polywin') state.modal = null;
     updateInteractiveGuide();
@@ -218,8 +248,13 @@ module.exports = function install(G) {
     state.polySelected = piece.uid;
     state.polyHint = null;
     state.solved = false;
+    state.isRelaySpectator = false;
     if (state.modal === 'polywin') state.modal = null;
     audio.playClickSound();
+    if (state.isRelayMode) {
+      if (typeof G.onRemovePlacedInRelay === 'function') G.onRemovePlacedInRelay(piece);
+      if (typeof G.saveRelayProgress === 'function') G.saveRelayProgress();
+    }
     updateInteractiveGuide();
   }
 
@@ -267,6 +302,7 @@ module.exports = function install(G) {
     state.polyHint = null;
     audio.feedbackPlaceSuccess(0);
     updateInteractiveGuide();
+    if (state.isRelayMode && typeof G.saveRelayProgress === 'function') G.saveRelayProgress();
     G.checkWin();
   }
 
@@ -383,10 +419,18 @@ module.exports = function install(G) {
 
   function finishPolyWin() {
     if (state.solved) return;
+    if (state.isRelayMode && typeof G.completeRelayLevel === 'function') {
+      state.drag = null;
+      state.polyTap = null;
+      G.completeRelayLevel();
+      return;
+    }
     state.solved = true;
     state.drag = null;
     state.polyTap = null;
     state.lastLevelMs = state.polyLevelStartedAt ? (Date.now() - state.polyLevelStartedAt) : null;
+    analytics.trackLevelClear('poly', (state.polyIndex || 0) + 1, 3, state.lastLevelMs || 0, state.usedHintThisPuzzle ? 1 : 0);
+    advancePolyProgress(state.polyIndex || 0);
     ads.noteLevelClear();
     audio.playWinSound();
     G.openModal('polywin');
@@ -449,11 +493,37 @@ module.exports = function install(G) {
     G.closeModal();
   };
 
+  function getPolyProgress() {
+    var total = logic.polySampleCount();
+    var c = loadPolyCleared();
+    if (total <= 0) return 0;
+    return c >= total ? (c % total) : c;
+  }
+
+  function advancePolyProgress(solvedIdx) {
+    var cur = loadPolyCleared();
+    var next = Math.max(cur, (solvedIdx | 0) + 1);
+    if (next > cur) savePolyCleared(next);
+    return next;
+  }
+
   G.polyGuideSteps = GUIDE;
   G.openPolyGuide = openPolyGuide;
-  on.welcome_poly = function () { startPoly(0); };
+  G.getPolyProgress = getPolyProgress;
+  G.getPolyClearedCount = loadPolyCleared;
+  G.advancePolyProgress = advancePolyProgress;
+  G.loadPoly = loadPoly;
+  G.startPoly = startPoly;
+  on.welcome_poly = function () { startPoly(getPolyProgress()); };
   on.poly_rotate = function () { polyRotate(); };
-  on.poly_next = function () { if (state.solved) advancePoly(); };
+  on.poly_next = function () {
+    if (state.isRelaySpectator) {
+      state.isRelaySpectator = false;
+      if (typeof G.showWelcome === 'function') G.showWelcome();
+      return;
+    }
+    if (state.solved) advancePoly();
+  };
   on.polywin_next = function () { advancePoly(); };
   on.polywin_double = function () {
     if (state.polyDoubleClaimed) return;

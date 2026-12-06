@@ -76,6 +76,9 @@ function autoPlacePolyPiece(G) {
         if (conflict) break;
       }
       if (conflict) {
+        if (state.isRelayMode && typeof G.onRemovePlacedInRelay === 'function') {
+          G.onRemovePlacedInRelay(curP);
+        }
         tray.push({
           uid: curP.uid || curP.id || ('p_' + Date.now()),
           shape: curP.shape,
@@ -89,7 +92,7 @@ function autoPlacePolyPiece(G) {
     }
     placed = keptPlaced;
 
-    // 从托盘取出该形状拼块
+    // 从托盘取出该形状拼块；若托盘已空，优先从棋盘上回收一块错放的同形状拼块（保留合法 uid 供接力编码）
     var trayIdx = -1;
     if (selectedPiece && selectedPiece.shape === nextPiece.shape) {
       trayIdx = tray.indexOf(selectedPiece);
@@ -99,8 +102,25 @@ function autoPlacePolyPiece(G) {
         if (tray[j].shape === nextPiece.shape) { trayIdx = j; break; }
       }
     }
-
     var chosenTrayPiece = trayIdx >= 0 ? tray.splice(trayIdx, 1)[0] : null;
+    if (!chosenTrayPiece) {
+      for (var rp = placed.length - 1; rp >= 0; rp--) {
+        if (placed[rp] && placed[rp].shape === nextPiece.shape) {
+          var reused = placed.splice(rp, 1)[0];
+          if (state.isRelayMode && typeof G.onRemovePlacedInRelay === 'function') {
+            G.onRemovePlacedInRelay(reused);
+          }
+          chosenTrayPiece = {
+            uid: reused.uid || reused.id,
+            shape: reused.shape,
+            rot: 0,
+            colorIndex: reused.colorIndex != null ? reused.colorIndex : 0,
+            animalIndex: reused.animalIndex
+          };
+          break;
+        }
+      }
+    }
     var pieceUid = chosenTrayPiece ? (chosenTrayPiece.uid || chosenTrayPiece.id) : ('p_' + Date.now());
     var pieceColor = chosenTrayPiece && chosenTrayPiece.colorIndex != null ? chosenTrayPiece.colorIndex : placed.length;
     var pieceAnimal = chosenTrayPiece ? chosenTrayPiece.animalIndex : null;
@@ -119,9 +139,11 @@ function autoPlacePolyPiece(G) {
       animalIndex: pieceAnimal
     });
     state.placed = placed;
+    if (state.isRelayMode && typeof G.saveRelayProgress === 'function') G.saveRelayProgress();
 
-    // 通关判定与弹窗
+    // 通关判定与弹窗（先关闭引导弹窗，留出完整棋盘波浪凝视时间再弹结算卡）
     if (polyCore.polyIsSolved(sample, state.placed)) {
+      if (state.modal === 'polyguide') state.modal = null;
       state.won = true;
       if (typeof G.openModal === 'function') G.openModal('polywin');
       else state.modal = 'polywin';

@@ -10,6 +10,8 @@ var analyzeClues = require('./solver.js').analyzeClues;
 var generateVariantLevel = require('./variants.js').generateVariantLevel;
 var variantForIndex = require('./variants.js').variantForIndex;
 var rollcallLevelForIndex = require('./rollcall.js').rollcallLevelForIndex;
+var mulberry32 = require('./rng.js').mulberry32;
+var hashString = require('./rng.js').hashString;
 
 function makePuzzleForIndex(index) {
   var vr = variantForIndex(index);
@@ -29,7 +31,7 @@ function makePuzzleForIndex(index) {
       name: s.name
     };
   }
-  return generateLevel(index);
+  return generateLevel(index, { rng: mulberry32(hashString('animal-squares-main-v1:' + index)) });
 }
 
 /**

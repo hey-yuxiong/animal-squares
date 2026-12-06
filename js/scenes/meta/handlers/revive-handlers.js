@@ -70,7 +70,7 @@ function registerReviveHandlers(G) {
 
   G.hitHandlers.home = function () {
     var state = G.state;
-    if (state && state.screen === 'play' && !state.won && state.placed && state.placed.length > 0 && !state.modal) {
+    if (state && state.screen === 'play' && !state.won && !state.solved && !state.isRelayMode && state.placed && state.placed.length > 0 && !state.modal) {
       if (typeof G.openModal === 'function') {
         G.openModal('quit_rescue');
       } else {

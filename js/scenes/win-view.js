@@ -124,7 +124,7 @@ Render.prototype.drawWinOverlay = function (winMeta, wallet) {
   if (canDouble) {
     var byDouble = y0 + 170;
     var byNext = byDouble + 54;
-    this.drawButton(cx + 24, byDouble, cw - 48, 46, '再领 2 次提示', 'orange', 'win_double', 18);
+    this.drawButton(cx + 24, byDouble, cw - 48, 46, '📺 看视频领 2 次提示', 'orange', 'win_double', 16);
     this.drawButton(cx + 24, byNext, cw - 48, 42, '继续下一关', 'orangeSoft', 'win_next', 16);
   } else {
     var by = y0 + 176;

@@ -26,3 +26,7 @@ yarn-error.log*
 dist/
 artifacts/
 scratch/
+*.zip
+
+# WeChat upload private keys (NEVER commit)
+private.*.key

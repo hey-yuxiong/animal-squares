@@ -5,6 +5,7 @@
 var logic = require('../core/index.js');
 var store = require('../store/index.js');
 var audio = require('../platform/audio.js');
+var analytics = require('../platform/analytics.js');
 var ads = require('../platform/ads.js');
 var meta = require('../core/meta.js');
 
@@ -27,6 +28,7 @@ module.exports = function install(G) {
     var prevCleared = wallet.cleared || 0;
     wallet.cleared = prevCleared + 1;
     state.lastLevelMs = state.levelStartedAt ? (Date.now() - state.levelStartedAt) : null;
+    analytics.trackLevelClear('main', (state.puzzleIndex || 0) + 1, starInfo ? starInfo.stars : 3, state.lastLevelMs || 0, (state.stats && state.stats.hints) || (state.usedHintThisPuzzle ? 1 : 0));
     ads.noteLevelClear();
 
     // Clear reward: +1 every HINT_CLEAR_EVERY clears (soft stockpile), still capped
@@ -161,7 +163,14 @@ module.exports = function install(G) {
   /* ---- taps: win / finale ---- */
   var on = G.hitHandlers;
   on.win_retry = function () { G.startReplay(state.puzzleIndex); };
-  on.next = on.win_next = function () { if (state.mode !== 'daily') goNext(); };
+  on.next = on.win_next = function () {
+    if (state.isRelaySpectator) {
+      state.isRelaySpectator = false;
+      if (typeof G.showWelcome === 'function') G.showWelcome();
+      return;
+    }
+    if (state.mode !== 'daily') goNext();
+  };
   on.win_double = function () {
     if (!state.winMeta || state.winMeta.doubleClaimed) return;
     if (!ads.rewardedConfigured()) {

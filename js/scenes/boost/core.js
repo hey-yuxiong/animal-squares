@@ -53,17 +53,24 @@ function addHintsToWallet(count, G, wallet) {
     var walletMod = require('../../store/wallet.js');
     var w = wallet || (G && G.wallet) || (walletMod && walletMod.loadWallet && walletMod.loadWallet());
     if (w) {
-      w.hints = Math.min(5, (w.hints || 0) + count);
+      var add = Math.max(0, count | 0);
+      var prevBank = Math.max(0, w.hintBank | 0);
+      var before = Math.max(0, w.hints | 0);
+      // 主动兑换（饼干屋）或看激励视频获得的提示直接突破 5 上限可见累加（上限 99），并顺手释放旧存档 hintBank
+      var nextHints = Math.min(99, before + prevBank + add);
+      w.hints = nextHints;
+      w.hintBank = 0;
       if (walletMod && walletMod.saveWallet) {
         walletMod.saveWallet(w);
       }
       if (G && G.wallet) {
         G.wallet.hints = w.hints;
+        G.wallet.hintBank = 0;
       }
-      return { hints: w.hints };
+      return { hints: w.hints, hintBank: 0, gained: nextHints - before, banked: 0 };
     }
   } catch (e) {}
-  return { hints: count };
+  return { hints: count, hintBank: 0, gained: count, banked: 0 };
 }
 
 // 单关单次开箱防刷机制
@@ -386,14 +393,23 @@ function claimStarMilestone(G, starsObj) {
   claimed.push(prog.target);
   setStorage(STORAGE_KEY_STAR_CHEST, claimed);
 
-  addHintsToWallet(3, G, G && G.wallet);
+  var hintRes = addHintsToWallet(3, G, G && G.wallet);
   setStorage(STORAGE_KEY_SHIELD, 1);
   addBoostedBonus(3);
+
+  var hintDesc = '提示+3';
+  if (hintRes && hintRes.banked > 0) {
+    if ((hintRes.gained || 0) === 0) {
+      hintDesc = '提示已满，+3 已存入提示银行(消耗后自动补满)';
+    } else {
+      hintDesc = '提示+' + hintRes.gained + '(溢出+' + hintRes.banked + '存入提示银行)';
+    }
+  }
 
   var reward = {
     id: 'star_chest_' + prog.target,
     name: '⭐ 豪华星级宝箱 (' + prog.target + '★)',
-    desc: '已获得 提示+3、守护盾+1、伙伴亲密度+3！'
+    desc: '已获得 ' + hintDesc + '、守护盾+1、亲密度+3！'
   };
 
   setActiveChestReward(reward);

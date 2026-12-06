@@ -6,6 +6,7 @@
 var logic = require('../core/index.js');
 var store = require('../store/index.js');
 var audio = require('../platform/audio.js');
+var analytics = require('../platform/analytics.js');
 var ads = require('../platform/ads.js');
 var BOARD_HISTORY_CAP = require('../store/keys.js').BOARD_HISTORY_CAP;
 var storageSet = require('../store/storage.js').storageSet;
@@ -125,6 +126,7 @@ module.exports = function install(G) {
     state.nextId = 1;
     prepareSpecialCells(state.level);
     state.solved = false;
+    state.isRelaySpectator = false;
     state.stats = { mistakes: 0, combo: 0, maxCombo: 0, activeMs: 0, relaxed: false };
     if (state.timer && state.level) {
       var baseSec = state.level.timeLimit || logic.timeLimitFor(state.level.rows, state.level.cols);
@@ -150,7 +152,8 @@ module.exports = function install(G) {
       return {
         r: p.r, c: p.c, h: p.h, w: p.w,
         colorIndex: p.colorIndex, animalIndex: p.animalIndex, id: p.id,
-        locked: !!p.locked
+        locked: !!p.locked,
+        relayOwner: p.relayOwner || null
       };
     }));
     if (state.history.length > BOARD_HISTORY_CAP) {
@@ -211,6 +214,7 @@ module.exports = function install(G) {
     state.history = [];
     state.drag = null;
     state.solved = false;
+    state.isRelaySpectator = false;
     state.nextId = 1;
     state.failStreak = 0;
     state.nudgedThisPuzzle = false;
@@ -224,6 +228,7 @@ module.exports = function install(G) {
     render.stopParade();
     // Snapshot the (possibly random) level so leave/reopen resumes the same board
     G.saveBoardProgress();
+    analytics.trackLevelStart('main', state.puzzleIndex + 1);
   }
 
   /** 选关重玩: same rules / size as level `index`, progress-neutral. */
@@ -290,11 +295,16 @@ module.exports = function install(G) {
       render.showToast('种子方块拆不掉', true);
       return;
     }
+    var removed = state.placed[idx];
     pushHistory();
     state.placed.splice(idx, 1);
+    if (typeof G.onRemovePlacedInRelay === 'function') {
+      try { G.onRemovePlacedInRelay(removed); } catch (eRel) {}
+    }
     breakCombo();
     if (state.solved) {
       state.solved = false;
+    state.isRelaySpectator = false;
       if (state.screen === 'win') state.screen = 'play';
     }
     G.saveBoardProgress();
@@ -513,11 +523,16 @@ module.exports = function install(G) {
     breakCombo();
     state.placed = state.history.pop();
     state.solved = false;
+    state.isRelaySpectator = false;
     if (state.screen === 'win') state.screen = 'play';
     G.saveBoardProgress();
   };
   on.reset = function () {
     if (state.level && state.level.rule === 'poly') { if (G.polyReset) G.polyReset(); return; }
+    if (state.isRelayMode && typeof G.resetRelayToInitial === 'function') {
+      G.resetRelayToInitial();
+      return;
+    }
     var seedN = (state.level && state.level.seeds && state.level.seeds.length) || 0;
     if (state.placed.length <= seedN && !state.history.length && !(state.melted && Object.keys(state.melted).length)) return;
     breakCombo();
@@ -526,6 +541,7 @@ module.exports = function install(G) {
     prepareSpecialCells(state.level);
     companionTraits.resetCompanionState(state, { preserveTurtle: true });
     state.solved = false;
+    state.isRelaySpectator = false;
     if (state.screen === 'win') state.screen = 'play';
     G.saveBoardProgress();
   };

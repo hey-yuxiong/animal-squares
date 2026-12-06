@@ -94,12 +94,12 @@ Render.prototype.drawSettleRipple = function (x, y, w, h, ageMs) {
   }, x, y, w, h, 12, '#9B7BFF', (1 - t) * 0.95, t);
 };
 
-Render.prototype.computeBoardLayout = function (level) {
+Render.prototype.computeBoardLayout = function (level, isRelay) {
   var W = this.W, H = this.H;
   var insets = this.insets;
-  // Match welcome settings gear (iconSize 46) + soft glow breathing room
-  var headerH = 58;
-  var headerTop = this.cornerIconPos().y;
+  var iconPosLayout = this.cornerIconPos();
+  var headerH = (iconPosLayout.size || 46) + 10;
+  var headerTop = iconPosLayout.y;
   var headerBottom = headerTop + headerH;
   var toolbarH = 88;
   var safeBottom = Math.max(8, insets.safeBottom || 0);
@@ -107,13 +107,22 @@ Render.prototype.computeBoardLayout = function (level) {
     ? logic.polyTrayMetrics((level.pieces && level.pieces.length) || 0, W)
     : null;
   var trayH = trayMetrics ? trayMetrics.height : 0;
-  // Capsule fixed 32px under avatar/header row (still fits 26px scenePill / 28px rollcallLine)
-  var gapHead = 32;
+  // 判断当前关卡是否需要接力横幅与副提示行（点名任务 / 特殊玩法标签 / 异形模式）
+  var hasRelay = !!isRelay;
+  var hasRollcall = !!(level && level.rollcall && level.rollcall.text);
+  var hasSubLine = hasRollcall || !!(level && level.rule && level.rule !== 'normal');
+  var relayH = hasRelay ? 26 : 0;
+  var subLineH = hasSubLine ? 26 : 0;
+  var minRowGap = 8;
+  var minGapHead = 6;
+  if (hasRelay) minGapHead += relayH + minRowGap;
+  if (hasSubLine) minGapHead += subLineH + minRowGap;
+  if (!hasRelay && !hasSubLine) minGapHead = 12;
   // drawBoard paints the warm card at (bl.y - boardFramePad), 3D lip down to (bl.y + bl.h + boardBottomPad);
   // reserve symmetric breathing room above the top frame and below the 3D bottom lip
   var boardFramePad = 10;
   var boardBottomPad = 16;
-  var gapTagBoard = 12;
+  var minGapTagBoard = 12;
   var gapBoardBot = 12;
   // Preferred「每日挑战 / 第 N 关」capsule; shrink only when board needs vertical room
   var prefTagH = 34;
@@ -122,44 +131,62 @@ Render.prototype.computeBoardLayout = function (level) {
   var gridBottomMax = stageBottom - boardBottomPad - gapBoardBot;
   var pad = 20;
   var availW = Math.min(W - pad * 2, 420);
-  var levelTagY = headerBottom + gapHead;
-  // Reserve tag band + top clearance/frame overhang above grid, and bottom 3D lip + clearance below grid
-  var aboveGrid = gapHead + gapTagBoard + boardFramePad;
-  var rawForBoard = Math.max(80, gridBottomMax - headerBottom - aboveGrid - minTagH);
+  // 先按紧凑最小高度测算棋盘尺寸，确保大棋盘（如 9×9）能获得最大格子空间
+  var minAboveGrid = minGapHead + minGapTagBoard + boardFramePad;
+  var rawForBoard = Math.max(80, gridBottomMax - headerBottom - minAboveGrid - minTagH);
   var csGuess = Math.max(22, Math.min(64, Math.floor(Math.min(availW / level.cols, rawForBoard / level.rows))));
   var boardWant = level.rows * csGuess;
-  var leftover = (gridBottomMax - headerBottom - aboveGrid) - boardWant;
+  var leftover = (gridBottomMax - headerBottom - minAboveGrid) - boardWant;
   var levelTagH = leftover >= prefTagH ? prefTagH : Math.max(minTagH, leftover * 0.9);
-  var stageTop = levelTagY + levelTagH + gapTagBoard + boardFramePad;
-  var stageH = Math.max(80, gridBottomMax - stageTop);
-  var availH = stageH;
-  var cs = Math.max(22, Math.min(64, Math.floor(Math.min(availW / level.cols, availH / level.rows))));
+  var minStageTop = headerBottom + minGapHead + levelTagH + minGapTagBoard + boardFramePad;
+  var stageH = Math.max(80, gridBottomMax - minStageTop);
+  var cs = Math.max(22, Math.min(64, Math.floor(Math.min(availW / level.cols, stageH / level.rows))));
   var bw = level.cols * cs;
   var bh = level.rows * cs;
   var bx = (W - bw) / 2;
-  // 常规无托盘模式在整屏居中基础上微下移 16px，使上方关卡胶囊与下方上移工具栏之间留白更均衡（并安全钳制）
-  // 异形模式保持在拼块托盘上方舞台区居中
+  // 常规无托盘模式在整屏居中基础上微下移 16px；异形模式在拼块托盘上方舞台区居中
   var classicCenterY = Math.round((H - bh) / 2) + 16;
   var by = trayH > 0
-    ? stageTop + Math.max(0, (stageH - bh) / 2)
-    : Math.max(stageTop, Math.min(classicCenterY, Math.max(stageTop, gridBottomMax - bh)));
-  // Safety: never let the board card climb into the fixed capsule
+    ? minStageTop + Math.max(0, (stageH - bh) / 2)
+    : Math.max(minStageTop, Math.min(classicCenterY, Math.max(minStageTop, gridBottomMax - bh)));
+  if (by - boardFramePad < minStageTop - boardFramePad) {
+    by = minStageTop;
+  }
+
+  // ★ 自适应顶部元素空间规划：根据「顶栏底边 → 棋盘顶边」的真实富余空间，动态放宽行间距并自然下沉
   var boardCardTop = by - boardFramePad;
-  var tagBottomClear = levelTagY + levelTagH + gapTagBoard;
-  if (boardCardTop < tagBottomClear) {
-    by += (tagBottomClear - boardCardTop);
+  var freeAbove = Math.max(0, boardCardTop - headerBottom);
+  var compactStack = minGapHead + levelTagH + minGapTagBoard;
+  var extra = Math.max(0, freeAbove - compactStack);
+  // 棋盘越小时 extra 越大：顶部组整体柔和下移（最多 44px），行间距从 8px 放宽至最高 16px，标签距棋盘放宽至最高 22px
+  var topOffset = Math.round(Math.min(44, extra * 0.42));
+  var rowGap = Math.round(minRowGap + Math.min(8, extra * 0.14));
+  var gapTagBoard = Math.round(minGapTagBoard + Math.min(10, extra * 0.16));
+  var curY = headerBottom + (hasRelay || hasSubLine ? 4 : 12) + topOffset;
+  var relayBannerY = hasRelay ? curY : null;
+  if (hasRelay) curY += relayH + rowGap;
+  var subLineY = curY;
+  if (hasSubLine) curY += subLineH + rowGap;
+  var levelTagY = curY;
+  // 兜底安全钳制：确保 levelTagY 永远不会撞进棋盘边框
+  var maxTagY = boardCardTop - levelTagH - minGapTagBoard;
+  if (levelTagY > maxTagY) {
+    var pull = levelTagY - maxTagY;
+    levelTagY -= pull;
+    subLineY = Math.max(headerBottom + 2, subLineY - pull);
+    if (relayBannerY != null) relayBannerY = Math.max(headerBottom + 2, relayBannerY - pull);
   }
   var tagScale = Math.max(0.72, Math.min(1.08, levelTagH / prefTagH));
   var baseToolbarY = H - toolbarH - safeBottom;
-  // 经典闯关 & 每日挑战（无拼块托盘）底部操作按钮适当上移最多 32px，同时保证距棋盘 3D 底唇留足安全间距、不影响异形模式托盘
   var toolbarLift = trayH === 0
     ? Math.min(32, Math.max(0, baseToolbarY - (by + bh + 36)))
     : 0;
   var finalToolbarY = baseToolbarY - toolbarLift;
   this.boardLayout = {
     x: bx, y: by, w: bw, h: bh, cell: cs,
-    headerH: headerH, headerTop: headerTop, levelTagY: levelTagY,
-    levelTagH: levelTagH, levelTagScale: tagScale,
+    headerH: headerH, headerTop: headerTop,
+    relayBannerY: relayBannerY, subLineY: subLineY, hasSubLine: hasSubLine,
+    levelTagY: levelTagY, levelTagH: levelTagH, levelTagScale: tagScale,
     boardFramePad: boardFramePad, boardBottomPad: boardBottomPad,
     gapTagBoard: gapTagBoard, gapBoardBot: gapBoardBot,
     toolbarY: finalToolbarY, toolbarH: toolbarH,
@@ -176,9 +203,10 @@ Render.prototype.drawHeader = function (wallet, hideHints) {
   // Same position + size as the welcome settings gear (cornerIconPos)
   var iconPos = this.cornerIconPos();
   var y = iconPos.y;
-  var btnSize = 46;
+  var btnSize = iconPos.size || 46;
   var leftPad = iconPos.x;
-  var clusterGap = 10;
+  var rightLimit = iconPos.rightLimit != null ? iconPos.rightLimit : (W - leftPad);
+  var clusterGap = iconPos.alignedWithCapsule ? 8 : 10;
 
   // home btn — circular white sticker + soft glow (same as welcome settings/hints) + 细线小屋
   // Corner nav (house when the parent is welcome, else ‹ + parent) — see scenes/nav.js
@@ -186,16 +214,16 @@ Render.prototype.drawHeader = function (wallet, hideHints) {
 
   // brand: mascot matches circular control height; title centred on the row
   // layout: [home] gap [mascot] gap [title …] …… [hints | capsule]
-  var mascotSize = 46;
-  var mascotCx = leftPad + btnSize + clusterGap + mascotSize / 2 + 4;
+  var mascotSize = btnSize;
+  var mascotCx = leftPad + btnSize + clusterGap + mascotSize / 2 + 2;
   var mascotCy = y + btnSize / 2;
   this.drawMascotLogo(mascotCx, mascotCy, mascotSize, this.mascot && this.mascot.animal);
 
-  var titleX = mascotCx + mascotSize / 2 + 10;
+  var titleX = mascotCx + mascotSize / 2 + 8;
   var titleMid = mascotCy;
 
-  // Reserve room for the shared top-right 提示 chip (drawn after the title)
-  var chipX = W - iconPos.x - btnSize;
+  // Reserve room for the shared top-right 提示 chip (strictly to the left of WeChat capsule)
+  var chipX = rightLimit - btnSize;
   // Narrow screens (e.g. 375 wide): shrink / drop the title so it never runs under the chip
   var titleRoom = chipX - 10 - titleX;
   ctx.textAlign = 'left';
@@ -219,7 +247,10 @@ Render.prototype.drawBoard = function (level, placed, drag, melted) {
   var selfBoard = this;
   var bl = this.boardLayout;
   var cs = bl.cell;
-  var inset = 3;
+  var tileGap = cs >= 44 ? 1.6 : 1.1;
+  var tileR = Math.max(4, Math.min(8, cs * 0.16));
+  // 覆盖矩形内缩与圆角严格对齐底层小格子，确保四角严丝合缝盖住底格不露白角
+  var inset = tileGap;
   var th = this.theme || null; // scene theme (main line only); null = default warm look
   var cellA = th ? th.cellA : '#FFFBF6';
   var cellB = th ? th.cellB : '#F6F8EA';
@@ -239,8 +270,6 @@ Render.prototype.drawBoard = function (level, placed, drag, melted) {
   this.fillRound(bl.x - 3, bl.y - 3, bl.w + 6, bl.h + 6, 13, hexRgba(lineCol, 0.36), hexRgba(frameHex, 0.34), 1);
 
   // cells — rounded mini-tiles with soft micro-gaps, clipped at outer board corners
-  var tileGap = cs >= 44 ? 1.6 : 1.1;
-  var tileR = Math.max(4, Math.min(8, cs * 0.16));
   ctx.save();
   this.roundRect(bl.x - 1, bl.y - 1, bl.w + 2, bl.h + 2, 11);
   if (ctx.clip) ctx.clip();
@@ -341,10 +370,10 @@ Render.prototype.drawBoard = function (level, placed, drag, melted) {
     if (settleU < 0.999) {
       paintSoftGlow(ctx, function (ax, ay, aw, ah, ar) {
         selfBoard.roundRect(ax, ay, aw, ah, ar);
-      }, rx, ry, rw, rh, 12, dragGlow, (1 - settleU) * 1.1, 0.3 * (1 - settleU));
+      }, rx, ry, rw, rh, tileR + 2, dragGlow, (1 - settleU) * 1.1, 0.3 * (1 - settleU));
       ctx.save();
       ctx.globalAlpha = 0.28 * (1 - settleU);
-      selfBoard.roundRect(rx, ry, rw, rh, 10);
+      selfBoard.roundRect(rx, ry, rw, rh, tileR);
       ctx.fillStyle = dragFill(true, 0.5);
       ctx.fill();
       ctx.restore();
@@ -352,7 +381,7 @@ Render.prototype.drawBoard = function (level, placed, drag, melted) {
     // Pastel body + border fade in (stroke from soft teal → purple)
     paintSoftGlow(ctx, function (ax, ay, aw, ah, ar) {
       selfBoard.roundRect(ax, ay, aw, ah, ar);
-    }, rx, ry, rw, rh, 10, past, 0.35 + 0.2 * settleU, 0.12);
+    }, rx, ry, rw, rh, tileR, past, 0.35 + 0.2 * settleU, 0.12);
     var strokeA = 0.34 * (1 - settleU) + 0.22 * settleU;
     var strokeCol = settleU >= 1
       ? hexRgba('#9B7BFF', 0.22)
@@ -361,7 +390,7 @@ Render.prototype.drawBoard = function (level, placed, drag, melted) {
     if (rect.locked) {
       strokeCol = hexRgba(COLORS.purpleDeep, 0.55);
       strokeW = 2.4;
-      this.fillRound(rx, ry, rw, rh, 10, past, strokeCol, strokeW);
+      this.fillRound(rx, ry, rw, rh, tileR, past, strokeCol, strokeW);
       // small lock badge top-right
       ctx.save();
       ctx.fillStyle = hexRgba(COLORS.purpleDeep, 0.85);
@@ -376,7 +405,7 @@ Render.prototype.drawBoard = function (level, placed, drag, melted) {
       ctx.stroke();
       ctx.restore();
     } else {
-      this.fillRound(rx, ry, rw, rh, 10, past, strokeCol, strokeW);
+      this.fillRound(rx, ry, rw, rh, tileR, past, strokeCol, strokeW);
       this.drawSettleRipple(rx, ry, rw, rh, age);
     }
     // 点名任务: a block holding token animals shows those (drawn below), not a random mascot
@@ -412,8 +441,8 @@ Render.prototype.drawBoard = function (level, placed, drag, melted) {
     ctx.globalAlpha = 0.35 + 0.65 * fA;
     paintSoftGlow(ctx, function (ax, ay, aw, ah, ar) {
       selfBoard.roundRect(ax, ay, aw, ah, ar);
-    }, fx, fy, fw, fh, 10, '#FF5A5F', 0.7 * fA, 0.2);
-    this.fillRound(fx, fy, fw, fh, 10, 'rgba(209,52,56,' + (0.18 + 0.16 * fA) + ')', hexRgba('#FF5A5F', 0.35 + 0.4 * fA), 1.5 + fA);
+    }, fx, fy, fw, fh, tileR, '#FF5A5F', 0.7 * fA, 0.2);
+    this.fillRound(fx, fy, fw, fh, tileR, 'rgba(209,52,56,' + (0.18 + 0.16 * fA) + ')', hexRgba('#FF5A5F', 0.35 + 0.4 * fA), 1.5 + fA);
     ctx.restore();
   } else {
     this.flashBad = null;
@@ -534,36 +563,54 @@ Render.prototype.drawToolbar = function (state, wallet) {
   var y = bl.toolbarY;
   var h = 52;
   var polyMode = !!(state.level && state.level.rule === 'poly');
-  var gap = polyMode ? 6 : 10;
+  var gap = polyMode ? 8 : 10;
   var pad = 16;
   var hintCount = wallet && wallet.hints != null ? wallet.hints : 0;
+  var canShareRelay = (typeof wx !== 'undefined' && typeof wx.shareAppMessage === 'function');
   var labels;
   if (polyMode) {
     var polyLast = (state.polyIndex || 0) >= logic.polySampleCount() - 1;
+    var polyRightBtn = state.isRelaySpectator
+      ? { id: 'relay_exit', label: '回首页', en: false }
+      : (state.isRelayMode
+        ? { id: 'relay_exit', label: '退出', en: false }
+        : (state.solved
+          ? { id: 'poly_next', label: polyLast ? '完成' : '下一关', en: false }
+          : (canShareRelay
+            ? { id: 'relay_share', label: '接力', en: false }
+            : { id: 'poly_next', label: polyLast ? '完成' : '下一关', en: true })));
     labels = [
-      { id: 'undo', label: '撤销', en: !state.history.length },
-      { id: 'reset', label: '重置', en: false },
-      { id: 'poly_rotate', label: '旋转', en: !(state.polyTray && state.polyTray.length) },
+      { id: 'reset', label: '重置', en: state.solved },
+      { id: 'poly_rotate', label: '旋转', en: !(state.polyTray && state.polyTray.length) || state.solved },
       { id: 'hint', label: '提示', en: state.solved },
-      { id: 'poly_next', label: polyLast ? '完成' : '下一题', en: !state.solved }
+      polyRightBtn
     ];
   } else {
+    var rightBtn = state.isRelaySpectator
+      ? { id: 'relay_exit', label: '回首页', en: false }
+      : (state.isRelayMode
+        ? { id: 'relay_exit', label: '退出', en: false }
+        : (state.mode === 'daily'
+          ? (state.solved ? { id: 'daily_result', label: '战绩', en: false } : (canShareRelay ? { id: 'relay_share', label: '接力', en: false } : { id: 'daily_result', label: '战绩', en: true }))
+          : (state.replay
+            ? { id: 'levels_back', label: '选关', en: false }
+            : (state.solved ? { id: 'next', label: '下一关', en: false } : (canShareRelay ? { id: 'relay_share', label: '接力', en: false } : { id: 'next', label: '下一关', en: true })))));
     labels = [
-      { id: 'undo', label: '撤销', en: !state.history.length, icon: 'undo' },
-      { id: 'reset', label: '重置', en: false },
+      { id: 'reset', label: '重置', en: state.solved },
       { id: 'hint', label: '提示', en: state.solved, icon: 'hint' },
-      state.mode === 'daily'
-        ? { id: 'daily_result', label: '战绩', en: !state.solved }
-        : (state.replay ? { id: 'levels_back', label: '选关', en: false } : { id: 'next', label: '下一关', en: !state.solved })
+      rightBtn
     ];
   }
   var n = labels.length;
   var bw = (W - pad * 2 - gap * (n - 1)) / n;
+  var hasAnyPlaced = !!(state.placed && state.placed.length >= 1);
   for (var i = 0; i < labels.length; i++) {
     var b = labels[i];
     var x = pad + i * (bw + gap);
-    // 撤销/重置/提示：统一暖橙次要；下一关/战绩：实心主按钮
-    var style = (b.id === 'next' || b.id === 'poly_next' || b.id === 'daily_result' || (b.id === 'levels_back' && state.solved)) ? (b.en ? 'disabled' : 'primary') : (b.en ? 'disabled' : 'secondary');
+    // 撤销/重置/提示：统一暖橙次要；下一关/战绩：实心主按钮；接力按钮 0 块时柔和淡态但仍可点击提示
+    var style = (b.id === 'next' || b.id === 'poly_next' || b.id === 'daily_result' || (b.id === 'levels_back' && state.solved) || (b.id === 'relay_exit' && state.isRelaySpectator))
+      ? (b.en ? 'disabled' : 'primary')
+      : (b.en ? 'disabled' : (b.id === 'relay_share' && !hasAnyPlaced ? 'disabled' : 'secondary'));
     var labelPx = polyMode ? (bw < 62 ? 13 : 15) : null;
     this.drawButton(x, y + 12, bw, h, b.label, style, b.en ? null : b.id, labelPx, b.icon);
     if (b.id === 'hint' && !b.en) {
@@ -631,9 +678,9 @@ Render.prototype.drawRollcallLine = function (state) {
   if (this.scenePill) return;
   var ctx = this.ctx, W = this.W;
   var done = state.solved ? logic.evaluateTask(state.level, state.placed) : null;
-  var ph = 28;
-  var gapTop = L.headerTop + L.headerH;
-  var py = gapTop + Math.max(2, (L.levelTagY - gapTop - ph) / 2);
+  var ph = 26;
+  // 直接采用 computeBoardLayout 计算好的副提示行坐标，与上排速通礼盒条完全分层、自适应小棋盘居中
+  var py = L.subLineY != null ? L.subLineY : (L.levelTagY - ph - 4);
   var maxW = Math.min(W - 32, 420);
   var chipTxt = '点名';
   ctx.font = fontSpec(TYPE.micro, '700');
@@ -685,7 +732,7 @@ Render.prototype.drawPlay = function (state, wallet) {
   // Scene theme only for the main line; daily challenge keeps the default look
   this.theme = (state.mode === 'daily' || state.mode === 'poly') ? null : meta.sceneTheme(state.puzzleIndex || 0);
   this.drawBg(this.theme);
-  this.computeBoardLayout(state.level);
+  this.computeBoardLayout(state.level, !!state.isRelayMode);
   this.drawHeader(wallet, false);
   this.drawLevelTag(state);
   this.polyHint = state.polyHint || null;
@@ -726,8 +773,9 @@ Render.prototype.drawScenePill = function () {
   var tw = ctx.measureText(sp.text).width;
   var pw = tw + 30;
   var px = (W - pw) / 2;
-  var gapTop = L.headerTop + L.headerH;
-  var py = gapTop + Math.max(2, (L.levelTagY - gapTop - ph) / 2) + (1 - a) * 4;
+  // 放在副提示行（速通礼盒条正下方），不再与礼盒条抢占同一行
+  var basePy = L.subLineY != null ? L.subLineY : (L.headerTop + L.headerH + 34);
+  var py = basePy + (1 - a) * 4;
   var col = this.theme ? this.theme.frame : COLORS.orange;
   this.fillRound(px, py, pw, ph, ph / 2, 'rgba(255,255,255,0.92)', hexRgba(col, 0.7), 1.5);
   ctx.fillStyle = COLORS.orangeDeep;

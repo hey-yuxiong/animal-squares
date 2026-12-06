@@ -66,6 +66,11 @@ module.exports = function install(G) {
 
   /** Persist in-progress board so leave/reopen continues the same puzzle. */
   function saveBoardProgress() {
+    if (state.isRelayMode) {
+      if (typeof G.saveRelayProgress === 'function') G.saveRelayProgress();
+      return;
+    }
+    if (state.isRescueMode) return;
     if (state.mode === 'poly') return; // sample boards must not overwrite the main-line save
     if (state.mode === 'daily') { G.saveDailyProgress(); return; }
     if (!state.level || state.solved || state.replay) return;

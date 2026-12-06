@@ -46,13 +46,13 @@ Render.prototype._drawDailyStats = function (x, y, w, result) {
   ctx.font = fontSpec(TYPE.caption, '700');
   ctx.fillText('天连续', lx + sideW / 2, y + 50);
 
-  // Center — 用时 (hero, larger)
+  // Center — 用时 (hero, larger; 接力完成且无耗时时显示「已接力」不显 0:00)
   ctx.fillStyle = '#B07A10';
-  ctx.font = fontSpec(30, '700');
-  ctx.fillText(timeStr, mx + midW / 2, y + 28);
+  ctx.font = fontSpec(result.relay && !(result.ms > 0) ? 24 : 30, '700');
+  ctx.fillText(result.relay && !(result.ms > 0) ? '已接力' : timeStr, mx + midW / 2, y + 28);
   ctx.fillStyle = hexRgba('#B07A10', 0.72);
   ctx.font = fontSpec(TYPE.caption, '700');
-  ctx.fillText('用时', mx + midW / 2, y + 52);
+  ctx.fillText(result.relay ? '联手用时' : '用时', mx + midW / 2, y + 52);
 
   // Right — 「提示 N 次」
   ctx.fillStyle = COLORS.orangeDeep;
@@ -134,7 +134,10 @@ Render.prototype.drawDailyResultSheet = function (result) {
   ctx.textBaseline = 'top';
   ctx.fillStyle = COLORS.inkBody;
   ctx.font = fontSpec(TYPE.body, '600');
-  ctx.fillText('明天再来，0 点会有新的一题', W / 2, cy + 182);
+  var footerMsg = result.relay
+    ? ('🤝 与 ' + (result.helper || '好友') + ' 联手完成 · 明天 0 点上新题')
+    : '明天再来，0 点会有新的一题';
+  ctx.fillText(footerMsg, W / 2, cy + 182);
   var by = cy + 216;
   this.drawButton(cx + 24, by, cw - 48, 48, '分享战绩', 'orange', 'daily_share');
   this.drawButton(cx + 24, by + 60, cw - 48, 46, '知道了', 'orangeSoft', 'daily_close');

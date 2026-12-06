@@ -30,6 +30,8 @@ module.exports = function install(G) {
   }
 
   function showWelcome() {
+    var wasRelay = !!state.isRelayMode;
+    state.isRelaySpectator = false;
     if ((state.screen === 'play' || state.screen === 'win') && !state.solved) {
       if (state.mode === 'daily') pauseDailyClock();
       saveBoardProgress();
@@ -42,6 +44,13 @@ module.exports = function install(G) {
         state.modal = null;
         state.drag = null;
         state.playReturn = 'welcome';
+        if (wasRelay) {
+          state.isRelayMode = false;
+          state.relayInfo = null;
+          state.relayWinResult = null;
+          state.mode = 'main';
+          if (typeof G.resetRelayDedupe === 'function') G.resetRelayDedupe();
+        }
         // Auth button synced in draw loop over mascot only
         flushBankSoon();
       }

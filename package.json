@@ -1,6 +1,6 @@
 {
   "name": "animal-squares-minigame",
-  "version": "0.7.0",
+  "version": "1.0.8",
   "description": "灵感来自 Shikaku（四角に切れ）",
   "main": "game.js",
   "scripts": {
@@ -13,5 +13,8 @@
   "type": "commonjs",
   "dependencies": {
     "canvas": "^3.2.3"
+  },
+  "devDependencies": {
+    "miniprogram-ci": "^2.1.31"
   }
 }

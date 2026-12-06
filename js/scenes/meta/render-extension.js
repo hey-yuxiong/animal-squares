@@ -8,11 +8,14 @@
  */
 
 var boost = require('../boost.js');
+var relay = require('./relay.js');
+var growthUi = require('./growth-ui.js');
 try { require('../poly-view.js'); } catch (e) {}
 
 var currentWinHitAreas = null;
 var activeG = null;
-var enableFriendRank = false;
+// 微信小游戏环境默认启用左上角「🏆 速通榜」入口，非微信端（如 TapTap H5）自动隐藏
+var enableFriendRank = (typeof wx !== 'undefined' && typeof wx.getOpenDataContext === 'function');
 
 function setFriendRankEnabled(enabled) { enableFriendRank = !!enabled; }
 function isFriendRankEnabled() { return enableFriendRank; }
@@ -24,6 +27,10 @@ function setActiveG(G) {
     G.openModal = function (name) {
       if (name === 'polywin') {
         var state = G.state;
+        if (state && state.isRelayMode) {
+          relay.completeRelayLevel(G);
+          return;
+        }
         if (state && !state._inPolyWaveDelay) {
           state._inPolyWaveDelay = true;
           state.polyWaveStart = Date.now();
@@ -31,7 +38,11 @@ function setActiveG(G) {
             var audio = require('../../platform/audio.js');
             if (audio && audio.playWinSound) audio.playWinSound();
           } catch (e) {}
+          var polyRenderTimer = setInterval(function () {
+            if (typeof G.render === 'function') { try { G.render(); } catch (e) {} }
+          }, 16);
           setTimeout(function () {
+            clearInterval(polyRenderTimer);
             state._inPolyWaveDelay = false;
             state.polyWaveStart = 0;
             try {
@@ -58,7 +69,12 @@ function setActiveG(G) {
       var logic = null;
       try { logic = require('../../core/index.js'); } catch (e) {}
       if (state && state.level && state.placed && logic && typeof logic.isSolved === 'function') {
-        var isPoly = (state.level && state.level.rule === 'poly') || state.polyIndex != null;
+        // 双人接力模式通关拦截：直接走合体结算，不影响自身主线进度或单人速通榜
+        if (state.isRelayMode && !state.solved && logic.isSolved(state.level, state.placed)) {
+          relay.completeRelayLevel(G);
+          return;
+        }
+        var isPoly = !!(state.mode === 'poly' || (state.level && state.level.rule === 'poly'));
         if (!isPoly && logic.isSolved(state.level, state.placed)) {
           if (!state._inClassicWaveDelay && !state.won) {
             state._inClassicWaveDelay = true;
@@ -227,7 +243,7 @@ function attachRenderExtensions(Render) {
       self.drawModalCard = function (title, lines, buttons) {
         if (buttons && Array.isArray(buttons)) {
           buttons = buttons.map(function (btn) {
-            return (btn.id === 'polywin_double') ? { id: 'polywin_double', label: isClaimed ? '已开启' : '🎁 幸运百宝箱', style: isClaimed ? 'secondary' : 'orange' } : btn;
+            return (btn.id === 'polywin_double') ? { id: 'polywin_double', label: isClaimed ? '已开启' : '📺 看视频开百宝箱', style: isClaimed ? 'secondary' : 'orange' } : btn;
           });
         }
         return origDrawModalCard.call(self, title, lines, buttons);
@@ -286,9 +302,17 @@ function attachRenderExtensions(Render) {
         this.drawModalCard('💡 我的提示（' + hints + ' / ' + cap + '）', infoLines, infoButtons);
         return;
       }
+      var curS = (this.G && this.G.state) || (activeG && activeG.state);
+      var hasWxShare = (typeof wx !== 'undefined' && typeof wx.shareAppMessage === 'function');
+      var canRelayNow = !!(hasWxShare && curS && !curS.isRelayMode && !curS.solved && curS.placed && curS.placed.length >= 1);
+      var hintBtns = [{ id: 'hint_revive_ad', label: '📺 看视频 +2次提示', style: 'orange' }];
+      if (canRelayNow) {
+        hintBtns.push({ id: 'hint_relay_share', label: '🤝 传给好友接力', style: 'secondary' });
+      }
+      hintBtns.push({ id: 'hint_later', label: '自己再想想', style: 'secondary' });
       this.drawModalCard('💡 提示不足',
-        ['遇到难解的瓶颈啦？别着急', '看视频获得提示，轻松破局！'],
-        [{ id: 'hint_revive_ad', label: '📺 看视频 +2次提示', style: 'orange' }, { id: 'hint_later', label: '自己再想想', style: 'secondary' }]);
+        ['遇到难解的瓶颈啦？别着急', canRelayNow ? '看视频拿提示，或把残局传给好友接力！' : '看视频获得提示，轻松破局！'],
+        hintBtns);
     };
   }
 
@@ -296,17 +320,128 @@ function attachRenderExtensions(Render) {
     ['托盘里是 L 形和 T 形多联骨牌', '点选旋转，按住拖拽覆盖对应数字', '卡关时看视频可直接精准摆放一块！'],
     [{ id: 'polyguide_revive_place', label: '📺 看视频精准摆放 1 块', style: 'orange' }, { id: 'polyguide_next', label: '知道了，自己拼', style: 'secondary' }]);
 
-  // 3.3 挂载闯关中途退出/放弃挽救弹窗
+  // 3.3 挂载闯关中途退出/放弃挽救弹窗与双人接力拼图 UI
+  function drawRelayDoneModalIfAny(self, state) {
+    if (!state || state.modal !== 'relay_done_notice' || !state.relayDoneNotice) return;
+    var n = state.relayDoneNotice;
+    if (typeof self.addHit === 'function') self.addHit('relay_scrim_block', 0, 0, self.W, self.H);
+    var coreLogic = null;
+    try { coreLogic = require('../../core/index.js'); } catch (eL) {}
+    var dailyTitleLabel = (n.mode === 'daily' && !n.isToday && coreLogic && coreLogic.dailyLabel)
+      ? (coreLogic.dailyLabel(n.id) + ' 每日挑战')
+      : '今日每日挑战';
+    var stageLabel = n.mode === 'poly'
+      ? ('异形第 ' + (parseInt(n.id, 10) + 1) + ' 关')
+      : (n.mode === 'daily' ? dailyTitleLabel : ('第 ' + (parseInt(n.id, 10) + 1) + ' 关'));
+    var shortHelper = relay.sliceChars ? (Array.from(String(n.helperName || '好友')).length > 5 ? relay.sliceChars(n.helperName, 5) + '…' : String(n.helperName || '好友')) : (n.helperName || '好友');
+    var shortFrom = relay.sliceChars ? (Array.from(String(n.fromName || '好友')).length > 5 ? relay.sliceChars(n.fromName, 5) + '…' : String(n.fromName || '好友')) : (n.fromName || '好友');
+    var timeNote = (n.totalMs > 0 && typeof self.fmtMs === 'function') ? (' · 联手用时 ' + self.fmtMs(n.totalMs)) : '';
+    var title, lines, primaryLabel;
+
+    if (n.isSpectator) {
+      title = '🎉 双人联手通关纪念';
+      lines = [
+        shortFrom + ' & ' + shortHelper + ' 联手通关了' + stageLabel + '！',
+        shortFrom + ' ' + n.ac + ' 块 · ' + shortHelper + ' ' + n.bc + ' 块' + (n.fix > 0 ? (' · 纠错 ' + n.fix + ' 块') : '') + timeNote,
+        '🐾 来试试看你能多快解开这一盘吧！'
+      ];
+      primaryLabel = (n.mode === 'daily' && n.isToday) ? '我也来挑战' : '我也去玩一局';
+    } else if (n.alreadySoloCleared) {
+      var soloNote = (n.mode === 'daily' && n.soloMs > 0 && typeof self.fmtMs === 'function')
+        ? ('（保留单人战绩 ' + self.fmtMs(n.soloMs) + '）')
+        : '！';
+      title = '🎉 英雄所见略同！';
+      lines = [
+        '你已抢先独立通关' + stageLabel + soloNote,
+        shortHelper + ' 也帮你接力补完了 ' + n.bc + ' 块' + (n.fix > 0 ? (' · 纠错 ' + n.fix + ' 块') : '') + '～',
+        '✅ 你的单人成绩与速通榜记录已完整保留'
+      ];
+      primaryLabel = (n.mode === 'main' || n.mode === 'poly') ? '去下一关' : '返回首页';
+    } else if (n.alreadyClaimed && !n.unlockedNext) {
+      title = '✅ 合体通关纪念';
+      lines = [
+        shortHelper + ' 已与你联手通关' + stageLabel + '！',
+        '你圈了 ' + n.ac + ' 块 · ' + shortHelper + ' 补完 ' + n.bc + ' 块' + (n.fix > 0 ? (' · 纠错 ' + n.fix + ' 块') : '') + timeNote,
+        '🎉 完美合体，森林小动物都开心啦！'
+      ];
+      primaryLabel = (n.mode === 'main' || n.mode === 'poly') ? '去下一关' : '返回首页';
+    } else {
+      title = '🎉 联手通关纪念';
+      var thirdLine = n.streakRewardText
+        ? n.streakRewardText
+        : (n.unlockedNext
+          ? (n.mode === 'daily' ? '✅ 已同步点亮今日打卡记录' : (n.mode === 'poly' ? '✅ 已为你解锁下一关！' : '✅ 已为你解锁下一关（获 2 星）！'))
+          : '🎉 完美合体，森林小动物都开心啦！');
+      lines = [
+        shortHelper + ' 接力补完了你的' + stageLabel + '！',
+        '你圈了 ' + n.ac + ' 块 · ' + shortHelper + ' 补完 ' + n.bc + ' 块' + (n.fix > 0 ? (' · 纠错 ' + n.fix + ' 块') : '') + timeNote,
+        thirdLine
+      ];
+      primaryLabel = (n.mode === 'main' || n.mode === 'poly') ? '去下一关' : '返回首页';
+    }
+    self.drawModalCard(title, lines, [
+      { id: 'relay_done_next', label: primaryLabel, style: 'orange' },
+      { id: 'relay_done_ok', label: '欣赏棋盘', style: 'secondary' }
+    ]);
+  }
+
   var origDrawPlay = target.drawPlay;
   if (typeof origDrawPlay === 'function') {
     target.drawPlay = function (state, wallet) {
       origDrawPlay.call(this, state, wallet);
+      var bindAddHit = (typeof this.addHit === 'function') ? this.addHit.bind(this) : null;
+      if (state && state.isRelayMode) {
+        relay.drawRelayOwnerBadges(this.ctx, state, this.boardLayout);
+        relay.drawRelayGuide(this.ctx, state, this.boardLayout);
+        relay.drawRelayBanner(this.ctx, this.W, this.H, state.relayInfo, this.insets, bindAddHit, this.boardLayout);
+      } else {
+        relay.drawRelayTipBubble(this.ctx, this.W, this.H, state, this.boardLayout);
+      }
+      if (state && state.modal === 'relay_onboard' && state.relayInfo) {
+        if (typeof this.addHit === 'function') this.addHit('relay_scrim_block', 0, 0, this.W, this.H);
+        var rawFrom = (state.relayInfo.fromName && String(state.relayInfo.fromName).trim()) || '好友';
+        var charsFrom = Array.from ? Array.from(rawFrom) : rawFrom.split('');
+        var shortFrom = charsFrom.length > 5 ? (charsFrom.slice(0, 5).join('') + '…') : rawFrom;
+        var onboardTitle = shortFrom === '好友' ? '🤝 好友喊你来接力！' : ('🤝 ' + shortFrom + ' 喊你来接力！');
+        var isPolyOnboard = state.relayInfo.mode === 'poly';
+        var onboardLines = isPolyOnboard
+          ? [
+            '1. 点选下方拼块可旋转，按住拖到棋盘',
+            '2. 每块只盖 1 个数字，格数 = 数字',
+            '3. 带角标是好友放的，点它也能改'
+          ]
+          : [
+            '1. 按住空白格拖动，画出矩形领地',
+            '2. 每块只包 1 个数字，格数 = 数字',
+            '3. 带角标是好友画的，点它也能改'
+          ];
+        this.drawModalCard(onboardTitle, onboardLines, [
+          { id: 'relay_onboard_ok', label: '我懂了，开始接力！', style: 'orange' }
+        ]);
+      }
       if (state && state.modal === 'quit_rescue') {
         if (typeof this.addHit === 'function') this.addHit('quit_scrim_block', 0, 0, this.W, this.H);
         this.drawModalCard('别放弃，就差一点啦',
           ['当前关卡即将解开，退出将重置进度', '看视频立即获得 2 次提示，助你轻松过关！'],
           [{ id: 'quit_revive_ad', label: '📺 看视频 +2次提示并继续', style: 'orange' }, { id: 'quit_confirm', label: '仍要退出', style: 'secondary' }]);
       }
+      if (state && state.modal === 'relay_win' && state.relayWinResult) {
+        var rw = state.relayWinResult;
+        if (typeof this.addHit === 'function') this.addHit('relay_scrim_block', 0, 0, this.W, this.H);
+        var rwLines = [
+          rw.fromName + ' 圈了 ' + rw.ac + ' 块 · 你补完 ' + rw.bc + ' 块' + (rw.fix > 0 ? (' · 纠错 ' + rw.fix + ' 块') : ''),
+          rw.alreadyDone
+            ? '✅ 你已完成此次接力，好友随时可验收！'
+            : (rw.rewardGranted > 0 ? '🎁 助人奖励：获得 +1 次提示（今日剩余 ' + rw.rewardRemaining + ' 次）' : '🎉 今日助人提示已领满，友谊无价！'),
+          '发回纪念卡，好友点开即可直接同步通关～'
+        ];
+        this.drawModalCard(rw.alreadyDone ? '✅ 接力已完成！' : '🎉 双人联手通关！', rwLines, [
+          { id: 'relay_send_back', label: rw.alreadyDone ? '💌 再次发回纪念卡' : '💌 发回合体纪念卡', style: 'orange' },
+          { id: 'relay_exit', label: '返回首页', style: 'secondary' }
+        ]);
+      }
+      drawRelayDoneModalIfAny(this, state);
+      growthUi.drawFavoriteGuideBubble(this, state, wallet);
     };
   }
 
@@ -316,14 +451,20 @@ function attachRenderExtensions(Render) {
     target.drawWelcome = function (wallet, adOpt, dailyOpt) {
       origDrawWelcome.call(this, wallet, adOpt, dailyOpt);
 
+      var pressState = { id: this.pressId, scale: this.pressScale };
       if (enableFriendRank) {
         var corner = this.cornerIconPos ? this.cornerIconPos() : null;
-        var rankArea = boost.drawHomeRankButton(this.ctx, this.W, this.H, corner);
+        var rankArea = boost.drawHomeRankButton(this.ctx, this.W, this.H, corner, dailyOpt, pressState);
         if (rankArea && typeof this.addHit === 'function') this.addHit('rank_open', rankArea.x, rankArea.y, rankArea.w, rankArea.h);
       }
 
+      // 首页第二排居中「🎁 签到」胶囊
+      growthUi.drawHomeCheckinButton(this);
+
       var state = (this.G && this.G.state) || (activeG && activeG.state);
       var currentG = this.G || activeG;
+      if (currentG) growthUi.maybeAutoOpenCheckin(currentG);
+      growthUi.drawFavoriteGuideBubble(this, state, wallet);
 
       if (typeof wx !== 'undefined' && currentG && currentG.userInfoButton) {
         var hasAvatar = !!((currentG.mascot && currentG.mascot.avatarUrl) || (this.mascot && this.mascot.avatarUrl));
@@ -338,15 +479,41 @@ function attachRenderExtensions(Render) {
       if (state && state.modal === 'rank') {
         var starsObj = (this.G && this.G.stars) || (activeG && (activeG.stars || (activeG.state && activeG.state.stars)));
         var cleared = (wallet && wallet.cleared) || (activeG && activeG.wallet && activeG.wallet.cleared) || (state && state.cleared) || 0;
-        var rankModalAreas = boost.drawRankModal(this.ctx, this.W, this.H, starsObj, cleared);
+        var rankDailyInfo = null;
+        try {
+          var coreLogic = require('../../core/index.js');
+          var tk = coreLogic.dailyKey();
+          var dRec = currentG && currentG.dailyRec;
+          var dEntry = dRec ? coreLogic.dailyHistoryEntry(dRec, tk) : null;
+          var dStreak = dRec ? coreLogic.dailyStreakFor(dRec, tk) : 0;
+          var hasToday = !!(dEntry && dEntry.ms > 0);
+          rankDailyInfo = {
+            key: tk,
+            ms: hasToday ? dEntry.ms : 0,
+            hints: hasToday ? (dEntry.h || 0) : 0,
+            relay: !!(hasToday && dEntry.relay),
+            streak: dStreak || 0
+          };
+        } catch (eRankD) {}
+        var rankModalAreas = boost.drawRankModal(this.ctx, this.W, this.H, starsObj, cleared, {
+          tab: (currentG && currentG._rankTab) || 'daily',
+          dailyInfo: rankDailyInfo,
+          press: pressState
+        });
         if (rankModalAreas && typeof this.addHit === 'function') {
           this.addHit('rank_dismiss', 0, 0, this.W, this.H);
           if (rankModalAreas.card) this.addHit('rank_card_block', rankModalAreas.card.x, rankModalAreas.card.y, rankModalAreas.card.w, rankModalAreas.card.h);
+          if (rankModalAreas.tabDaily) this.addHit('rank_tab_daily', rankModalAreas.tabDaily.x, rankModalAreas.tabDaily.y, rankModalAreas.tabDaily.w, rankModalAreas.tabDaily.h);
+          if (rankModalAreas.tabHistory) this.addHit('rank_tab_history', rankModalAreas.tabHistory.x, rankModalAreas.tabHistory.y, rankModalAreas.tabHistory.w, rankModalAreas.tabHistory.h);
+          if (rankModalAreas.goDailyBtn) this.addHit('rank_go_daily', rankModalAreas.goDailyBtn.x, rankModalAreas.goDailyBtn.y, rankModalAreas.goDailyBtn.w, rankModalAreas.goDailyBtn.h);
           if (rankModalAreas.closeIcon) this.addHit('rank_close', rankModalAreas.closeIcon.x - 4, rankModalAreas.closeIcon.y - 4, rankModalAreas.closeIcon.w + 8, rankModalAreas.closeIcon.h + 8);
           if (rankModalAreas.closeBtn) this.addHit('rank_close', rankModalAreas.closeBtn.x, rankModalAreas.closeBtn.y, rankModalAreas.closeBtn.w, rankModalAreas.closeBtn.h);
           if (rankModalAreas.inviteBtn) this.addHit('rank_invite', rankModalAreas.inviteBtn.x, rankModalAreas.inviteBtn.y, rankModalAreas.inviteBtn.w, rankModalAreas.inviteBtn.h);
         }
       }
+
+      drawRelayDoneModalIfAny(this, state);
+      growthUi.drawFavoriteGuideBubble(this, state, wallet);
     };
   }
 

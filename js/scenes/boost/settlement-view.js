@@ -190,9 +190,9 @@ function drawWinBoostInside(ctx, cardRect, nextBtnBottomY, clearedCount, W, H) {
   var btnH = 30;
   var btnY = startY + 32;
 
-  // 按钮 A: 伙伴亲密度加速 +2
+  // 按钮 A: 看视频伙伴亲密度加速 +2（明确标注看视频，符合微信流量主广告审核规范）
   var btnAX = barX;
-  var textA = prog.isMax ? '⭐ 伙伴满满' : '🐾 伙伴加速+2';
+  var textA = prog.isMax ? '⭐ 伙伴满满' : '📺 看视频加速+2';
   var bgA = prog.isMax ? 'rgba(46, 196, 182, 0.3)' : '#FF7A45';
   fillRoundRect(ctx, btnAX, btnY, btnW, btnH, 8, bgA, null, 0);
 
@@ -209,7 +209,7 @@ function drawWinBoostInside(ctx, cardRect, nextBtnBottomY, clearedCount, W, H) {
 
   fillRoundRect(ctx, btnBX, btnY, btnW, btnH, 8, bgB, null, 0);
 
-  var btnBText = isClaimed ? '已开启' : '幸运百宝箱';
+  var btnBText = isClaimed ? '已开启' : '看视频开宝箱';
   ctx.font = fontSpec(11, 'bold');
   var twB = ctx.measureText ? ctx.measureText(btnBText).width : 42;
   var iconSizeB = 14;

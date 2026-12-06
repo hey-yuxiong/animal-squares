@@ -96,7 +96,9 @@ function insetLoop(loop, inset) {
 Render.prototype._paintPolyCover = function (cells, originX, originY, cs, fill, stroke, sw) {
   if (!cells || !cells.length || cs < 2) return;
   var ctx = this.ctx;
-  var inset = Math.max(1, Math.min(3, cs * 0.08));
+  // 内缩与圆角严格对齐底层小格子，确保异形覆盖块四角严丝合缝盖住底格不露白角
+  var inset = cs >= 44 ? 1.6 : 1.1;
+  var tileR = Math.max(4, Math.min(8, cs * 0.16));
   var loops = polyLoops(cells);
   var li, loop, pts, n, i, rad, len, p0, p1;
   ctx.beginPath();
@@ -107,7 +109,7 @@ Render.prototype._paintPolyCover = function (cells, originX, originY, cs, fill, 
     }
     pts = insetLoop(loop, inset);
     n = pts.length;
-    rad = 10;
+    rad = tileR;
     for (i = 0; i < n; i++) {
       len = Math.abs(pts[(i + 1) % n][0] - pts[i][0]) + Math.abs(pts[(i + 1) % n][1] - pts[i][1]);
       if (len / 2 < rad) rad = Math.max(2, len / 2);
@@ -513,12 +515,12 @@ Render.prototype.drawPolyWin = function (state) {
   } else if (canDouble) {
     buttons = [
       { id: 'polywin_double', label: '再领 2 次提示', style: 'orange' },
-      { id: 'polywin_next', label: '继续下一题', style: 'orangeSoft' },
+      { id: 'polywin_next', label: '继续下一关', style: 'orangeSoft' },
       { id: 'polywin_retry', label: '再拼一次', style: 'secondary' }
     ];
   } else {
     buttons = [
-      { id: 'polywin_next', label: '下一题', style: 'orange' },
+      { id: 'polywin_next', label: '下一关', style: 'orange' },
       { id: 'polywin_retry', label: '再拼一次', style: 'secondary' }
     ];
   }

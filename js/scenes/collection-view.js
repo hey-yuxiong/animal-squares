@@ -22,32 +22,37 @@ Render.prototype.drawCollection = function (data) {
   this.drawBg();
   var insets = this.insets;
   var iconPos = this.cornerIconPos();
-  var btn = 46;
+  var btn = iconPos.size || 46;
+  var rightLimit = iconPos.rightLimit != null ? iconPos.rightLimit : (W - iconPos.x);
   this.drawNavButton(iconPos.x, iconPos.y, btn, 'coll_home', 'collection'); // see scenes/nav.js
   // Title sits in the header row, left-aligned after the home button so it never runs under the capsule
-  var titleX = iconPos.x + btn + 14;
+  var titleX = iconPos.x + btn + 12;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.font = fontSpec(24, '700');
+  ctx.font = fontSpec(iconPos.alignedWithCapsule ? 21 : 24, '700');
   fillStickerText(ctx, '动物图鉴', titleX, iconPos.y + btn / 2, { gap: 1.5, strokeWidth: 6, fill: COLORS.orangeDeep, align: 'left' });
   this.drawCornerHintsChip(data.wallet, 'hints_chip');
 
-  // 游戏圈图鉴攻略专属入口 (与原生 GameClubButton openlink 叠层)
-  var clubW = 78, clubH = 32;
-  var clubX = W - iconPos.x - btn - clubW - 10;
+  // 游戏圈图鉴攻略专属入口 (与原生 GameClubButton openlink 叠层，自动避开微信胶囊)
+  var clubW = iconPos.alignedWithCapsule ? 68 : 78, clubH = 30;
+  var clubX = rightLimit - btn - clubW - 8;
   var clubY = iconPos.y + (btn - clubH) / 2;
-  this.fillRound(clubX, clubY, clubW, clubH, clubH / 2, COLORS.orangeSoft, hexRgba(COLORS.orange, 0.45), 1.5);
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = fontSpec(12, '700');
-  ctx.fillStyle = COLORS.orangeDeep;
-  ctx.fillText('🐾 图鉴攻略', clubX + clubW / 2, clubY + clubH / 2 + 0.5);
-  this.addHit('collection_gameclub', clubX, clubY, clubW, clubH);
-  this.collClubRect = { x: clubX, y: clubY, w: clubW, h: clubH };
+  if (clubX >= titleX + 86) {
+    this.fillRound(clubX, clubY, clubW, clubH, clubH / 2, COLORS.orangeSoft, hexRgba(COLORS.orange, 0.45), 1.5);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = fontSpec(11.5, '700');
+    ctx.fillStyle = COLORS.orangeDeep;
+    ctx.fillText(iconPos.alignedWithCapsule ? '🐾 攻略' : '🐾 图鉴攻略', clubX + clubW / 2, clubY + clubH / 2 + 0.5);
+    this.addHit('collection_gameclub', clubX, clubY, clubW, clubH);
+    this.collClubRect = { x: clubX, y: clubY, w: clubW, h: clubH };
+  } else {
+    this.collClubRect = null;
+  }
 
   var total = data.total, n = data.unlocked;
   var pad = Math.max(20, W * 0.06);
-  var y = iconPos.y + btn + 22;
+  var y = iconPos.y + btn + 20;
   // progress row
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';

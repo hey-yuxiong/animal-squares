@@ -4,6 +4,7 @@
  */
 
 var dbg = require('./debug.js');
+var synthBgm = require('./synth-bgm.js');
 var SETTINGS_KEY = 'animal_squares_settings_v1';
 
 var settings = {
@@ -17,14 +18,15 @@ var BGM_VOLUME = 0.42;
 var BGM_FADE_MS = 750;
 var BGM_FADE_STEPS = 15;
 
-/** Six warm playful CC0 loops — see audio/LICENSE.txt. */
+/** 4 warm CC0 MP3 loops + 3 cozy zero-byte Web Audio synth loops. */
 var BGM_TRACKS = [
   'audio/bgm.mp3',
   'audio/bgm-march.mp3',
-  'audio/bgm-wireframes.mp3',
   'audio/bgm-shop.mp3',
-  'audio/bgm-forest.mp3',
-  'audio/bgm-socks.mp3'
+  'audio/bgm-socks.mp3',
+  'synth:meadow',
+  'synth:bakery',
+  'synth:starlight'
 ];
 
 var adPaused = false;
@@ -190,8 +192,33 @@ function activeBgm() {
   return slots[activeSlot];
 }
 
+function playSynthTrack(src) {
+  clearFade();
+  for (var i = 0; i < slots.length; i++) {
+    if (!slots[i]) continue;
+    try { slots[i].pause(); } catch (e) {}
+  }
+  var ctx = ensureAudio();
+  if (!ctx) return false;
+  bgmStarted = true;
+  return synthBgm.start(ctx, src, BGM_VOLUME, function () {
+    if (!settings.bgm || adPaused) return;
+    softCrossfadeTo(nextTrackSrc());
+  });
+}
+
 function softCrossfadeTo(src) {
-  if (!ensureSlots() || !src) return;
+  if (!src) return;
+  if (synthBgm.isSynthTrack(src)) {
+    playSynthTrack(src);
+    return;
+  }
+  synthBgm.stop(0.25);
+  if (!ensureSlots()) {
+    // 非微信 H5 降级到纯合成曲目
+    playSynthTrack(synthBgm.TRACK_KEYS[Math.floor(Math.random() * synthBgm.TRACK_KEYS.length)]);
+    return;
+  }
   clearFade();
   var from = slots[activeSlot];
   var toIdx = 1 - activeSlot;
@@ -226,13 +253,22 @@ function softCrossfadeTo(src) {
 
 function startBgm() {
   if (!settings.bgm || adPaused) return;
-  if (!ensureSlots()) return;
   ensurePlaylist();
+  var curSrc = currentTrackSrc();
+  if (synthBgm.isSynthTrack(curSrc)) {
+    if (!synthBgm.isPlaying()) playSynthTrack(curSrc);
+    return;
+  }
+  if (!ensureSlots()) {
+    if (!synthBgm.isPlaying()) playSynthTrack(synthBgm.TRACK_KEYS[0]);
+    return;
+  }
+  synthBgm.stop(0.15);
   var a = activeBgm();
   if (!a) return;
   try {
     if (!bgmStarted || !a.src) {
-      a.src = currentTrackSrc();
+      a.src = curSrc;
       a.volume = BGM_VOLUME;
       bgmStarted = true;
     }
@@ -242,6 +278,7 @@ function startBgm() {
 
 function pauseBgm() {
   clearFade();
+  synthBgm.stop(0.12);
   for (var i = 0; i < slots.length; i++) {
     if (!slots[i]) continue;
     try { slots[i].pause(); } catch (e) {}
@@ -265,7 +302,12 @@ function resumeAfterAd() {
   adPaused = false;
   try { if (audioCtx && audioCtx.resume && audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
   if (!settings.bgm) return;
-  if (!ensureSlots()) return;
+  ensurePlaylist();
+  var curSrc = currentTrackSrc();
+  if (synthBgm.isSynthTrack(curSrc) || !ensureSlots()) {
+    playSynthTrack(synthBgm.isSynthTrack(curSrc) ? curSrc : synthBgm.TRACK_KEYS[0]);
+    return;
+  }
   var a = activeBgm();
   if (!a) return;
   clearFade();
@@ -281,6 +323,7 @@ function resumeAfterAd() {
 
 function stopBgm() {
   clearFade();
+  synthBgm.stop(0.08);
   for (var i = 0; i < slots.length; i++) {
     if (!slots[i]) continue;
     try { slots[i].stop(); } catch (e) {}

@@ -10,6 +10,7 @@ var fontSpec = require('../ui/theme.js').fontSpec;
 var TYPE = require('../ui/theme.js').TYPE;
 var hexRgba = require('../ui/theme.js').hexRgba;
 var paintSoftGlow = require('../ui/theme.js').paintSoftGlow;
+var ads = require('../platform/ads.js');
 
 Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   var ctx = this.ctx, W = this.W, H = this.H;
@@ -21,45 +22,56 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   var contentW = Math.min(420, W - pad * 2);
   var cx = (W - contentW) / 2;
 
-  // ---- top icon row: below status bar AND below the WeChat capsule ----
-  var iconSize = 46;
-  var menu = insets.menuButton;
-  // Shared with the play-screen home button so both corner icons sit in the exact same spot
+  // ---- top icon row: aligned with WeChat capsule to reclaim vertical space ----
   var iconPos = this.cornerIconPos();
+  var iconSize = iconPos.size || 46;
+  var iconGap = iconPos.alignedWithCapsule ? 8 : 12;
   var rowTop = iconPos.y;
   var iconX = iconPos.x;
+  var rightLimit = iconPos.rightLimit != null ? iconPos.rightLimit : (W - iconX);
   this.drawIconButton(iconX, rowTop, iconSize, COLORS.orange, 'welcome_settings', function (gx, gy, gs) {
     this.drawFluentGearIcon(gx, gy, gs, COLORS.orangeDeep);
   });
   // 动物图鉴 entry, same corner-icon style, right of the gear
   var col = this.collectionUi;
-  this.drawIconButton(iconX + iconSize + 12, rowTop, iconSize, COLORS.orange, 'welcome_collection', function (gx, gy, gs) {
+  this.drawIconButton(iconX + iconSize + iconGap, rowTop, iconSize, COLORS.orange, 'welcome_collection', function (gx, gy, gs) {
     this.drawBookIcon(gx, gy, gs * 1.02, COLORS.orangeDeep);
   });
   if (col && col.dot) {
-    var dx = iconX + iconSize + 12 + iconSize - 7, dy = rowTop + 6;
+    var dx = iconX + iconSize + iconGap + iconSize - 7, dy = rowTop + 6;
     this.fillRound(dx - 6, dy - 6, 12, 12, 6, COLORS.danger, '#FFFFFF', 2);
   }
   // 选关 · 星星 entry (only once there is something to replay)
   var lvUi = this.levelsUi;
   if (lvUi && lvUi.show) {
-    this.drawIconButton(iconX + (iconSize + 12) * 2, rowTop, iconSize, COLORS.orange, 'welcome_levels', function (gx, gy, gs) {
+    this.drawIconButton(iconX + (iconSize + iconGap) * 2, rowTop, iconSize, COLORS.orange, 'welcome_levels', function (gx, gy, gs) {
       this.drawStar(gx, gy + gs * 0.03, gs * 0.5, true, COLORS.sunny, COLORS.orangeDeep);
     }, { text: lvUi.stars | 0, bg: COLORS.orange });
   }
-  // 游戏圈 entry — right cluster, left of hints (native GameClubButton overlays this rect)
-  var clubX = W - iconX - iconSize - (iconSize + 12);
-  this.drawIconButton(clubX, rowTop, iconSize, COLORS.orange, 'welcome_gameclub', function (gx, gy, gs) {
-    this.drawGameClubIcon(gx, gy, gs * 0.92, COLORS.orangeDeep);
-  });
-  this.gameClubRect = { x: clubX, y: rowTop, w: iconSize, h: iconSize };
 
-  // Top-right 提示 — same helper as chapters / levels / play (hit: welcome_hints)
+  // Top-right 提示 — 与微信胶囊齐平且严格位于胶囊左侧，第一排仅留 4 个图标，360px 安卓机零重叠
   this.drawCornerHintsChip(wallet, 'welcome_hints');
 
-  // ---- main stack, vertically balanced in the remaining area ----
-  var footerH = 30 + (insets.safeBottom || 0);
-  var top = rowTop + iconSize + 14;
+  // 游戏圈入口移至第二排右侧胶囊，与「🏆 速通」「🎁 签到」严格等宽等高三等分并对齐主卡片左右边界
+  var row2Gap = 10;
+  var clubW = Math.floor((contentW - row2Gap * 2) / 3);
+  var clubH = 32;
+  var clubX = Math.round(cx) + (clubW + row2Gap) * 2;
+  var clubY = rowTop + iconSize + 12;
+  this.fillRound(clubX, clubY + 1.5, clubW, clubH, clubH / 2, 'rgba(230, 126, 34, 0.12)');
+  this.fillRound(clubX, clubY, clubW, clubH, clubH / 2, 'rgba(255,253,249,0.95)', 'rgba(255, 156, 74, 0.55)', 1.4);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = fontSpec(12, '700');
+  ctx.fillStyle = '#C2571A';
+  ctx.fillText('🐾 游戏圈', clubX + clubW / 2, clubY + clubH / 2 + 0.5);
+  this.addHit('welcome_gameclub', clubX, clubY, clubW, clubH);
+  this.gameClubRect = { x: clubX, y: clubY, w: clubW, h: clubH };
+
+  // ---- main stack, vertically balanced between row-2 pills and bottom banner ----
+  var hasHomeBanner = !!(ads && ads.homeBannerConfigured && ads.homeBannerConfigured() && typeof wx !== 'undefined' && typeof tap === 'undefined');
+  var footerH = (hasHomeBanner ? 118 : 30) + (insets.safeBottom || 0);
+  var top = rowTop + iconSize + 44;
   var bottom = H - footerH - 6;
 
   var hasAvatarUrl = !!(this.mascot && this.mascot.avatarUrl);
@@ -100,9 +112,9 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
     titleGap = 14;
     actionGap = Math.max(10, Math.floor((avail - total(gap, 0, titleGap)) / Math.max(1, actionGaps)));
   }
-  // Keep stack in the upper-middle area now that the how-to-play card is removed
+  // 视觉居中偏下，收窄「异形闯关」与底部横幅广告之间的多余留白
   var slack = Math.max(0, avail - total(gap, actionGap, titleGap));
-  var y = top + slack * 0.14;
+  var y = top + slack * 0.44;
 
   // mascot (body + avatar face) — native UserInfoButton overlays the face circle
   var mascotCx = W / 2;
@@ -227,7 +239,11 @@ Render.prototype.drawDailyCard = function (x, y, w, h, daily) {
   this.drawCalendarIcon(tx + tile / 2, ty + tile / 2, 26, COLORS.orange, dayNum);
   // right-side state pill: if not done, styled as 3D arcade game button matching「开始闯关」
   var pillTxt, pillBg, pillFg;
-  if (done) { pillTxt = this.fmtMs(daily.ms); pillBg = COLORS.sunnySoft; pillFg = '#B07A10'; }
+  if (done) {
+    pillTxt = daily.relay ? (daily.ms > 0 ? ('接力 ' + this.fmtMs(daily.ms)) : '已接力') : this.fmtMs(daily.ms);
+    pillBg = COLORS.sunnySoft;
+    pillFg = '#B07A10';
+  }
   else if (daily.status === 'progress') { pillTxt = '继续'; pillBg = COLORS.orange; pillFg = '#FFFFFF'; }
   else { pillTxt = '去挑战'; pillBg = COLORS.orange; pillFg = '#FFFFFF'; }
 

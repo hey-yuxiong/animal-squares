@@ -14,12 +14,12 @@ module.exports = function install(G) {
   var openModal = G.openModal, pickAnimalIndex = G.pickAnimalIndex, placeRect = G.placeRect,
       pushHistory = G.pushHistory, render = G.render, state = G.state, wallet = G.wallet;
 
-  /** Move banked streak hints in when there is room (never exceeds HINT_CAP). */
+  /** Move banked hints (streak / chest overflow) in when there is room (never exceeds HINT_CAP). */
   function flushBankSoon() {
     var moved = logic.flushHintBank(wallet);
     if (moved > 0) {
       store.saveWallet(wallet);
-      render.showToast('打卡奖励的 ' + moved + ' 次提示已到账', true);
+      render.showToast('提示银行的 ' + moved + ' 次提示已自动补满', true);
     }
     return moved;
   }
@@ -45,7 +45,12 @@ module.exports = function install(G) {
       for (var j = 0; j < cells.length; j++) keys[cells[j]] = true;
       state.placed = state.placed.filter(function (p) {
         var pc = logic.cellsOf(p);
-        for (var k = 0; k < pc.length; k++) if (keys[pc[k]]) return false;
+        for (var k = 0; k < pc.length; k++) {
+          if (keys[pc[k]]) {
+            if (state.isRelayMode && typeof G.onRemovePlacedInRelay === 'function') G.onRemovePlacedInRelay(p);
+            return false;
+          }
+        }
         return true;
       });
       state.placed.push({
@@ -70,7 +75,7 @@ module.exports = function install(G) {
     wallet.hints -= 1;
     state.usedHintThisPuzzle = true;
     if (state.mode === 'daily') state.dailyHints = (state.dailyHints || 0) + 1;
-    else wallet.clearsSinceHintUse = 0;
+    else if (!state.isRelayMode) wallet.clearsSinceHintUse = 0;
     store.saveWallet(wallet);
     flushBankSoon();
     return true;

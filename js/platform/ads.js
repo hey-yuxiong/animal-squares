@@ -14,6 +14,7 @@
  */
 
 var dbg = require('./debug.js');
+var analytics = require('./analytics.js');
 var logic = require('../core/index.js');
 
 /* ================== 配置（开通流量主后填写） ================== */
@@ -24,8 +25,10 @@ var CONFIG = {
   // 开通流量主后，在 mp.weixin.qq.com →「流量主 → 广告管理」创建激励视频广告位，把 ID 粘贴到这里：
   REWARDED_AD_UNIT_ID: 'adunit-a776d8e197dd3505',  // 激励视频广告位 ID（提示补给）
   INTERSTITIAL_AD_UNIT_ID: 'adunit-cd9005f0997cfb16',  // 插屏广告位 ID（下一关过场）
+  HOME_BANNER_AD_UNIT_ID: 'adunit-04295b18b03da45c',   // 首页底部横幅广告位 ID（原生模板横幅 / Banner）
 
   ENABLE_INTERSTITIAL: true,    // 插屏总开关：改成 false 即完全不出插屏
+  ENABLE_HOME_BANNER: true,     // 首页底部横幅总开关
   // 连续打卡「看视频补签」开关：开启后允许自愿看视频补回昨天中断的打卡记录
   ENABLE_STREAK_MAKEUP: true,
 
@@ -105,6 +108,7 @@ function refreshDay() {
 
 function beginAd(kind) {
   showing = kind;
+  destroyHomeBanner();
   if (hooks.onBegin) { try { hooks.onBegin(kind); } catch (e) {} }
 }
 
@@ -152,9 +156,11 @@ function initRewarded() {
       refreshDay();
       stats.rewardedToday += 1;
       saveStats();
+      analytics.trackAdEvent('rewarded', cb.source || 'default', 'reward');
       if (cb.onReward) cb.onReward();
-    } else if (cb.onNotEnded) {
-      cb.onNotEnded();
+    } else {
+      analytics.trackAdEvent('rewarded', cb.source || 'default', 'cancel');
+      if (cb.onNotEnded) cb.onNotEnded();
     }
   });
 }
@@ -186,6 +192,7 @@ function showRewarded(cb) {
   var attempt = ++rewardAttempt;
   pending = true;
   rewardCb = cb || null;
+  analytics.trackAdEvent('rewarded', (cb && cb.source) || 'default', 'click');
   beginAd('rewarded');
   var shown = false;    // 广告已真正展示
   var settled = false;  // 已向玩家报告过失败（含超时）
@@ -204,6 +211,7 @@ function showRewarded(cb) {
     rewardedErrorAt = Date.now();
     var c = rewardCb;
     if (!keepCb) rewardCb = null;
+    analytics.trackAdEvent('rewarded', (c && c.source) || 'default', 'fail');
     endAd();
     if (c && c.onFail) c.onFail('error');
   }
@@ -292,7 +300,7 @@ function maybeInterstitialThen(levelMs, next) {
   interstitialDone = proceed;
   beginAd('interstitial');
   var shown = false, failed = false;
-  function onShown() { shown = true; clearsSinceInterstitial = 0; }
+  function onShown() { shown = true; clearsSinceInterstitial = 0; analytics.trackAdEvent('interstitial', 'next_level', 'reward'); }
   function fail(err) {
     if (shown || failed) return;
     failed = true;
@@ -314,6 +322,152 @@ function maybeInterstitialThen(levelMs, next) {
         .catch(fail);
     });
   } catch (e) { fail(e); }
+}
+
+/* ---------------- 首页底部横幅广告（原生模板 CustomAd 优先，自动兼容旧 BannerAd） ---------------- */
+var homeBannerAd = null;
+var homeBannerKind = null; // 'custom' | 'banner'
+var homeBannerForceLegacy = false;
+var homeBannerWantShow = false;
+var homeBannerDismissed = false;
+var homeBannerRetryAt = 0;
+
+function homeBannerConfigured() {
+  return !!(CONFIG.ENABLE_HOME_BANNER && CONFIG.HOME_BANNER_AD_UNIT_ID);
+}
+
+function destroyHomeBanner() {
+  var ad = homeBannerAd;
+  homeBannerAd = null;
+  homeBannerKind = null;
+  if (!ad) return;
+  try { if (typeof ad.hide === 'function') ad.hide(); } catch (e) {}
+  try { if (typeof ad.destroy === 'function') ad.destroy(); } catch (e2) {}
+}
+
+/**
+ * 每帧或状态变化时同步首页底部横幅显隐：
+ * - 严格仅在首页无弹窗、无过场、无全屏广告时展示；
+ * - 离开首页立刻 hide + destroy，杜绝 iOS 异步 onLoad/show 穿透到棋盘页。
+ */
+function syncHomeBanner(wantShow, layout) {
+  // TapTap H5 优先跳过微信底部广告
+  if (typeof tap !== 'undefined') return;
+  if (!homeBannerConfigured() || !hasWx()) return;
+
+  var shouldShow = !!(wantShow && !showing && !pending);
+  homeBannerWantShow = shouldShow;
+
+  if (!shouldShow) {
+    homeBannerDismissed = false; // 离开首页后重置用户手动关闭标记，下次回到首页可重新展示
+    if (homeBannerAd) destroyHomeBanner();
+    return;
+  }
+
+  if (homeBannerDismissed) return;
+  if (homeBannerAd) return;
+  if (Date.now() < homeBannerRetryAt) return;
+
+  var W = (layout && layout.W) || 375;
+  var H = (layout && layout.H) || 667;
+  var safeBottom = (layout && layout.safeBottom) || 0;
+  var adW = Math.min(340, Math.max(300, Math.round(W - 24)));
+  var adLeft = Math.max(0, Math.round((W - adW) / 2));
+  var estH = Math.round(adW * 0.30); // 约 96~102px（适配 20:7 模板与标准 Banner）
+  var adTop = Math.max(120, Math.round(H - safeBottom - estH - 8));
+
+  var useCustom = !homeBannerForceLegacy && typeof wx.createCustomAd === 'function';
+  if (!useCustom && typeof wx.createBannerAd !== 'function') return;
+
+  try {
+    var ad;
+    if (useCustom) {
+      ad = wx.createCustomAd({
+        adUnitId: CONFIG.HOME_BANNER_AD_UNIT_ID,
+        adIntervals: 30,
+        style: { left: adLeft, top: adTop, width: adW, fixed: false }
+      });
+      homeBannerKind = 'custom';
+    } else {
+      ad = wx.createBannerAd({
+        adUnitId: CONFIG.HOME_BANNER_AD_UNIT_ID,
+        adIntervals: 30,
+        style: { left: adLeft, top: adTop, width: adW }
+      });
+      homeBannerKind = 'banner';
+    }
+    homeBannerAd = ad;
+
+    if (typeof ad.onResize === 'function') {
+      ad.onResize(function (res) {
+        if (homeBannerAd !== ad || !res) return;
+        try {
+          var rh = res.height || estH;
+          var rw = res.width || adW;
+          ad.style.left = Math.max(0, Math.round((W - rw) / 2));
+          ad.style.top = Math.max(120, Math.round(H - safeBottom - rh - 8));
+        } catch (eR) {}
+      });
+    }
+
+    if (typeof ad.onLoad === 'function') {
+      ad.onLoad(function () {
+        if (homeBannerAd !== ad) return;
+        if (!homeBannerWantShow || showing || pending) {
+          destroyHomeBanner();
+          return;
+        }
+        try {
+          var p = ad.show();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              if (!homeBannerWantShow || showing || pending) destroyHomeBanner();
+            }).catch(function () {});
+          }
+        } catch (eS) {}
+      });
+    }
+
+    if (typeof ad.onClose === 'function') {
+      ad.onClose(function () {
+        if (homeBannerAd !== ad) return;
+        homeBannerDismissed = true;
+        destroyHomeBanner();
+      });
+    }
+
+    if (typeof ad.onError === 'function') {
+      ad.onError(function (err) {
+        if (homeBannerAd !== ad) return;
+        var code = err && err.errCode;
+        var msg = (err && err.errMsg) || '';
+        dbg.warn('[ads] home banner error (' + homeBannerKind + ')', code, msg);
+        var wasCustom = homeBannerKind === 'custom';
+        destroyHomeBanner();
+        // 若用户创建的是旧版 Banner 广告位，CustomAd 报 1002/1007 时自动切到 createBannerAd 重试
+        if (wasCustom && !homeBannerForceLegacy && typeof wx.createBannerAd === 'function' && (code === 1002 || code === 1007 || /banner/i.test(msg))) {
+          homeBannerForceLegacy = true;
+          homeBannerRetryAt = Date.now() + 300;
+        } else {
+          homeBannerRetryAt = Date.now() + 30000;
+        }
+      });
+    }
+
+    // BannerAd 通常需主动 show() 触发拉取展示
+    if (homeBannerKind === 'banner' && typeof ad.show === 'function') {
+      var bp = ad.show();
+      if (bp && typeof bp.then === 'function') {
+        bp.then(function () {
+          if (!homeBannerWantShow || showing || pending) destroyHomeBanner();
+        }).catch(function () {});
+      }
+    }
+  } catch (e) {
+    dbg.warn('[ads] create home banner failed', e && e.message);
+    destroyHomeBanner();
+    homeBannerRetryAt = Date.now() + 30000;
+  }
 }
 
 /* ---------------- 公共 ---------------- */
@@ -350,5 +504,8 @@ module.exports = {
   rewardedStatus: rewardedStatus,
   showRewarded: showRewarded,
   noteLevelClear: noteLevelClear,
-  maybeInterstitialThen: maybeInterstitialThen
+  maybeInterstitialThen: maybeInterstitialThen,
+  homeBannerConfigured: homeBannerConfigured,
+  syncHomeBanner: syncHomeBanner,
+  destroyHomeBanner: destroyHomeBanner
 };

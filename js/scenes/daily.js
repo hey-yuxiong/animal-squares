@@ -52,6 +52,7 @@ module.exports = function install(G) {
   }
 
   function saveDailyProgress() {
+    if (state.isRelayMode || state.isRescueMode) return;
     if (state.mode !== 'daily' || !state.level || state.solved || !state.dailyKey) return;
     try {
       storageSet(DAILY_BOARD_KEY, {
@@ -140,6 +141,8 @@ module.exports = function install(G) {
       key: key,
       ms: entry.ms,
       hints: entry.h || 0,
+      relay: !!entry.relay,
+      helper: entry.helper || '',
       streak: logic.dailyStreakFor(G.dailyRec, logic.dailyKey()),
       best: G.dailyRec.best,
       label: logic.dailyLabel(key),
@@ -161,7 +164,9 @@ module.exports = function install(G) {
       diff: cfg.diff,
       streak: logic.dailyStreakFor(G.dailyRec, key),
       status: entry ? 'done' : (dailyCache.inProgress ? 'progress' : 'new'),
-      ms: entry ? entry.ms : dailyCache.progressMs
+      ms: entry ? entry.ms : dailyCache.progressMs,
+      relay: !!(entry && entry.relay),
+      helper: (entry && entry.helper) || ''
     };
   }
 
@@ -275,6 +280,20 @@ module.exports = function install(G) {
     dailyCache.key = null;
     var cfg = logic.dailyConfig(state.dailyKey);
     var entry = logic.dailyHistoryEntry(G.dailyRec, state.dailyKey) || { ms: ms, h: state.dailyHints };
+    // 单人首通每日挑战立即同步至微信云存档，驱动好友「今日速通榜」
+    try {
+      var boost = require('./boost.js');
+      if (boost && typeof boost.syncCloudScore === 'function' && !entry.relay) {
+        boost.syncCloudScore({
+          stars: G.stars,
+          cleared: (wallet && wallet.cleared) || 0,
+          dailyDay: state.dailyKey,
+          dailyMs: entry.ms,
+          dailyHints: entry.h || 0,
+          dailyStreak: G.dailyRec.streak || 0
+        });
+      }
+    } catch (eSync) {}
     state.dailyResult = {
       key: state.dailyKey,
       ms: entry.ms,
@@ -304,7 +323,14 @@ module.exports = function install(G) {
   on.daily_share = on.dailywin_share = function () { G.shareDaily(); };
   on.daily_close = function () { G.closeModal(); };
   on.dailywin_home = function () { G.showWelcome(); };
-  on.daily_result = function () { if (state.solved && state.mode === 'daily') state.screen = 'win'; };
+  on.daily_result = function () {
+    if (state.solved && state.mode === 'daily') {
+      if (!state.dailyResult && state.dailyKey) {
+        state.dailyResult = dailyResultFor(state.dailyKey);
+      }
+      state.screen = 'win';
+    }
+  };
   on.dintro_start = function () { confirmDailyIntro(); };
   on.dintro_practice = function () { leaveDailyIntro(true); };
   on.dintro_home = function () { leaveDailyIntro(false); };
@@ -315,6 +341,7 @@ module.exports = function install(G) {
   G.leaveDailyIntro = leaveDailyIntro;
   G.dailyElapsed = dailyElapsed;
   G.dailyInfo = dailyInfo;
+  G.dailyResultFor = dailyResultFor;
   G.pauseDailyClock = pauseDailyClock;
   G.resetBoardState = resetBoardState;
   G.resumeDailyClock = resumeDailyClock;

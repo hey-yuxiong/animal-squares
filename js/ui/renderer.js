@@ -224,13 +224,38 @@ Render.prototype.fillRound = function (x, y, w, h, r, fill, stroke, sw) {
 
 Render.prototype.fmtMs = function (ms) { return logic.formatDuration(ms); };
 
-/** Top-left corner icon slot shared by welcome settings gear and play home button.
- *  +15px below contentTop so home settings/hints and play home/avatar/hints sit a bit lower. */
+/** Top-left corner icon slot shared by welcome settings gear and play/subpage home/back button.
+ *  On WeChat Mini Game, align vertically with the native capsule (menuButton) to reclaim ~55px top space,
+ *  reserve 16px before menu.left so corner badges never touch the capsule, and auto-scale icon size for
+ *  320px~430px+ Android/iOS screens. */
 Render.prototype.cornerIconPos = function () {
   var W = this.W;
-  var insets = this.insets;
-  var pad = Math.max(20, W * 0.06);
-  return { x: Math.max(16, pad - 4), y: insets.contentTop + 15 };
+  var insets = this.insets || {};
+  var x = Math.max(12, Math.min(18, Math.round(W * 0.042)));
+  var menu = insets.menuButton;
+  if (menu && menu.top != null && menu.height > 0 && menu.left > 0) {
+    // 预留 16px 胶囊安全距，防止右上角提示红点蹭到微信胶囊
+    var rightLimit = Math.max(x + 150, Math.round(menu.left - 16));
+    var availW = rightLimit - x;
+    // 按真实可用宽度自适应按钮尺寸（宽屏 42px，360px 安卓 38px，超窄屏最低 34px）
+    var size = availW >= 245 ? 42 : (availW >= 215 ? 38 : Math.max(34, Math.floor((availW - 22) / 4.8)));
+    var y = Math.max(6, Math.round(menu.top + (menu.height - size) / 2));
+    return {
+      x: x,
+      y: y,
+      size: size,
+      rightLimit: rightLimit,
+      alignedWithCapsule: true
+    };
+  }
+  var fallbackX = Math.max(16, Math.round(Math.max(20, W * 0.06) - 4));
+  return {
+    x: fallbackX,
+    y: Math.max(14, (insets.contentTop || 28) + 8),
+    size: 46,
+    rightLimit: W - fallbackX,
+    alignedWithCapsule: false
+  };
 };
 
 Render.prototype.pointerToCell = function (x, y, level) {

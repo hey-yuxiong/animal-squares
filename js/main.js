@@ -95,8 +95,11 @@ function createGame(canvas, ctx, sys) {
       }
     }
   } catch (eMeta) { log('meta init', eMeta); }
-  // Cold start: friend opened a daily share card.
-  try { handleDailyShareEntry(readLaunchQuery()); } catch (eLaunch) { log('launch share query', eLaunch); }
+  // Cold start: relay puzzle card takes priority, otherwise check daily share card.
+  try {
+    var handledRelay = (typeof G.checkRelayLaunch === 'function') && G.checkRelayLaunch();
+    if (!handledRelay) handleDailyShareEntry(readLaunchQuery());
+  } catch (eLaunch) { log('launch share query', eLaunch); }
   if (typeof wx !== 'undefined' && wx.onWindowResize) {
     wx.onWindowResize(function () {
       resize();
@@ -108,6 +111,7 @@ function createGame(canvas, ctx, sys) {
   }
   if (typeof wx !== 'undefined' && wx.onHide) {
     wx.onHide(function () {
+      if (state.isRelayMode && typeof G.pauseRelayClock === 'function') G.pauseRelayClock();
       if ((state.screen === 'play' || state.screen === 'win') && !state.solved) {
         if (state.mode === 'daily') pauseDailyClock();
         saveBoardProgress();
@@ -116,7 +120,8 @@ function createGame(canvas, ctx, sys) {
   }
   if (typeof wx !== 'undefined' && wx.onShow) {
     wx.onShow(function (res) {
-      if (state.screen === 'play' && state.mode === 'daily' && !state.solved) resumeDailyClock();
+      if (state.isRelayMode && !state.modal && typeof G.resumeRelayClock === 'function') G.resumeRelayClock();
+      if (state.screen === 'play' && state.mode === 'daily' && !state.solved && !state.modal) resumeDailyClock();
       dailyCache.key = null; // date may have changed while hidden
       // Re-sync server clock, then refresh wallet day (idempotent; will not advance without sync).
       try {

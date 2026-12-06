@@ -6,7 +6,9 @@
 var dbg = require('../platform/debug.js');
 var logic = require('../core/index.js');
 var audio = require('../platform/audio.js');
+var ads = require('../platform/ads.js');
 var meta = require('../core/meta.js');
+var growthUi = require('./meta/growth-ui.js');
 
 module.exports = function install(G) {
   var canvas = G.canvas, collection = G.collection, ctx = G.ctx, render = G.render,
@@ -247,6 +249,7 @@ module.exports = function install(G) {
     else if (state.modal === 'rollcall') render.drawRollcallIntro(state.level && state.level.rollcall);
     else if (state.modal === 'timeup') render.drawTimeUpSheet();
     else if (state.modal === 'limitup') render.drawLimitUpSheet();
+    else if (state.modal === 'checkin') growthUi.drawCheckinModal(render);
     else if (state.modal === 'polywin') render.drawPolyWin(state);
     else if (state.modal === 'polyguide') render.drawPolyGuide(state.polyGuideStep || 0);
     else if (state.modal === 'unlock') {
@@ -258,6 +261,16 @@ module.exports = function install(G) {
     if (G.syncFeedbackButton) G.syncFeedbackButton();
     // Native 游戏圈 button: only on welcome with no modal covering it (platform/game-club.js)
     if (G.syncGameClubButton) G.syncGameClubButton();
+    // 首页底部横幅广告：仅在首页无弹窗/无过场/无全屏广告时展示，离开即刻 hide+destroy
+    if (ads && typeof ads.syncHomeBanner === 'function') {
+      var safeBot = (render.insets && render.insets.safeBottom) || 0;
+      var wantHomeBanner = (state.screen === 'welcome' && !state.modal && !state.transition && !ads.isBusy());
+      ads.syncHomeBanner(wantHomeBanner, {
+        W: render.W,
+        H: render.H,
+        safeBottom: safeBot
+      });
+    }
 
     if (veil && veil.alpha > 0.01) {
       ctx.save();

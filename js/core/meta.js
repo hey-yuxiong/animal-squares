@@ -101,11 +101,29 @@ function pickWeighted(pool, favorite, r, weight) {
   return pool[pool.length - 1];
 }
 
-/** Unlock order: mascot first, then the rest in their fixed art order. */
+/** 严格按章节顺序解锁：草原 → 海洋 → 森林 → 雪地 → 花园 → 隐藏彩蛋，杜绝提前解锁未开章节动物。 */
+var CHAPTER_UNLOCK_ORDER = [
+  'fox', 'panda', 'hedgehog',      // 第 1 章 草原 (1-20)
+  'dolphin', 'turtle', 'otter',    // 第 2 章 海洋 (21-40)
+  'owl', 'frog', 'raccoon',        // 第 3 章 森林 (41-60)
+  'penguin', 'koala', 'flamingo',  // 第 4 章 雪地 (61-80)
+  'lion', 'tiger', 'giraffe',      // 第 5 章 花园 (81-100)
+  'kangaroo'                       // 彩蛋伙伴
+];
+
+/** Unlock order: strict chapter order (mascot first only if in chapter 1), then any remaining art names. */
 function collectionOrder(allNames, mascotAnimal) {
   var order = [];
-  if (allNames.indexOf(mascotAnimal) >= 0) order.push(mascotAnimal);
-  for (var i = 0; i < allNames.length; i++) if (order.indexOf(allNames[i]) < 0) order.push(allNames[i]);
+  if (CHAPTER_UNLOCK_ORDER.slice(0, 3).indexOf(mascotAnimal) >= 0 && allNames.indexOf(mascotAnimal) >= 0) {
+    order.push(mascotAnimal);
+  }
+  for (var c = 0; c < CHAPTER_UNLOCK_ORDER.length; c++) {
+    var cn = CHAPTER_UNLOCK_ORDER[c];
+    if (allNames.indexOf(cn) >= 0 && order.indexOf(cn) < 0) order.push(cn);
+  }
+  for (var i = 0; i < allNames.length; i++) {
+    if (order.indexOf(allNames[i]) < 0) order.push(allNames[i]);
+  }
   return order;
 }
 
@@ -153,7 +171,7 @@ function normalizeCollection(raw, allNames, mascotAnimal, cleared) {
   }
   if (!stored) {
     return {
-      v: 1,
+      v: 2,
       order: collectionOrder(allNames, mascotAnimal),
       announced: unlocked,
       viewed: Math.min(unlocked, STARTER_COUNT),
@@ -162,14 +180,15 @@ function normalizeCollection(raw, allNames, mascotAnimal, cleared) {
     };
   }
   var oldTotal = stored.length;
-  var order = stored.slice();
+  // v2 迁移：老存档若按旧美术顺序打乱了章节动物，统一切换为严格章节顺序，保留已解锁/已读数量
+  var order = (raw.v === 2) ? stored.slice() : collectionOrder(allNames, mascotAnimal);
   for (var j = 0; j < allNames.length; j++) if (order.indexOf(allNames[j]) < 0) order.push(allNames[j]);
-  var announced = Math.max(0, Math.min(oldTotal, raw.announced | 0));
-  var viewed = Math.max(0, Math.min(oldTotal, raw.viewed | 0));
-  var added = order.length - oldTotal;
+  var announced = Math.max(0, Math.min(order.length, raw.announced | 0));
+  var viewed = Math.max(0, Math.min(order.length, raw.viewed | 0));
+  var added = Math.max(0, order.length - oldTotal);
   if (added > 0 && unlocked - announced > 1) announced = unlocked - 1;
   return {
-    v: 1,
+    v: 2,
     order: order,
     announced: announced,
     viewed: viewed,

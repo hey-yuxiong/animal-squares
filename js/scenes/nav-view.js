@@ -29,8 +29,9 @@ Render.prototype.drawNavButton = function (x, y, size, id, page) {
  */
 Render.prototype.drawCornerHintsChip = function (wallet, hitId) {
   var iconPos = this.cornerIconPos();
-  var size = 46;
-  var x = this.W - iconPos.x - size;
+  var size = iconPos.size || 46;
+  var rightLimit = iconPos.rightLimit != null ? iconPos.rightLimit : (this.W - iconPos.x);
+  var x = rightLimit - size;
   var y = iconPos.y;
   var hints = wallet && wallet.hints != null ? wallet.hints : 0;
   var empty = !(hints > 0);

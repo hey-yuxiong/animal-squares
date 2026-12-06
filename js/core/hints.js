@@ -33,8 +33,8 @@ function grantClearHint(wallet) {
   return { gained: wallet.hints - before, capped: wallet.hints >= HINT_CAP, hints: wallet.hints };
 }
 
-/** Streak rewards: fill up to HINT_CAP, bank the overflow (never lost). Returns { gained, banked }. */
-var HINT_BANK_CAP = 5;
+/** Streak & chest rewards: fill up to HINT_CAP, bank the overflow (never lost). Returns { gained, banked }. */
+var HINT_BANK_CAP = 15;
 function grantBankedHints(wallet, amount) {
   var before = wallet.hints || 0;
   var room = Math.max(0, HINT_CAP - before);

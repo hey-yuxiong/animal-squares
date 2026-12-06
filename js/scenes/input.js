@@ -26,6 +26,8 @@ module.exports = function install(G) {
     render.setPress(null, 1);
   }
 
+  var rankScrollY = null;
+
   /* ---- Input ---- */
   function onTouchStart(x, y) {
     if (ads.isBusy()) return; // 广告期间锁触摸，防误触
@@ -36,6 +38,10 @@ module.exports = function install(G) {
     var hz = render.hitTest(x, y);
 
     if (state.modal) {
+      if (state.modal === 'rank' && hz && hz.id === 'rank_card_block') {
+        rankScrollY = y;
+        return;
+      }
       if (hz && isButtonHit(hz) && hz.id.indexOf(MODAL_PREFIX[state.modal] || '@@') === 0) {
         beginPress(hz);
       }
@@ -107,6 +113,24 @@ module.exports = function install(G) {
 
   function onTouchMove(x, y) {
     if (ads.isBusy()) return;
+    if (state.modal === 'rank' && rankScrollY != null) {
+      var rdy = rankScrollY - y;
+      if (Math.abs(rdy) >= 2) {
+        rankScrollY = y;
+        if (typeof wx !== 'undefined' && typeof wx.getOpenDataContext === 'function') {
+          try {
+            var od = wx.getOpenDataContext();
+            if (od && typeof od.postMessage === 'function') {
+              od.postMessage({ command: 'scroll', deltaY: rdy });
+            }
+          } catch (eOd) {}
+        }
+        if (typeof G.render === 'function') {
+          try { G.render(); } catch (eRr) {}
+        }
+      }
+      return;
+    }
     if (state.polyTap || (state.drag && state.drag.kind === 'poly')) {
       if (G.polyPointerMove) G.polyPointerMove(x, y);
       return;
@@ -172,6 +196,10 @@ module.exports = function install(G) {
   }
 
   function onTouchEnd(x, y) {
+    if (rankScrollY != null) {
+      rankScrollY = null;
+      return;
+    }
     if (ads.isBusy()) { state.drag = null; state.polyTap = null; clearPress(); G.collScrollEnd(x, y, true); return; }
     if (state.polyTap || (state.drag && state.drag.kind === 'poly')) {
       if (G.polyPointerUp) G.polyPointerUp(x, y);
