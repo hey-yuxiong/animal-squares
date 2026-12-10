@@ -108,5 +108,27 @@ t('API returns undefined → fail soft, no retry loop', function () {
   assert.strictEqual(w.created.length, 0);
 });
 
+t('win gameclub reward stacks hints up to 99 and shows full toast at 99', function () {
+  var w = makeWx(); global.wx = w.wx;
+  var saved = 0;
+  var g = makeG();
+  g.G.wallet = { hints: 12 };
+  g.G.store = { saveWallet: function () { saved++; } };
+  load()(g.G);
+  g.G.hitHandlers.win_gameclub();
+  assert.strictEqual(g.G.wallet.hints, 13, 'hints stack past old 10 cap');
+  assert.strictEqual(saved, 1, 'wallet persisted');
+  assert.ok(/获赠提示 \+1/.test(g.toasts[0]));
+
+  // At 99 cap: no silent overflow, truthful toast
+  var g2 = makeG();
+  g2.G.wallet = { hints: 99 };
+  g2.G.store = { saveWallet: function () { saved++; } };
+  load()(g2.G);
+  g2.G.hitHandlers.win_gameclub();
+  assert.strictEqual(g2.G.wallet.hints, 99, 'hints stay capped at 99');
+  assert.ok(/已满（99）/.test(g2.toasts[0]));
+});
+
 delete global.wx;
 console.log('\n' + passed + ' tests passed');

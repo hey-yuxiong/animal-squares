@@ -107,7 +107,7 @@ if (!canvas) {
       _cx.font = 'bold 22px -apple-system, sans-serif';
       _cx.textAlign = 'center';
       _cx.textBaseline = 'middle';
-      _cx.fillText('动物方块', (_cv.width || _w) / 2, (_cv.height || _h) / 2 - 20);
+      _cx.fillText('动物方格', (_cv.width || _w) / 2, (_cv.height || _h) / 2 - 20);
       _cx.fillStyle = '#8D6E63';
       _cx.font = '13px -apple-system, sans-serif';
       _cx.fillText('森林冒险开启中...', (_cv.width || _w) / 2, (_cv.height || _h) / 2 + 20);

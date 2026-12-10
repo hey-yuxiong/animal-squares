@@ -52,28 +52,100 @@ module.exports = function install(G) {
     try { wx.shareAppMessage(buildDailySharePayload(r)); } catch (e2) { log('shareAppMessage fail', e2); }
   }
 
-  /** Enable capsule「··· → 转发」and supply title/query (WeChat mini-game). */
+  function getTotalStarsSafe() {
+    var total = 0;
+    try {
+      var starsObj = G.stars || (state && state.stars);
+      if (starsObj && typeof starsObj === 'object') {
+        var keys = Object.keys(starsObj);
+        for (var i = 0; i < keys.length; i++) {
+          var v = starsObj[keys[i]];
+          if (typeof v === 'number' && v > 0) total += v;
+          else if (v && typeof v === 'object' && typeof v.stars === 'number' && v.stars > 0) total += v.stars;
+        }
+      }
+    } catch (eStars) {}
+    return total;
+  }
+
+  /** Passive menu「转发给朋友」payload: daily clear card > star progress > default invite. */
+  function buildPassiveSharePayload() {
+    if (state.dailyResult && state.dailyResult.ms != null) {
+      return buildDailySharePayload(state.dailyResult);
+    }
+    var curStars = getTotalStarsSafe();
+    if (curStars > 0) {
+      return {
+        title: '快来和我比拼！我已经在动物方格收集了 ' + curStars + ' 颗星⭐',
+        imageUrl: DEFAULT_SHARE_IMAGE,
+        query: 'from=menu&stars=' + curStars
+      };
+    }
+    return buildDailySharePayload(null);
+  }
+
+  /** Passive menu「分享到朋友圈」payload (WeChat mini-game timeline). */
+  function buildTimelineSharePayload() {
+    if (state.dailyResult && state.dailyResult.ms != null) {
+      var r = state.dailyResult;
+      var today = logic.dailyKey();
+      var key = (r.key && /^\d{8}$/.test(String(r.key))) ? String(r.key) : today;
+      var when = (key === today) ? '今天' : (' ' + (r.label || logic.dailyLabel(key)) + ' ');
+      var t = '我用 ' + logic.formatDurationCn(r.ms) + ' 解开了' + when + '的动物方格挑战，你敢来试吗？';
+      if ((r.streak | 0) >= 2 && key === today) {
+        t = '已连续打卡 ' + r.streak + ' 天！' + t;
+      }
+      return {
+        title: t,
+        imageUrl: DEFAULT_SHARE_IMAGE,
+        query: 'from=daily&d=' + key
+      };
+    }
+    var curStars = getTotalStarsSafe();
+    if (curStars > 0) {
+      return {
+        title: '我在动物方格已收集 ' + curStars + ' 颗星⭐，超治愈的方格解谜小游戏！',
+        imageUrl: DEFAULT_SHARE_IMAGE,
+        query: 'from=timeline&stars=' + curStars
+      };
+    }
+    return {
+      title: '超治愈的动物方格解谜！按数字拖拽划定领地，帮小动物温暖安家 🐾',
+      imageUrl: DEFAULT_SHARE_IMAGE,
+      query: 'from=timeline'
+    };
+  }
+
+  /** Enable capsule「··· → 转发 / 分享到朋友圈」and supply unified title/query (WeChat mini-game). */
   function setupShare() {
     if (typeof wx === 'undefined') return;
     try {
       if (typeof wx.showShareMenu === 'function') {
         try {
-          wx.showShareMenu({ menus: ['shareAppMessage'] });
-        } catch (eMenus) {
-          try { wx.showShareMenu({}); } catch (eBare) { log('showShareMenu fail', eBare); }
+          wx.showShareMenu({ withShareTicket: false, menus: ['shareAppMessage', 'shareTimeline'] });
+        } catch (eBoth) {
+          try {
+            wx.showShareMenu({ menus: ['shareAppMessage'] });
+          } catch (eMenus) {
+            try { wx.showShareMenu({}); } catch (eBare) { log('showShareMenu fail', eBare); }
+          }
         }
       }
     } catch (eShow) { log('showShareMenu fail', eShow); }
-    if (typeof wx.onShareAppMessage !== 'function') return;
-    try {
-      wx.onShareAppMessage(function () {
-        // Prefer personal clear card when the player just finished today's daily.
-        if (state.dailyResult && state.dailyResult.ms != null) {
-          return buildDailySharePayload(state.dailyResult);
-        }
-        return buildDailySharePayload(null);
-      });
-    } catch (eOn) { log('onShareAppMessage fail', eOn); }
+    if (typeof wx.onShareAppMessage === 'function') {
+      try {
+        wx.onShareAppMessage(function () {
+          return buildPassiveSharePayload();
+        });
+      } catch (eOn) { log('onShareAppMessage fail', eOn); }
+    }
+    if (typeof wx.onShareTimeline === 'function') {
+      try {
+        wx.onShareTimeline(function () {
+          return buildTimelineSharePayload();
+        });
+      } catch (eTl) { log('onShareTimeline fail', eTl); }
+    }
   }
 
   /** Normalize launch/onShow query (object or "a=b&c=d" string) → plain map. */

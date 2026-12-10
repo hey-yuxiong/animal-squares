@@ -1700,6 +1700,7 @@ function drawRelayGuide(ctx, state, boardLayout) {
 var relayTipStartAt = 0;
 var relayTipDone = false;
 function drawRelayTipBubble(ctx, W, H, state, boardLayout) {
+  if (typeof wx === 'undefined' || typeof wx.shareAppMessage !== 'function') return;
   if (!ctx || !state || !boardLayout) return;
   if (state.isRelayMode || state.isRescueMode || state.solved || state.modal || state.replay) return;
   if (!state.placed || state.placed.length < 1) return;

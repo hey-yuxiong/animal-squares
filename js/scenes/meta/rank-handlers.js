@@ -399,23 +399,8 @@ function registerRankHandlers(G) {
   // 7. 开放数据域采用按需懒加载：仅在用户点击首页「速通榜」时才向开放数据域请求好友列表，
   //    避免冷启动立刻弹出微信「获取好友信息」授权框。
 
-  // 8. 统一微信右上角菜单转发分享与被动转发卡片
-  if (typeof wx !== 'undefined' && typeof wx.onShareAppMessage === 'function') {
-    try {
-      wx.onShareAppMessage(function () {
-        var curStars = 0;
-        try {
-          var starsObj = (G && G.stars) || (G && G.state && G.state.stars);
-          curStars = boost.getTotalStars(starsObj);
-        } catch (e) {}
-        return {
-          title: curStars > 0 ? ('快来和我比拼！我已经在动物方块收集了 ' + curStars + ' 颗星⭐') : '超治愈的动物益智拼图！快来和我一起收集全图鉴小动物 🐾',
-          imageUrl: 'images/share/share-default.jpg',
-          query: 'from=menu&stars=' + curStars
-        };
-      });
-    } catch (e) {}
-  }
+  // 8. 微信右上角菜单被动转发（好友 + 朋友圈）已统一收口至 js/platform/share.js 的 setupShare()，
+  //    避免重复注册 wx.onShareAppMessage 互相覆盖。
 
   // 9. 挂载控制台测试指令
   if (typeof wx !== 'undefined') {

@@ -156,8 +156,10 @@ module.exports = function install(G) {
   function handleGameClubReward(scene) {
     if (scene === 'win' && !state.winClubClaimed) {
       state.winClubClaimed = true;
-      if (wallet && typeof wallet.hints === 'number' && wallet.hints < 10) {
-        wallet.hints = Math.min(10, wallet.hints + 1);
+      var gained = false;
+      if (wallet && typeof wallet.hints === 'number' && wallet.hints < 99) {
+        wallet.hints = Math.min(99, wallet.hints + 1);
+        gained = true;
         if (G.store && G.store.saveWallet) G.store.saveWallet(wallet);
       }
       // Check if running inside PC DevTools simulator
@@ -168,7 +170,9 @@ module.exports = function install(G) {
           isDevTools = sys.platform === 'devtools' || sys.platform === 'mac' || sys.platform === 'windows';
         } catch (eSys) {}
       }
-      if (isDevTools) {
+      if (!gained && wallet && typeof wallet.hints === 'number' && wallet.hints >= 99) {
+        render.showToast('已打卡！提示库存已满（99）', true, 2200);
+      } else if (isDevTools) {
         render.showToast('打卡成功！提示 +1 (真机可体验半屏圈子)', true, 2600);
       } else {
         render.showToast('已打卡！获赠提示 +1', true, 2200);
@@ -178,12 +182,14 @@ module.exports = function install(G) {
 
   // Fallbacks for non-WeChat environments or canvas clicks
   G.hitHandlers.welcome_gameclub = function () {
+    if (btn && !hidden) return;
     render.showToast('请在手机微信真机中体验游戏圈', false, 2200);
   };
   G.hitHandlers.win_gameclub = function () {
     handleGameClubReward('win');
   };
   G.hitHandlers.collection_gameclub = function () {
+    if (btn && !hidden) return;
     render.showToast('请在手机微信真机中查看图鉴攻略', false, 2200);
   };
 

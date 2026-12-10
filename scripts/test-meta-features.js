@@ -592,7 +592,7 @@ t('syncCloudScore updates cloud storage and rank modal renders cleanly', functio
   dummyG.hitHandlers.rank_invite();
   assert.ok(lastSharePayload, 'rank_invite invokes wx.shareAppMessage');
   assert.strictEqual(lastSharePayload.imageUrl, 'images/share/share-default.jpg', 'rank_invite uses dedicated 5:4 promo card');
-  assert.ok(lastSharePayload.title.includes('动物方块'), 'rank_invite title contains game name');
+  assert.ok(lastSharePayload.title.includes('动物方格'), 'rank_invite title contains game name');
 
   // 5. Test Vector Trophy Icon rendering
   assert.strictEqual(typeof boost.drawTrophyIcon, 'function', 'drawTrophyIcon is exported');
@@ -1551,7 +1551,7 @@ t('launch guard: game.js registers top-level error catcher, provides instant fir
 
   // 2. 0ms 极速首帧闪屏绘制
   assert(gameSrc.indexOf('#FFFDF8') !== -1, 'game.js draws cream-yellow first frame splash');
-  assert(gameSrc.indexOf('动物方块') !== -1, 'game.js renders title in splash frame');
+  assert(gameSrc.indexOf('动物方格') !== -1, 'game.js renders title in splash frame');
   assert(gameSrc.indexOf('__fastSplashDone') !== -1, 'game.js marks fast splash done flag');
 
   // 3. open-data 杜绝冷启动顶层自执行请求云存储抢占网络/CPU
