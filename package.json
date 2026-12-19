@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node js/core/polyomino.js && node js/core/polyomino.test.js",
     "play": "node scripts/serve-web.js",
-    "build:youtube": "node scripts/build-youtube.js"
+    "build:youtube": "node scripts/build-youtube.js",
+    "build:web-en": "node scripts/build-web-en.js"
   },
   "keywords": [],
   "author": "",
