@@ -10,6 +10,7 @@
  */
 
 var theme = require('../ui/theme.js');
+var storeStorage = require('../store/storage.js');
 var COLORS = theme.COLORS;
 var hexRgba = theme.hexRgba;
 var fontSpec = theme.fontSpec;
@@ -19,27 +20,11 @@ var paintSoftGlow = theme.paintSoftGlow;
 var STORAGE_KEY_GUIDED = 'animal_squares_classic_guided';
 
 function getStorage(key) {
-  try {
-    if (typeof wx !== 'undefined' && typeof wx.getStorageSync === 'function') {
-      return wx.getStorageSync(key);
-    }
-    if (typeof localStorage !== 'undefined') {
-      return localStorage.getItem(key);
-    }
-  } catch (e) {}
-  return null;
+  return storeStorage.storageGet(key);
 }
 
 function setStorage(key, val) {
-  try {
-    if (typeof wx !== 'undefined' && typeof wx.setStorageSync === 'function') {
-      wx.setStorageSync(key, val);
-      return;
-    }
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(key, String(val));
-    }
-  } catch (e) {}
+  storeStorage.storageSet(key, String(val));
 }
 
 /**

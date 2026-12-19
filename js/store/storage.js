@@ -1,10 +1,15 @@
 /**
- * Lenient storage helpers used by the game (wx storage first, localStorage fallback).
+ * Lenient storage helpers used by the game (host cloud storage / wx storage / localStorage fallback).
  * A stored string that is not JSON is returned as-is.
- * (Split out of the former js/main.js; code unchanged.)
  */
+var host = require('../platform/host.js');
 
 function storageGet(key) {
+  try {
+    if (host.usesCloudStorage()) {
+      return host.cloudGet(key);
+    }
+  } catch (eCloud) {}
   try {
     if (typeof wx !== 'undefined' && wx.getStorageSync) {
       var v = wx.getStorageSync(key);
@@ -26,6 +31,12 @@ function storageGet(key) {
 
 function storageSet(key, value) {
   try {
+    if (host.usesCloudStorage()) {
+      host.cloudSet(key, value);
+      return;
+    }
+  } catch (eCloud) {}
+  try {
     if (typeof wx !== 'undefined' && wx.setStorageSync) {
       wx.setStorageSync(key, value);
       return;
@@ -39,6 +50,12 @@ function storageSet(key, value) {
 }
 
 function storageRemove(key) {
+  try {
+    if (host.usesCloudStorage()) {
+      host.cloudRemove(key);
+      return;
+    }
+  } catch (eCloud) {}
   try {
     if (typeof wx !== 'undefined' && wx.removeStorageSync) {
       wx.removeStorageSync(key);

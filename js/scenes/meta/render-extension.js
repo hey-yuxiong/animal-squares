@@ -8,6 +8,7 @@
  */
 
 var boost = require('../boost.js');
+var ads = require('../../platform/ads.js');
 var relay = require('./relay.js');
 var growthUi = require('./growth-ui.js');
 try { require('../poly-view.js'); } catch (e) {}
@@ -167,6 +168,10 @@ function wrapModalSheet(target, fnName, blockId, title, lines, buttons) {
   var orig = target[fnName];
   if (typeof orig === 'function') {
     target[fnName] = function () {
+      var hasRewarded = !!(ads && typeof ads.rewardedConfigured === 'function' && ads.rewardedConfigured());
+      if (!hasRewarded) {
+        return orig.apply(this, arguments);
+      }
       if (typeof this.addHit === 'function') this.addHit(blockId, 0, 0, this.W, this.H);
       this.drawModalCard(title, lines, buttons);
     };
@@ -186,28 +191,33 @@ function attachRenderExtensions(Render) {
       var ctx = this.ctx;
       var cleared = (wallet && wallet.cleared) || (state && state.wallet && state.wallet.cleared) || (state && state.cleared) || 0;
       state = state || {};
+      var hasRewardedWin = !!(ads && typeof ads.rewardedConfigured === 'function' && ads.rewardedConfigured());
       var isDualBtn = !state.replay && !!(state.canDouble && !state.doubleClaimed);
-      var extraH = isDualBtn ? 70 : 80;
+      var extraH = hasRewardedWin ? (isDualBtn ? 70 : 80) : 0;
       var origDrawPopupCard = self.drawPopupCard;
       var capturedCardRect = null;
 
-      self.drawPopupCard = function (x, y, w, h, r, col) {
-        var newY = y - 6;
-        var newH = h + extraH;
-        capturedCardRect = { x: x, y: newY, w: w, h: newH, origY: y, origH: h };
-        return origDrawPopupCard.call(self, x, newY, w, newH, r, col);
-      };
+      if (hasRewardedWin) {
+        self.drawPopupCard = function (x, y, w, h, r, col) {
+          var newY = y - 6;
+          var newH = h + extraH;
+          capturedCardRect = { x: x, y: newY, w: w, h: newH, origY: y, origH: h };
+          return origDrawPopupCard.call(self, x, newY, w, newH, r, col);
+        };
+      }
 
       origDrawWin.call(self, state, wallet);
       self.drawPopupCard = origDrawPopupCard;
 
-      if (capturedCardRect) {
+      if (hasRewardedWin && capturedCardRect) {
         var nextBtnBottomY = capturedCardRect.origY + capturedCardRect.origH - (isDualBtn ? 36 : 26);
         currentWinHitAreas = boost.drawWinBoostInside(ctx, capturedCardRect, nextBtnBottomY, cleared, self.W, self.H);
         if (typeof self.addHit === 'function' && currentWinHitAreas) {
           if (!currentWinHitAreas.boostBtn.disabled) self.addHit('win_boost_progress', currentWinHitAreas.boostBtn.x, currentWinHitAreas.boostBtn.y, currentWinHitAreas.boostBtn.w, currentWinHitAreas.boostBtn.h);
           if (!currentWinHitAreas.gachaBtn.disabled) self.addHit('win_gacha_hat', currentWinHitAreas.gachaBtn.x, currentWinHitAreas.gachaBtn.y, currentWinHitAreas.gachaBtn.w, currentWinHitAreas.gachaBtn.h);
         }
+      } else {
+        currentWinHitAreas = null;
       }
 
       try {
@@ -281,6 +291,7 @@ function attachRenderExtensions(Render) {
   if (typeof target.drawHintSheet === 'function') {
     target.drawHintSheet = function (mode, wallet) {
       if (typeof this.addHit === 'function') this.addHit('hint_scrim_block', 0, 0, this.W, this.H);
+      var hasRewardedHint = !!(ads && typeof ads.rewardedConfigured === 'function' && ads.rewardedConfigured());
       if (mode === 'info') {
         var hints = wallet ? (wallet.hints || 0) : 0;
         var cap = 5;
@@ -295,8 +306,10 @@ function attachRenderExtensions(Render) {
         var full = hints >= cap;
         var infoLines = full
           ? ['当前提示储备已满（上限 ' + cap + ' 次）', '每过 ' + clearEvery + ' 关也会自动补充 ' + clearReward + ' 次']
-          : ['每过 ' + clearEvery + ' 关自动补充 ' + clearReward + ' 次，最多存 ' + cap + ' 次', '闯关前也可看视频先备足提示'];
-        var infoButtons = full
+          : (hasRewardedHint
+            ? ['每过 ' + clearEvery + ' 关自动补充 ' + clearReward + ' 次，最多存 ' + cap + ' 次', '闯关前也可看视频先备足提示']
+            : ['每过 ' + clearEvery + ' 关自动补充 ' + clearReward + ' 次，最多存 ' + cap + ' 次', '每日签到也可领取免费提示哦']);
+        var infoButtons = (full || !hasRewardedHint)
           ? [{ id: 'hint_later', label: '知道了', style: 'orange' }]
           : [{ id: 'hint_revive_ad', label: '📺 看视频 +2次提示', style: 'orange' }, { id: 'hint_later', label: '知道了', style: 'secondary' }];
         this.drawModalCard('💡 我的提示（' + hints + ' / ' + cap + '）', infoLines, infoButtons);
@@ -305,13 +318,16 @@ function attachRenderExtensions(Render) {
       var curS = (this.G && this.G.state) || (activeG && activeG.state);
       var hasWxShare = (typeof wx !== 'undefined' && typeof wx.shareAppMessage === 'function');
       var canRelayNow = !!(hasWxShare && curS && !curS.isRelayMode && !curS.solved && curS.placed && curS.placed.length >= 1);
-      var hintBtns = [{ id: 'hint_revive_ad', label: '📺 看视频 +2次提示', style: 'orange' }];
+      var hintBtns = [];
+      if (hasRewardedHint) hintBtns.push({ id: 'hint_revive_ad', label: '📺 看视频 +2次提示', style: 'orange' });
       if (canRelayNow) {
         hintBtns.push({ id: 'hint_relay_share', label: '🤝 传给好友接力', style: 'secondary' });
       }
-      hintBtns.push({ id: 'hint_later', label: '自己再想想', style: 'secondary' });
+      hintBtns.push({ id: 'hint_later', label: '自己再想想', style: hasRewardedHint ? 'secondary' : 'orange' });
       this.drawModalCard('💡 提示不足',
-        ['遇到难解的瓶颈啦？别着急', canRelayNow ? '看视频拿提示，或把残局传给好友接力！' : '看视频获得提示，轻松破局！'],
+        ['遇到难解的瓶颈啦？别着急', hasRewardedHint
+          ? (canRelayNow ? '看视频拿提示，或把残局传给好友接力！' : '看视频获得提示，轻松破局！')
+          : '每过几关或每日签到都会自动补充提示！'],
         hintBtns);
     };
   }
@@ -421,9 +437,16 @@ function attachRenderExtensions(Render) {
       }
       if (state && state.modal === 'quit_rescue') {
         if (typeof this.addHit === 'function') this.addHit('quit_scrim_block', 0, 0, this.W, this.H);
-        this.drawModalCard('别放弃，就差一点啦',
-          ['当前关卡即将解开，退出将重置进度', '看视频立即获得 2 次提示，助你轻松过关！'],
-          [{ id: 'quit_revive_ad', label: '📺 看视频 +2次提示并继续', style: 'orange' }, { id: 'quit_confirm', label: '仍要退出', style: 'secondary' }]);
+        var hasRewardedQuit = !!(ads && typeof ads.rewardedConfigured === 'function' && ads.rewardedConfigured());
+        if (hasRewardedQuit) {
+          this.drawModalCard('别放弃，就差一点啦',
+            ['当前关卡即将解开，退出将重置进度', '看视频立即获得 2 次提示，助你轻松过关！'],
+            [{ id: 'quit_revive_ad', label: '📺 看视频 +2次提示并继续', style: 'orange' }, { id: 'quit_confirm', label: '仍要退出', style: 'secondary' }]);
+        } else {
+          this.drawModalCard('别放弃，就差一点啦',
+            ['当前关卡即将解开，退出将重置进度'],
+            [{ id: 'quit_scrim_block', label: '继续玩', style: 'orange' }, { id: 'quit_confirm', label: '仍要退出', style: 'secondary' }]);
+        }
       }
       if (state && state.modal === 'relay_win' && state.relayWinResult) {
         var rw = state.relayWinResult;

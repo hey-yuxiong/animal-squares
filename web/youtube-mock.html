@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#FFF4E8" />
+<title>Animal Squares · YouTube Playables Local Test</title>
+<base href="/" />
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #FFF4E8;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  canvas {
+    display: block;
+    touch-action: none;
+  }
+</style>
+<script>
+  // Local YouTube Playables SDK v1 mock for verifying lifecycle, cloud save, audio mute & language
+  (function () {
+    var CLOUD_KEY = '__ytgame_mock_cloud_v1';
+    var audioEnabled = true;
+    var audioListeners = [];
+    var pauseListeners = [];
+    var resumeListeners = [];
+    var events = [];
+    window.__ytMockEvents = events;
+    window.__HOST_TARGET__ = 'youtube';
+    window.ytgame = {
+      SDK_VERSION: '1.0-mock',
+      IN_PLAYABLES_ENV: true,
+      game: {
+        firstFrameReady: function () { events.push({ type: 'firstFrameReady', at: Date.now() }); },
+        gameReady: function () { events.push({ type: 'gameReady', at: Date.now() }); },
+        saveData: function (data) {
+          events.push({ type: 'saveData', bytes: String(data || '').length, at: Date.now() });
+          try { localStorage.setItem(CLOUD_KEY, String(data || '')); } catch (e) {}
+          return Promise.resolve();
+        },
+        loadData: function () {
+          events.push({ type: 'loadData', at: Date.now() });
+          var raw = '';
+          try { raw = localStorage.getItem(CLOUD_KEY) || ''; } catch (e) {}
+          return Promise.resolve(raw);
+        }
+      },
+      system: {
+        isAudioEnabled: function () { return audioEnabled; },
+        onAudioEnabledChange: function (cb) { audioListeners.push(cb); return function () {}; },
+        onPause: function (cb) { pauseListeners.push(cb); return function () {}; },
+        onResume: function (cb) { resumeListeners.push(cb); return function () {}; },
+        getLanguage: function () { return Promise.resolve('en-US'); }
+      },
+      ads: {
+        requestInterstitialAd: function () {
+          events.push({ type: 'requestInterstitialAd', at: Date.now() });
+          return Promise.resolve();
+        },
+        requestRewardedAd: function (rewardId) {
+          events.push({ type: 'requestRewardedAd', rewardId: rewardId, at: Date.now() });
+          return Promise.resolve();
+        }
+      },
+      engagement: {
+        sendScore: function (obj) {
+          events.push({ type: 'sendScore', value: obj && obj.value, at: Date.now() });
+          return Promise.resolve();
+        }
+      },
+      _mock: {
+        setAudio: function (en) {
+          audioEnabled = !!en;
+          audioListeners.forEach(function (fn) { try { fn(audioEnabled); } catch (e) {} });
+        },
+        pause: function () { pauseListeners.forEach(function (fn) { try { fn(); } catch (e) {} }); },
+        resume: function () { resumeListeners.forEach(function (fn) { try { fn(); } catch (e) {} }); }
+      }
+    };
+  })();
+</script>
+</head>
+<body>
+<script src="/web/bundle.js"></script>
+</body>
+</html>

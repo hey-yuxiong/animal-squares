@@ -14,6 +14,7 @@
  */
 
 var dbg = require('./debug.js');
+var host = require('./host.js');
 var analytics = require('./analytics.js');
 var logic = require('../core/index.js');
 
@@ -170,6 +171,10 @@ function initRewarded() {
  *   { ok, reason: 'unsupported'|'daily_cap'|'cooling'|null, remaining }
  */
 function rewardedStatus() {
+  if (host.hasRewardedAd()) {
+    if (rewardedErrorAt && Date.now() - rewardedErrorAt < 20000) return { ok: false, reason: 'cooling', remaining: Infinity };
+    return { ok: true, reason: null, remaining: Infinity };
+  }
   if (!rewardedSupported() || !rewarded) return { ok: false, reason: 'unsupported', remaining: 0 };
   refreshDay();
   var capped = CONFIG.REWARDED_DAILY_CAP > 0;
@@ -187,6 +192,31 @@ function rewardedStatus() {
  */
 function showRewarded(cb) {
   if (showing || pending) return false;
+  if (host.hasRewardedAd()) {
+    var sourceId = (cb && cb.source) ? String(cb.source) : 'rewarded-hint';
+    pending = true;
+    analytics.trackAdEvent('rewarded', sourceId, 'click');
+    return host.showRewarded(sourceId, {
+      onBegin: function () { beginAd('rewarded'); },
+      onEnd: function () { endAd(); },
+      onReward: function () {
+        rewardedErrorAt = 0;
+        analytics.trackAdEvent('rewarded', sourceId, 'reward');
+        if (cb && cb.onReward) cb.onReward();
+      },
+      onFail: function (reason) {
+        if (reason === 'cancelled') {
+          analytics.trackAdEvent('rewarded', sourceId, 'cancel');
+          if (cb && cb.onNotEnded) cb.onNotEnded();
+          else if (cb && cb.onFail) cb.onFail('cancelled');
+          return;
+        }
+        rewardedErrorAt = Date.now();
+        analytics.trackAdEvent('rewarded', sourceId, 'fail');
+        if (cb && cb.onFail) cb.onFail(reason || 'error');
+      }
+    });
+  }
   var st = rewardedStatus();
   if (!st.ok) { if (cb && cb.onFail) cb.onFail(st.reason); return false; }
   var attempt = ++rewardAttempt;
@@ -277,9 +307,10 @@ function noteLevelClear() {
 
 /** 是否满足全部插屏频控（levelMs：刚解完这关用了多久）。 */
 function interstitialEligible(levelMs) {
-  if (!interstitialSupported() || !interstitial) return false;
+  var ytEligible = !!(CONFIG.ENABLE_INTERSTITIAL && host.hasInterstitialAd());
+  if (!ytEligible && (!interstitialSupported() || !interstitial)) return false;
   if (showing || pending) return false;
-  if (CONFIG.INTERSTITIAL_SKIP_FIRST_SESSION && stats.sessions <= 1) return false;
+  if (CONFIG.INTERSTITIAL_SKIP_FIRST_SESSION && stats && stats.sessions <= 1) return false;
   var now = Date.now();
   if (now - launchAt < CONFIG.INTERSTITIAL_MIN_SINCE_LAUNCH_MS) return false;
   if (lastAdCloseAt && now - lastAdCloseAt < CONFIG.INTERSTITIAL_COOLDOWN_MS) return false;
@@ -294,6 +325,14 @@ function interstitialEligible(levelMs) {
  */
 function maybeInterstitialThen(levelMs, next) {
   if (!interstitialEligible(levelMs)) { next(); return; }
+  if (host.hasInterstitialAd()) {
+    clearsSinceInterstitial = 0;
+    host.showInterstitial({
+      onBegin: function () { beginAd('interstitial'); },
+      onEnd: function () { endAd(); next(); }
+    });
+    return;
+  }
   var called = false;
   function proceed() { if (called) return; called = true; next(); }
   pending = true;
@@ -333,7 +372,7 @@ var homeBannerDismissed = false;
 var homeBannerRetryAt = 0;
 
 function homeBannerConfigured() {
-  return !!(CONFIG.ENABLE_HOME_BANNER && CONFIG.HOME_BANNER_AD_UNIT_ID);
+  return !!(host.capabilities.homeBanner && CONFIG.ENABLE_HOME_BANNER && CONFIG.HOME_BANNER_AD_UNIT_ID);
 }
 
 function destroyHomeBanner() {
@@ -483,7 +522,11 @@ function init(opts) {
 function isBusy() { return !!(showing || pending); }
 
 /** 阶段二？＝ 已填激励视频广告位 ID（见 CONFIG.REWARDED_AD_UNIT_ID）。只看配置，不看本机是否支持。 */
-function rewardedConfigured() { return !!CONFIG.REWARDED_AD_UNIT_ID; }
+function rewardedConfigured() {
+  if (host.isYouTube()) return host.hasRewardedAd();
+  if (host.isWeb()) return false;
+  return !!CONFIG.REWARDED_AD_UNIT_ID;
+}
 
 /**
  * Reserved: whether a "watch a video to keep yesterday's streak" offer may be shown.

@@ -6,6 +6,8 @@
 var checkin = require('../../core/checkin.js');
 var theme = require('../../ui/theme.js');
 var boost = require('../boost.js');
+var host = require('../../platform/host.js');
+var ads = require('../../platform/ads.js');
 var analytics = require('../../platform/analytics.js');
 var safeShowRewarded = require('./handlers/hint-handler.js').safeShowRewarded;
 var toastHelper = require('./toast-helper.js');
@@ -90,8 +92,9 @@ function drawCheckinModal(renderer) {
   }
   if (typeof renderer.drawScrim === 'function') renderer.drawScrim(1);
 
+  var hasRewarded = !!(ads && typeof ads.rewardedConfigured === 'function' && ads.rewardedConfigured());
   var cw = Math.min(340, W - 32);
-  var ch = st.canClaim ? 430 : 388;
+  var ch = st.canClaim ? (hasRewarded ? 430 : 396) : 388;
   var cx = Math.round((W - cw) / 2);
   var cy = Math.round((H - ch) / 2);
 
@@ -162,8 +165,9 @@ function drawCheckinModal(renderer) {
     ctx.fillText(r.shortLabel, x + colW / 2, y + 43);
 
     if (r.tag && !isClaimed) {
-      fillRound(ctx, x + colW / 2 - 26, y + cardH - 18, 52, 15, 7.5, '#F97316');
       ctx.font = fontSpec(9.5, '700');
+      var tagW = Math.min(colW - 8, Math.max(52, Math.ceil(ctx.measureText(r.tag).width) + 14));
+      fillRound(ctx, x + colW / 2 - tagW / 2, y + cardH - 18, tagW, 15, 7.5, '#F97316');
       ctx.fillStyle = '#FFFFFF';
       ctx.fillText(r.tag, x + colW / 2, y + cardH - 10.5);
     } else if (isToday) {
@@ -195,8 +199,12 @@ function drawCheckinModal(renderer) {
   var btnY = y7 + h7 + 16;
   if (st.canClaim) {
     if (typeof renderer.drawButton === 'function') {
-      renderer.drawButton(cx + 22, btnY, cw - 44, 46, '📺 看视频双倍领取', 'orange', 'checkin_claim_double', 15);
-      renderer.drawButton(cx + 22, btnY + 54, cw - 44, 38, '直接领取今日奖励', 'secondary', 'checkin_claim_free', 13.5);
+      if (hasRewarded) {
+        renderer.drawButton(cx + 22, btnY, cw - 44, 46, '📺 看视频双倍领取', 'orange', 'checkin_claim_double', 15);
+        renderer.drawButton(cx + 22, btnY + 54, cw - 44, 38, '直接领取今日奖励', 'secondary', 'checkin_claim_free', 13.5);
+      } else {
+        renderer.drawButton(cx + 22, btnY + 8, cw - 44, 46, '直接领取今日奖励', 'orange', 'checkin_claim_free', 15);
+      }
     }
   } else {
     if (typeof renderer.drawButton === 'function') {
@@ -208,6 +216,7 @@ function drawCheckinModal(renderer) {
 
 /** 绘制第 3 关通关后的「⭐ 添加到我的小程序」顶部气泡（指向右上角微信 ••• 胶囊，仅展示一次） */
 function drawFavoriteGuideBubble(renderer, state, wallet) {
+  if (!host.capabilities.addToMiniProgram) return;
   if (!renderer || !state || state.modal || state.transition) return;
   if (state.screen !== 'play' && state.screen !== 'welcome') return;
   var cleared = (wallet && wallet.cleared) || 0;
@@ -278,11 +287,8 @@ function applyCheckinGrant(G, out) {
   }
   if (out.autoPlace) {
     try {
-      if (typeof wx !== 'undefined' && typeof wx.setStorageSync === 'function') {
-        wx.setStorageSync('animal_squares_auto_place_v1', 1);
-      } else if (typeof localStorage !== 'undefined') {
-        localStorage.setItem('animal_squares_auto_place_v1', '1');
-      }
+      var storeStorage = require('../../store/storage.js');
+      storeStorage.storageSet('animal_squares_auto_place_v1', 1);
     } catch (e) {}
   }
   try {

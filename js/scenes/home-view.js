@@ -11,6 +11,8 @@ var TYPE = require('../ui/theme.js').TYPE;
 var hexRgba = require('../ui/theme.js').hexRgba;
 var paintSoftGlow = require('../ui/theme.js').paintSoftGlow;
 var ads = require('../platform/ads.js');
+var host = require('../platform/host.js');
+var i18n = require('../platform/i18n.js');
 
 Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   var ctx = this.ctx, W = this.W, H = this.H;
@@ -53,20 +55,24 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   this.drawCornerHintsChip(wallet, 'welcome_hints');
 
   // 游戏圈入口移至第二排右侧胶囊，与「🏆 速通」「🎁 签到」严格等宽等高三等分并对齐主卡片左右边界
-  var row2Gap = 10;
-  var clubW = Math.floor((contentW - row2Gap * 2) / 3);
-  var clubH = 32;
-  var clubX = Math.round(cx) + (clubW + row2Gap) * 2;
-  var clubY = rowTop + iconSize + 12;
-  this.fillRound(clubX, clubY + 1.5, clubW, clubH, clubH / 2, 'rgba(230, 126, 34, 0.12)');
-  this.fillRound(clubX, clubY, clubW, clubH, clubH / 2, 'rgba(255,253,249,0.95)', 'rgba(255, 156, 74, 0.55)', 1.4);
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = fontSpec(12, '700');
-  ctx.fillStyle = '#C2571A';
-  ctx.fillText('🐾 游戏圈', clubX + clubW / 2, clubY + clubH / 2 + 0.5);
-  this.addHit('welcome_gameclub', clubX, clubY, clubW, clubH);
-  this.gameClubRect = { x: clubX, y: clubY, w: clubW, h: clubH };
+  if (host.capabilities.gameClub) {
+    var row2Gap = 10;
+    var clubW = Math.floor((contentW - row2Gap * 2) / 3);
+    var clubH = 32;
+    var clubX = Math.round(cx) + (clubW + row2Gap) * 2;
+    var clubY = rowTop + iconSize + 12;
+    this.fillRound(clubX, clubY + 1.5, clubW, clubH, clubH / 2, 'rgba(230, 126, 34, 0.12)');
+    this.fillRound(clubX, clubY, clubW, clubH, clubH / 2, 'rgba(255,253,249,0.95)', 'rgba(255, 156, 74, 0.55)', 1.4);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = fontSpec(12, '700');
+    ctx.fillStyle = '#C2571A';
+    ctx.fillText('🐾 游戏圈', clubX + clubW / 2, clubY + clubH / 2 + 0.5);
+    this.addHit('welcome_gameclub', clubX, clubY, clubW, clubH);
+    this.gameClubRect = { x: clubX, y: clubY, w: clubW, h: clubH };
+  } else {
+    this.gameClubRect = null;
+  }
 
   // ---- main stack, vertically balanced between row-2 pills and bottom banner ----
   var hasHomeBanner = !!(ads && ads.homeBannerConfigured && ads.homeBannerConfigured() && typeof wx !== 'undefined' && typeof tap === 'undefined');
@@ -75,8 +81,9 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   var bottom = H - footerH - 6;
 
   var hasAvatarUrl = !!(this.mascot && this.mascot.avatarUrl);
+  var showAuthPill = !hasAvatarUrl && host.capabilities.userInfoAuth;
   var logo = Math.round(Math.min(96, W * 0.24));
-  var authLbl = hasAvatarUrl ? 0 : 24;
+  var authLbl = showAuthPill ? 24 : 0;
   var titleBlock = 40 + 28;
   var showDaily = !!daily;
   var dailyH = showDaily ? 76 : 0;
@@ -132,7 +139,7 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
   var faceBottom = faceCy + faceBox;
   y += logo + 6;
 
-  if (!hasAvatarUrl) {
+  if (showAuthPill) {
     var lbl = '点击头像授权';
     ctx.font = fontSpec(TYPE.caption, '700');
     var lw = ctx.measureText(lbl).width + 26;
@@ -160,18 +167,20 @@ Render.prototype.drawWelcome = function (wallet, rewardUi, daily) {
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
-  ctx.font = fontSpec(36, '700');
+  ctx.font = fontSpec(i18n.isEn() ? 31 : 36, '700');
   fillStickerText(ctx, '动物方格', W / 2, y, {
-    gap: 2.5,
+    gap: i18n.isEn() ? 0.6 : 2.5,
     strokeWidth: 8,
     fill: '#6B3F24'
   });
   y += 40;
-  this.fillRound(W / 2 - 74, y, 148, 26, 13, COLORS.sunnySoft);
+  var subTag = i18n.isEn() ? 'COZY LOGIC PUZZLE' : 'ANIMAL SQUARES';
+  var subTagW = i18n.isEn() ? 168 : 148;
+  this.fillRound(W / 2 - subTagW / 2, y, subTagW, 26, 13, COLORS.sunnySoft);
   ctx.fillStyle = '#B07A10';
   ctx.font = fontSpec(TYPE.micro, '700');
   ctx.textBaseline = 'middle';
-  fillTextSpaced(ctx, 'ANIMAL SQUARES', W / 2, y + 13, 1.5);
+  fillTextSpaced(ctx, subTag, W / 2, y + 13, i18n.isEn() ? 0.8 : 1.5);
   y += 28 + titleGap;
 
   // Unified width for the 3 action elements: 今日挑战, 开始闯关, 异形闯关

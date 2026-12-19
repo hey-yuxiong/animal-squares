@@ -5,7 +5,8 @@
   "main": "game.js",
   "scripts": {
     "test": "node js/core/polyomino.js && node js/core/polyomino.test.js",
-    "play": "node scripts/serve-web.js"
+    "play": "node scripts/serve-web.js",
+    "build:youtube": "node scripts/build-youtube.js"
   },
   "keywords": [],
   "author": "",

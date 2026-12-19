@@ -10,6 +10,7 @@
 
 var meta = require('../../core/meta.js');
 var theme = require('../../ui/theme.js');
+var storeStorage = require('../../store/storage.js');
 
 var STORAGE_KEY_BOOSTED = 'animal_squares_boosted_levels_v1';
 var STORAGE_KEY_SHIELD = 'animal_squares_streak_shield_v1';
@@ -19,33 +20,11 @@ var STORAGE_KEY_STAR_CHEST = 'animal_squares_star_chest_claimed_v1';
 var STAR_CHEST_MILESTONES = [30, 60, 100, 150];
 
 function getStorage(k) {
-  try {
-    var raw = null;
-    if (typeof wx !== 'undefined' && typeof wx.getStorageSync === 'function') {
-      raw = wx.getStorageSync(k);
-    } else if (typeof localStorage !== 'undefined') {
-      raw = localStorage.getItem(k);
-    }
-    if (typeof raw === 'string') {
-      try {
-        return JSON.parse(raw);
-      } catch (e) {
-        return raw;
-      }
-    }
-    return raw;
-  } catch (e) {}
-  return null;
+  return storeStorage.storageGet(k);
 }
 
 function setStorage(k, v) {
-  try {
-    if (typeof wx !== 'undefined' && typeof wx.setStorageSync === 'function') {
-      wx.setStorageSync(k, v);
-      return;
-    }
-    if (typeof localStorage !== 'undefined') localStorage.setItem(k, typeof v === 'object' ? JSON.stringify(v) : String(v));
-  } catch (e) {}
+  storeStorage.storageSet(k, v);
 }
 
 function addHintsToWallet(count, G, wallet) {

@@ -4,6 +4,7 @@
  */
 var logic = require('../core/index.js');
 var Render = require('../ui/renderer.js').Render;
+var host = require('../platform/host.js');
 var COLORS = require('../ui/theme.js').COLORS;
 var fillStickerText = require('../ui/theme.js').fillStickerText;
 var fontSpec = require('../ui/theme.js').fontSpec;
@@ -104,8 +105,12 @@ Render.prototype.drawDailyWinOverlay = function (result) {
     ctx.fillText(note, W / 2, cy + 192);
   }
   var by = cy + 222;
-  this.drawButton(cx + 24, by, cw - 48, 48, '分享战绩', 'orange', 'dailywin_share');
-  this.drawButton(cx + 24, by + 60, cw - 48, 46, '回首页', 'orangeSoft', 'dailywin_home');
+  if (host.capabilities.share) {
+    this.drawButton(cx + 24, by, cw - 48, 48, '分享战绩', 'orange', 'dailywin_share');
+    this.drawButton(cx + 24, by + 60, cw - 48, 46, '回首页', 'orangeSoft', 'dailywin_home');
+  } else {
+    this.drawButton(cx + 24, by + 24, cw - 48, 48, '回首页', 'orange', 'dailywin_home');
+  }
   this.drawConfetti();
 };
 
@@ -139,8 +144,12 @@ Render.prototype.drawDailyResultSheet = function (result) {
     : '明天再来，0 点会有新的一题';
   ctx.fillText(footerMsg, W / 2, cy + 182);
   var by = cy + 216;
-  this.drawButton(cx + 24, by, cw - 48, 48, '分享战绩', 'orange', 'daily_share');
-  this.drawButton(cx + 24, by + 60, cw - 48, 46, '知道了', 'orangeSoft', 'daily_close');
+  if (host.capabilities.share) {
+    this.drawButton(cx + 24, by, cw - 48, 48, '分享战绩', 'orange', 'daily_share');
+    this.drawButton(cx + 24, by + 60, cw - 48, 46, '知道了', 'orangeSoft', 'daily_close');
+  } else {
+    this.drawButton(cx + 24, by + 24, cw - 48, 48, '知道了', 'orange', 'daily_close');
+  }
 };
 
 /** Onboarding / ready / resume card before the daily stopwatch starts. */

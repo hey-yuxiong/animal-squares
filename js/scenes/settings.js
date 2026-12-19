@@ -2,6 +2,7 @@
  * Settings + privacy sheet scene: tap handlers (the views are in settings-view.js).
  */
 var audio = require('../platform/audio.js');
+var i18n = require('../platform/i18n.js');
 
 module.exports = function install(G) {
   /* ---- taps: settings ---- */
@@ -20,6 +21,13 @@ module.exports = function install(G) {
     var nextV = !cur;
     audio.setSetting('vibrate', nextV);
     if (nextV) audio.vibrateMedium();
+  };
+
+  on.settings_lang = function () {
+    i18n.toggleLang();
+    if (G.render && typeof G.render.showToast === 'function') {
+      G.render.showToast(i18n.isEn() ? 'Switched to English' : '已切换为中文', true, 1800);
+    }
   };
 
   /* ---- taps: privacy sheet ---- */

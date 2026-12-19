@@ -3,6 +3,8 @@
  * (Split out of the former js/render.js; code unchanged.)
  */
 var Render = require('../ui/renderer.js').Render;
+var host = require('../platform/host.js');
+var i18n = require('../platform/i18n.js');
 var COLORS = require('../ui/theme.js').COLORS;
 var fillStickerText = require('../ui/theme.js').fillStickerText;
 var fontSpec = require('../ui/theme.js').fontSpec;
@@ -55,9 +57,11 @@ Render.prototype.drawSettings = function (settings) {
     dim = 0.45 * p;
   }
   this.drawScrim(dim / 0.45);
+  var showVibrate = host.isWeChat() || !((this.viewW || W) >= 600 && (this.stageScale || 1) >= 1);
+  var rowCount = showVibrate ? 4 : 3;
   var cw = this.popupWidth();
   var rowH = 56;
-  var ch = 68 + rowH * 4 + 28 + 56 + 24;
+  var ch = 68 + rowH * rowCount + 28 + 56 + 24;
   var cx = (W - cw) / 2;
   var cy = (H - ch) / 2 + slide;
   this.drawPopupCard(cx, cy, cw, ch, 24, COLORS.orange);
@@ -76,10 +80,17 @@ Render.prototype.drawSettings = function (settings) {
   ry += rowH;
   this.drawToggleRow(rx, ry, rw, rowH - 8, '音效', !!settings.sfx, 'settings_sfx');
   ry += rowH;
-  this.drawToggleRow(rx, ry, rw, rowH - 8, '震动', !!settings.vibrate, 'settings_vibrate');
-  ry += rowH;
-  // 意见反馈: platform/feedback.js lays a transparent native wx FeedbackButton exactly over this rect
-  this.feedbackRect = this.drawLinkRow(rx, ry, rw, rowH - 8, '意见反馈', 'settings_feedback');
+  if (showVibrate) {
+    this.drawToggleRow(rx, ry, rw, rowH - 8, '震动', !!settings.vibrate, 'settings_vibrate');
+    ry += rowH;
+  }
+  // 意见反馈 (微信) / 语言切换 (Web & YouTube Playables)
+  if (host.capabilities.langToggle) {
+    this.feedbackRect = null;
+    this.drawLinkRow(rx, ry, rw, rowH - 8, i18n.isEn() ? 'Language: English' : '语言：中文', 'settings_lang');
+  } else {
+    this.feedbackRect = this.drawLinkRow(rx, ry, rw, rowH - 8, '意见反馈', 'settings_feedback');
+  }
   ry += rowH + 8;
   this.drawButton(cx + 24, ry, cw - 48, 46, '关闭', 'orangeSoft', 'settings_close');
 };

@@ -8,6 +8,8 @@
 
 var store = require('./store/index.js');
 var audio = require('./platform/audio.js');
+var host = require('./platform/host.js');
+var i18n = require('./platform/i18n.js');
 var fontMod = require('./platform/font.js');
 var ads = require('./platform/ads.js');
 var serverTime = require('./platform/server-time.js');
@@ -150,6 +152,41 @@ function createGame(canvas, ctx, sys) {
       } catch (eShowQ) { log('onShow share query', eShowQ); }
     });
   }
+
+  host.bindLifecycle({
+    onPause: function () {
+      if (G.pauseLoop) G.pauseLoop();
+      audio.suspendForHost();
+      state.drag = null;
+      state.polyTap = null;
+      clearPress();
+      if (state.isRelayMode && typeof G.pauseRelayClock === 'function') G.pauseRelayClock();
+      if ((state.screen === 'play' || state.screen === 'win') && !state.solved) {
+        if (state.mode === 'daily') pauseDailyClock();
+        saveBoardProgress();
+      }
+      host.flushCloudSave();
+    },
+    onResume: function () {
+      if (G.resumeLoop) G.resumeLoop();
+      audio.resumeAfterHost();
+      if (state.isRelayMode && !state.modal && typeof G.resumeRelayClock === 'function') G.resumeRelayClock();
+      if (state.screen === 'play' && state.mode === 'daily' && !state.solved && !state.modal) resumeDailyClock();
+    },
+    onAudioChange: function (enabled) {
+      audio.setHostMuted(!enabled);
+    },
+    onResize: function () {
+      resize();
+    }
+  });
+  i18n.onChange(function (lang) {
+    try {
+      if (typeof document !== 'undefined') {
+        document.title = lang === 'en' ? 'Animal Squares · Cozy Logic Puzzle' : '动物方格 · Animal Squares';
+      }
+    } catch (eTitle) {}
+  });
 
   return {
     start: startLoop,

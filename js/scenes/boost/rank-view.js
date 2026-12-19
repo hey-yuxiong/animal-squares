@@ -8,6 +8,7 @@
  */
 
 var theme = require('../../ui/theme.js');
+var host = require('../../platform/host.js');
 var fontSpec = theme.fontSpec;
 var paintSoftGlow = theme.paintSoftGlow;
 
@@ -89,6 +90,9 @@ function syncCloudScore(arg1, arg2) {
     }
   }
 
+  if (host.isYouTube() && totalStars > 0) {
+    host.sendScore(totalStars);
+  }
   if (typeof wx !== 'undefined' && typeof wx.setUserCloudStorage === 'function') {
     try {
       var kvList = [

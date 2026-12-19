@@ -3,6 +3,7 @@
  */
 
 var dailyCore = require('./daily.js');
+var storeStorage = require('../store/storage.js');
 
 var CHECKIN_KEY = 'animal_squares_checkin_v1';
 var FAV_GUIDE_KEY = 'animal_squares_fav_guide_v1';
@@ -18,30 +19,11 @@ var REWARDS = [
 ];
 
 function readStore(key) {
-  try {
-    if (typeof wx !== 'undefined' && typeof wx.getStorageSync === 'function') {
-      var v = wx.getStorageSync(key);
-      if (typeof v === 'string' && v) return JSON.parse(v);
-      return v || null;
-    }
-    if (typeof localStorage !== 'undefined') {
-      var s = localStorage.getItem(key);
-      return s ? JSON.parse(s) : null;
-    }
-  } catch (e) {}
-  return null;
+  return storeStorage.storageGet(key);
 }
 
 function writeStore(key, val) {
-  try {
-    if (typeof wx !== 'undefined' && typeof wx.setStorageSync === 'function') {
-      wx.setStorageSync(key, val);
-      return;
-    }
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(key, JSON.stringify(val));
-    }
-  } catch (e) {}
+  storeStorage.storageSet(key, val);
 }
 
 function todayStr() {

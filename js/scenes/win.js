@@ -5,6 +5,7 @@
 var logic = require('../core/index.js');
 var store = require('../store/index.js');
 var audio = require('../platform/audio.js');
+var host = require('../platform/host.js');
 var analytics = require('../platform/analytics.js');
 var ads = require('../platform/ads.js');
 var meta = require('../core/meta.js');
@@ -52,6 +53,10 @@ module.exports = function install(G) {
 
     store.saveWallet(wallet);
     clearBoardProgress();
+    try {
+      var totalStars = logic.totalStars ? logic.totalStars(starsRec) : 0;
+      host.sendScore(Math.max(totalStars, wallet.cleared || 0));
+    } catch (eScore) {}
     var isMilestone = wallet.cleared > 0 && wallet.cleared % logic.MILESTONE_EVERY === 0;
     // Animal unlocks share the 10-clear finale cadence. Hold the unlock card
     // until after celebration → continue → next board (see maybeShowUnlock).

@@ -3,6 +3,7 @@
  * (Split out of the former js/render.js; code unchanged.)
  */
 var Render = require('./renderer.js').Render;
+var i18n = require('../platform/i18n.js');
 var COLORS = require('./theme.js').COLORS;
 var fillTextSpaced = require('./theme.js').fillTextSpaced;
 var fontSpec = require('./theme.js').fontSpec;
@@ -81,14 +82,21 @@ Render.prototype.drawButton = function (x, y, w, h, label, style, id, fontPx, ic
     ctx.fillStyle = COLORS.orangeDeep;
   }
   var fpx = fontPx || Math.min(h * 0.38, 20);
+  var dispLabel = i18n.tr(label);
+  var gapPx = i18n.isEn() ? Math.min(fontPx ? 1.2 : 0.6, 0.6) : (fontPx ? 3 : 1.2);
+  var iconReserve = icon ? Math.round(fpx * 1.45 + 10) : 0;
+  var maxLabelW = Math.max(24, w - 18 - iconReserve);
   ctx.font = fontSpec(fpx, '700');
+  while (fpx > 10 && (ctx.measureText(dispLabel).width + gapPx * Math.max(0, dispLabel.length - 1)) > maxLabelW) {
+    fpx--;
+    ctx.font = fontSpec(fpx, '700');
+  }
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  var gapPx = fontPx ? 3 : 1.2;
   var textX = x + w / 2;
   if (icon === 'play') {
     // 小播放图标：明确告诉玩家「点这里会播放视频」
-    var tw = ctx.measureText(label).width + gapPx * Math.max(0, label.length - 1);
+    var tw = ctx.measureText(dispLabel).width + gapPx * Math.max(0, dispLabel.length - 1);
     var ir = Math.round(fpx * 0.62);
     var total = ir * 2 + 8 + tw;
     var icx = x + w / 2 - total / 2 + ir;
@@ -108,7 +116,7 @@ Render.prototype.drawButton = function (x, y, w, h, label, style, id, fontPx, ic
     textX = icx + ir + 8 + tw / 2;
   } else if (icon === 'undo') {
     // 弯形撤销箭头：跟「撤销」二字一起居中，尺寸随按钮字号缩放
-    var twU = ctx.measureText(label).width + gapPx * Math.max(0, label.length - 1);
+    var twU = ctx.measureText(dispLabel).width + gapPx * Math.max(0, dispLabel.length - 1);
     var isU = Math.round(fpx * 1.05);
     var gapU = Math.max(5, Math.round(fpx * 0.28));
     var totalU = isU + gapU + twU;
@@ -120,7 +128,7 @@ Render.prototype.drawButton = function (x, y, w, h, label, style, id, fontPx, ic
     textX = ix0 + isU + gapU + twU / 2;
   } else if (icon === 'hint') {
     // 小灯泡：跟「提示」一起居中，暖橙区分功能
-    var twH = ctx.measureText(label).width + gapPx * Math.max(0, label.length - 1);
+    var twH = ctx.measureText(dispLabel).width + gapPx * Math.max(0, dispLabel.length - 1);
     var isH = Math.round(fpx * 1.1);
     var gapH = Math.max(4, Math.round(fpx * 0.22));
     var totalH = isH + gapH + twH;
@@ -131,7 +139,7 @@ Render.prototype.drawButton = function (x, y, w, h, label, style, id, fontPx, ic
     ctx.fillStyle = txtColorH;
     textX = ixH + isH + gapH + twH / 2;
   }
-  fillTextSpaced(ctx, label, textX, y + h / 2 + 1, gapPx);
+  fillTextSpaced(ctx, dispLabel, textX, y + h / 2 + 1, gapPx);
   ctx.restore();
   if (id) this.addHit(id, x, y, w, h);
 };
@@ -311,12 +319,18 @@ Render.prototype.drawGameButton = function (x, y, w, h, opts) {
   // 6. Typography: Strictly centered on the button
   var titleX = x + w / 2;
   ctx.textAlign = 'center';
-  var title = opts.title || '';
-  var hasSubtitle = !!(opts.subtitle && h >= 56);
+  var title = i18n.tr(opts.title || '');
+  var subtitle = opts.subtitle ? i18n.tr(opts.subtitle) : '';
+  var hasSubtitle = !!(subtitle && h >= 56);
+  var maxBtnTextW = w - (opts.badge ? 62 : 28);
 
   if (hasSubtitle) {
     var titleFpx = Math.max(19, Math.min(23, Math.round(capH * 0.38)));
     var subFpx = Math.max(11, Math.min(13, Math.round(capH * 0.21)));
+    ctx.font = fontSpec(titleFpx, '700');
+    while (titleFpx > 14 && ctx.measureText(title).width > maxBtnTextW) { titleFpx--; ctx.font = fontSpec(titleFpx, '700'); }
+    ctx.font = fontSpec(subFpx, '600');
+    while (subFpx > 10 && ctx.measureText(subtitle).width > w - 24) { subFpx--; ctx.font = fontSpec(subFpx, '600'); }
     var totalTextH = titleFpx + subFpx + 4;
     var titleY = faceY + (capH - totalTextH) / 2 + titleFpx / 2;
     var subY = titleY + titleFpx / 2 + 4 + subFpx / 2;
@@ -331,12 +345,13 @@ Render.prototype.drawGameButton = function (x, y, w, h, opts) {
     // Subtitle
     ctx.font = fontSpec(subFpx, '600');
     ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
-    fillTextSpaced(ctx, opts.subtitle, titleX, subY, 0.8);
+    fillTextSpaced(ctx, subtitle, titleX, subY, 0.8);
   } else {
     // Single compact title
     var singleFpx = Math.max(20, Math.min(25, Math.round(capH * 0.46)));
     var midY = faceY + capH / 2;
     ctx.font = fontSpec(singleFpx, '700');
+    while (singleFpx > 14 && ctx.measureText(title).width > maxBtnTextW) { singleFpx--; ctx.font = fontSpec(singleFpx, '700'); }
     ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
     fillTextSpaced(ctx, title, titleX, midY + 1.2, 2.2);
     ctx.fillStyle = '#FFFFFF';

@@ -3,6 +3,7 @@
  * (Split out of the former js/render.js; code unchanged.)
  */
 var meta = require('../core/meta.js');
+var host = require('../platform/host.js');
 var Render = require('../ui/renderer.js').Render;
 var COLORS = require('../ui/theme.js').COLORS;
 var fillStickerText = require('../ui/theme.js').fillStickerText;
@@ -37,7 +38,7 @@ Render.prototype.drawCollection = function (data) {
   var clubW = iconPos.alignedWithCapsule ? 68 : 78, clubH = 30;
   var clubX = rightLimit - btn - clubW - 8;
   var clubY = iconPos.y + (btn - clubH) / 2;
-  if (clubX >= titleX + 86) {
+  if (host.capabilities.gameClub && clubX >= titleX + 86) {
     this.fillRound(clubX, clubY, clubW, clubH, clubH / 2, COLORS.orangeSoft, hexRgba(COLORS.orange, 0.45), 1.5);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

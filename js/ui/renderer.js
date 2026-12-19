@@ -4,13 +4,23 @@
  * (Split out of the former js/render.js; code unchanged.)
  */
 var logic = require('../core/index.js');
+var host = require('../platform/host.js');
+var i18n = require('../platform/i18n.js');
 var ANIMAL_NAMES = require('./theme.js').ANIMAL_NAMES;
 
 function Render(canvas, ctx) {
+  i18n.patchCanvasContext(ctx);
   this.canvas = canvas;
   this.ctx = ctx;
   this.W = canvas.width;
   this.H = canvas.height;
+  this.viewW = canvas.width;
+  this.viewH = canvas.height;
+  this.stageX = 0;
+  this.stageY = 0;
+  this.stageW = canvas.width;
+  this.stageH = canvas.height;
+  this.stageScale = 1;
   this.dpr = 1;
   this.insets = {
     statusBarHeight: 20,
@@ -107,8 +117,57 @@ Render.prototype._loadAvatar = function (url) {
 };
 
 Render.prototype.resize = function (w, h, dpr, sys) {
-  this.W = w;
-  this.H = h;
+  this.viewW = w;
+  this.viewH = h;
+  if (!host.isWeChat() && w > 0 && h > 0) {
+    var aspect = w / h;
+    if (aspect > 0.65 || (w >= 520 && h > 840)) {
+      // Desktop / YouTube Playables / landscape / tall monitor:
+      // Uniformly scale a crisp portrait design canvas (~460x680) to fill viewport height cleanly.
+      var designH = 680;
+      var scale = h / designH;
+      var logicalW = Math.min(460, Math.floor(w / scale));
+      var logicalH = designH;
+      if (logicalW < 360) {
+        scale = w / 360;
+        logicalW = 360;
+        logicalH = Math.max(560, Math.floor(h / scale));
+      }
+      this.stageScale = scale;
+      this.stageW = logicalW;
+      this.stageH = logicalH;
+      this.stageX = Math.floor((w - logicalW * scale) / 2);
+      this.stageY = Math.floor((h - logicalH * scale) / 2);
+      this.W = logicalW;
+      this.H = logicalH;
+    } else if (w < 340) {
+      // Extreme ultra-narrow portrait (e.g. 9:32): scale down cleanly to 360 logical width
+      var narrowScale = w / 360;
+      this.stageScale = narrowScale;
+      this.stageW = 360;
+      this.stageH = Math.floor(h / narrowScale);
+      this.stageX = 0;
+      this.stageY = 0;
+      this.W = this.stageW;
+      this.H = this.stageH;
+    } else {
+      this.stageScale = 1;
+      this.stageW = w;
+      this.stageH = h;
+      this.stageX = 0;
+      this.stageY = 0;
+      this.W = w;
+      this.H = h;
+    }
+  } else {
+    this.stageScale = 1;
+    this.stageW = w;
+    this.stageH = h;
+    this.stageX = 0;
+    this.stageY = 0;
+    this.W = w;
+    this.H = h;
+  }
   this.dpr = dpr || 1;
   if (sys) this.setInsets(sys);
 };
@@ -268,10 +327,11 @@ Render.prototype.pointerToCell = function (x, y, level) {
   return { r: r, c: c };
 };
 
-/** Split CJK text into ≤ maxLines lines that fit maxW (ASCII runs like "270" stay whole). */
+/** Split CJK/English text into ≤ maxLines lines that fit maxW (words stay whole). */
 Render.prototype._wrapLines = function (text, maxW, maxLines) {
   var ctx = this.ctx;
-  var tokens = String(text || '').match(/[A-Za-z0-9.]+ ?|[\s\S]/g) || [];
+  var src = i18n.tr(text == null ? '' : text);
+  var tokens = String(src || '').match(/[A-Za-z0-9.'’\-]+ ?|[\s\S]/g) || [];
   var lines = [], cur = '';
   for (var i = 0; i < tokens.length; i++) {
     var t = tokens[i];

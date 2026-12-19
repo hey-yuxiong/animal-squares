@@ -3,9 +3,12 @@
  * Package embeds a UI glyph subset. Mini-game API: wx.loadFont(path) → family name.
  */
 var dbg = require('./debug.js');
+var host = require('./host.js');
+var i18n = require('./i18n.js');
 var FONT_PATH = 'fonts/KNMaiyuan-UI.ttf';
 var FONT_FAMILY_NAME = '荆南麦圆体';
 var FALLBACK_STACK = '"PingFang SC","Hiragino Sans GB",sans-serif';
+var EN_FONT_STACK = '"Fredoka","Nunito","SF Pro Rounded","Segoe UI","Helvetica Neue",system-ui,sans-serif';
 
 var family = null;
 var ready = false;
@@ -25,6 +28,11 @@ function load() {
     } catch (e) {
       dbg.warn('[Animal Squares] wx.loadFont failed', e);
     }
+  }
+  if (host.isYouTube() || (!host.isWeChat() && i18n.isEn())) {
+    ready = true;
+    family = EN_FONT_STACK;
+    return family;
   }
   try {
     if (typeof FontFace !== 'undefined' && typeof document !== 'undefined') {
@@ -51,6 +59,9 @@ function isReady() {
 function fontSpec(sizePx, weight) {
   // Embedded cut is KNMaiyuan Regular; weight hint kept for fallback stack.
   var w = weight == null ? '700' : String(weight);
+  if (i18n.isEn()) {
+    return w + ' ' + Math.round(sizePx) + 'px ' + EN_FONT_STACK;
+  }
   var fam = getFamily();
   return w + ' ' + Math.round(sizePx) + 'px "' + fam + '", ' + FALLBACK_STACK;
 }
@@ -100,9 +111,10 @@ function _layoutSpaced(ctx, text, x, gapPx) {
  * Draw text with extra tracking (canvas has no letter-spacing).
  */
 function fillTextSpaced(ctx, text, x, y, gapPx) {
-  text = String(text == null ? '' : text);
+  text = i18n.tr(text == null ? '' : text);
   if (!text) return;
   gapPx = gapPx || 0;
+  if (i18n.isEn() && gapPx > 0.6) gapPx = 0.6;
   if (!gapPx) {
     ctx.fillText(text, x, y);
     return;
@@ -120,9 +132,10 @@ function fillTextSpaced(ctx, text, x, y, gapPx) {
 }
 
 function strokeTextSpaced(ctx, text, x, y, gapPx) {
-  text = String(text == null ? '' : text);
+  text = i18n.tr(text == null ? '' : text);
   if (!text) return;
   gapPx = gapPx || 0;
+  if (i18n.isEn() && gapPx > 0.6) gapPx = 0.6;
   if (!gapPx) {
     ctx.strokeText(text, x, y);
     return;
@@ -146,7 +159,7 @@ function strokeTextSpaced(ctx, text, x, y, gapPx) {
  * opts: { gap, strokeWidth, shadow, fill }
  */
 function fillStickerText(ctx, text, x, y, opts) {
-  text = String(text == null ? '' : text);
+  text = i18n.tr(text == null ? '' : text);
   if (!text) return;
   opts = opts || {};
   var gap = opts.gap || 0;

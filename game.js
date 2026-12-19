@@ -27,6 +27,8 @@
 })();
 
 var dbg = require('./js/platform/debug.js');
+var host = require('./js/platform/host.js');
+var i18n = require('./js/platform/i18n.js');
 var fontMod = require('./js/platform/font.js');
 var main = require('./js/main.js');
 
@@ -39,11 +41,13 @@ function getSystem() {
     safeArea: null,
     menuButton: null
   };
-  if (typeof window !== 'undefined' && window.innerWidth && typeof wx === 'undefined') {
-    m.windowWidth = window.innerWidth;
-    m.windowHeight = window.innerHeight;
+  if (typeof window !== 'undefined' && typeof wx === 'undefined') {
+    var dw = (typeof document !== 'undefined' && document.documentElement && document.documentElement.clientWidth) || window.innerWidth;
+    var dh = (typeof document !== 'undefined' && document.documentElement && document.documentElement.clientHeight) || window.innerHeight;
+    if (dw) m.windowWidth = dw;
+    if (dh) m.windowHeight = dh;
     m.pixelRatio = window.devicePixelRatio || 1;
-    m.statusBarHeight = 20;
+    m.statusBarHeight = 0;
     return m;
   }
   if (typeof wx === 'undefined') return m;
@@ -92,37 +96,54 @@ if (!canvas) {
   (function (_cv, _cx, _sys) {
     if (!_cx || typeof _cx.fillRect !== 'function') return;
     try {
-      var _w = (_cv && _cv.width) || (_sys && _sys.windowWidth) || 375;
-      var _h = (_cv && _cv.height) || (_sys && _sys.windowHeight) || 667;
-      if (_sys && _sys.pixelRatio && _cv && !_cv.__fastSplashDone) {
+      var _w = (_sys && _sys.windowWidth) || (_cv && _cv.width) || 375;
+      var _h = (_sys && _sys.windowHeight) || (_cv && _cv.height) || 667;
+      var _dpr = (_sys && _sys.pixelRatio) || 1;
+      if (_cv && !_cv.__fastSplashDone) {
         if (!_cv.width || _cv.width < 10) {
-          _cv.width = (_sys.windowWidth || 375) * _sys.pixelRatio;
-          _cv.height = (_sys.windowHeight || 667) * _sys.pixelRatio;
+          _cv.width = Math.floor(_w * _dpr);
+          _cv.height = Math.floor(_h * _dpr);
+        }
+        if (_cv.style) {
+          _cv.style.width = _w + 'px';
+          _cv.style.height = _h + 'px';
         }
       }
       _cx.save();
+      if (_cx.setTransform) _cx.setTransform(_dpr, 0, 0, _dpr, 0, 0);
       _cx.fillStyle = '#FFFDF8';
-      _cx.fillRect(0, 0, _cv.width || _w, _cv.height || _h);
+      _cx.fillRect(0, 0, _w, _h);
       _cx.fillStyle = '#5D4037';
       _cx.font = 'bold 22px -apple-system, sans-serif';
       _cx.textAlign = 'center';
       _cx.textBaseline = 'middle';
-      _cx.fillText('动物方格', (_cv.width || _w) / 2, (_cv.height || _h) / 2 - 20);
+      _cx.fillText(i18n.t('动物方格', 'Animal Squares'), _w / 2, _h / 2 - 20);
       _cx.fillStyle = '#8D6E63';
       _cx.font = '13px -apple-system, sans-serif';
-      _cx.fillText('森林冒险开启中...', (_cv.width || _w) / 2, (_cv.height || _h) / 2 + 20);
+      _cx.fillText(i18n.t('森林冒险开启中...', 'Loading forest puzzles...'), _w / 2, _h / 2 + 20);
       _cx.restore();
       _cv.__fastSplashDone = true;
+      host.firstFrameReady();
     } catch (e) {}
   })(canvas, ctx, sys);
 
   var game;
-  try {
-    game = main.createGame(canvas, ctx, sys);
-    game.start();
-  } catch (launchErr) {
-    console.error('[Launch Crash Guard] game start failed:', launchErr);
-  }
+  host.hydrateStorage(function () {
+    try {
+      game = main.createGame(canvas, ctx, sys);
+      game.start();
+      host.gameReady();
+    } catch (launchErr) {
+      console.error('[Launch Crash Guard] game start failed:', launchErr);
+    }
+
+    if (typeof window !== 'undefined' && typeof wx === 'undefined') {
+      window.__animalSquares = game;
+      window.__animalSquaresI18n = i18n;
+      window.__animalSquaresHost = host;
+    }
+    dbg.log('[Animal Squares] mini-game started');
+  });
 
   var clearAllData = function () {
     try {
@@ -137,14 +158,4 @@ if (!canvas) {
   if (typeof wx !== 'undefined') wx.__clearData = clearAllData;
   if (typeof globalThis !== 'undefined') globalThis.clearAllData = clearAllData;
   if (typeof window !== 'undefined') window.clearAllData = clearAllData;
-  if (typeof window !== 'undefined' && typeof wx === 'undefined') {
-    window.__animalSquares = game;
-    window.addEventListener('resize', function () {
-      sys.windowWidth = window.innerWidth || sys.windowWidth;
-      sys.windowHeight = window.innerHeight || sys.windowHeight;
-      sys.pixelRatio = window.devicePixelRatio || sys.pixelRatio;
-      game.resize();
-    });
-  }
-  dbg.log('[Animal Squares] mini-game started');
 }

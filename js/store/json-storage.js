@@ -1,8 +1,18 @@
 /**
  * Strict JSON storage used by the hint wallet + stars (verbatim from the former js/logic.js:
- * an unparsable string reads as null). wx storage first, localStorage fallback.
+ * an unparsable string reads as null). host cloud storage / wx storage / localStorage fallback.
  */
+var host = require('../platform/host.js');
+
 function storageGetStrict(key) {
+  try {
+    if (host.usesCloudStorage()) {
+      var cv = host.cloudGet(key);
+      if (cv === '' || cv == null) return null;
+      if (typeof cv === 'string') return JSON.parse(cv);
+      return cv;
+    }
+  } catch (eCloud) {}
   try {
     if (typeof wx !== 'undefined' && wx.getStorageSync) {
       var v = wx.getStorageSync(key);
@@ -21,6 +31,12 @@ function storageGetStrict(key) {
 }
 
 function storageSetJSON(key, value) {
+  try {
+    if (host.usesCloudStorage()) {
+      host.cloudSet(key, value);
+      return;
+    }
+  } catch (eCloud) {}
   try {
     if (typeof wx !== 'undefined' && wx.setStorageSync) {
       wx.setStorageSync(key, value);

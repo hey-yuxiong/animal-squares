@@ -3,6 +3,7 @@
  * (Split out of the former js/render.js; code unchanged.)
  */
 var Render = require('./renderer.js').Render;
+var i18n = require('../platform/i18n.js');
 var COLORS = require('./theme.js').COLORS;
 var fillStickerText = require('./theme.js').fillStickerText;
 var fontSpec = require('./theme.js').fontSpec;
@@ -16,22 +17,13 @@ Render.prototype.drawToast = function () {
   var ctx = this.ctx, W = this.W, H = this.H;
   var tw = Math.min(300, W * 0.8);
   ctx.font = fontSpec(TYPE.body, '700');
-  // wrap into up to 3 lines (errMsg can be long)
-  var paras = this.toast.text.split('\n');
+  // wrap into up to 3 lines (word-aware for English, character-aware for CJK)
+  var rawToast = i18n.tr(this.toast.text);
+  var paras = rawToast.split('\n');
   var lines = [];
   for (var pi = 0; pi < paras.length; pi++) {
-    var text = paras[pi];
-    var cur = '';
-    for (var i = 0; i < text.length; i++) {
-      var test = cur + text[i];
-      if (ctx.measureText(test).width > tw - 28 && cur) {
-        lines.push(cur);
-        cur = text[i];
-      } else {
-        cur = test;
-      }
-    }
-    if (cur) lines.push(cur);
+    var wrappedPara = this._wrapLines(paras[pi], tw - 28, 3);
+    for (var wi = 0; wi < wrappedPara.length; wi++) lines.push(wrappedPara[wi]);
   }
   if (lines.length > 3) { lines = lines.slice(0, 3); lines[2] = lines[2].slice(0, -1) + '…'; }
   var th = 20 + lines.length * 20;
@@ -83,9 +75,14 @@ Render.prototype.drawPopupCard = function (cx, cy, cw, ch, radius, strokeHex) {
 
 Render.prototype.drawScrim = function (p) {
   if (p == null) p = 1;
-  // 浅奶油雾面: soft cream frosted wash — gentle, not warning-orange; board still peeks through
+  var sc = this.stageScale || 1;
+  var ox = (this.stageX || 0) / sc;
+  var oy = (this.stageY || 0) / sc;
+  var fullW = (this.viewW || this.W) / sc;
+  var fullH = (this.viewH || this.H) / sc;
+  // 浅奶油雾面: soft cream frosted wash — spans full viewport seamlessly on desktop
   this.ctx.fillStyle = 'rgba(255,248,240,' + (0.72 * Math.max(0, Math.min(1, p))) + ')';
-  this.ctx.fillRect(0, 0, this.W, this.H);
+  this.ctx.fillRect(-ox, -oy, fullW, fullH);
 };
 
 Render.prototype.drawModalCard = function (title, bodyLines, buttons) {
@@ -103,7 +100,7 @@ Render.prototype.drawModalCard = function (title, bodyLines, buttons) {
   ctx.font = fontSpec(TYPE.body, '600');
   var maxBodyW = cw - 36, wrapped = [];
   for (var bi = 0; bi < bodyLines.length; bi++) {
-    var bl = String(bodyLines[bi]);
+    var bl = i18n.tr(String(bodyLines[bi]));
     if (ctx.measureText(bl).width <= maxBodyW) { wrapped.push(bl); continue; }
     var parts = bl.split(' · ');
     if (parts.length > 1) {

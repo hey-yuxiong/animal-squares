@@ -8,26 +8,32 @@ var hexRgba = require('./theme.js').hexRgba;
 
 Render.prototype.drawBg = function (theme) {
   var ctx = this.ctx, W = this.W, H = this.H;
+  var sc = this.stageScale || 1;
+  var ox = (this.stageX || 0) / sc;
+  var oy = (this.stageY || 0) / sc;
+  var fullW = (this.viewW || W) / sc;
+  var fullH = (this.viewH || H) / sc;
   var blobs = theme ? theme.blobs : ['#FFC857', '#9B7BFF', '#2EC4B6'];
   var blobA = theme ? [0.38, 0.26, 0.24] : [0.35, 0.22, 0.16];
   ctx.fillStyle = theme ? theme.bg : COLORS.bg;
-  ctx.fillRect(0, 0, W, H);
-  // soft blobs
-  var g1 = ctx.createRadialGradient(W * 0.12, 0, 0, W * 0.12, 0, W * 0.55);
+  ctx.fillRect(-ox, -oy, fullW, fullH);
+  // soft blobs spanning full viewport seamlessly
+  var span = Math.max(fullW, fullH);
+  var g1 = ctx.createRadialGradient(-ox + fullW * 0.12, -oy, 0, -ox + fullW * 0.12, -oy, span * 0.55);
   g1.addColorStop(0, hexRgba(blobs[0], blobA[0]));
   g1.addColorStop(1, hexRgba(blobs[0], 0));
   ctx.fillStyle = g1;
-  ctx.fillRect(0, 0, W, H);
-  var g2 = ctx.createRadialGradient(W * 0.88, H * 0.08, 0, W * 0.88, H * 0.08, W * 0.5);
+  ctx.fillRect(-ox, -oy, fullW, fullH);
+  var g2 = ctx.createRadialGradient(-ox + fullW * 0.88, -oy + fullH * 0.08, 0, -ox + fullW * 0.88, -oy + fullH * 0.08, span * 0.5);
   g2.addColorStop(0, hexRgba(blobs[1], blobA[1]));
   g2.addColorStop(1, hexRgba(blobs[1], 0));
   ctx.fillStyle = g2;
-  ctx.fillRect(0, 0, W, H);
-  var g3 = ctx.createRadialGradient(W * 0.5, H, 0, W * 0.5, H, W * 0.55);
+  ctx.fillRect(-ox, -oy, fullW, fullH);
+  var g3 = ctx.createRadialGradient(-ox + fullW * 0.5, -oy + fullH, 0, -ox + fullW * 0.5, -oy + fullH, span * 0.55);
   g3.addColorStop(0, hexRgba(blobs[2], blobA[2]));
   g3.addColorStop(1, hexRgba(blobs[2], 0));
   ctx.fillStyle = g3;
-  ctx.fillRect(0, 0, W, H);
+  ctx.fillRect(-ox, -oy, fullW, fullH);
   if (theme && theme.motif) this.drawSceneMotif(theme);
 };
 

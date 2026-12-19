@@ -4,6 +4,7 @@
  */
 
 var dbg = require('./debug.js');
+var host = require('./host.js');
 var synthBgm = require('./synth-bgm.js');
 var SETTINGS_KEY = 'animal_squares_settings_v1';
 
@@ -30,7 +31,42 @@ var BGM_TRACKS = [
 ];
 
 var adPaused = false;
+var hostPaused = false;
+var hostMuted = !host.isAudioEnabled();
 var fadeTimer = null;
+
+function isSuppressed() {
+  return !!(adPaused || hostMuted || hostPaused);
+}
+
+function isAudioMutedByHost() {
+  return !!hostMuted;
+}
+
+function setHostMuted(muted) {
+  hostMuted = !!muted;
+  if (hostMuted) {
+    pauseBgm();
+    try { if (audioCtx && audioCtx.suspend && audioCtx.state === 'running') audioCtx.suspend(); } catch (e) {}
+  } else if (!adPaused && !hostPaused) {
+    try { if (audioCtx && audioCtx.resume && audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
+    if (settings.bgm) startBgm();
+  }
+}
+
+function suspendForHost() {
+  hostPaused = true;
+  clearFade();
+  pauseBgm();
+  try { if (audioCtx && audioCtx.suspend && audioCtx.state === 'running') audioCtx.suspend(); } catch (e) {}
+}
+
+function resumeAfterHost() {
+  hostPaused = false;
+  if (adPaused || hostMuted) return;
+  try { if (audioCtx && audioCtx.resume && audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
+  if (settings.bgm) startBgm();
+}
 
 /** Dual InnerAudio slots for soft crossfade between tracks. */
 var slots = [null, null];
@@ -39,38 +75,14 @@ var playlist = [];
 var playlistPos = 0;
 var bgmStarted = false;
 
+var storeStorage = require('../store/storage.js');
+
 function storageGet(key) {
-  try {
-    if (typeof wx !== 'undefined' && wx.getStorageSync) {
-      var v = wx.getStorageSync(key);
-      if (v === '' || v == null) return null;
-      if (typeof v === 'string') {
-        try { return JSON.parse(v); } catch (e) { return v; }
-      }
-      return v;
-    }
-  } catch (e) {}
-  try {
-    if (typeof localStorage !== 'undefined') {
-      var raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : null;
-    }
-  } catch (e2) {}
-  return null;
+  return storeStorage.storageGet(key);
 }
 
 function storageSet(key, value) {
-  try {
-    if (typeof wx !== 'undefined' && wx.setStorageSync) {
-      wx.setStorageSync(key, value);
-      return;
-    }
-  } catch (e) {}
-  try {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(key, JSON.stringify(value));
-    }
-  } catch (e2) {}
+  storeStorage.storageSet(key, value);
 }
 
 function loadSettings() {
@@ -109,7 +121,7 @@ function setSetting(key, value) {
 function ensureAudio() {
   try {
     if (audioCtx) {
-      if (!adPaused && audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+      if (!isSuppressed() && audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
       return audioCtx;
     }
     if (typeof wx !== 'undefined' && wx.createWebAudioContext) {
@@ -120,7 +132,7 @@ function ensureAudio() {
       var AC = g && (g.AudioContext || g.webkitAudioContext);
       if (AC) audioCtx = new AC();
     }
-    if (!adPaused && audioCtx && audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+    if (!isSuppressed() && audioCtx && audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
     return audioCtx;
   } catch (e) {
     return null;
@@ -172,7 +184,7 @@ function makeSlot(index) {
     });
     a.onEnded(function () {
       if (index !== activeSlot) return;
-      if (!settings.bgm || adPaused) return;
+      if (!settings.bgm || isSuppressed()) return;
       softCrossfadeTo(nextTrackSrc());
     });
     return a;
@@ -202,7 +214,7 @@ function playSynthTrack(src) {
   if (!ctx) return false;
   bgmStarted = true;
   return synthBgm.start(ctx, src, BGM_VOLUME, function () {
-    if (!settings.bgm || adPaused) return;
+    if (!settings.bgm || isSuppressed()) return;
     softCrossfadeTo(nextTrackSrc());
   });
 }
@@ -252,7 +264,7 @@ function softCrossfadeTo(src) {
 }
 
 function startBgm() {
-  if (!settings.bgm || adPaused) return;
+  if (!settings.bgm || isSuppressed()) return;
   ensurePlaylist();
   var curSrc = currentTrackSrc();
   if (synthBgm.isSynthTrack(curSrc)) {
@@ -286,7 +298,7 @@ function pauseBgm() {
 }
 
 function resumeBgmIfEnabled() {
-  if (settings.bgm && !adPaused) startBgm();
+  if (settings.bgm && !isSuppressed()) startBgm();
 }
 
 /** 广告开始：暂停 BGM、挂起音效。 */
@@ -300,6 +312,7 @@ function suspendForAd() {
 /** 广告结束：恢复音效，BGM 从 0 渐入（约 0.8s），避免突兀。 */
 function resumeAfterAd() {
   adPaused = false;
+  if (hostMuted || hostPaused) return;
   try { if (audioCtx && audioCtx.resume && audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
   if (!settings.bgm) return;
   ensurePlaylist();
@@ -334,7 +347,7 @@ function stopBgm() {
 /* ---------------- SFX (Web Audio, soft & short) ---------------- */
 
 function playPlaceSound() {
-  if (!settings.sfx || adPaused) return;
+  if (!settings.sfx || isSuppressed()) return;
   try {
     var ctx = ensureAudio(); if (!ctx) return;
     var t = ctx.currentTime;
@@ -352,7 +365,7 @@ function playPlaceSound() {
 
 /** Clear / win: soft major triad arpeggio. */
 function playWinSound() {
-  if (!settings.sfx || adPaused) return;
+  if (!settings.sfx || isSuppressed()) return;
   try {
     var ctx = ensureAudio(); if (!ctx) return;
     var t = ctx.currentTime;
@@ -372,7 +385,7 @@ function playWinSound() {
 
 /** Soft descending “oops” — wrong placement. */
 function playErrorSound() {
-  if (!settings.sfx || adPaused) return;
+  if (!settings.sfx || isSuppressed()) return;
   try {
     var ctx = ensureAudio(); if (!ctx) return;
     var t = ctx.currentTime;
@@ -390,7 +403,7 @@ function playErrorSound() {
 
 /** New animal unlock: warm rising chime (distinct from shiny / win). */
 function playUnlockSound() {
-  if (!settings.sfx || adPaused) return;
+  if (!settings.sfx || isSuppressed()) return;
   try {
     var ctx = ensureAudio(); if (!ctx) return;
     var t = ctx.currentTime;
@@ -410,7 +423,7 @@ function playUnlockSound() {
 
 /** First shiny discovery: quick high twinkles. */
 function playShinySound() {
-  if (!settings.sfx || adPaused) return;
+  if (!settings.sfx || isSuppressed()) return;
   try {
     var ctx = ensureAudio(); if (!ctx) return;
     var t = ctx.currentTime;
@@ -430,7 +443,7 @@ function playShinySound() {
 
 /** Legacy sparkle (companion pick / parade) — mid twinkle, kept soft. */
 function playSparkleSound() {
-  if (!settings.sfx || adPaused) return;
+  if (!settings.sfx || isSuppressed()) return;
   try {
     var ctx = ensureAudio(); if (!ctx) return;
     var t = ctx.currentTime;
@@ -449,7 +462,7 @@ function playSparkleSound() {
 }
 
 function playClickSound() {
-  if (!settings.sfx || adPaused) return;
+  if (!settings.sfx || isSuppressed()) return;
   try {
     var ctx = ensureAudio(); if (!ctx) return;
     var t = ctx.currentTime;
@@ -467,7 +480,7 @@ function playClickSound() {
 
 /** Crisp two-layer ice shatter: brief high-passed crack burst + crystalline sparkle chime. */
 function playIceBreakSound() {
-  if (!settings.sfx || adPaused) return;
+  if (!settings.sfx || isSuppressed()) return;
   try {
     var ctx = ensureAudio(); if (!ctx) return;
     var t = ctx.currentTime;
@@ -517,7 +530,7 @@ function playIceBreakSound() {
 
 /** Light / custom haptic pulse for drag start or snap. */
 function vibrateShort(type) {
-  if (!settings.vibrate || adPaused) return;
+  if (!settings.vibrate || adPaused || hostPaused) return;
   try {
     if (typeof wx !== 'undefined' && wx.vibrateShort) {
       wx.vibrateShort({ type: type || 'light' });
@@ -527,7 +540,7 @@ function vibrateShort(type) {
 
 /** One step stronger than light: medium → heavy → short vibrateLong fallback. */
 function vibrateMedium() {
-  if (!settings.vibrate || adPaused) return;
+  if (!settings.vibrate || adPaused || hostPaused) return;
   try {
     if (typeof wx !== 'undefined' && wx.vibrateShort) {
       try {
@@ -563,7 +576,7 @@ function comboFreq(n) {
   return 659.25 * Math.pow(2, step / 12);
 }
 function playComboSound(n) {
-  if (!settings.sfx || adPaused) return;
+  if (!settings.sfx || isSuppressed()) return;
   try {
     var ctx = ensureAudio(); if (!ctx) return;
     var t = ctx.currentTime;
@@ -614,12 +627,16 @@ module.exports = {
   loadSettings: loadSettings,
   getSettings: getSettings,
   setSetting: setSetting,
+  setHostMuted: setHostMuted,
+  isAudioMutedByHost: isAudioMutedByHost,
   startBgm: startBgm,
   pauseBgm: pauseBgm,
   resumeBgmIfEnabled: resumeBgmIfEnabled,
   stopBgm: stopBgm,
   suspendForAd: suspendForAd,
   resumeAfterAd: resumeAfterAd,
+  suspendForHost: suspendForHost,
+  resumeAfterHost: resumeAfterHost,
   playClickSound: playClickSound,
   playIceBreakSound: playIceBreakSound,
   playPlaceSound: playPlaceSound,

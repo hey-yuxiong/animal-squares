@@ -1,0 +1,135 @@
+{
+  "platform": "YouTube Playables",
+  "sdkVersion": "v1",
+  "bundle": {
+    "version": "1.0.9",
+    "zipFile": "../../dist/animal-squares-youtube-v1.0.9.zip",
+    "entryPoint": "index.html",
+    "unpackedMiB": 1.17,
+    "zipMiB": 0.83,
+    "maxSingleFileKiB": 509.3,
+    "fileCount": 26,
+    "strictCspVerified": true
+  },
+  "metadata": {
+    "defaultLanguage": "en-US",
+    "supportedLanguages": ["en-US", "zh-CN"],
+    "title": "Animal Squares",
+    "shortDescription": "Divide the grid by number to reveal cute animals in this cozy logic puzzle.",
+    "longDescription": "Animal Squares is a cozy Shikaku-inspired logic puzzle designed for relaxing brain training on both desktop and mobile.\n\nDrag across the grid to divide it into clean rectangles so each region contains exactly one number matching its tile count. Every solved region reveals an adorable illustrated animal friend.\n\nKey Features:\n- Classic Mode: Hundreds of handcrafted and procedurally verified grid puzzles scaling from quick 4x4 warm-ups to deep 9x9 logic challenges, including Ice, Lock, Arrow, Seed, Mystery, and Precision rule twists.\n- Polyomino Pro Mode: 50 handcrafted L-shape and T-shape tile-fitting puzzles with mouse drag, click-to-place, and R/Space/right-click rotation.\n- Daily Puzzle: A fresh challenge every day with streak tracking and cloud-synced progress.\n- Animal Atlas & Companions: Unlock 16 distinct animals, discover Shiny editions, and pick your favorite companion with gentle helper traits.\n- Seamless Cross-Device Play: Responsive canvas layout supporting portrait, square, and widescreen viewports with instant cloud save via YouTube Playables SDK.",
+    "primaryGenre": "Puzzle",
+    "secondaryGenres": ["Logic", "Board & Card", "Casual"],
+    "tags": [
+      "shikaku",
+      "logic puzzle",
+      "number puzzle",
+      "grid puzzle",
+      "polyomino",
+      "cozy",
+      "brain teaser",
+      "single player",
+      "animals"
+    ],
+    "playerMode": "Single-player",
+    "audience": {
+      "madeForKids": false,
+      "targetAudience": "General Audience (13+)",
+      "contentRating": {
+        "esrb": "Everyone (E)",
+        "pegi": "PEGI 3",
+        "usk": "USK 0",
+        "descriptors": [],
+        "interactiveElements": []
+      }
+    },
+    "controls": {
+      "touch": true,
+      "mouse": true,
+      "keyboard": ["R / Space (Rotate Polyomino)", "Esc (Close Modal)"],
+      "wheelScroll": true,
+      "orientation": "Responsive (Portrait, Square, Landscape; never locks orientation)"
+    },
+    "accessibility": [
+      "Playable with mouse or single-finger touch",
+      "Color-independent gameplay (numbers + distinct animal silhouettes)",
+      "No time limit in standard Classic, Polyomino, and Daily modes",
+      "Independent sound effects and music volume controls synced with YouTube audio state",
+      "Clean high-contrast UI scaling across viewport ratios"
+    ],
+    "privacy": {
+      "collectsPersonalData": false,
+      "externalNetworkRequests": false,
+      "thirdPartyAnalytics": false,
+      "cloudStorageApi": "ytgame.game.saveData / ytgame.game.loadData",
+      "inGameChatOrUGC": false,
+      "externalLinks": false
+    }
+  },
+  "assets": {
+    "thumbnails": {
+      "landscape_16x9": {
+        "file": "thumbnail-16x9.png",
+        "width": 1920,
+        "height": 1080,
+        "aspectRatio": "16:9",
+        "altJpg1280": "thumbnail-16x9-1280x720.jpg"
+      },
+      "square_1x1": {
+        "file": "thumbnail-1x1.png",
+        "width": 1024,
+        "height": 1024,
+        "aspectRatio": "1:1"
+      },
+      "vertical_2x3": {
+        "file": "thumbnail-2x3.png",
+        "width": 1000,
+        "height": 1500,
+        "aspectRatio": "2:3"
+      }
+    },
+    "icons": {
+      "textless_1024": {
+        "file": "icon-1024.png",
+        "width": 1024,
+        "height": 1024
+      },
+      "textless_512": {
+        "file": "icon-512.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    "screenshots": [
+      {
+        "file": "screenshot-desktop-home-16x9.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "Home screen with Daily Puzzle, Classic Mode, and Polyomino Pro Mode"
+      },
+      {
+        "file": "screenshot-desktop-classic-16x9.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "Classic 7x7 Shikaku logic puzzle in progress on desktop widescreen"
+      },
+      {
+        "file": "screenshot-desktop-poly-16x9.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "Polyomino Pro Mode featuring L & T piece placement and rotation"
+      },
+      {
+        "file": "screenshot-desktop-atlas-16x9.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "Animal Atlas with 16 collectible companions and Shiny editions"
+      },
+      {
+        "file": "screenshot-mobile-classic-9x16.png",
+        "width": 720,
+        "height": 1280,
+        "caption": "Responsive mobile portrait gameplay layout"
+      }
+    ]
+  }
+}

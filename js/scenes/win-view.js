@@ -3,6 +3,7 @@
  * (Split out of the former js/render.js; code unchanged.)
  */
 var logic = require('../core/index.js');
+var host = require('../platform/host.js');
 var Render = require('../ui/renderer.js').Render;
 var ANIMAL_NAMES = require('../ui/theme.js').ANIMAL_NAMES;
 var CLASSIC_ANIMALS = require('../ui/theme.js').CLASSIC_ANIMALS;
@@ -40,7 +41,7 @@ Render.prototype.drawWinOverlay = function (winMeta, wallet) {
   this.drawPopupCard(cx, cy, cw, ch, 26, COLORS.sunny);
 
   // 游戏圈高光打卡入口 (右上角精致胶囊贴纸，与原生 GameClubButton 叠层)
-  if (!replay) {
+  if (!replay && host.capabilities.gameClub) {
     var clubW = 72, clubH = 28;
     var clubX = cx + cw - clubW - 14, clubY = cy + 16;
     this.fillRound(clubX, clubY, clubW, clubH, clubH / 2, COLORS.orangeSoft, hexRgba(COLORS.orange, 0.45), 1.5);

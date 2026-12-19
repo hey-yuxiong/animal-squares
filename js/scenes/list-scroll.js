@@ -94,8 +94,20 @@ module.exports = function install(G) {
     }
   }
 
+  function collScrollWheel(deltaY) {
+    if ((state.screen !== 'collection' && state.screen !== 'levels' && state.screen !== 'chapters') || state.modal || state.transition) return false;
+    var view = render.collectionView;
+    if (!view || !(view.maxScroll > 0)) return false;
+    var c = state.coll || (state.coll = { y: 0, v: 0, drag: null, focus: null });
+    c.focus = null;
+    c.v = 0;
+    c.y = Math.max(0, Math.min(view.maxScroll, c.y + deltaY));
+    return true;
+  }
+
   G.collScrollEnd = collScrollEnd;
   G.collScrollMove = collScrollMove;
   G.collScrollStart = collScrollStart;
+  G.collScrollWheel = collScrollWheel;
   G.updateCollScroll = updateCollScroll;
 };

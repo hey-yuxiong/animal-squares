@@ -41,6 +41,8 @@ var server = http.createServer(function (req, res) {
     return;
   }
   if (url === '/') url = '/web/play.html';
+  else if (url === '/en' || url === '/en/') url = '/web/en.html';
+  else if (url === '/youtube' || url === '/youtube/') url = '/web/youtube-mock.html';
   var file = path.normalize(path.join(ROOT, url));
   if (file.indexOf(ROOT) !== 0) {
     res.writeHead(403);

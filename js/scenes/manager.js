@@ -16,6 +16,8 @@ module.exports = function install(G) {
 
   G.lastTs = 0;
   var running = true;
+  var paused = false;
+  var rafId = null;
   var TRANS_MS = 240;
   /** Soft press: ease to this scale (uniform — not fusion squash). */
   var PRESS_DOWN = 0.92;
@@ -24,7 +26,16 @@ module.exports = function install(G) {
   var PRESS_BOUNCE_MS = 0.22;
 
   function refreshSys() {
-    if (typeof wx === 'undefined') return;
+    if (typeof wx === 'undefined') {
+      if (typeof window !== 'undefined') {
+        var dw = (typeof document !== 'undefined' && document.documentElement && document.documentElement.clientWidth) || window.innerWidth;
+        var dh = (typeof document !== 'undefined' && document.documentElement && document.documentElement.clientHeight) || window.innerHeight;
+        if (dw) sys.windowWidth = dw;
+        if (dh) sys.windowHeight = dh;
+        sys.pixelRatio = window.devicePixelRatio || 1;
+      }
+      return;
+    }
     try {
       var info = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync();
       if (info) {
@@ -177,6 +188,16 @@ module.exports = function install(G) {
   }
 
   function draw() {
+    // Desktop / YouTube Playables responsive viewport: seamless full-bleed backdrop + uniformly scaled centered stage
+    var stageScale = render.stageScale || 1;
+    var stageX = render.stageX || 0;
+    var stageY = render.stageY || 0;
+    var hasScaledStage = stageX !== 0 || stageY !== 0 || Math.abs(stageScale - 1) > 0.001;
+    if (hasScaledStage) {
+      ctx.save();
+      ctx.translate(stageX, stageY);
+      ctx.scale(stageScale, stageScale);
+    }
     var veil = state.transition && state.transition.kind === 'fade' ? state.transition : null;
     // When fading, still draw current (post-mid) screen; veil on top
     // Hold the scene pill while a card covers the board so it is actually seen afterwards
@@ -279,17 +300,21 @@ module.exports = function install(G) {
       ctx.fillRect(0, 0, render.W, render.H);
       ctx.restore();
     }
+    if (hasScaledStage) {
+      ctx.restore();
+    }
   }
 
   var COLORS_BG_VEIL = '#FFF4E8';
 
   function scheduleNext() {
+    if (!running || paused) return;
     if (typeof requestAnimationFrame === 'function') {
-      requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(tick);
     } else if (typeof wx !== 'undefined' && wx.requestAnimationFrame) {
-      wx.requestAnimationFrame(tick);
+      rafId = wx.requestAnimationFrame(tick);
     } else {
-      setTimeout(function () { tick(Date.now()); }, 16);
+      rafId = setTimeout(function () { tick(Date.now()); }, 16);
     }
   }
 
@@ -306,7 +331,7 @@ module.exports = function install(G) {
   }
 
   function tick(ts) {
-    if (!running) return;
+    if (!running || paused) return;
     // Queue the next frame first so a throw below can never stop the loop.
     scheduleNext();
     try {
@@ -338,6 +363,26 @@ module.exports = function install(G) {
   }
 
   function startLoop() {
+    paused = false;
+    G.lastTs = 0;
+    var now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    tick(now);
+  }
+
+  function pauseLoop() {
+    paused = true;
+    if (rafId != null) {
+      try {
+        if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+        else clearTimeout(rafId);
+      } catch (e) {}
+      rafId = null;
+    }
+  }
+
+  function resumeLoop() {
+    if (!paused) return;
+    paused = false;
     G.lastTs = 0;
     var now = typeof performance !== 'undefined' ? performance.now() : Date.now();
     tick(now);
@@ -351,4 +396,7 @@ module.exports = function install(G) {
   G.reportError = reportError;
   G.resize = resize;
   G.startLoop = startLoop;
+  G.pauseLoop = pauseLoop;
+  G.resumeLoop = resumeLoop;
+  G.isPaused = function () { return !!paused; };
 };

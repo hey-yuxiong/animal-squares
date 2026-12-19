@@ -30,7 +30,7 @@ module.exports = function install(G) {
 
   /* ---- Input ---- */
   function onTouchStart(x, y) {
-    if (ads.isBusy()) return; // 广告期间锁触摸，防误触
+    if (ads.isBusy() || (G.isPaused && G.isPaused())) return; // 广告或宿主暂停期间锁触摸，防误触与输入缓冲
     audio.ensureAudio();
     audio.resumeBgmIfEnabled();
     if (state.transition && state.transition.kind === 'fade' && !state.transition.midDone) return;
@@ -112,7 +112,7 @@ module.exports = function install(G) {
   }
 
   function onTouchMove(x, y) {
-    if (ads.isBusy()) return;
+    if (ads.isBusy() || (G.isPaused && G.isPaused())) return;
     if (state.modal === 'rank' && rankScrollY != null) {
       var rdy = rankScrollY - y;
       if (Math.abs(rdy) >= 2) {
@@ -196,6 +196,7 @@ module.exports = function install(G) {
   }
 
   function onTouchEnd(x, y) {
+    if (G.isPaused && G.isPaused()) { state.drag = null; state.polyTap = null; clearPress(); return; }
     if (rankScrollY != null) {
       rankScrollY = null;
       return;
@@ -222,6 +223,7 @@ module.exports = function install(G) {
         handleHit(hit);
       } else if (ok) {
         setTimeout(function () {
+          if (G.isPaused && G.isPaused()) { clearPress(); return; }
           clearPress();
           handleHit(hit);
         }, Math.round(PRESS_BOUNCE_MS * 1000));
@@ -299,28 +301,33 @@ module.exports = function install(G) {
     if (typeof canvas.addEventListener === 'function') {
       var suppressMouseUntil = 0;
       function localPoint(clientX, clientY) {
+        var sx = (render && render.stageX) || 0;
+        var sy = (render && render.stageY) || 0;
+        var sc = (render && render.stageScale) || 1;
         if (canvas.getBoundingClientRect) {
           var rect = canvas.getBoundingClientRect();
           var rw = rect.width || canvas.clientWidth || 1;
           var rh = rect.height || canvas.clientHeight || 1;
-          var lw = (render && render.W) || rw;
-          var lh = (render && render.H) || rh;
-          return { x: (clientX - rect.left) * (lw / rw), y: (clientY - rect.top) * (lh / rh) };
+          var lw = (render && (render.viewW || render.W)) || rw;
+          var lh = (render && (render.viewH || render.H)) || rh;
+          var vx = (clientX - rect.left) * (lw / rw);
+          var vy = (clientY - rect.top) * (lh / rh);
+          return { x: (vx - sx) / sc, y: (vy - sy) / sc };
         }
-        return { x: clientX, y: clientY };
+        return { x: (clientX - sx) / sc, y: (clientY - sy) / sc };
       }
       canvas.addEventListener('mousedown', function (e) {
-        if (Date.now() < suppressMouseUntil) return;
+        if ((e.button != null && e.button !== 0) || Date.now() < suppressMouseUntil) return;
         var p = localPoint(e.clientX, e.clientY);
         onTouchStart(p.x, p.y);
       });
       canvas.addEventListener('mousemove', function (e) {
-        if (!e.buttons || Date.now() < suppressMouseUntil) return;
+        if (!(e.buttons & 1) || Date.now() < suppressMouseUntil) return;
         var p = localPoint(e.clientX, e.clientY);
         onTouchMove(p.x, p.y);
       });
       canvas.addEventListener('mouseup', function (e) {
-        if (Date.now() < suppressMouseUntil) return;
+        if ((e.button != null && e.button !== 0) || Date.now() < suppressMouseUntil) return;
         var p = localPoint(e.clientX, e.clientY);
         onTouchEnd(p.x, p.y);
       });
@@ -350,6 +357,45 @@ module.exports = function install(G) {
         state.polyTap = null;
         clearPress();
       });
+      // Desktop mouse wheel scroll for Animal Atlas / Chapters / Levels
+      canvas.addEventListener('wheel', function (e) {
+        if (G.isPaused && G.isPaused()) return;
+        if (typeof G.collScrollWheel === 'function') {
+          var dy = e.deltaY || 0;
+          if (e.deltaMode === 1) dy *= 28;
+          else if (e.deltaMode === 2) dy *= 280;
+          if (G.collScrollWheel(dy) && e.cancelable) e.preventDefault();
+        }
+      }, { passive: false });
+      // Desktop right-click rotates active polyomino piece cleanly
+      canvas.addEventListener('contextmenu', function (e) {
+        if (G.isPaused && G.isPaused()) return;
+        if (state.screen === 'play' && state.mode === 'poly' && !state.modal && !state.solved) {
+          if (e.cancelable) e.preventDefault();
+          if (G.hitHandlers && typeof G.hitHandlers.poly_rotate === 'function') {
+            G.hitHandlers.poly_rotate();
+          }
+        }
+      });
+      // Desktop keyboard UX: Esc closes active modal (never blocks browser fullscreen exit); R / Space rotates polyomino
+      if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('keydown', function (e) {
+          if (G.isPaused && G.isPaused()) return;
+          if (e.key === 'Escape' || e.keyCode === 27) {
+            if (state.modal && typeof G.closeModal === 'function') {
+              G.closeModal();
+            }
+            return;
+          }
+          if ((e.key === 'r' || e.key === 'R' || e.key === ' ' || e.code === 'Space') &&
+              state.screen === 'play' && state.mode === 'poly' && !state.modal && !state.solved) {
+            if (e.key === ' ' && e.cancelable) e.preventDefault();
+            if (G.hitHandlers && typeof G.hitHandlers.poly_rotate === 'function') {
+              G.hitHandlers.poly_rotate();
+            }
+          }
+        });
+      }
     }
   }
 

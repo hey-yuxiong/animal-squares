@@ -4,6 +4,7 @@
  */
 var logic = require('../core/index.js');
 var meta = require('../core/meta.js');
+var host = require('../platform/host.js');
 var Render = require('../ui/renderer.js').Render;
 var COLORS = require('../ui/theme.js').COLORS;
 var dragFill = require('../ui/theme.js').dragFill;
@@ -134,13 +135,14 @@ Render.prototype.computeBoardLayout = function (level, isRelay) {
   // 先按紧凑最小高度测算棋盘尺寸，确保大棋盘（如 9×9）能获得最大格子空间
   var minAboveGrid = minGapHead + minGapTagBoard + boardFramePad;
   var rawForBoard = Math.max(80, gridBottomMax - headerBottom - minAboveGrid - minTagH);
-  var csGuess = Math.max(22, Math.min(64, Math.floor(Math.min(availW / level.cols, rawForBoard / level.rows))));
+  var maxCell = host.isWeChat() ? 64 : 78;
+  var csGuess = Math.max(22, Math.min(maxCell, Math.floor(Math.min(availW / level.cols, rawForBoard / level.rows))));
   var boardWant = level.rows * csGuess;
   var leftover = (gridBottomMax - headerBottom - minAboveGrid) - boardWant;
   var levelTagH = leftover >= prefTagH ? prefTagH : Math.max(minTagH, leftover * 0.9);
   var minStageTop = headerBottom + minGapHead + levelTagH + minGapTagBoard + boardFramePad;
   var stageH = Math.max(80, gridBottomMax - minStageTop);
-  var cs = Math.max(22, Math.min(64, Math.floor(Math.min(availW / level.cols, stageH / level.rows))));
+  var cs = Math.max(22, Math.min(maxCell, Math.floor(Math.min(availW / level.cols, stageH / level.rows))));
   var bw = level.cols * cs;
   var bh = level.rows * cs;
   var bx = (W - bw) / 2;

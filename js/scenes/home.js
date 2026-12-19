@@ -4,6 +4,7 @@
  */
 var audio = require('../platform/audio.js');
 var logic = require('../core/index.js');
+var host = require('../platform/host.js');
 
 module.exports = function install(G) {
   var beginTransition = G.beginTransition, destroyUserInfoBtn = G.destroyUserInfoBtn,
@@ -81,7 +82,13 @@ module.exports = function install(G) {
   on.welcome_settings = function () { G.openModal('settings'); };
   on.welcome_collection = function () { G.showCollection('welcome'); };
   on.welcome_levels = function () { G.showChapters('welcome'); };
-  on.welcome_avatar = function () { G.requestAvatarAuthorize(); };
+  on.welcome_avatar = function () {
+    if (!host.capabilities.userInfoAuth) {
+      G.showCollection('welcome');
+      return;
+    }
+    G.requestAvatarAuthorize();
+  };
   on.home = function () { G.navigateUp(); };
 
 

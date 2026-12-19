@@ -15,7 +15,10 @@ var toastHelper = require('../toast-helper.js');
 function safeShowRewarded(source, onReward, failMsg, G) {
   try {
     var ads = require('../../../platform/ads.js');
-    if (ads && typeof ads.showRewarded === 'function' && ads.rewardedConfigured && ads.rewardedConfigured() && typeof wx !== 'undefined' && typeof wx.createRewardedVideoAd === 'function') {
+    var host = require('../../../platform/host.js');
+    var canShowWx = (typeof wx !== 'undefined' && typeof wx.createRewardedVideoAd === 'function');
+    var canShowYt = (host && typeof host.hasRewardedAd === 'function' && host.hasRewardedAd());
+    if (ads && typeof ads.showRewarded === 'function' && ads.rewardedConfigured && ads.rewardedConfigured() && (canShowWx || canShowYt)) {
       ads.showRewarded({
         source: source,
         onReward: onReward,

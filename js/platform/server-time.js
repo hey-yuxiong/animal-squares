@@ -20,6 +20,7 @@
  * (devtools currently has urlCheck:false). No wx cloud / custom backend required.
  */
 var daily = require('../core/daily.js');
+var host = require('./host.js');
 var storageGet = require('../store/storage.js').storageGet;
 var storageSet = require('../store/storage.js').storageSet;
 var STORAGE_KEY = require('../store/keys.js').SERVER_TIME_KEY;
@@ -107,6 +108,12 @@ function todayKey() {
  */
 function dayForGrant() {
   var day = todayKey();
+  if (!host.capabilities.externalClock) {
+    if (state.lastClaimServerDay && day < state.lastClaimServerDay) {
+      return { ok: true, day: state.lastClaimServerDay, reason: 'clock_back', toast: '' };
+    }
+    return { ok: true, day: day, reason: null, toast: '' };
+  }
   if (state.lastClaimServerDay && day < state.lastClaimServerDay) {
     // Clock set back: keep quota on the later claim day (already claimed).
     return { ok: true, day: state.lastClaimServerDay, reason: 'clock_back', toast: '' };
@@ -218,6 +225,11 @@ function requestOne(url, cb) {
 
 function sync(cb) {
   if (typeof cb !== 'function') cb = function () {};
+  if (!host.capabilities.externalClock) {
+    applySync(Date.now(), Date.now());
+    try { cb(null, todayKey()); } catch (eLocal) {}
+    return;
+  }
   if (syncing) {
     listeners.push(cb);
     return;
