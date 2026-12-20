@@ -1,7 +1,7 @@
 # Animal Squares — YouTube Playables Launch & Submission Kit
 
 **Package Version:** `v1.0.9`
-**Game Bundle:** [animal-squares-youtube-v1.0.9.zip](../../dist/animal-squares-youtube-v1.0.9.zip) (`0.83 MiB` zip / `1.17 MiB` unpacked / `26` files / max file `bundle.js` `510.6 KiB`)
+**Game Bundle:** [animal-squares-youtube-v1.0.9.zip](../../dist/animal-squares-youtube-v1.0.9.zip) (`0.83 MiB` zip / `1.17 MiB` unpacked / `26` files / max file `bundle.js` `509.1 KiB`)
 **Structured Metadata:** [metadata.json](./metadata.json)
 
 ---

@@ -7,7 +7,18 @@ var i18n = require('../platform/i18n.js');
 module.exports = function install(G) {
   /* ---- taps: settings ---- */
   var on = G.hitHandlers;
-  on.settings_close = function () { G.closeModal(); };
+  on.play_settings = function () {
+    if (G.state && G.state.mode === 'daily' && !G.state.solved && typeof G.pauseDailyClock === 'function') {
+      G.pauseDailyClock();
+    }
+    G.openModal('settings');
+  };
+  on.settings_close = function () {
+    G.closeModal();
+    if (G.state && G.state.screen === 'play' && G.state.mode === 'daily' && !G.state.solved && typeof G.resumeDailyClock === 'function') {
+      G.resumeDailyClock();
+    }
+  };
   on.settings_bgm = function (hz) {
     var cur = (hz && hz.meta && hz.meta.on != null) ? hz.meta.on : audio.getSettings().bgm;
     audio.setSetting('bgm', !cur);

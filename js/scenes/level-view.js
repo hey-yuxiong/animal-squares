@@ -126,9 +126,10 @@ Render.prototype.computeBoardLayout = function (level, isRelay) {
   var boardBottomPad = 16;
   var minGapTagBoard = 12;
   var gapBoardBot = 12;
-  // Preferred「每日挑战 / 第 N 关」capsule; shrink only when board needs vertical room
-  var prefTagH = 34;
-  var minTagH = 22;
+  // Preferred「每日挑战 / 第 N 关」capsule; YouTube merges level info into the top header bar
+  var compactYtHeader = host.isYouTube();
+  var prefTagH = compactYtHeader ? 0 : 34;
+  var minTagH = compactYtHeader ? 0 : 22;
   var stageBottom = H - toolbarH - safeBottom - trayH;
   var gridBottomMax = stageBottom - boardBottomPad - gapBoardBot;
   var pad = 20;
@@ -179,7 +180,7 @@ Render.prototype.computeBoardLayout = function (level, isRelay) {
     subLineY = Math.max(headerBottom + 2, subLineY - pull);
     if (relayBannerY != null) relayBannerY = Math.max(headerBottom + 2, relayBannerY - pull);
   }
-  var tagScale = Math.max(0.72, Math.min(1.08, levelTagH / prefTagH));
+  var tagScale = prefTagH > 0 ? Math.max(0.72, Math.min(1.08, levelTagH / prefTagH)) : 1;
   var baseToolbarY = H - toolbarH - safeBottom;
   var toolbarLift = trayH === 0
     ? Math.min(32, Math.max(0, baseToolbarY - (by + bh + 36)))
@@ -198,7 +199,7 @@ Render.prototype.computeBoardLayout = function (level, isRelay) {
   return this.boardLayout;
 };
 
-Render.prototype.drawHeader = function (wallet, hideHints) {
+Render.prototype.drawHeader = function (wallet, hideHints, state) {
   var ctx = this.ctx, W = this.W;
   var bl = this.boardLayout;
   var insets = this.insets;
@@ -214,6 +215,80 @@ Render.prototype.drawHeader = function (wallet, hideHints) {
   // home btn — circular white sticker + soft glow (same as welcome settings/hints) + 细线小屋
   // Corner nav (house when the parent is welcome, else ‹ + parent) — see scenes/nav.js
   this.drawNavButton(leftPad, y, btnSize, 'home', 'play');
+
+  // YouTube Playables Scheme 1: single ultra-clean top bar
+  // [Home]   [3D Companion] Level 15 · 7×7 (or Daily · 0:02 / Poly 1/50)   [Settings Gear]
+  if (host.isYouTube() && state && state.level) {
+    var daily = state.mode === 'daily';
+    var poly = state.mode === 'poly';
+    var primaryTxt = daily
+      ? '每日挑战'
+      : (poly
+        ? ('拼块 ' + ((state.polyIndex || 0) + 1) + '/' + logic.polySampleCount())
+        : ('第 ' + ((state.puzzleIndex || 0) + 1) + ' 关'));
+    var subTxt = daily
+      ? logic.formatDuration(state.dailyClockMs || 0)
+      : (state.level.cols + '×' + state.level.rows);
+
+    // Top-right: Settings gear (replaces duplicate Hints bulb; Hint stays centered in bottom toolbar)
+    this.drawIconButton(rightLimit - btnSize, y, btnSize, COLORS.orange, 'play_settings', function (gx, gy, gs) {
+      this.drawFluentGearIcon(gx, gy, gs, COLORS.orangeDeep);
+    });
+
+    // Centered pill: [3D companion medallion] + level/mode + grid/timer
+    var maxCenterW = Math.max(120, (rightLimit - btnSize) - (leftPad + btnSize) - 18);
+    var medSize = Math.min(34, btnSize - 10);
+    var padL = 6;
+    var padR = 14;
+    var gapA = 8;
+    var gapB = 8;
+    var clockW = daily ? 14 : 0;
+    ctx.font = fontSpec(16, '700');
+    var twMain = ctx.measureText(primaryTxt).width;
+    ctx.font = fontSpec(13, '700');
+    var twSub = daily
+      ? Math.max(ctx.measureText(subTxt).width, ctx.measureText('00:00').width)
+      : ctx.measureText(subTxt).width;
+    var pillW = Math.min(maxCenterW, padL + medSize + gapA + twMain + gapB + clockW + twSub + padR);
+    var pillH = Math.min(42, btnSize - 4);
+    var pillX = (W - pillW) / 2;
+    var pillY = y + (btnSize - pillH) / 2;
+
+    this.fillRound(pillX, pillY, pillW, pillH, pillH / 2, 'rgba(255,255,255,0.88)', hexRgba(COLORS.orange, 0.28), 1.3);
+    var mCx = pillX + padL + medSize / 2;
+    var mCy = pillY + pillH / 2;
+    this.drawMascotLogo(mCx, mCy, medSize, this.mascot && this.mascot.animal);
+
+    var tx = pillX + padL + medSize + gapA;
+    var textMid = pillY + pillH / 2 + 0.5;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#6B3F24';
+    ctx.font = fontSpec(16, '700');
+    ctx.fillText(primaryTxt, tx, textMid);
+
+    var sx = tx + twMain + gapB;
+    if (sx + clockW + twSub <= pillX + pillW - 6) {
+      if (daily) {
+        var cr = 5;
+        var ccx = sx + cr, ccy = textMid;
+        ctx.save();
+        ctx.strokeStyle = hexRgba(COLORS.orangeDeep, 0.65);
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(ccx, ccy, cr, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ccx, ccy); ctx.lineTo(ccx, ccy - cr * 0.6); ctx.moveTo(ccx, ccy); ctx.lineTo(ccx + cr * 0.44, ccy + cr * 0.2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ccx - cr * 0.3, ccy - cr * 1.4); ctx.lineTo(ccx + cr * 0.3, ccy - cr * 1.4); ctx.stroke();
+        ctx.restore();
+        sx += clockW;
+      }
+      ctx.fillStyle = hexRgba(COLORS.orangeDeep, 0.72);
+      ctx.font = fontSpec(13, '700');
+      ctx.fillText(subTxt, sx, textMid);
+    }
+    ctx.textAlign = 'center';
+    return;
+  }
 
   // brand: mascot matches circular control height; title centred on the row
   // layout: [home] gap [mascot] gap [title …] …… [hints | capsule]
@@ -741,7 +816,7 @@ Render.prototype.drawPlay = function (state, wallet) {
   this.theme = (state.mode === 'daily' || state.mode === 'poly') ? null : meta.sceneTheme(state.puzzleIndex || 0);
   this.drawBg(this.theme);
   this.computeBoardLayout(state.level, !!state.isRelayMode);
-  this.drawHeader(wallet, false);
+  this.drawHeader(wallet, false, state);
   this.drawLevelTag(state);
   this.polyHint = state.polyHint || null;
   this.drawBoard(state.level, state.placed, state.drag, state.melted);
@@ -752,7 +827,7 @@ Render.prototype.drawPlay = function (state, wallet) {
   this.drawComboPops();
   if (this.drawIceBreaks) this.drawIceBreaks();
   this.drawToolbar(state, wallet);
-  this.drawScenePill();
+  this.drawScenePill(state);
   this.drawRollcallLine(state);
   if (state.level && state.level.rule === 'poly' && state.drag && state.drag.kind === 'poly' && this.drawPolyFloating) {
     this.drawPolyFloating(state.level, state.drag);
@@ -765,10 +840,14 @@ Render.prototype.showScenePill = function (text, life) {
   this.scenePill = { text: String(text || ''), born: Date.now(), life: Math.max(5000, life || 5000) };
 };
 
-Render.prototype.drawScenePill = function () {
+Render.prototype.drawScenePill = function (state) {
   var sp = this.scenePill;
   var L = this.boardLayout;
   if (!sp || !L) return;
+  // YouTube Playables: never stack temporary world pill on Daily/Poly or fresh opening guide
+  if (host.isYouTube() && state && (state.mode === 'daily' || state.mode === 'poly' || !state.placed || state.placed.length === 0)) {
+    return;
+  }
   var age = Date.now() - sp.born;
   if (age > sp.life) { this.scenePill = null; return; }
   var a = age < 260 ? age / 260 : (age > sp.life - 420 ? (sp.life - age) / 420 : 1);
@@ -801,6 +880,42 @@ Render.prototype.drawLevelTag = function (state) {
   var L = this.boardLayout;
   if (!L || !state.level) return;
   var daily = state.mode === 'daily';
+  // YouTube Playables Scheme 1: level/mode info is merged into drawHeader; only show compact variant/timer/hearts chip when active
+  if (host.isYouTube()) {
+    if (daily || !state.level.rule || state.level.rule === 'poly' || !logic.VARIANT_INFO[state.level.rule]) return;
+    var ytRuleTxt = logic.VARIANT_INFO[state.level.rule].tag;
+    var ytUrgent = false;
+    if (state.level.rule === 'timed' && state.timer) {
+      if (state.timer.relaxed) ytRuleTxt = '不限时';
+      else {
+        var ytLeft = Math.max(0, state.timer.leftMs || 0);
+        ytRuleTxt = '限时 ' + logic.formatDuration(Math.ceil(ytLeft / 1000) * 1000);
+        ytUrgent = ytLeft <= 10000;
+      }
+    } else if (state.level.rule === 'limit') {
+      if (state.stats && state.stats.relaxed) ytRuleTxt = '自由模式';
+      else {
+        var ytLim = state.level.mistakeLimit || logic.mistakeLimitFor();
+        var ytMLeft = Math.max(0, ytLim - (state.stats ? (state.stats.mistakes | 0) : 0));
+        ytRuleTxt = '红心 ' + ytMLeft + '/' + ytLim;
+        ytUrgent = ytMLeft <= 1;
+      }
+    }
+    ctx.font = fontSpec(TYPE.micro, '700');
+    var ytW = Math.max(66, ctx.measureText(ytRuleTxt).width + 24);
+    var ytH = 24;
+    var ytX = (W - ytW) / 2;
+    var ytY = L.subLineY != null ? L.subLineY : (L.headerTop + L.headerH + 8);
+    var ytPulse = ytUrgent ? (0.5 + 0.5 * Math.sin(Date.now() / 160)) : 0;
+    this.fillRound(ytX, ytY, ytW, ytH, ytH / 2,
+      ytUrgent ? hexRgba(COLORS.danger, 0.16 + 0.12 * ytPulse) : COLORS.sunnySoft,
+      ytUrgent ? hexRgba(COLORS.danger, 0.7) : COLORS.sunny, 1.5);
+    ctx.fillStyle = ytUrgent ? COLORS.danger : '#B07A10';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(ytRuleTxt, W / 2, ytY + ytH / 2 + 0.5);
+    return;
+  }
   var label = daily ? ('每日挑战 · ' + logic.dailyLabel(state.dailyKey))
     : (state.mode === 'poly'
       ? ('拼块 ' + ((state.polyIndex || 0) + 1) + '/' + logic.polySampleCount())

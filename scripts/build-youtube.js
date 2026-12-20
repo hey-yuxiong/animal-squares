@@ -77,7 +77,11 @@ async function run() {
     'js/scenes/meta/rescue-card.js':
       'function n(){return null}module.exports={renderRescueShareCard:n,renderRelayShareCard:n};',
     'js/platform/evaluate.js':
-      'module.exports=function(G){G.tryShowEvaluate=function(){};G.checkEvaluateMilestone=function(){};};'
+      'module.exports=function(G){G.tryShowEvaluate=function(){};G.checkEvaluateMilestone=function(){};};',
+    'js/platform/game-club.js':
+      'module.exports=function(G){function n(){}G.syncGameClubButton=n;G.destroyGameClubBtn=n;G.gameClubSupported=function(){return false};G._gameClubDiag=function(){return{}};};',
+    'js/platform/feedback.js':
+      'module.exports=function(G){function n(){}G.syncFeedbackButton=n;G.destroyFeedbackBtn=n;G.feedbackSupported=function(){return false};G._feedbackDiag=function(){return{}};};'
   };
   var rawJs = bundle.build('game.js', { stubs: ytStubs });
   var finalJs = rawJs;
