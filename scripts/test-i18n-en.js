@@ -328,9 +328,17 @@ t('YouTube Playables adapter handles lifecycle, cloud save, audio mute, score, a
   assert.strictEqual(r.stageX, 0);
   assert.strictEqual(r.W, 390);
 
+  // Non-WeChat hosts (YouTube / English Web) MUST NOT auto-open 7-Day Check-In modal on Home launch
+  var growthUi = require('../js/scenes/meta/growth-ui.js');
+  var fakeG = { state: { screen: 'welcome', modal: null, transition: null }, wallet: { cleared: 10 } };
+  growthUi.maybeAutoOpenCheckin(fakeG);
+  assert.strictEqual(fakeG.state.modal, null, 'YouTube host does not auto-open check-in modal on Home');
+
   delete global.ytgame;
   host._refreshForTests();
   assert.strictEqual(ads.rewardedConfigured(), false, 'standalone ad-free Web hides rewarded ad buttons');
+  growthUi.maybeAutoOpenCheckin(fakeG);
+  assert.strictEqual(fakeG.state.modal, null, 'Web host does not auto-open check-in modal on Home');
 });
 
 console.log('\n' + passed + ' i18n/host tests passed');

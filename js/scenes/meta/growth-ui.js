@@ -297,8 +297,9 @@ function applyCheckinGrant(G, out) {
   } catch (e2) {}
 }
 
-/** 首页智能触发七日签到（次日回访自动弹，或首日通完 2 关回首页时轻提示一次） */
+/** 首页智能触发七日签到（仅微信小游戏端次日回访自动弹，YouTube / 海外 Web 保持首页干净由玩家点顶部胶囊自领） */
 function maybeAutoOpenCheckin(G) {
+  if (!host.isWeChat()) return;
   if (!G || !G.state || G.state.screen !== 'welcome' || G.state.modal || G.state.transition) return;
   if (G.state._checkinAutoShown) return;
   var st = checkin.getStatus();
