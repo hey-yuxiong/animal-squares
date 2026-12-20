@@ -775,8 +775,11 @@ Render.prototype.drawScenePill = function () {
   var tw = ctx.measureText(sp.text).width;
   var pw = tw + 30;
   var px = (W - pw) / 2;
-  // 放在副提示行（速通礼盒条正下方），不再与礼盒条抢占同一行
+  // 避免与顶部的关卡/每日挑战胶囊重叠：若 subLineY 落在 levelTagY 附近则顺移到其下方
   var basePy = L.subLineY != null ? L.subLineY : (L.headerTop + L.headerH + 34);
+  if (L.levelTagY != null && Math.abs(basePy - L.levelTagY) < 28) {
+    basePy = L.levelTagY + 32;
+  }
   var py = basePy + (1 - a) * 4;
   var col = this.theme ? this.theme.frame : COLORS.orange;
   this.fillRound(px, py, pw, ph, ph / 2, 'rgba(255,255,255,0.92)', hexRgba(col, 0.7), 1.5);

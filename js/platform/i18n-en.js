@@ -473,8 +473,10 @@ var EXACT = {
   '准备好了吗？': 'Ready to Play?',
   '今天全国同一题': 'Same daily puzzle for everyone',
   '点 开始挑战 后才开始计时，成绩只看用时': 'Timer starts when you tap Start',
-  '框出矩形：面积 = 框内数字': 'Drag rectangles: Area = Number inside',
-  '今日棋盘较大 · 建议先练第 1 关': 'Large board today · Warm up on Level 1 first',
+  '框出矩形：面积 = 框内数字': 'Drag boxes: Area = Number',
+  '今日棋盘较大 · 建议先练第 1 关': 'Large board today · Try Level 1 first',
+  '先练第 1 关热身': 'Warm Up: Level 1',
+  '先随便玩玩': 'Play Classic First',
   '点 开始挑战 后计时，点提示看解法': 'Timer starts on tap · Use hints anytime',
   '今天全国同一题，来比比谁更快': 'Everyone gets the same puzzle today!',
   '跟着虚线框画出第一块，不会可点下方提示': 'Trace the dashed box to start, or tap Hint',
@@ -640,11 +642,27 @@ function translateSingleSegment(str) {
   if (str === '已完成') return 'Done';
   if (str === '每天一题，全国同题') return '1 global puzzle daily';
   if (str === '点继续后再计') return 'Resumes on tap';
-  if ((m = /^今日\s+(\d+×\d+)\s+棋盘较大$/.exec(str))) return 'Large ' + m[1] + ' board today';
+  if ((m = /^今日\s+(\d+×\d+)(?:\s*·\s*(简单|中等|困难|进阶|挑战|Easy|Medium|Hard|Pro))?\s*棋盘较大(?:\s*·\s*建议先热身)?$/.exec(str))) {
+    var dTag = m[2] ? (' · ' + (EXACT[m[2]] || m[2])) : '';
+    return 'Large ' + m[1] + dTag + ' board today';
+  }
   if (str === '建议先热身') return 'Warm up first';
 
   // Guide & Hints
-  if ((m = /^按住数字\s*(\d+)，框出\s*(\d+×\d+)\s*矩形$/.exec(str))) return 'Drag from ' + m[1] + ' to make a ' + m[2] + ' box';
+  if ((m = /^按住数字\s*(\d+)\s*(向[上下左右]{1,2}拖拽)?，框出\s*(\d+×\d+)\s*矩形$/.exec(str))) {
+    var dirMap = {
+      '向右下拖拽': 'down-right',
+      '向右拖拽': 'right',
+      '向下拖拽': 'down',
+      '向左下拖拽': 'down-left',
+      '向左拖拽': 'left',
+      '向右上拖拽': 'up-right',
+      '向上拖拽': 'up',
+      '向左上拖拽': 'up-left'
+    };
+    var dirEn = m[2] && dirMap[m[2]] ? (' ' + dirMap[m[2]]) : '';
+    return 'Hold ' + m[1] + ', drag' + dirEn + ' for ' + m[3];
+  }
   if ((m = /^拖动框出含数字\s*(\d+)\s*的\s*(\d+×\d+)\s*矩形$/.exec(str))) return 'Drag a ' + m[2] + ' box around ' + m[1];
   if ((m = /^把这块转好，盖住数字\s*(\d+)$/.exec(str))) return 'Rotate this piece to cover ' + m[1];
   if ((m = /^数字等于格数，每块只盖一个。把这块转好，盖住数字\s*(\d+)$/.exec(str))) return 'Match the number! Rotate & place over ' + m[1];
