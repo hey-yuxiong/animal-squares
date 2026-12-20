@@ -5,6 +5,7 @@
 var logic = require('../core/index.js');
 var Render = require('../ui/renderer.js').Render;
 var host = require('../platform/host.js');
+var i18n = require('../platform/i18n.js');
 var COLORS = require('../ui/theme.js').COLORS;
 var fillStickerText = require('../ui/theme.js').fillStickerText;
 var fontSpec = require('../ui/theme.js').fontSpec;
@@ -44,7 +45,7 @@ Render.prototype._drawDailyStats = function (x, y, w, result) {
   ctx.textAlign = 'center';
   ctx.fillText(String(streak), lx + sideW / 2 + (fsz + 2) / 2, y + 26);
   ctx.fillStyle = hexRgba(COLORS.orangeDeep, 0.72);
-  ctx.font = fontSpec(TYPE.caption, '700');
+  fitFont(ctx, '天连续', TYPE.caption, '700', sideW - 10, 9);
   ctx.fillText('天连续', lx + sideW / 2, y + 50);
 
   // Center — 用时 (hero, larger; 接力完成且无耗时时显示「已接力」不显 0:00)
@@ -57,10 +58,11 @@ Render.prototype._drawDailyStats = function (x, y, w, result) {
 
   // Right — 「提示 N 次」
   ctx.fillStyle = COLORS.orangeDeep;
-  ctx.font = fontSpec(TYPE.caption, '700');
+  fitFont(ctx, '提示', TYPE.caption, '700', sideW - 10, 9);
   ctx.fillText('提示', rx + sideW / 2, y + 22);
-  ctx.font = fontSpec(18, '700');
-  ctx.fillText(String(hints) + ' 次', rx + sideW / 2, y + 48);
+  var hintVal = i18n.isEn() ? String(hints) : (String(hints) + ' 次');
+  fitFont(ctx, hintVal, 18, '700', sideW - 10, 12);
+  ctx.fillText(hintVal, rx + sideW / 2, y + 48);
 
   return th;
 };

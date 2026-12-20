@@ -459,7 +459,7 @@ var EXACT = {
   '视频未播放完毕，暂未双倍领取': 'Finish the ad to double your reward',
 
   // Daily Challenge
-  '天连续': 'Day Streak',
+  '天连续': 'Streak',
   '联手用时': 'Team Time',
   '用时': 'Time',
   '挑战完成': 'Daily Cleared!',
