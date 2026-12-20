@@ -3,14 +3,57 @@
  * (Split out of the former js/render.js; code unchanged.)
  */
 var Render = require('./renderer.js').Render;
+var host = require('../platform/host.js');
 var MASCOT_PALETTE = require('./theme.js').MASCOT_PALETTE;
+var hexRgba = require('./theme.js').hexRgba;
 
-/** Draw cartoon animal body; face circle uses WeChat avatar or placeholder. */
+/** Draw cartoon animal body; on non-WeChat hosts render crisp 3D animal medallion badge. */
 Render.prototype.drawMascotLogo = function (cx, cy, size, animalName) {
   var ctx = this.ctx;
   var name = animalName || (this.mascot && this.mascot.animal) || 'fox';
   var pal = MASCOT_PALETTE[name] || MASCOT_PALETTE.fox;
   var s = size;
+
+  // Non-WeChat hosts (YouTube Playables / Web): crisp 3D companion animal inside a creamy medallion
+  if (!host.isWeChat()) {
+    var img = this.animalImgs && this.animalImgs[name];
+    var imgOk = !!(img && (img.naturalWidth || img.width) > 0 && img.complete !== false);
+    if (imgOk) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      var outerR = s * 0.47;
+      var innerR = s * 0.41;
+      // soft bottom drop shadow
+      ctx.beginPath();
+      ctx.arc(0, s * 0.05, outerR, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(180, 108, 60, 0.14)';
+      ctx.fill();
+      // white tactile badge ring
+      ctx.beginPath();
+      ctx.arc(0, 0, outerR, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = hexRgba(pal.body || '#FF8A4C', 0.32);
+      ctx.lineWidth = Math.max(1.5, s * 0.025);
+      ctx.stroke();
+      // soft tinted pastel interior
+      ctx.beginPath();
+      ctx.arc(0, 0, innerR, 0, Math.PI * 2);
+      ctx.fillStyle = hexRgba(pal.body || '#FF8A4C', 0.14);
+      ctx.fill();
+      // 3D companion sprite (aspect-preserving centered fit)
+      var iw = img.naturalWidth || img.width || 1;
+      var ih = img.naturalHeight || img.height || 1;
+      var maxSide = innerR * 1.56;
+      var scale = Math.min(maxSide / iw, maxSide / ih);
+      var dw = iw * scale;
+      var dh = ih * scale;
+      ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+      ctx.restore();
+      return;
+    }
+  }
+
   ctx.save();
   ctx.translate(cx, cy);
 

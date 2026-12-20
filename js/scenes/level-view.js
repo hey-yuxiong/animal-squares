@@ -5,6 +5,7 @@
 var logic = require('../core/index.js');
 var meta = require('../core/meta.js');
 var host = require('../platform/host.js');
+var i18n = require('../platform/i18n.js');
 var Render = require('../ui/renderer.js').Render;
 var COLORS = require('../ui/theme.js').COLORS;
 var dragFill = require('../ui/theme.js').dragFill;
@@ -231,11 +232,16 @@ Render.prototype.drawHeader = function (wallet, hideHints) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   if (titleRoom >= 76) {
-    ctx.font = fontSpec(16, '700');
-    fillStickerText(ctx, '动物方格', titleX, titleMid - 7, { gap: 1, strokeWidth: 4, fill: '#6B3F24' });
-    ctx.fillStyle = COLORS.inkMuted;
-    fitFont(ctx, 'ANIMAL SQUARES', TYPE.micro - 1, '700', titleRoom, 9);
-    if (ctx.measureText('ANIMAL SQUARES').width <= titleRoom) ctx.fillText('ANIMAL SQUARES', titleX, titleMid + 10);
+    if (i18n.isEn()) {
+      ctx.font = fontSpec(18, '700');
+      fillStickerText(ctx, '动物方格', titleX, titleMid + 1, { gap: 0.5, strokeWidth: 4.5, fill: '#6B3F24' });
+    } else {
+      ctx.font = fontSpec(16, '700');
+      fillStickerText(ctx, '动物方格', titleX, titleMid - 7, { gap: 1, strokeWidth: 4, fill: '#6B3F24' });
+      ctx.fillStyle = COLORS.inkMuted;
+      fitFont(ctx, 'ANIMAL SQUARES', TYPE.micro - 1, '700', titleRoom, 9);
+      if (ctx.measureText('ANIMAL SQUARES').width <= titleRoom) ctx.fillText('ANIMAL SQUARES', titleX, titleMid + 10);
+    }
   } else if (titleRoom >= 50) {
     ctx.font = fontSpec(13, '700');
     fillStickerText(ctx, '动物方格', titleX, titleMid, { gap: 0.5, strokeWidth: 3, fill: '#6B3F24' });
