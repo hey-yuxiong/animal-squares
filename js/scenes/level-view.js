@@ -127,7 +127,7 @@ Render.prototype.computeBoardLayout = function (level, isRelay) {
   var minGapTagBoard = 12;
   var gapBoardBot = 12;
   // Preferred「每日挑战 / 第 N 关」capsule; YouTube merges level info into the top header bar
-  var compactYtHeader = host.isYouTube();
+  var compactYtHeader = !host.isWeChat();
   var prefTagH = compactYtHeader ? 0 : 34;
   var minTagH = compactYtHeader ? 0 : 22;
   var stageBottom = H - toolbarH - safeBottom - trayH;
@@ -218,7 +218,7 @@ Render.prototype.drawHeader = function (wallet, hideHints, state) {
 
   // YouTube Playables Scheme 1: single ultra-clean top bar
   // [Home]   [3D Companion] Level 15 · 7×7 (or Daily · 0:02 / Poly 1/50)   [Settings Gear]
-  if (host.isYouTube() && state && state.level) {
+  if (!host.isWeChat() && state && state.level) {
     var daily = state.mode === 'daily';
     var poly = state.mode === 'poly';
     var primaryTxt = daily
@@ -845,7 +845,7 @@ Render.prototype.drawScenePill = function (state) {
   var L = this.boardLayout;
   if (!sp || !L) return;
   // YouTube Playables: never stack temporary world pill on Daily/Poly or fresh opening guide
-  if (host.isYouTube() && state && (state.mode === 'daily' || state.mode === 'poly' || !state.placed || state.placed.length === 0)) {
+  if (!host.isWeChat() && state && (state.mode === 'daily' || state.mode === 'poly' || !state.placed || state.placed.length === 0)) {
     return;
   }
   var age = Date.now() - sp.born;
@@ -881,7 +881,7 @@ Render.prototype.drawLevelTag = function (state) {
   if (!L || !state.level) return;
   var daily = state.mode === 'daily';
   // YouTube Playables Scheme 1: level/mode info is merged into drawHeader; only show compact variant/timer/hearts chip when active
-  if (host.isYouTube()) {
+  if (!host.isWeChat()) {
     if (daily || !state.level.rule || state.level.rule === 'poly' || !logic.VARIANT_INFO[state.level.rule]) return;
     var ytRuleTxt = logic.VARIANT_INFO[state.level.rule].tag;
     var ytUrgent = false;
